@@ -1,6 +1,6 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated: 2026-11-29 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated: 2026-11-30 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
 ## Active development — v0.8.15 Operation OVERWATCH (unreleased)
 
@@ -8,7 +8,9 @@ _Last updated: 2026-11-29 (Asia/Manila). This is the permanent cross-conversatio
 
 **Architecture and scope.** The Bridge reads the same local Events catalog, region and timezone as Events. Existing stage, claim and shop windows retain their precision and occurrence links. Publisher dispatches come from regional source records and are deduplicated by URL. The visible-page clock handles schedule changes and refreshes on return from a hidden tab. The desktop sidebar uses one new preference, `avalon.bridge.sidebar.v1`. Mobile navigation opens independently. Catalog coverage is still partial at 82 identities and 261 occurrences. Freshness reflects editorial review and each publisher notice carries its publication and check dates.
 
-**Verification and next step.** The OVERWATCH browser suite exercises region changes, clock and visibility boundaries, keyboard navigation, profile links, catalog retry and saved data at 390 and 1280 pixels. Its CI artifact is `overwatch-bridge-screenshots`. Independent QA reviews the feature PR and workflow on the same commit. The Commander controls release finalization, merge and deployment. Operation CODEX follows an authorized release.
+**Development and verification.** [PR #40](https://github.com/Avalon1230/avalon-azurlane/pull/40) opened at `31dbbd53836a6bfd1d4d19fecbba56f08bb54aeb`. The first hosted run passed 390 Node tests and its mobile Bridge checks. The desktop resize assertion sampled the sidebar before the browser delivered its media-query change. The regression now waits for the accessible navigation control at each width and verifies that dismissing the mobile menu with Escape preserves the open ship profile. [First workflow](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46349783475).
+
+**Independent QA.** The OVERWATCH browser suite exercises region changes, clock and visibility boundaries, keyboard navigation, profile links, catalog retry and saved data at 390 and 1280 pixels. Its CI artifact is `overwatch-bridge-screenshots`. Independent QA reviews the feature PR and workflow on the same commit. The Commander controls release finalization, merge and deployment. Operation CODEX follows an authorized release.
 
 ## Current release — v0.8.14 Operation BLACK FRIDAY (released 2026-11-29)
 

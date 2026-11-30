@@ -76,8 +76,13 @@ try{
       assert(await nav.getByRole('button',{name:'Ship Index',exact:true}).isVisible());
       await page.reload({waitUntil:'domcontentloaded'});await page.locator('#bridge-deadlines').waitFor();
       assert.equal(await toggle.getAttribute('aria-expanded'),'false');
-      await page.setViewportSize({width:390,height:900});assert.equal(await nav.isVisible(),false);
-      await page.setViewportSize({width,height:900});await nav.waitFor();assert.equal(await toggle.getAttribute('aria-expanded'),'false');
+      await page.setViewportSize({width:390,height:900});
+      await page.getByRole('button',{name:'Open navigation',exact:true}).waitFor();
+      await nav.waitFor({state:'hidden'});
+      await page.setViewportSize({width,height:900});
+      await page.getByRole('button',{name:'Expand navigation',exact:true}).waitFor();
+      await nav.waitFor({state:'visible'});
+      assert.equal(await toggle.getAttribute('aria-expanded'),'false');
     }
     await capture(page,width===390?'mobile-bridge':'desktop-collapsed');
     const expiring=page.locator('#bridge-ongoing-autumnal-waterworld-cn-20261124');
@@ -91,6 +96,12 @@ try{
     assert.match(page.url(),/occurrence=transfer-student-veritas-academy-cn-20261124$/);
     await page.goto(origin+'/#/overview');await page.getByRole('link',{name:'Neptune',exact:true}).click();
     await page.locator('.ship-profile-page').waitFor();assert.match(page.url(),/#\/ships\/29901$/);
+    if(width===390){
+      await toggle.click();await nav.getByRole('button',{name:'Ship Index',exact:true}).focus();
+      await page.keyboard.press('Escape');assert.equal(await nav.isVisible(),false);
+      assert(await toggle.evaluate(el=>el===document.activeElement));
+      assert.match(page.url(),/#\/ships\/29901$/);
+    }
     await page.goto(origin+'/#/overview');failCatalog=true;await page.reload({waitUntil:'domcontentloaded'});
     await page.locator('#bridge-retry').waitFor();failCatalog=false;await page.locator('#bridge-retry').click();
     await page.locator('#bridge-deadlines').waitFor();assert.equal(await checked(page,'CN'),'true');

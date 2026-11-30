@@ -27,9 +27,9 @@ export function setupSidebar(document,window){
     }
     sync();
   });
-  document.addEventListener('keydown',event=>{
+  toggle.closest('.sidebar').addEventListener('keydown',event=>{
     if(event.key==='Escape'&&mobileOpen){
-      closeMobile();toggle.focus();event.preventDefault();
+      event.preventDefault();event.stopPropagation();closeMobile();toggle.focus();
     }
   });
   mobile.addEventListener('change',()=>{
