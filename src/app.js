@@ -42,23 +42,36 @@ import {blackFridayArtwork} from './black-friday-artwork.js';
 import {renderEvents,renderEventDetail} from './events-view.js';
 import {loadEventCatalog,readEventFilters,saveEventFilters} from './events-store.js';
 import {normalizeEventFilters,parseEventRoute} from './events.js';
+import {renderBridge} from './bridge-view.js';
+import {SERVER_ZONES} from './bridge.js';
+import {setupSidebar} from './sidebar.js';
 import {createEventClock} from './events-clock.js';
 import {BUILD,checkDeployment} from './deployment-integrity.js';
 
 const eventState={status:'idle',catalog:null,error:'',eventId:null,occurrenceId:null,filtersExpanded:false,scheduleExpanded:false,filters:readEventFilters({getItem:key=>localStorage.getItem(key)})};
-const eventClock=createEventClock({document,read:()=>({active:state.page==='events',catalog:eventState.catalog,region:eventState.eventId?null:eventState.filters.region,scope:eventState.eventId?'detail:'+eventState.eventId:'index:'+eventState.filters.region}),onTransition:()=>{refreshEventView();notify('Event schedules have updated.');}});
+const schedulePage=()=>state.page==='events'||state.page==='overview';
+const eventClock=createEventClock({
+  document,
+  read:()=>({active:schedulePage(),catalog:eventState.catalog,region:eventState.eventId?null:eventState.filters.region,
+    scope:state.page+':'+(eventState.eventId||eventState.filters.region),
+    includeObservations:state.page==='overview',calendarZone:state.page==='overview'?SERVER_ZONES[eventState.filters.region]:null}),
+  onTransition:()=>{refreshEventView();notify('Event schedules have updated.');}
+});
 async function ensureEvents(){
   if(eventState.status==='loading'||eventState.status==='ready')return;
-  eventState.status='loading';eventState.error='';if(state.page==='events')render();
+  eventState.status='loading';eventState.error='';if(schedulePage())refreshEventView();
   try{eventState.catalog=await loadEventCatalog();eventState.status='ready';}
   catch(error){eventState.status='error';eventState.error=error.message;}
-  if(state.page==='events')refreshEventView();
+  if(schedulePage())refreshEventView();
 }
 function refreshEventView(){
   const el=document.activeElement,id=el?.id,href=el?.getAttribute('href'),action=el?.dataset?.action,view=el?.dataset?.view,pos=el?.selectionStart,scroll=window.scrollY;
+  const openDetails=[...document.querySelectorAll('.bridge details[open]')].map(node=>node.id);
+  const insideBridge=state.page==='overview'&&el?.closest('#app-content');
   render();
+  for(const key of openDetails){const details=document.getElementById(key);if(details)details.open=true;}
   const next=id?document.getElementById(id):href?[...document.querySelectorAll('a[href]')].find(n=>n.getAttribute('href')===href):action?[...document.querySelectorAll('[data-action]')].find(n=>n.dataset.action===action&&n.dataset.view===view):null;
-  next?.focus({preventScroll:true});try{if(pos!=null)next?.setSelectionRange(pos,pos);}catch{/* search inputs may not support selection */}
+  (next||(insideBridge?$('#app-content'):null))?.focus({preventScroll:true});try{if(pos!=null)next?.setSelectionRange(pos,pos);}catch{/* search inputs may not support selection */}
   window.scrollTo(0,scroll);
 }
 function updateEventFilters(patch){
@@ -77,7 +90,7 @@ const loadoutStorageKey = 'avalon.azurlane.loadouts.v1';
 const AUGMENT_CATALOG=allAugmentRecords();
 const AUGMENT_BY_ID=new Map(AUGMENT_CATALOG.map(item=>[item.id,item]));
 const pages = [
-  { id: 'overview', label: 'Overview', icon: '⌂' },
+  { id: 'overview', label: 'The Bridge', icon: '⌂' },
   { id: 'modes', label: 'Game Modes', icon: '◈' },
   { id: 'events', label: 'Events', icon: '◇' },
   { id: 'ships', label: 'Ship Index', icon: '♙' },
@@ -225,6 +238,7 @@ function notify(message) {
   state.toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
 }
 function go(page) {
+  sidebar.closeMobile();
   if (!pages.some(p => p.id === page)) page = 'overview';
   state.page = page;
   eventState.eventId=null;eventState.occurrenceId=null;eventState.scheduleExpanded=false;
@@ -242,7 +256,7 @@ function go(page) {
   if (location.hash !== hash) history.replaceState(null, '', hash);
   render();
   if (page === 'updates') void loadChangelog();
-  if (page === 'events') void ensureEvents();
+  if (schedulePage()) void ensureEvents();
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function selectedMode() { return MODES.find(mode => mode.id === state.modeId); }
@@ -255,7 +269,10 @@ function sectionHeading(title, kicker, sub, wip=false) {
   return `<div class="page-heading">${eyebrow(kicker)}<h1>${E(title)}${wip?' <span class="page-wip-label">WIP</span>':''}</h1><p>${E(sub)}</p></div>`;
 }
 function nav() {
-  $('#side-nav').innerHTML = pages.map(p => `<button type="button" class="nav-item ${p.id === state.page ? 'active' : ''}" data-action="navigate" data-page="${p.id}" ${p.id === state.page ? 'aria-current="page"' : ''}><span class="nav-icon">${p.icon}</span>${p.label}${p.wip?'<small class="nav-wip-label">WIP</small>':''}</button>`).join('');
+  const navElement=$('#side-nav');
+  if(navElement.dataset.page===state.page)return;
+  navElement.dataset.page=state.page;
+  navElement.innerHTML = pages.map(p => `<button type="button" class="nav-item ${p.id === state.page ? 'active' : ''}" data-action="navigate" data-page="${p.id}" title="${E(p.label)}" aria-label="${E(p.label)}${p.wip?' · WIP':''}" ${p.id === state.page ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${p.icon}</span><span class="nav-name">${p.label}</span>${p.wip?'<small class="nav-wip-label">WIP</small>':''}</button>`).join('');
   $('#page-name').textContent = pages.find(p => p.id === state.page)?.label || 'Overview';
 }
 function warning() {
@@ -293,26 +310,6 @@ function contextPanel() {
   return `<section class="context-panel">${eyebrow('EVALUATION FRAMEWORK')}<h3>${E(mode.name)} decision criteria</h3><p>These factors define what a future mode-specific assessment must measure. No score is assigned until game data and tests support one.</p><div class="tag-row">${contextCriteria(mode.id).map(tag).join('')}</div></section>`;
 }
 
-function renderOverview() {
-  return `<div class="hero">
-    <div class="hero-copy">${eyebrow('YOUR FLEET. YOUR DECISION.')}<h1>Know your ships.<br><em>Build your fleet.</em></h1><p>Find ships and gear for the fights ahead. Plan your fleets, compare your options, and see the reasons behind the advice.</p>
-      <div class="hero-actions"><button class="primary-btn" data-action="navigate" data-page="fleet">Open Fleet Lab <span>↗</span></button><button class="outline-btn" data-action="navigate" data-page="modes">Explore Game Modes</button><button class="outline-btn" data-action="navigate" data-page="tiers">Tier Boards ♛</button></div>
-    </div>
-    <div class="hero-art" aria-hidden="true"><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="radar-center"><div class="compass-rose">✦</div><span>AVALON</span><small>TACTICAL INTELLIGENCE</small></div><span class="coord coord-a">N 35° 42′</span><span class="coord coord-b">TACTICAL SYSTEM // 001</span></div>
-  </div>
-  <div class="metric-grid">
-    <div class="metric">${eyebrow('OPERATIONAL AREAS')}<strong>${MODES.length.toString().padStart(2,'0')}</strong><small>Mode-aware architecture</small></div>
-    <div class="metric">${eyebrow('SHIP ROSTER')}<strong>${SHIPS.length.toLocaleString()}</strong><small>Indexed ships</small></div>
-    <div class="metric">${eyebrow('EQUIPMENT')}<strong>${EQUIPMENT.length.toLocaleString()}</strong><small>Indexed equipment</small></div>
-    <div class="metric accent">${eyebrow('YOUR ACTIVE PLAN')}<strong>${countAssigned(currentPlan()).toString().padStart(2,'0')}</strong><small>${E(selectedMode().name)} ships assigned</small></div>
-  </div>
-  <div class="section-title"><div>${eyebrow('START A MISSION')}<h2>Choose your theater</h2></div><button class="ghost-btn" data-action="navigate" data-page="modes">View all eight →</button></div>
-  <div class="mode-grid">${MODES.slice(0,4).map(modeCard).join('')}</div>
-  <div class="bottom-grid">
-    <div class="feature-card"><div class="feature-icon">▦</div>${eyebrow('FLEET LAB')}<h3>Plan without guessing.</h3><p>Build separate formations for each game mode, check hull eligibility, and export a reproducible plan. Saved locally in your browser.</p><button class="ghost-btn" data-action="navigate" data-page="fleet">Build a fleet →</button></div>
-    <div class="feature-card"><div class="feature-icon">◎</div>${eyebrow('EVIDENCE STANDARD')}<h3>Explore the research.</h3><p>Review data sources and the evidence behind AVALON's recommendations.</p><button class="ghost-btn" data-action="navigate" data-page="sources">Review sources →</button></div>
-  </div>`;
-}
 function modeCard(mode) {
   return `<button class="mode-card" type="button" data-action="open-mode" data-mode="${mode.id}">
     <div class="mode-top"><span class="mode-icon">${mode.icon}</span><span class="mini-arrow">↗</span></div>
@@ -575,7 +572,7 @@ function render() {
   if(state.page!=='ships'||state.detail?.kind!=='ship')researchOpen=false;
   nav();
   document.body.classList.toggle('ship-art-viewing', state.artViewerOpen && state.page==='ships' && state.detail?.kind==='ship');
-  const views = { overview:renderOverview, modes:renderModes, events:()=>eventState.eventId?renderEventDetail(eventState):renderEvents(eventState), ships:renderShips, equipment:renderEquipment, augments:renderAugments, fleet:renderFleet, sources:renderSources, updates:renderUpdates,
+  const views = { overview:()=>renderBridge(eventState,researchSaved), modes:renderModes, events:()=>eventState.eventId?renderEventDetail(eventState):renderEvents(eventState), ships:renderShips, equipment:renderEquipment, augments:renderAugments, fleet:renderFleet, sources:renderSources, updates:renderUpdates,
     tiers: () => renderTierView({ boardId: state.tierBoard, boards: state.tierBoards, ships: SHIPS, equipment: EQUIPMENT, query: state.tierQuery, filter: state.tierFilter, sourceStatus: state.sync.status }) };
   if (state.page === 'ships' && state.detail?.kind === 'ship') {
     const ship=SHIP_MAP.get(state.detail.id) || SHIPS.find(x=>String(x.sourceId||'')===state.detail.sourceId);
@@ -614,6 +611,7 @@ function render() {
 }
 function handleAction(target) {
   const {action,page,mode,ship,equip,fleet,slot,board} = target.dataset;
+  if(action==='bridge-region'){updateEventFilters({region:target.dataset.region});return;}
   if(action==='events-retry'){void ensureEvents();return;}
   if(action==='reload-build'){location.reload();return;}
   if(action==='event-schedule-toggle'){eventState.scheduleExpanded=!eventState.scheduleExpanded;refreshEventView();return;}
@@ -910,7 +908,7 @@ function handleAction(target) {
     if(state.profileGearId){state.profileGearId=null;render();return;}
     state.detail=null;if(/^#\/(augments|equipment)\//.test(location.hash))history.replaceState(null,'','#/'+state.page);return render();
   }
-  if (action === 'navigate') return go(page);
+  if (action === 'navigate'){go(page);$('#app-content').focus({preventScroll:true});return;}
   if (action === 'open-mode') { state.modeId = mode; return go('fleet'); }
   if (action === 'add-ship') { state.suggestPreview=null;
     const item = SHIP_MAP.get(ship), location = findFirstVacancy(currentPlan(), item);
@@ -1169,11 +1167,11 @@ window.addEventListener('hashchange', () => {
     state.detail=null;state.artViewerOpen=false;state.profileGearId=null;state.profileLoadoutPicker=null;
     render();window.scrollTo({top:state.shipRosterScrollY,behavior:'instant'});return;
   }
-  if (pages.some(p=>p.id===route) && (route!==state.page || state.detail)) go(route);
+  if (pages.some(p=>p.id===route) && (route!==state.page || state.detail)){go(route);$('#app-content').focus({preventScroll:true});}
 });
 
 async function syncData() {
-  state.sync.status='loading'; state.page==='events'?refreshEventView():render();
+  state.sync.status='loading'; schedulePage()?refreshEventView():render();
   try {
     const result=await loadLiveCatalogs();
     if (result.ships) {
@@ -1192,11 +1190,12 @@ async function syncData() {
       state.pendingPlans=null;
       savePlans();
     }
-    state.page==='events'?refreshEventView():render();
+    schedulePage()?refreshEventView():render();
   } catch(error) {
-    state.sync={...state.sync,status:'failed',errors:[error.message]}; state.page==='events'?refreshEventView():render();
+    state.sync={...state.sync,status:'failed',errors:[error.message]}; schedulePage()?refreshEventView():render();
   }
 }
+const sidebar=setupSidebar(document,window);
 loadPlans();
 loadTierBoards();
 loadSuggestOptions();

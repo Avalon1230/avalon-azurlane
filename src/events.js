@@ -16,8 +16,10 @@ export function validInstant(value){
   if(typeof value!=='string'||!INSTANT.test(value)||!Number.isFinite(Date.parse(value)))return false;
   return validDate(value.slice(0,10))&&Number(value.slice(11,13))<24&&Number(value.slice(14,16))<60&&Number(value.slice(17,19))<60;
 }
+const dateFormatters=new Map();
 export function dateInZone(now,zone){
-  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(now);
+  if(!dateFormatters.has(zone))dateFormatters.set(zone,new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'}));
+  const parts=dateFormatters.get(zone).formatToParts(now);
   const get=k=>parts.find(p=>p.type===k).value;
   return `${get('year')}-${get('month')}-${get('day')}`;
 }
@@ -191,8 +193,8 @@ export function eventCountdown(t,now=Date.now()){
   const d=Math.floor(left/86400),h=Math.floor(left%86400/3600),m=Math.floor(left%3600/60),s=left%60;
   return `${d?d+'d ':''}${h}h ${m}m ${s}s`;
 }
-export function eventStateSignature(catalog,region,now=Date.now()){
-  return (catalog?.events||[]).flatMap(e=>e.occurrences.filter(o=>!region||o.region===region).map(o=>[o.id,occurrenceStatus(o,now),...(o.phases||[]).map(p=>[ended(p.at,now),['shop','claim'].includes(p.kind)&&p.at.kind==='exact'&&now>=Date.parse(p.at.value)-48*60*60*1000].join('/'))].join(':'))).join('|');
+export function eventStateSignature(catalog,region,now=Date.now(),includeObservations=false){
+  return (catalog?.events||[]).flatMap(e=>e.occurrences.filter(o=>!region||o.region===region).map(o=>[o.id,occurrenceStatus(o,now),includeObservations&&now>=Date.parse(o.releaseConfirmedAt),...(o.phases||[]).map(p=>[ended(p.at,now),['shop','claim'].includes(p.kind)&&p.at.kind==='exact'&&now>=Date.parse(p.at.value)-48*60*60*1000].join('/'))].join(':'))).join('|');
 }
 export const DEFAULT_EVENT_FILTERS=Object.freeze({region:'EN',query:'',year:'all',category:'all',status:'all',sort:'newest',view:'cards',zone:EVENT_ZONE});
 export function parseEventRoute(hash){const match=String(hash).match(/^#\/events(?:\/([a-z0-9][a-z0-9-]{0,95})(?:\?occurrence=([a-z0-9][a-z0-9-]{0,95}))?)?$/);return match?{page:'events',eventId:match[1]||null,...(match[2]?{occurrenceId:match[2]}:{})}:null;}

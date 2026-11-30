@@ -6,10 +6,11 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** Once this build is published, the live release is v0.8.14. The PR metadata was released on 2026-11-29 (Asia/Manila) for independent release-state QA. At finalization, main was on v0.8.13. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/38#issuecomment-7243598672).
+**Release status:** Once this build is published, the live release is v0.8.15. The PR metadata was released on 2026-11-30 (Asia/Manila) for independent release-state QA. At finalization, main was on v0.8.14. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
 
 ## Explore AVALON
 
+- **The Bridge:** Choose EN, JP or CN to see active and upcoming operations, the nearest confirmed deadlines, maintenance dates and regional publisher notices. Follow a card to its exact event run. The sidebar collapses on desktop and opens from Menu on mobile.
 - **Events:** Browse Ongoing, Upcoming, Past Events and verified War Archives releases separately for EN, JP and CN. Completed runs remain in Past Events even when a regional permanent release also exists. Search rewards, use the chronological timeline, and open regional schedules, missions and linked profiles. Exact countdowns default to Manila; unconfirmed schedules stay TBA. The development catalog contains 82 identities and 261 occurrences, with 54 confirmed EN War Archives entries and 52 each for JP and CN; the game-wide historical catalog is still incomplete. Advanced search/filter controls collapse by default to prioritize event information.
 - **Ship Index:** Browse the runtime ship catalog and independently maintained verified additions by faction, hull type, rarity or name. Open a ship's profile for stats, skills, equipment slots, acquisition details and original in-game artwork. Skins have their own gallery.
 - **Research & Development:** Find Priority and Decisive ships by research series, compare Development checkpoints and Fate Simulation in one Research & Statistics panel, and keep track of shipyard missions and timers yourself.

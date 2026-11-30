@@ -44,6 +44,13 @@ jobs:
           path: .audit/release-state
           include-hidden-files: true
       - run: node scripts/viewport-smoke.mjs
+      - run: node scripts/overwatch-interaction-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: overwatch-bridge-screenshots
+          path: .audit/overwatch
+          include-hidden-files: true
       - run: node scripts/events-interaction-smoke.mjs
       - run: node scripts/integrity-interaction-smoke.mjs
       - uses: actions/upload-artifact@v4

@@ -2,6 +2,15 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.8.15] - 2026-11-30
+
+Released on 2026-11-30; this is the metadata finalization date for Operation OVERWATCH on PR #40. Production rollout requires separate Commander approval after independent release-state QA. [Finalization authorization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
+
+### Operation OVERWATCH — The Bridge
+
+- Open the Bridge for the selected server’s operations, deadlines, maintenance, recent releases and official dispatches. Exact times count down in the Events display timezone. Maintenance dates keep their published precision.
+- Jump to the specific event run, other planning tools, or research missions tracked on this device. The desktop sidebar remembers its width and the mobile menu opens on demand.
+
 ## [0.8.14] - 2026-11-29
 
 Released on 2026-11-29; this is the metadata finalization date for Operation BLACK FRIDAY on PR #38. Public rollout requires separate Commander authorization after independent release-state QA. [Finalization authorization](https://github.com/Avalon1230/avalon-azurlane/pull/38#issuecomment-7243598672).
