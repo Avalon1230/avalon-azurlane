@@ -6,7 +6,7 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** The live release is v0.8.14. v0.8.15 Operation OVERWATCH is unreleased on the development branch.
+**Release status:** Once this build is published, the live release is v0.8.15. The PR metadata was released on 2026-11-30 (Asia/Manila) for independent release-state QA. At finalization, main was on v0.8.14. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
 
 ## Explore AVALON
 

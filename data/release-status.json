@@ -1,7 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.8.15",
-  "status": "unreleased",
-  "releasedVersion": "0.8.14",
-  "releasedMain": "e67a01667c9cff7ecb76ef4813145666b9eb1f02"
+  "status": "released",
+  "releasedVersion": "0.8.15",
+  "releaseDate": "2026-11-30",
+  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764",
+  "previousReleasedVersion": "0.8.14",
+  "previousReleasedMain": "e67a01667c9cff7ecb76ef4813145666b9eb1f02"
 }

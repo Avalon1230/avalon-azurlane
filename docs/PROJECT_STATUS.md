@@ -2,7 +2,17 @@
 
 _Last updated: 2026-11-30 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Active development — v0.8.15 Operation OVERWATCH (unreleased)
+## Current release — v0.8.15 Operation OVERWATCH (finalized 2026-11-30)
+
+Released on 2026-11-30; this date records release preparation on PR #40. The last verified production build was v0.8.14 at `e67a01667c9cff7ecb76ef4813145666b9eb1f02`. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
+
+**Implementation QA.** Independent review accepted `58b66ed72d56800926481a6f44863b1506344ef7` after 390 tests and both CI jobs passed. Finalization changes release records and the generated manifest and BUILD module. The reviewed Bridge, storage keys and Events catalog (82 identities and 261 regional occurrences) carry forward. [Implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/40#pullrequestreview-6106815309) · [Reviewed workflow](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46350533557).
+
+**Release verification.** All 390 local tests and strict released-state validation passed. The manifest and BUILD share fingerprint `e6d47ad0289b1b7fc3ce8c91c465c9db1566f6871de784a9aa4bbb7527870074` for 79 files. Chrome displayed exactly `v0.8.15` on the finalized checkout and preserved the seeded saved loadout.
+
+**Release-state handoff.** Regular ChatGPT independently reviews the finalized PR head and its matching Quality checks. Production merge and deployment require separate Commander authorization. Operation CODEX begins after the OVERWATCH production release is verified. [PR #40 checks](https://github.com/Avalon1230/avalon-azurlane/pull/40/checks).
+
+## Historical development — v0.8.15 Operation OVERWATCH (unreleased)
 
 **The Bridge.** Development on `feat/overwatch-bridge-v0815` starts at released main `e67a01667c9cff7ecb76ef4813145666b9eb1f02`. The overview route now shows regional operations, priority deadlines, maintenance, recent regional releases and publisher notices. Tracked R&D missions link back to their ship profiles. [Priorities and acceptance criteria](https://github.com/Avalon1230/avalon-azurlane/issues/39).
 
@@ -14,7 +24,7 @@ _Last updated: 2026-11-30 (Asia/Manila). This is the permanent cross-conversatio
 
 **Independent QA.** This documentation-only follow-up records the tested implementation. Review the current PR head and its matching workflow before Commander release finalization. Operation CODEX follows an authorized OVERWATCH release. [PR #40 checks](https://github.com/Avalon1230/avalon-azurlane/pull/40/checks).
 
-## Current release — v0.8.14 Operation BLACK FRIDAY (released 2026-11-29)
+## Previous release — v0.8.14 Operation BLACK FRIDAY (released 2026-11-29)
 
 Released on 2026-11-29; PR #38 was Commander-authorized and merged at `e67a01667c9cff7ecb76ef4813145666b9eb1f02`. Both main Quality checks and the Pages deployment passed. The Commander confirmed the production footer. [Production handoff](https://github.com/Avalon1230/avalon-azurlane/pull/38#issuecomment-7251257717) · [Main CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46176457697) · [Pages deployment](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46176456849).
 
