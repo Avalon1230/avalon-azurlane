@@ -2,14 +2,21 @@
 
 _Last updated: 2026-11-29 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.8.14 Operation BLACK FRIDAY (finalized on PR #38)
+## Active development — v0.8.15 Operation OVERWATCH (unreleased)
 
-Released on 2026-11-29; this records metadata finalization on the existing PR branch in Asia/Manila. Independent QA accepted implementation commit `bd32bdf62086672a39eb82d5a2e5acb457f21365` after both corrections and 384 passing tests. Commander AVALON authorized release preparation on that branch. [Independent QA](https://github.com/Avalon1230/avalon-azurlane/pull/38#pullrequestreview-6099484971) · [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/38#issuecomment-7243598672) · [Implementation CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46170881520).
+**The Bridge.** Development on `feat/overwatch-bridge-v0815` starts at released main `e67a01667c9cff7ecb76ef4813145666b9eb1f02`. The overview route now shows regional operations, priority deadlines, maintenance, recent regional releases and publisher notices. Tracked R&D missions link back to their ship profiles. [Priorities and acceptance criteria](https://github.com/Avalon1230/avalon-azurlane/issues/39).
 
-- **Branch state.** PR #38 carries the released metadata, regenerated deployment manifest and BUILD module. At finalization, main was on v0.8.13 at `036b782ec432ce3505f35271e0d62e860d9d5a14`. The catalog contains 82 event identities and 261 regional occurrences. The preceding release and development history follow below.
-- **Local verification.** All 384 tests, the catalog audit, the release consistency check and all 75 manifest file hashes passed. The browser displayed exactly `v0.8.14` and preserved the seeded loadout. Build fingerprint: `225a889f413daa69f005dfe304d1fd2090528049c67425953c84b41704ebb34a`.
-- **Release-state QA.** Review the finalized commit and its Quality checks on PR #38. The release-state browser report records the footer text, served-file verification and saved-loadout result. [PR checks](https://github.com/Avalon1230/avalon-azurlane/pull/38/checks).
-- **Next decision.** Commander AVALON authorizes merge and deployment separately after final verification. Record the actual merge SHA and verify the served build before starting v0.8.15 Operation OVERWATCH. [Master backlog](https://github.com/Avalon1230/avalon-azurlane/issues/39).
+**Architecture and scope.** The Bridge reads the same local Events catalog, region and timezone as Events. Existing stage, claim and shop windows retain their precision and occurrence links. Publisher dispatches come from regional source records and are deduplicated by URL. The visible-page clock handles schedule changes and refreshes on return from a hidden tab. The desktop sidebar uses one new preference, `avalon.bridge.sidebar.v1`. Mobile navigation opens independently. Catalog coverage is still partial at 82 identities and 261 occurrences. Freshness reflects editorial review and each publisher notice carries its publication and check dates.
+
+**Verification and next step.** The OVERWATCH browser suite exercises region changes, clock and visibility boundaries, keyboard navigation, profile links, catalog retry and saved data at 390 and 1280 pixels. Its CI artifact is `overwatch-bridge-screenshots`. Independent QA reviews the feature PR and workflow on the same commit. The Commander controls release finalization, merge and deployment. Operation CODEX follows an authorized release.
+
+## Current release — v0.8.14 Operation BLACK FRIDAY (released 2026-11-29)
+
+Released on 2026-11-29; PR #38 was Commander-authorized and merged at `e67a01667c9cff7ecb76ef4813145666b9eb1f02`. Both main Quality checks and the Pages deployment passed. The Commander confirmed the production footer. [Production handoff](https://github.com/Avalon1230/avalon-azurlane/pull/38#issuecomment-7251257717) · [Main CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46176457697) · [Pages deployment](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46176456849).
+
+**Production verification, November 29 (Manila).** The deployed manifest, BUILD and released metadata agreed with the merge commit. All 75 files fetched from the public Pages origin matched fingerprint `225a889f413daa69f005dfe304d1fd2090528049c67425953c84b41704ebb34a`. An isolated Chromium session displayed exactly `v0.8.14`. A manual first-slot pick on Prinz Eugen (`40303`, equipment `fer-33120`) and a previously saved loadout survived Events navigation, a profile deep link and full reload. All six slots remained available and the browser reported zero JavaScript errors. [Production site](https://avalon1230.github.io/avalon-azurlane/).
+
+**Release provenance.** Independent QA accepted the corrected implementation on `bd32bdf62086672a39eb82d5a2e5acb457f21365`. Finalized PR head `ba6e47dcb2130cfaaec5dcba4e50527ccb73e74d` passed 384 tests and both CI jobs. [Implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/38#pullrequestreview-6099484971) · [Finalization authorization](https://github.com/Avalon1230/avalon-azurlane/pull/38#issuecomment-7243598672) · [Final CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46174906255).
 
 ## Historical development — v0.8.14 Operation BLACK FRIDAY (unreleased)
 

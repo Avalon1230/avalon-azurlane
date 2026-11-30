@@ -1,4 +1,4 @@
-import {eventCountdown,eventStateSignature} from './events.js';
+import {dateInZone,eventCountdown,eventStateSignature} from './events.js';
 /** One visible-page timer, with in-place text updates and boundary-only renders. */
 export function createEventClock({document,read,onTransition,now=Date.now,setIntervalFn=setInterval,clearIntervalFn=clearInterval}){
   let timer=null,signature=null,scope=null;
@@ -6,7 +6,7 @@ export function createEventClock({document,read,onTransition,now=Date.now,setInt
     const state=read();if(!state.active||!state.catalog||document.hidden)return;
     const nextScope=state.scope??state.region??'all';
     if(scope!==nextScope){scope=nextScope;signature=null;}
-    const time=now(),next=eventStateSignature(state.catalog,state.region,time);
+    const time=now(),next=(state.calendarZone?dateInZone(time,state.calendarZone):'')+eventStateSignature(state.catalog,state.region,time,state.includeObservations);
     if(signature!==null&&signature!==next){signature=next;onTransition();}
     else signature=next;
     for(const node of document.querySelectorAll('[data-event-countdown]')){

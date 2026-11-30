@@ -13,7 +13,7 @@ function art(event){
   return `<div class="event-art"><span class="event-art-fallback" aria-hidden="true">◇</span>${event.artwork&&safeEventUrl(event.artwork.url)?`<img src="${E(event.artwork.url)}"${safeEventUrl(event.artwork.fallbackUrl)?` data-fallback-src="${E(event.artwork.fallbackUrl)}"`:''} alt="${E(event.artwork.alt)}" loading="lazy" decoding="async" referrerpolicy="no-referrer" data-event-art>`:''}</div>`;}
 function timer(t,label,now){return `<div class="event-timer"><span>${E(label)}</span><strong${t?.kind==='exact'?` role="timer" aria-live="off" data-event-countdown="${E(t.value)}" data-event-complete="${label==='Unlock'?'Unlocked':'Deadline reached'}"`:''}>${E(t?.kind==='exact'&&Date.parse(t.value)<=now&&label==='Unlock'?'Unlocked':eventCountdown(t,now))}</strong></div>`;}
 function availability(o,now){return occurrenceStatus(o,now)==='permanent'?'Permanent content · available in War Archives':'Planned War Archives addition · not available yet';}
-function eventHref(e,o){return '#/events/'+E(e.id)+'?occurrence='+E(o.id);}
+export function eventHref(e,o){return '#/events/'+E(e.id)+'?occurrence='+E(o.id);}
 function period(o,zone,now){return `<span>${E(formatEventTime(o.start,zone))}</span><span>${o.end?'until '+E(formatEventTime(o.end,zone)):E(availability(o,now))}</span>`;}
 function currentTimer(o,status,now){return ['ongoing','maintenance'].includes(status)?timer(o.end,'Time remaining',now):status==='upcoming'?timer(o.start,'Launch',now):['pending','unknown','delayed'].includes(status)?`<p class="event-date-note">${status==='delayed'?'Delayed · revised launch TBA':E(eventCountdown(o.start,now))}</p>`:'';}
 function card(row,filters,now){
