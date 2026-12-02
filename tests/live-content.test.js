@@ -12,18 +12,19 @@ import {shipImageUrl} from '../src/media.js';
 import {EQUIPMENT} from '../src/catalog.js';
 import {renderAugmentDetails} from '../src/augment-view.js';
 
+const collabShips=LIVE_SHIPS.filter(s=>s.nation==='2.5 Dimensional Seduction');
 test('two verified collaboration identities retain exact GroupID, hull and collection IDs',()=>{
- assert.deepEqual(LIVE_SHIPS.map(s=>s.sourceId),['1180001','1180002']);
+ assert.deepEqual(collabShips.map(s=>s.sourceId),['1180001','1180002']);
  assert.equal(liveShip('1180001').collectionId,10181);assert.equal(liveShip('1180002').collectionId,10182);
- assert.equal(LIVE_SHIPS[0].hull,'CVL');assert.equal(LIVE_SHIPS[1].hull,'CL');
- for(const s of LIVE_SHIPS){assert.equal(shipBrowseNation(s),'Collab');assert.equal(shipCollabSeries(s),'2.5 Dimensional Seduction');assert.equal(s.rarity,'Super Rare');}
+ assert.equal(collabShips[0].hull,'CVL');assert.equal(collabShips[1].hull,'CL');
+ for(const s of collabShips){assert.equal(shipBrowseNation(s),'Collab');assert.equal(shipCollabSeries(s),'2.5 Dimensional Seduction');assert.equal(s.rarity,'Super Rare');}
 });
 test('late upstream additions cannot duplicate or overwrite first-party ship identities',()=>{
  const old={id:'old-saved-id',name:'Old ship',sourceId:'99999',hull:'BB'};
  const feed=[...LIVE_SHIPS.map(s=>({...s,id:'lyc-'+s.sourceId,nation:'Unclassified',rarity:'Unknown'})),{...old,id:'lyc-99999'},...LIVE_SHIPS];
  const merged=mergeShipCatalog([...LIVE_SHIPS,old],feed);
- assert.equal(merged.length,3);assert.equal(merged[2].id,'old-saved-id');
- for(const s of LIVE_SHIPS){const r=merged.find(r=>r.sourceId===s.sourceId);assert.equal(r.id,s.id);assert.equal(r.source,'avalon-verified');assert.equal(r.nation,s.nation);assert.equal(r.rarity,'Super Rare');}
+ assert.equal(merged.length,LIVE_SHIPS.length+1);assert.equal(merged.find(s=>s.sourceId==='99999').id,'old-saved-id');
+ for(const s of LIVE_SHIPS){const r=merged.find(r=>r.sourceId===s.sourceId);assert.equal(r.id,s.id);assert.equal(r.source,'avalon-verified');assert.equal(r.nation,s.nation);assert.equal(r.rarity,s.rarity);}
 });
 test('offline profiles have reviewed levels, skill conditions and linked event acquisition',()=>{
  const r=liveShip('1180001'),m=liveShip('1180002');
@@ -54,7 +55,7 @@ test('exclusive augments use verified item IDs, +10 stats and exact collection e
  for(const a of liveAugments())assert.match(renderAugmentDetails(a),/Event schedule & missions/);
 });
 test('new portraits and augment icons are exact sourced art, never regular equipment guesses',()=>{
- assert.match(shipImageUrl(LIVE_SHIPS[0]),/Liliel_Angel_ParatroopersRirisa\.png$/);
+ assert.match(shipImageUrl(collabShips[0]),/Liliel_Angel_ParatroopersRirisa\.png$/);
  assert.match(augmentIconUrl(augmentRecord('15960')),/Augment_15960\.png$/);
  assert.match(augmentIconUrl(augmentRecord('15980')),/Augment_15980\.png$/);
  assert.equal(liveShip('1180003'),null);assert.equal(augmentRecord('15940'),null);

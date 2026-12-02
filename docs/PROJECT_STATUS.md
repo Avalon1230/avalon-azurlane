@@ -1,16 +1,28 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated: 2026-11-30 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated: 2026-12-02 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.8.15 Operation OVERWATCH (finalized 2026-11-30)
+## Active development — v0.8.16 Operation CODEX (unreleased)
 
-Released on 2026-11-30; this date records release preparation on PR #40. The last verified production build was v0.8.14 at `e67a01667c9cff7ecb76ef4813145666b9eb1f02`. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
+Development starts from OVERWATCH production commit `9b736b87e2f3aec32cde9b3c3a27689b2c402e64`. The Commander reported four ships under Unclassified with hull placeholders. CODEX audits the full roster by stable ID and prioritizes those four records. [Priority intake](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7284432025).
+
+**Ship Index.** Molotov (70213), Sinop (70510), Imperatritsa Mariya (70511) and Kersaint META (970114) retain their existing fleet and loadout IDs. The reviewed faction, hull, rarity, slots and seven original skins come from matching client groups and wiki revisions. EN lists Mariya as a point reward and Kersaint META on the regular Cruise Missions track. The publisher gives December 1 for the EN start without an hour. Desktop and mobile Chrome opened all four roster cards, decoded the original portraits and paintings, opened and dismissed the viewer, and preserved a seeded loadout across reload.
+
+**Measured coverage.** Of 900 GroupIDs, assigned factions, mapped portraits and galleries increased from 896 to 900 each. Detailed profile coverage is 900. Exact slot manifests increased from 854 to 858. All 2,498 source-listed skin IDs on this roster have a linked painting. Thirty-one URLs fall outside the pinned asset trees. The offline report identifies those separately from confirmed broken files. The catalog still has 42 ships without an exact slot manifest and 81 equipment IDs without a usable route in the dated drop source. [Discrepancy report](reconciliation/REPORT.md) · [Source ledger and repeatable checks](reconciliation/README.md).
+
+**Events.** All 82 event identities and 261 regional occurrences carry forward. Veritas and Cruise Missions link four ships and five outfits by exact ID. The EN Virtual Tower rerun records its stages and shop deadline. Conflicting archive drops and the claimed 60-clear reward remain withheld. [Evidence and regional limits](reconciliation/events-batch.md).
+
+## Current release — v0.8.15 Operation OVERWATCH (released 2026-11-30)
+
+Released on 2026-11-30; PR #40 recorded that Manila date at finalization. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
 
 **Implementation QA.** Independent review accepted `58b66ed72d56800926481a6f44863b1506344ef7` after 390 tests and both CI jobs passed. Finalization changes release records and the generated manifest and BUILD module. The reviewed Bridge, storage keys and Events catalog (82 identities and 261 regional occurrences) carry forward. [Implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/40#pullrequestreview-6106815309) · [Reviewed workflow](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46350533557).
 
 **Release verification.** All 390 local tests and strict released-state validation passed. The manifest and BUILD share fingerprint `e6d47ad0289b1b7fc3ce8c91c465c9db1566f6871de784a9aa4bbb7527870074` for 79 files. Chrome displayed exactly `v0.8.15` on the finalized checkout and preserved the seeded saved loadout.
 
-**Release-state handoff.** Regular ChatGPT independently reviews the finalized PR head and its matching Quality checks. Production merge and deployment require separate Commander authorization. Operation CODEX begins after the OVERWATCH production release is verified. [PR #40 checks](https://github.com/Avalon1230/avalon-azurlane/pull/40/checks).
+**Production rollout.** Independent release-state QA accepted `7b5aad1e64fe6cfc2ae0e2a070161148acaeb324`. Commander authorized that exact head and PR #40 merged at `9b736b87e2f3aec32cde9b3c3a27689b2c402e64`. Main CI and Pages passed. The Commander's screenshot showed The Bridge and the production footer `v0.8.15`. [Production handoff](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7284430972) · [Main CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46457182719) · [Pages](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46457181744).
+
+**Live verification, December 2 at 01:12 Manila.** All 79 files fetched from the public Pages origin matched the released manifest and fingerprint above. Fresh desktop Chrome displayed The Bridge and footer `v0.8.15` with zero JavaScript errors. After a manual equipment selection on Prinz Eugen (`40303`), Bridge navigation and a full reload, the picker restored `fer-33120` in slot 0 and the existing saved loadout on `99901` retained `fer-24140`. The check used an isolated browser profile. [Production site](https://avalon1230.github.io/avalon-azurlane/).
 
 ## Historical development — v0.8.15 Operation OVERWATCH (unreleased)
 

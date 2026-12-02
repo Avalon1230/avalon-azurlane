@@ -6,7 +6,9 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** Once this build is published, the live release is v0.8.15. The PR metadata was released on 2026-11-30 (Asia/Manila) for independent release-state QA. At finalization, main was on v0.8.14. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
+**Release status:** The live release is v0.8.15. v0.8.16 Operation CODEX is unreleased on the development branch. [OVERWATCH production handoff](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7284430972).
+
+See the [CODEX reconciliation report](docs/reconciliation/REPORT.md) for measured roster coverage, missing artwork and the next records to review.
 
 ## Explore AVALON
 

@@ -110,13 +110,15 @@ function slotFromGame(slot,index,hullId){
   const categories=categoriesFromTypes(types);
   return {index,type:categories.join(' / ')||'Unclassified',
     categories,typeCodes:types.slice(),hullId,
-    minEfficiency:null,
+    minEfficiency:Number.isFinite(slot?.minEfficiency)?slot.minEfficiency:null,
     maxEfficiency:Number.isFinite(slot?.maxEfficiency)?slot.maxEfficiency:null,
     maxMounts:Number.isSafeInteger(slot?.maxMounts)?slot.maxMounts:null,
     parallel:slot?.parallel??null,capacity:slot?.capacity??null,
     source:slot?.source||'AzurLaneData · May 2026',verified:categories.length>0};
 }
 function choosePrimary(index,base,wiki,game,hullId){
+  // A complete client restriction list includes alternatives omitted by the wiki label.
+  if(game?.verifiedClientSlots && game.slots[index])return slotFromGame(game.slots[index],index,hullId);
   // Prefer a precise, GroupID-checked wiki type, then exact MLB arrays.
   // Fall back per slot instead of blanking the entire ship.
   const wikiSlot=wiki?.slots?.[index];

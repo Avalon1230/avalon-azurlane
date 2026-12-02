@@ -1,6 +1,6 @@
 # Events & live content — Operation CHRONICLE
 
-v0.8.13 is the live release. The v0.8.12 regional backfill established the baseline (66 identities / 221 occurrences; War Archives: EN 53, JP 51, CN 51); see [backfill ledger](EVENTS_BACKFILL.md). The catalog is deliberately partial. An empty section means no matching verified record is present, not that the game has no events.
+The v0.8.15 production catalog contains 82 identities and 261 regional occurrences, including 54 EN, 52 JP and 52 CN War Archives entries. The v0.8.12 regional backfill established the earlier baseline of 66 identities and 221 occurrences. Coverage is partial. An empty section means the catalog has no matching verified record. [Historical backfill ledger](EVENTS_BACKFILL.md).
 
 ## Architecture
 

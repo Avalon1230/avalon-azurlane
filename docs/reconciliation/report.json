@@ -1,0 +1,113 @@
+{
+  "reviewedAt": "2026-12-02",
+  "roster": {
+    "total": 900,
+    "duplicates": [],
+    "matches": {
+      "faction": 900,
+      "portrait": 900,
+      "gallery": 900,
+      "profile": 900,
+      "slots": 858
+    },
+    "unmatched": {
+      "faction": [],
+      "portrait": [],
+      "gallery": [],
+      "profile": [],
+      "slots": ["10156", "10157", "10158", "10236", "10720", "20115", "20119", "20140", "20237", "20238", "20314", "29906", "30119", "30321", "30409", "31703", "39908", "40114", "40115", "40317", "40507", "40815", "49911", "80106", "80602", "81801", "89905", "129901", "960017", "960018", "960019", "960020", "960021", "970112", "970113", "970212", "970213", "970605", "970709", "970710", "1170001", "1170002"]
+    },
+    "factionConflicts": ["1180001", "1180002"],
+    "listDetailConflicts": [],
+    "detailsOutsideRoster": [],
+    "detailedSourceMissingFields": {
+      "stats": [],
+      "skills": [],
+      "limitBreaks": ["10000", "10001", "10002", "970101", "970102", "970103", "970104", "970105", "970106", "970107", "970108", "970109", "970110", "970111", "970112", "970113", "970114", "970201", "970202", "970203", "970204", "970205", "970206", "970207", "970208", "970209", "970210", "970211", "970212", "970213", "970301", "970302", "970303", "970304", "970305", "970306", "970401", "970402", "970403", "970404", "970405", "970406", "970501", "970502", "970503", "970504", "970505", "970506", "970507", "970508", "970509", "970510", "970601", "970602", "970603", "970604", "970605", "970701", "970702", "970703", "970704", "970705", "970706", "970707", "970708", "970709", "970710", "970801", "971201", "971301"],
+      "retrofitFlag": [],
+      "slotEfficiencies": [],
+      "acquisition": []
+    },
+    "reviewedTargets": [
+      {
+        "id": "70213",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "70510",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "70511",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "970114",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      }
+    ]
+  },
+  "gallery": {
+    "sourceSkinIds": 2498,
+    "linkedSkinIds": 2498,
+    "missingSkinIds": [],
+    "duplicateSkinIds": ["101172", "101173", "101174", "101175", "101176", "101177", "101178", "101251", "101252", "101253", "101254", "101255", "101501", "101502", "101511", "101512", "102091", "102092", "102093", "102094", "102095", "102096", "102097", "102098", "102291", "102292", "102293", "102294", "102311", "103161", "103162", "103163", "103164", "103165", "103168", "103261", "103262", "107021", "107051", "107052", "107058", "107071", "107072", "107073", "107101", "107102", "107103", "107121", "107161", "107271", "108021", "108022", "131170", "131171", "131172", "202041", "202081", "202082", "202083", "202084", "202085", "207031", "207032", "207033", "207035", "207036", "207037", "207038", "207051", "207052", "207053", "207054", "207055", "237030", "237031", "302211", "302212", "302213", "302214", "302215", "302216", "302217", "302218", "304011", "304012", "304013", "304014", "307011", "307012", "307013", "307014", "307015", "307018", "307071", "307072", "307073", "307074", "307075", "307076", "307078", "332210", "403012", "403031", "403032", "403033", "403034", "403035", "403036", "403037", "403038", "405011", "405012", "405013", "405018", "405051", "405052", "499011", "499012", "499013", "499018", "701041", "701042", "701043", "801031", "801032", "801033", "901111", "901112", "901113", "999011", "999012"],
+    "skinOwnerConflicts": ["10117/101511", "10117/101512", "10125/101501", "10125/101502", "10150/101251", "10150/101252", "10150/101253", "10150/101254", "10150/101255", "10151/101172", "10151/101173", "10151/101174", "10151/101175", "10151/101176", "10151/101177", "10151/101178", "10151/131170", "10151/131171", "10151/131172", "10224/102091", "10224/102092", "10224/102093", "10224/102094", "10224/102095", "10224/102096", "10224/102097", "10224/102098", "10232/102291", "10232/102292", "10232/102293", "10232/102294", "10303/103261", "10303/103262", "10305/102311", "10325/103161", "10325/103162", "10325/103163", "10325/103164", "10325/103165", "10325/103168", "10701/107271", "10702/107161", "10705/107101", "10705/107102", "10705/107103", "10707/107121", "10710/107051", "10710/107052", "10710/107058", "10712/107071", "10712/107072", "10712/107073", "10716/107021", "10805/108021", "10805/108022", "20225/202081", "20225/202082", "20225/202083", "20225/202084", "20225/202085", "20228/202041", "20711/207031", "20711/207032", "20711/207033", "20711/207035", "20711/207036", "20711/207037", "20711/207038", "20711/237030", "20711/237031", "20714/207051", "20714/207052", "20714/207053", "20714/207054", "20714/207055", "30224/302211", "30224/302212", "30224/302213", "30224/302214", "30224/302215", "30224/302216", "30224/302217", "30224/302218", "30224/332210", "30408/304011", "30408/304012", "30408/304013", "30408/304014", "30710/307011", "30710/307012", "30710/307013", "30710/307014", "30710/307015", "30710/307018", "30711/307071", "30711/307072", "30711/307073", "30711/307074", "30711/307075", "30711/307076", "30711/307078", "40307/403012", "40308/499011", "40308/499012", "40308/499013", "40308/499018", "40315/403031", "40315/403032", "40315/403033", "40315/403034", "40315/403035", "40315/403036", "40315/403037", "40315/403038", "40501/405051", "40501/405052", "40505/405011", "40505/405012", "40505/405013", "40505/405018", "70105/701041", "70105/701042", "70105/701043", "80109/801031", "80109/801032", "80109/801033", "90112/901111", "90112/901112", "90112/901113", "90503/999011", "90503/999012"],
+    "brokenAssets": [],
+    "unverifiedAssets": ["10312/103122/wiki", "10312/103122/wikiNoBackground", "69902/699022/wiki", "69902/699022/wikiNoBackground", "70213/702130/wiki", "70213/702131/wiki", "70213/702131/wikiNoBackground", "70213/fallback", "70510/705100/wiki", "70510/705100/wikiNoBackground", "70510/705101/wiki", "70510/705101/wikiNoBackground", "70510/fallback", "70511/705110/wiki", "70511/705111/wiki", "70511/705111/wikiNoBackground", "70511/fallback", "80702/807023/wiki", "80702/807023/wikiNoBackground", "970114/9701140/wiki", "970114/fallback", "1180001/11800010/wiki", "1180001/11800010/wikiNoBackground", "1180001/11800011/wiki", "1180001/11800011/wikiNoBackground", "1180001/portrait", "1180002/11800020/wiki", "1180002/11800020/wikiNoBackground", "1180002/11800021/wiki", "1180002/11800021/wikiNoBackground", "1180002/portrait"]
+  },
+  "equipment": {
+    "total": 937,
+    "missingType": [],
+    "missingEligibility": [],
+    "missingEnhancements": [],
+    "unmatchedEquipmentIcons": ["151320"],
+    "missingDropRecord": ["2700", "2720", "3700", "5320", "5420", "5680", "6100", "6120", "7020", "7120", "7140", "7200", "7320", "11280", "14000", "14020", "14040", "14400", "14420", "14440", "22220", "22300", "22320", "24300", "24320", "24420", "25100", "25120", "31320", "34200", "34220", "35280", "35300", "35320", "36520", "48060", "49080", "85820", "85840", "85860", "85880", "90020", "90220", "90640", "90660", "91120", "91400", "95320", "95340", "95620", "151080", "151100", "151120", "151140", "151160", "151180", "151200", "151220", "151240", "151260", "151280", "151300", "151320"],
+    "missingDatedDropOrCraftLocation": ["1000", "1300", "1320", "2400", "2700", "2720", "3700", "5320", "5420", "5680", "6020", "6100", "6120", "7020", "7120", "7140", "7200", "7320", "11280", "14000", "14020", "14040", "14400", "14420", "14440", "22220", "22300", "22320", "24300", "24320", "24420", "25100", "25120", "31320", "34200", "34220", "35000", "35020", "35040", "35100", "35120", "35280", "35300", "35320", "36520", "43100", "43120", "48060", "49080", "85180", "85720", "85760", "85820", "85840", "85860", "85880", "90020", "90220", "90640", "90660", "91120", "91400", "95320", "95340", "95420", "95620", "95740", "95820", "151080", "151100", "151120", "151140", "151160", "151180", "151200", "151220", "151240", "151260", "151280", "151300", "151320"],
+    "acquisitionSnapshot": "2026-05-02"
+  },
+  "augments": {
+    "identified": 241,
+    "exclusive": 217,
+    "missingEligibility": [],
+    "duplicateIds": [],
+    "announcedOnly": ["aug-announced-960017", "aug-announced-960018", "aug-announced-960019", "aug-announced-960020", "aug-announced-960021"]
+  },
+  "events": {
+    "total": 82,
+    "occurrences": 261,
+    "coverage": "partial",
+    "contentItems": 114,
+    "contentWithThumbnails": 41,
+    "duplicateIds": [],
+    "duplicateOccurrences": [],
+    "warArchives": {
+      "EN": 54,
+      "JP": 52,
+      "CN": 52
+    },
+    "missing": {
+      "content": ["pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "campaign-drop-support-2026", "autumnal-waterworld"],
+      "stages": ["divergent-chessboard", "visitors-dyed-in-red", "the-fools-scales", "bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "transfer-student-veritas-academy", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026"],
+      "artwork": ["bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "confluence-of-nothingness", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026"],
+      "synopsis": ["angels-azur-stage", "effulgence-before-eclipse", "divergent-chessboard", "visitors-dyed-in-red", "the-fools-scales", "tempesta-corridor-of-fog", "bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "transfer-student-veritas-academy", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026"]
+    },
+    "withheld": ["Virtual Tower map-drop references conflict: the War Archives index lists B3/D3 despite this event using SP maps. Drops and guaranteed-clear rewards are withheld pending corroboration."]
+  }
+}

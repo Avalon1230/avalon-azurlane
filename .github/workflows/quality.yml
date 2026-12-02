@@ -18,6 +18,9 @@ jobs:
         if: github.ref == 'refs/heads/main'
         run: node scripts/verify-release-consistency.mjs --require-released
       - run: node scripts/audit-event-catalog.mjs
+      - run: node scripts/reconcile-catalog.mjs --check
+      - run: node scripts/reconcile-catalog.mjs --check-current
+      - run: node scripts/verify-codex-ships.mjs
       - run: npm test
       - run: npm run test:combat-source
       - run: npm run test:chronicle-source
@@ -44,6 +47,13 @@ jobs:
           path: .audit/release-state
           include-hidden-files: true
       - run: node scripts/viewport-smoke.mjs
+      - run: node scripts/codex-interaction-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codex-ship-profiles
+          path: .audit/codex-ships
+          include-hidden-files: true
       - run: node scripts/overwatch-interaction-smoke.mjs
       - uses: actions/upload-artifact@v4
         if: always()

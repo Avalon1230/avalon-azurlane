@@ -1,4 +1,5 @@
 import { META_PORTRAIT_RARITIES } from './portrait-rarity.js';
+import { liveShip } from './live-content.js';
 import { SHIP_NATION_BY_SOURCE_ID } from './catalog-filters.js';
 import { RESEARCH_MANIFEST } from './research-manifest.js';
 
@@ -51,14 +52,15 @@ export function selectedMilestones(record,selection) {
 export function portraitIdentity(ship) {
  const r=researchShip(ship);if(r)return r.classification.toLowerCase();
  const id=String(typeof ship==='object'&&ship!==null?ship.sourceId??ship.id:ship??'');
- return SHIP_NATION_BY_SOURCE_ID[id]==='META'?'meta':'';
+ return (liveShip(id)?.index.nation||SHIP_NATION_BY_SOURCE_ID[id])==='META'?'meta':'';
 }
 // Rarity styling is pinned by source identity, not inferred from a name or supplied label.
 export function portraitTreatment(ship) {
  const identity=portraitIdentity(ship);
  if(identity!=='meta')return identity;
  const id=String(typeof ship==='object'&&ship!==null?ship.sourceId??ship.id:ship??'');
- return {'Elite':'meta-elite','Super Rare':'meta-super-rare'}[META_PORTRAIT_RARITIES[id]] || 'meta';
+ const rarity=liveShip(id)?.index.rarity||META_PORTRAIT_RARITIES[id];
+ return {'Elite':'meta-elite','Super Rare':'meta-super-rare'}[rarity] || 'meta';
 }
 export function portraitClasses(ship) {
  const identity=portraitIdentity(ship),treatment=portraitTreatment(ship);
