@@ -12,6 +12,8 @@ Development starts from OVERWATCH production commit `9b736b87e2f3aec32cde9b3c3a2
 
 **Events.** All 82 event identities and 261 regional occurrences carry forward. Veritas and Cruise Missions link four ships and five outfits by exact ID. The EN Virtual Tower rerun records its stages and shop deadline. Conflicting archive drops and the claimed 60-clear reward remain withheld. [Evidence and regional limits](reconciliation/events-batch.md).
 
+**Independent QA handoff.** [PR #41](https://github.com/Avalon1230/avalon-azurlane/pull/41) contains implementation commit `1cdbafd8a04c96f0d24aad23843a726a4ef4d501`. The implementation passed 399 Node tests, source audits and the four-ship Chromium checks at 390 and 1280 pixels. The screenshots and report identify each decoded portrait, default painting and alternate skin. Review the current PR head and its matching workflow before release finalization. [Implementation workflow](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46895386443) · [CODEX browser evidence](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46895386443/artifacts/15611592658) · [Current PR checks](https://github.com/Avalon1230/avalon-azurlane/pull/41/checks).
+
 ## Current release — v0.8.15 Operation OVERWATCH (released 2026-11-30)
 
 Released on 2026-11-30; PR #40 recorded that Manila date at finalization. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
