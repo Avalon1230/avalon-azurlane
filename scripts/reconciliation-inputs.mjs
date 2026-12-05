@@ -6,6 +6,7 @@ import {mkdir,readFile,writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {parseEquipmentDrops} from '../src/equipment-acquisition.js';
+import {luaTable,luaRecord} from './lua-data.mjs';
 
 const folder=new URL('../docs/reconciliation/',import.meta.url);
 export const sources=JSON.parse(await readFile(new URL('sources.json',folder)));
@@ -18,7 +19,28 @@ export function formatJson(data){
 }
 const nonempty=value=>value!=null&&Object.keys(value).length>0;
 const group=(rows,key)=>Object.fromEntries(ordered(new Set(rows.map(key))).map(value=>[value,ordered(rows.filter(r=>key(r)===value).map(r=>r.id))]));
-export function projectInputs({list,details,equipment,drops,skins,thumbTree,paintingFiles}){
+function sharingInventory(groupsText,skinText,skins){
+  // The client selects the first collection entry for the recipient GroupID.
+  const marker='pg.ship_data_group.get_id_list_by_group_type = ';
+  const at=groupsText.indexOf(marker);
+  assert(at>=0,'Missing GroupID index');
+  const groups=luaTable(groupsText,at+marker.length).value;
+  const shareFrom={};
+  for(const [recipient,entries] of Object.entries(groups)){
+    const group=luaRecord(groupsText,'ship_data_group',entries[0]);
+    assert.equal(String(group?.group_type),recipient,'Collection GroupID mismatch');
+    if(group.share_group_id.length)shareFrom[recipient]=ordered(group.share_group_id.map(String));
+  }
+  const shareableOwners=new Set(Object.values(shareFrom).flat());
+  const skinClasses={};
+  for(const row of skins){
+    if(!shareableOwners.has(String(row.gid)))continue;
+    const skin=luaRecord(skinText,'ship_skin_template',row.id);
+    if(skin)skinClasses[skin.id]=[String(skin.ship_group),skin.skin_type];
+  }
+  return {shareFrom,skinClasses};
+}
+export function projectInputs({list,details,equipment,drops,skins,thumbTree,paintingFiles,groupsText,skinText}){
   assert.equal(thumbTree.truncated,false,'Incomplete thumbnail listing');
   assert.equal(thumbTree.sha,sources.thumbnailTree.split('/').pop(),'Thumbnail tree pin differs');
   const entries=thumbTree.tree.map(entry=>Buffer.concat([
@@ -54,6 +76,7 @@ export function projectInputs({list,details,equipment,drops,skins,thumbTree,pain
       missingDropRecord:equipmentIds.filter(id=>!matches.has(id)),
       missingDropOrCraftLocation:equipmentIds.filter(id=>!matches.get(id)?.locations.length&&!matches.get(id)?.craftable)},
     skinGroups:Object.fromEntries(Object.entries(skinGroups).map(([id,values])=>[id,ordered(values)])),
+    sharing:sharingInventory(groupsText,skinText,skins),
     assets:{thumbnails:ordered(thumbTree.tree.filter(t=>t.type==='blob'&&/^\d+\.png$/.test(t.path)).map(t=>t.path.split('.')[0])),...variants}
   };
 }
@@ -70,7 +93,7 @@ async function collect(dir,download){
     }
     const bytes=await readFile(resolve(dir,name));
     assert.equal(digest(bytes),hash,name+' pinned input checksum');
-    return JSON.parse(bytes);
+    return name.endsWith('.lua')?bytes.toString('utf8'):JSON.parse(bytes);
   };
   await mkdir(dir,{recursive:true});
   const gitDir=resolve(dir,'fernando-trees.git');
@@ -83,8 +106,8 @@ async function collect(dir,download){
   }
   const git=args=>execFileSync('git',['--git-dir',gitDir,...args],{encoding:'utf8',maxBuffer:8_000_000}).trim();
   assert.equal(git(['rev-parse',sources.paintingCommit+':images/skin']),sources.paintingTree,'Unexpected painting tree');
-  const [list,details,equipment,drops,skins]=await Promise.all(['ship-list.json','ships.json','equipment.json','drops.json','skin-list.json'].map(read));
-  return projectInputs({list,details,equipment,drops,skins,thumbTree:JSON.parse(await readFile(resolve(dir,'thumb-tree.json'))),
+  const [list,details,equipment,drops,skins,groupsText,skinText]=await Promise.all(['ship-list.json','ships.json','equipment.json','drops.json','skin-list.json','ship_data_group.lua','ship_skin_template.lua'].map(read));
+  return projectInputs({list,details,equipment,drops,skins,groupsText,skinText,thumbTree:JSON.parse(await readFile(resolve(dir,'thumb-tree.json'))),
     paintingFiles:git(['ls-tree','-r','--name-only',sources.paintingCommit,'--','images/skin']).split(/\r?\n/)});
 }
 

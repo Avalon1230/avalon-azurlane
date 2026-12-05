@@ -75,12 +75,32 @@ try{
       assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
       checks.push({width,id,name,nation,hull,portrait,painting,variants});
     }
+    await page.clock.setFixedTime(new Date('2026-12-04T12:00:00Z'));
+    await page.goto(origin+'/#/overview',{waitUntil:'domcontentloaded'});
+    await page.locator('#bridge-region-CN').click();
+    const option=page.locator('#bridge-ongoing-a-note-through-the-firmament-cn-20261203');
+    await option.waitFor({state:'attached'});
+    if(!await option.isVisible())await page.locator('#bridge-expand-ongoing').click();
+    assert.match(await option.innerText(),/Capsule option/);
+    await option.click();
+    await page.locator('.event-detail').waitFor();
+    assert.match(page.url(),/occurrence=a-note-through-the-firmament-cn-20261203$/);
+    assert.match(await page.locator('.event-detail').innerText(),/Only commanders who select this event/i);
+    await page.goto(origin+'/#/augments',{waitUntil:'domcontentloaded'});
+    await page.getByRole('searchbox',{name:'Search augments'}).fill('Kaga(BB)');
+    await page.getByRole('button',{name:'Inspect Aratama Fox Mask augment details'}).click();
+    const module=page.getByRole('dialog',{name:'Inspect augment Aratama Fox Mask'});
+    assert.match(await module.innerText(),/2026-12-02/);
+    const owner=module.getByRole('link',{name:'Kaga(BB)',exact:true});
+    assert.equal(await owner.getAttribute('href'),'#/ships/30507');
+    await owner.click();
+    await page.waitForURL('**/#/ships/30507');
     await page.reload({waitUntil:'domcontentloaded'});
     assert.equal(await page.evaluate(key=>localStorage.getItem(key),loadoutsKey),saved);
     assert.deepEqual(errors,[]);
     await page.close();
   }
-  console.log('PASS original roster portraits and profiles for four CODEX ships, META frame, gallery, six slots and saved loadouts at 390 and 1280 px');
+  console.log('PASS four CODEX ship profiles, portraits, META frame, galleries, six slots, CN Capsule option, announcement-to-ship link and saved loadouts at 390 and 1280 px');
 }finally{
   await writeFile(out+'/report.json',JSON.stringify({browser:browser.version(),checks},null,2)+'\n');
   await browser.close();

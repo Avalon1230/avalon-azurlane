@@ -25,9 +25,10 @@ A portrait match means the application declares an image. Gallery coverage requi
 
 - 0 duplicate roster IDs, 2 faction disagreements and 0 list/detail hull or rarity disagreements. See the JSON for the source-specific stats, skills, limit break, retrofit, efficiency and acquisition field gaps.
 - 0 of 2498 source-listed skin IDs on this roster lack a linked painting. 0 declared image links are absent from a complete pinned tree. 31 links require separate host evidence. File listings do not establish live HTTP availability.
+- 131 distinct skin IDs appear in multiple application galleries. 131 gallery links reference a different catalog owner. These counts overlap. 131 links match the pinned EN client sharing groups and skin classes (118 common, 11 oath, 2 ownership-gated, 0 time-limited). 0 ownership mappings remain unresolved. 0 repeated GroupID/skin rows occur within individual input collections. Shared listing eligibility does not establish an individual player’s ability to equip a skin. [Ownership evidence and method](README.md#skin-ownership-and-sharing).
 - 937 equipment IDs, 1 without a local icon mapping, 81 without a usable route in the May 2 snapshot. Current routes remain unreviewed outside separately sourced records.
-- 241 identified augments (217 exclusive), plus 5 publisher announcements without verified item IDs.
-- 82 event identities and 261 regional occurrences. Confirmed War Archives: 54 EN, 52 JP, 52 CN. 59 without content, 78 without stages, 70 without artwork, 81 without synopsis. 41 of 114 content entries carry their own thumbnail.
+- 241 identified augments (217 exclusive), plus 10 publisher announcements without verified item IDs.
+- 92 event identities and 285 regional occurrences. Confirmed War Archives: 55 EN, 53 JP, 53 CN. 58 without content, 88 without stages, 80 without artwork, 91 without synopsis. 41 of 149 content entries carry their own thumbnail.
 - Virtual Tower map-drop references conflict: the War Archives index lists B3/D3 despite this event using SP maps. Drops and guaranteed-clear rewards are withheld pending corroboration.
 
 ## Review queue
@@ -35,7 +36,8 @@ A portrait match means the application declares an image. Gallery coverage requi
 | Proposed batch | Stable IDs | Evidence needed |
 | --- | --- | --- |
 | Loadout slots | 10156, 10157, 10158, 10236, 10720 | Match all five positions and mounts to the client GroupID. |
-| Gallery | None | Check each skin’s owner, original painting and variants. |
+| Conditional shared outfits | 10151/101175, 10151/101177 | Check per-player ownership or display conditions before describing equip access. |
+| External image checks | 10312/103122/wiki, 10312/103122/wikiNoBackground, 69902/699022/wiki, 69902/699022/wikiNoBackground, 70213/702130/wiki | Review the actual host response or an independent file record. |
 | Event stages | divergent-chessboard, visitors-dyed-in-red, the-fools-scales | Verify maps for one region and run before recording drops. |
 | Equipment | 151320 | Match the icon by equipment ID and confirm current regional acquisition. |
 

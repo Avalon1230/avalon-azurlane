@@ -1,11 +1,11 @@
 import {escapeHtml as E} from './domain.js';
-import {EVENT_REGIONS,EVENT_CATEGORIES,EVENT_STATUSES,eventCountdown,formatEventTime,safeEventUrl} from './events.js';
+import {eventOccurrenceTitle,EVENT_REGIONS,EVENT_CATEGORIES,EVENT_STATUSES,eventCountdown,formatEventTime,safeEventUrl} from './events.js';
 import {eventHref} from './events-view.js';
 import {researchShip} from './research-ships.js';
 import {bridgeOperations,bridgeDate} from './bridge.js';
 
-function linkTo(row,section,label=row.event.title){
-  return `<a id="bridge-${section}-${E(row.occurrence.id)}" href="${eventHref(row.event,row.occurrence)}">${E(label)}</a>`;
+function linkTo(row,section){
+  return `<a id="bridge-${section}-${E(row.occurrence.id)}" href="${eventHref(row.event,row.occurrence)}">${E(eventOccurrenceTitle(row.event,row.occurrence))}</a>`;
 }
 
 function countdown(at,now,completion='Deadline reached'){

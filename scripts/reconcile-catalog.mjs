@@ -5,6 +5,7 @@ import {existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {ordered,formatJson,sources} from './reconciliation-inputs.mjs';
+import {occurrenceStatus} from '../src/events.js';
 
 const root=fileURLToPath(new URL('..',import.meta.url)),dir=resolve(root,'docs/reconciliation');
 const readJson=async path=>JSON.parse(await readFile(path,'utf8'));
@@ -43,6 +44,46 @@ export function classifyAsset(url,trees){
 function makeTotals(rows){
   return Object.fromEntries(['faction','portrait','gallery','profile','slots'].map(key=>[key,rows.filter(r=>r[key]).length]));
 }
+// References are keyed by the GroupID of the displayed gallery. The catalog
+// gives the originating GroupID. A shared skin keeps its original identity.
+export function reconcileOwnership(sourceGroups,galleries,sharing){
+  const sourceOwners=new Map(),displayedBy=new Map();
+  for(const [group,skins] of Object.entries(sourceGroups))for(const skin of skins){
+    if(!sourceOwners.has(skin))sourceOwners.set(skin,new Set());
+    sourceOwners.get(skin).add(group);
+  }
+  const conditions={0:'common',1:'oath',4:'ownedHidden',5:'timeLimited'};
+  const permittedSharing=[],unresolved=[];
+  let nonOwnerLinks=0;
+  for(const [group,skinIds] of galleries)for(const skin of skinIds){
+    if(!displayedBy.has(skin))displayedBy.set(skin,new Set());
+    displayedBy.get(skin).add(group);
+    const owners=ordered(sourceOwners.get(skin)??[]);
+    if(!owners.includes(group)&&owners.length)nonOwnerLinks++;
+    if(owners.length===1&&owners[0]===group)continue;
+    const [clientOwner,type]=sharing.skinClasses[skin]??[];
+    const permitted=owners.length===1&&clientOwner===owners[0]&&sharing.shareFrom[group]?.includes(clientOwner)&&conditions[type];
+    if(permitted){
+      permittedSharing.push({gallery:group,skin,owner:clientOwner,condition:conditions[type]});
+    }else{
+      const reason=owners.length!==1?'missing or ambiguous source owner':
+        !clientOwner?'no verified client skin class':clientOwner!==owners[0]?'client and catalog owners differ':
+        !sharing.shareFrom[group]?.includes(clientOwner)?'group pair absent from sharing table':'skin class outside reviewed sharing rules';
+      unresolved.push({gallery:group,skin,sourceOwners:owners,clientOwner:clientOwner??null,reason});
+    }
+  }
+  return {distinctSkinIds:displayedBy.size,multipleGallerySkinIds:ordered([...displayedBy].filter(([,groups])=>groups.size>1).map(([skin])=>skin)),
+    nonOwnerLinks,permittedSharing,unresolved};
+}
+
+export function repeatedSkinRows(collection,group,ids){
+  const counts=new Map();
+  for(const id of ids)counts.set(id,(counts.get(id)??0)+1);
+  return ordered(counts.keys()).filter(skin=>counts.get(skin)>1).map(skin=>({collection,group,skin,extraRows:counts.get(skin)-1}));
+}
+export function confirmedArchives(occurrences,asOf,region){
+  return occurrences.filter(o=>o.kind==='war-archives'&&o.region===region&&occurrenceStatus(o,asOf)==='permanent').length;
+}
 export function coverageRegressions(roster,before){
   return Object.fromEntries(Object.entries(roster.unmatched).map(([field,current])=>[
     field,missing(current,new Set(before.unmatched[field]))
@@ -59,10 +100,10 @@ export async function reconcile(input,runtime=root){
   const events=await readJson(resolve(runtime,'data/events/catalog.json'));
   const ids=unique(input.roster.ids),idSet=new Set(ids),factions=flattenGroups(input.details.faction);
   const detailIds=new Set(input.details.ids),trees=Object.fromEntries(Object.entries(input.assets).map(([k,v])=>[k,new Set(v)]));
-  const rows=[],factionConflicts=[],skinOwnerConflicts=[],missingSkinIds=[],duplicateSkinIds=[],brokenAssets=[],unverifiedAssets=[];
+  const rows=[],factionConflicts=[],missingSkinIds=[],duplicateRows=[],brokenAssets=[],unverifiedAssets=[];
   const eventArtwork=api.reviewedEventArtwork??api.blackFridayArtwork;
-  const owners=new Map(),registeredSkins=new Map(),sourceSkinOwners=new Map();
-  for(const [owner,skins] of Object.entries(input.skinGroups))for(const id of skins)sourceSkinOwners.set(id,owner);
+  const referencedSkins=new Map(),registeredSkins=new Map();
+  for(const [group,ids] of Object.entries(input.skinGroups))duplicateRows.push(...repeatedSkinRows('skin-list',group,ids));
   function inspectLink(key,url){
     if(!url)return;
     const state=classifyAsset(url,trees);
@@ -72,18 +113,18 @@ export async function reconcile(input,runtime=root){
   for(const id of unique([...ids,...Object.keys(art.ships),...Object.keys(eventArtwork),...api.LIVE_SHIPS.map(s=>String(s.sourceId))])){
     const live=api.liveShip(id);
     const gallery=api.mergeArtworkSkins(id,api.artworkSkinsForShip(art,id),live?.artwork,eventArtwork[id]);
+    referencedSkins.set(id,new Set(gallery.map(skin=>String(skin.id))));
     const localSkins=new Set();
     for(const skin of gallery){
       const skinId=String(skin.id);
-      if(owners.has(skinId)&&owners.get(skinId)!==id)duplicateSkinIds.push(skinId);
-      owners.set(skinId,id);
-      if(sourceSkinOwners.has(skinId)&&sourceSkinOwners.get(skinId)!==id)skinOwnerConflicts.push(id+'/'+skinId);
       if(api.resolveSkinArtwork(skin).primary)localSkins.add(skinId);
       for(const [variant,url] of Object.entries(skin.images??{}))inspectLink(id+'/'+skinId+'/'+variant,url);
     }
     // The merge deduplicates enrichment from different collections by design.
     // Repeated entries inside one source remain audit findings.
-    for(const dupe of duplicates((art.ships[id]??[]).map(s=>String(s[0]))))duplicateSkinIds.push(dupe);
+    duplicateRows.push(...repeatedSkinRows('painting-index',id,(art.ships[id]??[]).map(s=>String(s[0]))),
+      ...repeatedSkinRows('live-content',id,(live?.artwork??[]).map(s=>String(s.id))),
+      ...repeatedSkinRows('event-artwork',id,(eventArtwork[id]??[]).map(s=>String(s.id))));
     registeredSkins.set(id,localSkins);
     if(!idSet.has(id))continue;
     const nation=api.nationForShip(live?.index??{sourceId:id});
@@ -110,8 +151,8 @@ export async function reconcile(input,runtime=root){
       factionConflicts,listDetailConflicts:input.details.conflicts,detailsOutsideRoster:missing(input.details.ids,idSet),
       detailedSourceMissingFields:input.details.missing,
       reviewedTargets:rows.filter(r=>sources.priorityGroupIds.includes(r.id))},
-    gallery:{sourceSkinIds:ids.reduce((n,id)=>n+(input.skinGroups[id]?.length??0),0),linkedSkinIds:owners.size,
-      missingSkinIds,duplicateSkinIds:unique(duplicateSkinIds),skinOwnerConflicts,brokenAssets,unverifiedAssets},
+    gallery:{sourceSkinIds:ids.reduce((n,id)=>n+(input.skinGroups[id]?.length??0),0),
+      missingSkinIds,ownership:reconcileOwnership(input.skinGroups,referencedSkins,input.sharing),duplicateRows,brokenAssets,unverifiedAssets},
     equipment:{total:equipment.ids.length,missingType:equipment.missingType,missingEligibility:equipment.missingEligibility,
       missingEnhancements:equipment.missingEnhancements,unmatchedEquipmentIcons,missingDropRecord:equipment.missingDropRecord,
       missingDatedDropOrCraftLocation:equipment.missingDropOrCraftLocation,acquisitionSnapshot:'2026-05-02'},
@@ -121,12 +162,33 @@ export async function reconcile(input,runtime=root){
     events:{total:events.events.length,occurrences:occurrences.length,coverage:events.coverage,
       contentItems:content.length,contentWithThumbnails:content.filter(i=>i.artwork?.url).length,
       duplicateIds:duplicates(events.events.map(e=>e.id)),duplicateOccurrences:duplicates(occurrences.map(o=>o.id)),
-      warArchives:Object.fromEntries(['EN','JP','CN'].map(region=>[region,occurrences.filter(o=>o.region===region&&o.kind==='war-archives'&&o.releaseState==='released').length])),
+      warArchives:Object.fromEntries(['EN','JP','CN'].map(region=>[region,confirmedArchives(occurrences,Date.parse(events.updatedAt),region)])),
       missing:Object.fromEntries(Object.entries(eventFields).map(([k,present])=>[k,events.events.filter(e=>!present(e)).map(e=>e.id)])),
       withheld:events.events.filter(e=>e.id==='virtual-tower').flatMap(e=>e.missing.filter(note=>/conflict/i.test(note)))}
   };
 }
 
+export function gallerySummary(gallery){
+  const o=gallery.ownership;
+  const byCondition=kind=>o.permittedSharing.filter(row=>row.condition===kind).length;
+  return [
+    o.multipleGallerySkinIds.length+' distinct skin IDs appear in multiple application galleries. '+o.nonOwnerLinks+' gallery links reference a different catalog owner. These counts overlap.',
+    o.permittedSharing.length+' links match the pinned EN client sharing groups and skin classes ('+byCondition('common')+' common, '+byCondition('oath')+' oath, '+byCondition('ownedHidden')+' ownership-gated, '+byCondition('timeLimited')+' time-limited).',
+    o.unresolved.length+' ownership mappings remain unresolved. '+gallery.duplicateRows.reduce((total,row)=>total+row.extraRows,0)+' repeated GroupID/skin rows occur within individual input collections.',
+    'Shared listing eligibility does not establish an individual player’s ability to equip a skin. [Ownership evidence and method](README.md#skin-ownership-and-sharing).'
+  ].join(' ');
+}
+export function galleryQueue(gallery){
+  const o=gallery.ownership,link=row=>row.gallery+'/'+row.skin;
+  const rows=[
+    ['Unresolved skin ownership',o.unresolved.map(link),'Verify the originating GroupID, recipient and permitted skin class.'],
+    ['Duplicate skin rows',gallery.duplicateRows.map(row=>row.collection+':'+row.group+'/'+row.skin),'Check the repeated identity within this collection.'],
+    ['Missing paintings',gallery.missingSkinIds,'Verify the source skin and its painting variants.'],
+    ['Conditional shared outfits',o.permittedSharing.filter(row=>['ownedHidden','timeLimited'].includes(row.condition)).map(link),'Check per-player ownership or display conditions before describing equip access.'],
+    ['External image checks',gallery.unverifiedAssets,'Review the actual host response or an independent file record.']
+  ];
+  return rows.filter(([,ids])=>ids.length).map(([label,ids,action])=>'| '+label+' | '+ids.slice(0,5).join(', ')+' | '+action+' |');
+}
 function markdown(report,before){
   const {roster:r,gallery:g,equipment:e,augments:a,events:v}=report;
   const lines=[
@@ -144,6 +206,7 @@ function markdown(report,before){
     '## Open evidence','',
     '- '+r.duplicates.length+' duplicate roster IDs, '+r.factionConflicts.length+' faction disagreements and '+r.listDetailConflicts.length+' list/detail hull or rarity disagreements. See the JSON for the source-specific stats, skills, limit break, retrofit, efficiency and acquisition field gaps.',
     '- '+g.missingSkinIds.length+' of '+g.sourceSkinIds+' source-listed skin IDs on this roster lack a linked painting. '+g.brokenAssets.length+' declared image links are absent from a complete pinned tree. '+g.unverifiedAssets.length+' links require separate host evidence. File listings do not establish live HTTP availability.',
+    '- '+gallerySummary(g),
     '- '+e.total+' equipment IDs, '+e.unmatchedEquipmentIcons.length+' without a local icon mapping, '+e.missingDatedDropOrCraftLocation.length+' without a usable route in the May 2 snapshot. Current routes remain unreviewed outside separately sourced records.',
     '- '+a.identified+' identified augments ('+a.exclusive+' exclusive), plus '+a.announcedOnly.length+' publisher announcements without verified item IDs.',
     '- '+v.total+' event identities and '+v.occurrences+' regional occurrences. Confirmed War Archives: '+v.warArchives.EN+' EN, '+v.warArchives.JP+' JP, '+v.warArchives.CN+' CN. '+Object.entries(v.missing).map(([key,items])=>items.length+' without '+key).join(', ')+'. '+v.contentWithThumbnails+' of '+v.contentItems+' content entries carry their own thumbnail.',
@@ -151,7 +214,7 @@ function markdown(report,before){
     '## Review queue','',
     '| Proposed batch | Stable IDs | Evidence needed |','| --- | --- | --- |',
     '| Loadout slots | '+r.unmatched.slots.slice(0,5).join(', ')+' | Match all five positions and mounts to the client GroupID. |',
-    '| Gallery | '+(g.missingSkinIds.slice(0,5).join(', ')||'None')+' | Check each skin’s owner, original painting and variants. |',
+    ...galleryQueue(g),
     '| Event stages | '+v.missing.stages.slice(0,3).join(', ')+' | Verify maps for one region and run before recording drops. |',
     '| Equipment | '+e.unmatchedEquipmentIcons.join(', ')+' | Match the icon by equipment ID and confirm current regional acquisition. |',
     '', 'These queues identify evidence to collect. They do not publish changes to game data.',''

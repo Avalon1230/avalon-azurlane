@@ -1,6 +1,6 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated: 2026-12-02 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 6, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
 ## Active development — v0.8.16 Operation CODEX (unreleased)
 
@@ -12,7 +12,13 @@ Development starts from OVERWATCH production commit `9b736b87e2f3aec32cde9b3c3a2
 
 **Events.** All 82 event identities and 261 regional occurrences carry forward. Veritas and Cruise Missions link four ships and five outfits by exact ID. The EN Virtual Tower rerun records its stages and shop deadline. Conflicting archive drops and the claimed 60-clear reward remain withheld. [Evidence and regional limits](reconciliation/events-batch.md).
 
-**Independent QA handoff.** [PR #41](https://github.com/Avalon1230/avalon-azurlane/pull/41) contains implementation commit `1cdbafd8a04c96f0d24aad23843a726a4ef4d501`. The implementation passed 399 Node tests, source audits and the four-ship Chromium checks at 390 and 1280 pixels. The screenshots and report identify each decoded portrait, default painting and alternate skin. Review the current PR head and its matching workflow before release finalization. [Implementation workflow](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46895386443) · [CODEX browser evidence](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46895386443/artifacts/15611592658) · [Current PR checks](https://github.com/Avalon1230/avalon-azurlane/pull/41/checks).
+**Independent QA.** Review of `abadaa947e7a2fa11691cef7e830c340137c169d` accepted the four ship corrections and requested a December publisher refresh and a skin ownership audit. The original candidate passed 399 tests. [QA findings](https://github.com/Avalon1230/avalon-azurlane/pull/41#pullrequestreview-6162887302) · [Original workflow](https://github.com/Avalon1230/avalon-azurlane/actions/runs/46895879218).
+
+**December publisher refresh.** Events and the Bridge now carry regional evidence for the December Capsule selection, Whence Flowers Bear No Fruit archive, Emergency Module Development, outfit offers and Zuihou acquisition. The EN Angels’ Azur Stage reward claim closed December 2 at 23:59 UTC−7. The Augments directory and ship loadouts identify the five newly announced modules by the ship’s existing GroupID. Numeric module IDs, stats and artwork await verification. The ordered IDs of the 82 events and 261 occurrences on the reviewed head are covered by regression. [Regional evidence and deadlines](reconciliation/december-publishers.md) · [Current PR checks](https://github.com/Avalon1230/avalon-azurlane/pull/41/checks).
+
+**Gallery ownership.** The 131 skin IDs listed in multiple galleries produce 131 links outside their original ship group. The pinned EN client supports each link through a recipient sharing group and a matching skin class. The audit found 118 common shares, 11 oath shares and two ownership-gated shares. It found zero unresolved owner links and zero repeated GroupID/skin rows within a single input collection. The two ownership-gated links, 31 external image links and 42 ships missing exact slot manifests remain visible for follow-up. [Report and review queue](reconciliation/REPORT.md) · [Sharing evidence](reconciliation/README.md#skin-ownership-and-sharing).
+
+**December 6 QA handoff.** At the 00:38 Manila source check, the catalog held 92 event identities and 285 regional occurrences, including 55 confirmed EN, 53 JP and 53 CN War Archives entries. JP and CN have independent evidence of the December Cruise season in service. EN has an announced December 1 start date and an unconfirmed live status. CN announced Admiral Nakhimov blueprint missions and Le Terrible META beacon synchronization without dates. The PR remains a v0.8.16 preview for independent QA. [Publisher ledger](reconciliation/december-publishers.md) · [PR #41](https://github.com/Avalon1230/avalon-azurlane/pull/41).
 
 ## Current release — v0.8.15 Operation OVERWATCH (released 2026-11-30)
 

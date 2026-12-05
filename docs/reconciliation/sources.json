@@ -1,8 +1,10 @@
 {
-  "reviewDate": "2026-12-02",
+  "reviewDate": "2026-12-04",
   "baselineCommit": "9b736b87e2f3aec32cde9b3c3a27689b2c402e64",
   "priorityGroupIds": ["70213", "70510", "70511", "970114"],
   "files": {
+    "ship_data_group.lua": ["https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/1281be75769565d9463125c03cc007a69c189606/EN/sharecfg/ship_data_group.lua", "746c437e0618ecfeedf838a209d5a5aaffc30850dde4f9dfecdfe767c3580864"],
+    "ship_skin_template.lua": ["https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/1281be75769565d9463125c03cc007a69c189606/EN/sharecfgdata/ship_skin_template.lua", "4f656917a63b964bc27e52d5cb57110a3b5185be79d10bd244f4091c69414276"],
     "ship-list.json": ["https://raw.githubusercontent.com/iujab/Lycoris-AzurAPI/beecee226a85402a97ec791a5e045894b661a6e6/data/ship-list.json", "7440e9ec39cddb9dbf0452d13014c9db6dd1a48f8e021302eff78a74619dad52"],
     "ships.json": ["https://raw.githubusercontent.com/iujab/Lycoris-AzurAPI/beecee226a85402a97ec791a5e045894b661a6e6/data/ships.json", "7f2da90d3c83de95880182f2c69c1648c370da6ed61c679e66c7232aeb7a0dec"],
     "equipment.json": ["https://raw.githubusercontent.com/Fernando2603/AzurLane/b2bad4ad4e1ff9e7bafa227812d0cfba3c2ef18c/equipment.json", "345ef293b3c3c54cad76a51433461e3c78e9db1c4b66b7ef070d976dbfc562fd"],

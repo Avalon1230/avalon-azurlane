@@ -262,22 +262,38 @@ export const AUGMENT_RECORDS=Object.keys(AUGMENTS).length;
  * https://azurlane.yo-star.com/news/2026/10/21/maintenance-notice-10-22-12-a-m-utc-7-2/
  */
 export const OFFICIAL_AUGMENT_ANNOUNCEMENT='https://azurlane.yo-star.com/news/2026/10/21/maintenance-notice-10-22-12-a-m-utc-7-2/';
-const OFFICIAL_AUGMENTS=Object.freeze({
-  '960017':'Greatstaff of the Lodestar',
-  '960018':'Silent Scythe',
-  '960019':"Fate’s Choice",
-  '960020':'Abyssal Summons',
-  '960021':'Mizrak of Trials'
-});
+// Key announcements by the owner's verified GroupID. These keys are also used by saved loadouts.
+const announcementsByShip=new Map();
+for(const notice of [
+  {date:'2026-10-21',url:OFFICIAL_AUGMENT_ANNOUNCEMENT,items:[
+    ['960017','Merkuriy','Greatstaff of the Lodestar'],
+    ['960018','Járnbarðinn','Silent Scythe'],
+    ['960019','Selimiye','Fate’s Choice'],
+    ['960020','Ormrinn Langi','Abyssal Summons'],
+    ['960021','Riyala Bey','Mizrak of Trials']
+  ]},
+  {date:'2026-12-02',url:'https://azurlane.yo-star.com/news/2026/12/02/maintenance-notice-12-3-12-a-m-utc-7/',items:[
+    ['10324','Bremerton','Counselor’s Shades'],
+    ['30507','Kaga(BB)','Aratama Fox Mask'],
+    ['20301','London','Operator’s Spectacles'],
+    ['30401','Kongou','No Elegance Without Tea'],
+    ['40807','U-522','Open Ocean Hunter']
+  ]}
+]){
+  for(const [shipGroupId,shipName,name] of notice.items){
+    announcementsByShip.set(shipGroupId,{shipGroupId,shipName,name,sourceUrl:notice.url,sourceDate:notice.date});
+  }
+}
 export function announcedAugmentForShip(sourceId) {
   const id=String(sourceId??'');
-  if(!Object.hasOwn(OFFICIAL_AUGMENTS,id))return null;
+  const announcement=announcementsByShip.get(id);
+  if(!announcement)return null;
   return {
     id:'aug-announced-'+id,sourceId:id,kind:'augment',
-    source:'official-announcement',name:OFFICIAL_AUGMENTS[id],
+    source:'official-announcement',...announcement,
     typeCode:null,limitGroup:null,rarityCode:null,rarity:'Not verified',
     obtainable:null,craftable:null,serverEN:true,stats:[],
-    category:'Augment',sourceUrl:OFFICIAL_AUGMENT_ANNOUNCEMENT,
+    category:'Augment',
     matchLevel:'announced-specific'
   };
 }
@@ -316,14 +332,11 @@ export function augmentHullIds(typeCode){
   return AUGMENT_HULLS[typeCode]?.slice()||[];
 }
 
-/** Browseable augments include 239 source records plus five name-only
- * October 2026 publisher announcements. Announced items must never gain
- * invented internal item IDs, icons, stats or craft requirements.
- */
+/** Announcements stay separate from numeric game records until their item IDs are verified. */
 export function allAugmentRecords(){
   return [
     ...liveAugments().map(a=>structuredClone(a)),
     ...Object.keys(AUGMENTS).map(augmentRecord),
-    ...Object.keys(OFFICIAL_AUGMENTS).map(announcedAugmentForShip)
+    ...Array.from(announcementsByShip.keys(),announcedAugmentForShip)
   ];
 }

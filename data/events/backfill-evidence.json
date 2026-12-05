@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "checkedAt": "2026-11-17T13:11:32Z",
+  "checkedAt": "2026-12-04T15:40:59Z",
   "coverage": "partial",
   "indexSourceIds": [
     "wiki-v0812-8",
@@ -1058,6 +1058,42 @@
       "end": null,
       "sourceIds": [
         "cn-nov19-notice"
+      ]
+    },
+    {
+      "eventId": "whence-flowers-bear-no-fruit",
+      "occurrenceId": "whence-flowers-bear-no-fruit-en-war-archives-20261203",
+      "region": "EN",
+      "kind": "war-archives",
+      "start": "2026-12-03",
+      "end": null,
+      "sourceIds": [
+        "en-update-20261203",
+        "en-completion-20261203"
+      ]
+    },
+    {
+      "eventId": "whence-flowers-bear-no-fruit",
+      "occurrenceId": "whence-flowers-bear-no-fruit-jp-war-archives-20261203",
+      "region": "JP",
+      "kind": "war-archives",
+      "start": "2026-12-03",
+      "end": null,
+      "sourceIds": [
+        "jp-update-20261203",
+        "jp-completion-20261203"
+      ]
+    },
+    {
+      "eventId": "whence-flowers-bear-no-fruit",
+      "occurrenceId": "whence-flowers-bear-no-fruit-cn-war-archives-20261203",
+      "region": "CN",
+      "kind": "war-archives",
+      "start": "2026-12-03",
+      "end": null,
+      "sourceIds": [
+        "cn-update-20261203",
+        "cn-hotfix-20261203"
       ]
     }
   ],

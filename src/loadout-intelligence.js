@@ -192,7 +192,7 @@ export function loadoutDisplaySlots(data,wikiFacts=null,gameFacts=undefined,ship
   });
   const hullId=wikiHull(wikiFacts,data)??game?.hullId??HULL_ID[ship?.hull]??null;
   const augmentCandidates=candidateAugmentsForShip({shipId:game?.shipId??null,hullId});
-  // Publisher-announced October 2026 modules postdate the May extract.
+  // Publisher-announced modules postdate the May extract.
   // Surface the sourced NAME only; no guessed game ID or simulated stats.
   const announcement=announcedAugmentForShip(data?.id);
   if(announcement&&!augmentCandidates.some(a=>a.matchLevel==='ship-specific'))
@@ -207,7 +207,7 @@ export function loadoutDisplaySlots(data,wikiFacts=null,gameFacts=undefined,ship
     index:slots.length,kind:'augment',type:selectedType?'Augment · '+selectedType:'Augment',
     augmentType:selectedType||null,
     source:augmentCandidates.some(a=>a.source==='avalon-verified')?'AVALON · pinned EN client / exact ship ID':
-      announcement?'Yostar official announcement · October 2026':
+      announcement?'Yostar EN announcement · '+announcement.sourceDate:
       game?'AzurLaneData · exact ship ID / augment type':'Augment class eligibility only',
     categories:[],typeCodes:[],hullId,
     augmentCandidates,verified:augmentCandidates.length>0&&(!!game||!!announcement),
