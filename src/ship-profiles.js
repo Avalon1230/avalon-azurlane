@@ -19,10 +19,14 @@ const STAT_FIELDS = Object.freeze([
 
 export function detailedShipRecord(dataset, sourceId) {
   const id = String(sourceId ?? '');
-  if(liveShip(id))return liveShip(id).detail;
-  if (!/^\d{2,8}$/.test(id) || !dataset || typeof dataset !== 'object' || Array.isArray(dataset)) return null;
-  const record = dataset[id];
-  return record && String(record.id) === id && record.names?.en ? record : null;
+  if(!/^\d{2,8}$/.test(id))return null;
+  const record=dataset && typeof dataset==='object' && !Array.isArray(dataset)?dataset[id]:null;
+  const remote=record && String(record.id)===id && record.names?.en ? record : null;
+  const reviewed=liveShip(id);
+  if(!reviewed)return remote;
+  if(!reviewed.slots.verifiedClientSlots)return reviewed.detail;
+  return {...remote,...reviewed.detail,names:{...remote?.names,...reviewed.detail.names},
+    stats:{...remote?.stats,...reviewed.wiki.stats},slots:reviewed.wiki.slots};
 }
 export function trustedShipPainting(url) {
   return typeof url === 'string' && url.startsWith(PAINT_HOST) &&
@@ -262,9 +266,11 @@ function acquisitionPanel(data,wiki=null) {
   ].filter(Boolean);
   const research=researchShip(data);
   if(research)return profilePanel('Acquisition','<button type="button" class="outline-btn" data-action="research-open">Research &amp; Development</button><p>Series '+research.series+' · '+research.classification+' — requirements, missions and your progress.</p>','ship-profile-acquire');
+  const notice=liveShip(data.id)?.provenance.availabilitySource;
   return profilePanel('Acquisition',rows.length?
     '<div class="ship-info-rows">'+rows.map(([name,value])=>'<div><span>'+E(name)+'</span><strong>'+E(value)+'</strong></div>').join('')+'</div>'+
     (data.eventId?'<p class="event-related"><a class="text-link" href="#/events/'+E(data.eventId)+'">Event missions, rewards & regional deadlines →</a></p>':'')+
+    (notice?'<p><a class="text-link" href="'+E(notice)+'" target="_blank" rel="noopener noreferrer">Official EN maintenance notice ↗</a></p>':'')+
     (wiki?.dropNote?'<p class="ship-data-source">Historical availability; may not reflect current construction pools or active events.</p>':'')
     :'<p class="profile-unavailable">This source does not list where to get this ship.</p>','ship-profile-acquire');
 }

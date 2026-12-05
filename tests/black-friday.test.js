@@ -68,7 +68,7 @@ test('EN archive lists seven permanent pool and exchange routes only on its own 
 
 test('regional archive release reuses the JP bookmark and keeps limited rewards in history',()=>{
   const event=get('effulgence-before-eclipse');
-  const reviewed=Date.parse(catalog.updatedAt);
+  const reviewed=Date.parse('2026-12-02T05:13:24Z');
   for(const [region,count] of [['EN',54],['JP',52],['CN',52]]){
     const archives=eventRows(catalog,{region},reviewed).filter(row=>row.section==='war-archives');
     assert.equal(archives.length,count);

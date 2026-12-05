@@ -2,6 +2,18 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.8.16] - 2026-12-01
+
+Unreleased; Operation CODEX is in development.
+
+### Operation CODEX — Data Integrity and Wiki Reconciliation
+
+- Find Molotov, Sinop and Imperatritsa Mariya under Northern Parliament and Kersaint META under META. Each has an original portrait, a gallery and verified equipment slots. Kersaint META uses the Elite bronze frame.
+- Open the exact ship or outfit from the Veritas and December Cruise Missions offers. Virtual Tower distinguishes historical stages and the EN rerun shop from its permanent construction routes.
+- See the December Capsule Rerun selection, archive addition, regional schedules and Zuihou acquisition terms in Events. Search the five newly announced augments by module or ship name and open the linked ship profile.
+- Inspect the skin ownership audit by ship and skin ID. It distinguishes supported sharing, unresolved ownership and repeated rows, and lists the two outfits with ownership-dependent access.
+- Compare the reviewed ship list, skin IDs, equipment, augments and Events catalog against the [reconciliation report](docs/reconciliation/REPORT.md). The report records missing fields, conflicting sources and targets for the next review.
+
 ## [0.8.15] - 2026-11-30
 
 Released on 2026-11-30; this is the metadata finalization date for Operation OVERWATCH on PR #40. Production rollout requires separate Commander approval after independent release-state QA. [Finalization authorization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).

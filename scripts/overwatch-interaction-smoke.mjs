@@ -1,24 +1,13 @@
 /** Exercise the real Bridge, navigation and storage with deterministic regional time. */
 import assert from 'node:assert/strict';
-import {createServer} from 'node:http';
-import {readFileSync,mkdirSync,writeFileSync} from 'node:fs';
-import {resolve,extname,sep} from 'node:path';
+import {mkdirSync,writeFileSync} from 'node:fs';
+import {resolve} from 'node:path';
+import {serveTestSite} from './serve-test-site.mjs';
 import {chromium} from 'playwright';
 if(process.env.SITES_MANAGED_LINUX_CONTAINER&&!process.env.CI)throw Error('Run the browser regression in CI.');
 const root=resolve('.'),out=resolve('.audit/overwatch');
 mkdirSync(out,{recursive:true});
-const server=createServer((req,res)=>{
-  const path=decodeURIComponent(new URL(req.url,'http://localhost').pathname);
-  const file=resolve(root,'.'+(path==='/'?'/index.html':path));
-  if(!file.startsWith(root+sep)){res.writeHead(403).end();return;}
-  try{
-    const bytes=readFileSync(file);
-    res.setHeader('Content-Type',({'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json'})[extname(file)]||'application/octet-stream');
-    res.end(bytes);
-  }catch{res.writeHead(404).end();}
-});
-await new Promise(done=>server.listen(0,'127.0.0.1',done));
-const origin='http://127.0.0.1:'+server.address().port;
+const {origin,close}=await serveTestSite(root);
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const report={browser:browser.version(),captures:[],checks:[]};
 const saved={
@@ -110,6 +99,6 @@ try{
   }
 }finally{
   writeFileSync(out+'/report.json',JSON.stringify(report,null,2)+'\n');
-  await browser.close();await new Promise(done=>server.close(done));
+  await browser.close();await close();
 }
 console.log('PASS OVERWATCH regional deadlines, visibility, navigation, retry, profile routing and saved data at 390 and 1280 px');

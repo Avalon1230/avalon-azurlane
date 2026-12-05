@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-28T17:29:13Z",
+  "updatedAt": "2026-12-04T15:41:00Z",
   "coverage": "partial",
   "sources": {
     "official-en-collab-20261112": {
@@ -804,6 +804,134 @@
       "url": "https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/140a2f109e44972dc302d3f8fdeb683920942876/CN/sharecfg/arena_data_shop.lua",
       "revision": "140a2f109e44972dc302d3f8fdeb683920942876",
       "checkedAt": "2026-11-26T12:57:32Z"
+    },
+    "codex-en-skin-ids": {
+      "type": "client",
+      "title": "EN client · ship groups and outfit IDs",
+      "shortTitle": "EN client IDs",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/1281be75769565d9463125c03cc007a69c189606/EN/sharecfgdata/ship_skin_template.lua",
+      "revision": "1281be75769565d9463125c03cc007a69c189606",
+      "checkedAt": "2026-12-02T05:13:24Z"
+    },
+    "en-virtual-tower-rerun-20240314": {
+      "type": "official",
+      "title": "Yostar EN · Virtual Tower rerun",
+      "shortTitle": "EN rerun notice",
+      "url": "https://azurlane.yo-star.com/news/2024/03/13/maintenance-notice-3-14-12-a-m-utc-7/",
+      "publishedAt": "2024-03-13",
+      "checkedAt": "2026-12-02T05:13:24Z"
+    },
+    "en-update-20261203": {
+      "type": "official",
+      "title": "Yostar EN · December 3 maintenance and events",
+      "shortTitle": "EN update · Dec 3",
+      "publishedAt": "2026-12-02",
+      "checkedAt": "2026-12-03T16:22:42Z",
+      "url": "https://azurlane.yo-star.com/news/2026/12/02/maintenance-notice-12-3-12-a-m-utc-7/"
+    },
+    "jp-update-20261203": {
+      "type": "official",
+      "title": "Yostar JP · December 3 maintenance",
+      "shortTitle": "Yostar JP · December 3 maintenance",
+      "url": "https://azurlane.jp/news/775",
+      "publishedAt": "2026-12-01",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "jp-completion-20261203": {
+      "type": "official",
+      "title": "Yostar JP · maintenance completed",
+      "shortTitle": "Yostar JP · maintenance completed",
+      "url": "https://x.com/azurlane_staff/status/2128422822829834524",
+      "publishedAt": "2026-12-03",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "jp-capsule-sortie-issue": {
+      "type": "official",
+      "title": "Yostar JP · Capsule sortie issue",
+      "shortTitle": "Yostar JP · Capsule sortie issue",
+      "url": "https://x.com/azurlane_staff/status/2128447176573649012",
+      "publishedAt": "2026-12-03",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "cn-update-20261203": {
+      "type": "official",
+      "title": "Azur Lane CN · December 3 update",
+      "shortTitle": "Azur Lane CN · December 3 update",
+      "url": "https://www.taptap.cn/moment/877250548384925843",
+      "publishedAt": "2026-12-02",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "cn-hotfix-20261203": {
+      "type": "official",
+      "title": "Azur Lane CN · December 3 live hotfix",
+      "shortTitle": "Azur Lane CN · December 3 live hotfix",
+      "url": "https://www.taptap.cn/moment/877634603559423454",
+      "publishedAt": "2026-12-03",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "cn-cruise-hotfix": {
+      "type": "official",
+      "title": "Azur Lane CN · Kersaint META and Cruise Pass hotfix",
+      "shortTitle": "Azur Lane CN · Kersaint META and Cruise Pass hotfix",
+      "url": "https://www.taptap.cn/moment/876892697216943215",
+      "publishedAt": "2026-12-01",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "cn-december-outfit-reminder": {
+      "type": "official",
+      "title": "Azur Lane CN · two outfit shop windows",
+      "shortTitle": "Azur Lane CN · two outfit shop windows",
+      "url": "https://www.taptap.cn/moment/877252377504121226",
+      "publishedAt": "2026-12-02",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "cn-bayard-closing": {
+      "type": "official",
+      "title": "Azur Lane CN · Bayard closing reminder",
+      "shortTitle": "Azur Lane CN · Bayard closing reminder",
+      "url": "https://www.taptap.cn/moment/877211402614341650",
+      "publishedAt": "2026-12-02",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "cn-bayard-start": {
+      "type": "official",
+      "title": "Bilibili Games · November 5 update",
+      "shortTitle": "Bilibili Games · November 5 update",
+      "url": "https://app.biligame.com/page/detail_share.html?id=97&sourceFrom=400001",
+      "publishedAt": "2026-11-04",
+      "checkedAt": "2026-12-03T16:24:00Z"
+    },
+    "en-completion-20261203": {
+      "type": "official",
+      "title": "Yostar EN · December 3 maintenance complete",
+      "shortTitle": "EN servers reopened",
+      "url": "https://x.com/AzurLane_EN/status/2128482442059386939",
+      "publishedAt": "2026-12-03",
+      "checkedAt": "2026-12-04T15:40:59Z"
+    },
+    "cn-outfit-closing-confirmation": {
+      "type": "official",
+      "title": "Azur Lane CN · December 4 outfit closing reminder",
+      "shortTitle": "Azur Lane CN · December 4 outfit closing reminder",
+      "url": "https://www.taptap.cn/moment/877873851411728216",
+      "publishedAt": "2026-12-04",
+      "checkedAt": "2026-12-04T15:41:00Z"
+    },
+    "cn-nakhimov-announcement": {
+      "type": "official",
+      "title": "Azur Lane CN · Admiral Nakhimov research announcement",
+      "shortTitle": "Azur Lane CN · Admiral Nakhimov research announcement",
+      "url": "https://www.taptap.cn/moment/877873738446538137",
+      "publishedAt": "2026-12-04",
+      "checkedAt": "2026-12-04T15:41:00Z"
+    },
+    "cn-le-terrible-meta-announcement": {
+      "type": "official",
+      "title": "Azur Lane CN · Le Terrible META announcement",
+      "shortTitle": "Azur Lane CN · Le Terrible META announcement",
+      "url": "https://www.taptap.cn/moment/877873312166841237",
+      "publishedAt": "2026-12-04",
+      "checkedAt": "2026-12-04T15:41:00Z"
     }
   },
   "events": [
@@ -825,14 +953,15 @@
         "official-cn-collab-20261112",
         "official-en-collab-launch",
         "jp-nov19-notice",
-        "cn-nov25-reminder"
+        "cn-nov25-reminder",
+        "en-update-20261203"
       ],
-      "verifiedAt": "2026-11-26T06:32:48Z",
+      "verifiedAt": "2026-12-03T16:22:42Z",
       "missing": [
         "Stage enemy compositions, boss statistics and verified encounter mechanics are not yet cataloged.",
         "Story synopsis is not yet cataloged.",
         "Exact EN/JP daily mission unlock times have not been confirmed; dates remain date-only.",
-        "No event currency shop, drop rates or separate post-event claim grace period has been verified."
+        "An event currency shop and map drop rates are unverified. Check each region’s schedule for reward claims."
       ],
       "occurrences": [
         {
@@ -844,7 +973,8 @@
           "sourceIds": [
             "official-en-collab-20261112",
             "wiki-angels-azur-stage",
-            "official-en-collab-launch"
+            "official-en-collab-launch",
+            "en-update-20261203"
           ],
           "start": {
             "kind": "maintenance",
@@ -979,17 +1109,26 @@
             {
               "id": "event-claim-deadline",
               "kind": "claim",
-              "label": "Event missions and limited rewards end",
+              "label": "Final reward claim closes",
               "at": {
                 "kind": "exact",
+                "value": "2026-12-02T23:59:00-07:00",
                 "zone": "Etc/GMT+7",
                 "sourceIds": [
-                  "official-en-collab-20261112"
-                ],
-                "value": "2026-11-26T23:59:00-07:00"
+                  "en-update-20261203"
+                ]
               },
               "sourceIds": [
-                "official-en-collab-20261112"
+                "en-update-20261203"
+              ]
+            }
+          ],
+          "revisions": [
+            {
+              "changedAt": "2026-12-03T16:22:42Z",
+              "note": "The December 2 EN reminder confirms a separate claim deadline after the November 26 stage close.",
+              "sourceIds": [
+                "en-update-20261203"
               ]
             }
           ]
@@ -4412,12 +4551,13 @@
       "sourceIds": [
         "history-yostar-20261104",
         "history-wiki-ship-89904",
-        "jp-nov19-notice"
+        "jp-nov19-notice",
+        "en-update-20261203",
+        "cn-bayard-start",
+        "cn-bayard-closing"
       ],
-      "verifiedAt": "2026-11-26T06:32:48Z",
-      "missing": [
-        "The CN campaign schedule still needs verification."
-      ],
+      "verifiedAt": "2026-12-03T16:24:00Z",
+      "missing": [],
       "occurrences": [
         {
           "id": "bayard-blueprint-completion-en-campaign-2026",
@@ -4437,12 +4577,14 @@
             "kind": "exact",
             "zone": "Etc/GMT+7",
             "sourceIds": [
-              "history-yostar-20261104"
+              "history-yostar-20261104",
+              "en-update-20261203"
             ],
             "value": "2026-12-02T23:59:00-07:00"
           },
           "sourceIds": [
-            "history-yostar-20261104"
+            "history-yostar-20261104",
+            "en-update-20261203"
           ],
           "phases": []
         },
@@ -4472,6 +4614,33 @@
             ],
             "date": "2026-12-03"
           }
+        },
+        {
+          "id": "bayard-blueprint-completion-cn-20261105",
+          "region": "CN",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T16:24:00Z",
+          "sourceIds": [
+            "cn-bayard-start",
+            "cn-bayard-closing"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-11-05",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-bayard-start"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-03T10:00:00+08:00",
+            "sourceIds": [
+              "cn-bayard-closing"
+            ]
+          }
         }
       ],
       "content": [
@@ -4483,15 +4652,19 @@
           "sourceIds": [
             "history-yostar-20261104",
             "history-wiki-ship-89904",
-            "jp-nov19-notice"
+            "jp-nov19-notice",
+            "cn-bayard-start",
+            "cn-bayard-closing"
           ],
           "regions": [
             "EN",
-            "JP"
+            "JP",
+            "CN"
           ],
           "occurrenceIds": [
             "bayard-blueprint-completion-en-campaign-2026",
-            "bayard-blueprint-completion-jp-20261105"
+            "bayard-blueprint-completion-jp-20261105",
+            "bayard-blueprint-completion-cn-20261105"
           ],
           "shipId": "89904",
           "acquisition": "Complete research projects during the campaign."
@@ -4612,14 +4785,15 @@
       "id": "virtual-tower",
       "title": "Virtual Tower",
       "category": "mini",
-      "description": "Explore Virtual Tower release history and verified War Archives schedules. Select a server to check its recorded availability.",
+      "description": "Follow the original Virtual Tower event, its rerun and the later War Archives addition on each server.",
       "sourceIds": [
         "en-yostar-20250319-virtual-tower",
         "wiki-v0812-8",
         "wiki-v0812-20231",
-        "wiki-v0812-54300"
+        "wiki-v0812-54300",
+        "en-virtual-tower-rerun-20240314"
       ],
-      "verifiedAt": "2026-11-18T02:32:50.450Z",
+      "verifiedAt": "2026-12-02T05:13:24Z",
       "missing": [
         "Full original and rerun history remains incomplete.",
         "Current regional rewards, ship and equipment drops and maps still need individual verification.",
@@ -4781,15 +4955,34 @@
             ]
           },
           "end": {
-            "kind": "date",
-            "date": "2024-03-20",
+            "kind": "exact",
             "zone": "Etc/GMT+7",
+            "value": "2024-03-20T23:59:00-07:00",
             "sourceIds": [
-              "wiki-v0812-54300"
+              "en-virtual-tower-rerun-20240314"
             ]
           },
           "sourceIds": [
-            "wiki-v0812-54300"
+            "wiki-v0812-54300",
+            "en-virtual-tower-rerun-20240314"
+          ],
+          "phases": [
+            {
+              "id": "en-rerun-shop-close",
+              "label": "Rerun point shop closes",
+              "kind": "shop",
+              "sourceIds": [
+                "en-virtual-tower-rerun-20240314"
+              ],
+              "at": {
+                "kind": "exact",
+                "zone": "Etc/GMT+7",
+                "value": "2024-03-27T23:59:00-07:00",
+                "sourceIds": [
+                  "en-virtual-tower-rerun-20240314"
+                ]
+              }
+            }
           ]
         },
         {
@@ -4893,9 +5086,65 @@
           "sourceIds": [
             "en-yostar-20250319-virtual-tower"
           ]
+        },
+        {
+          "id": "en-rerun-pt-shop-pompeo",
+          "kind": "ship",
+          "name": "Pompeo Magno",
+          "shipId": "60107",
+          "description": "Exchange rerun points for Pompeo Magno in the EN event shop through March 27, 2024 at 23:59 server time.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "virtual-tower-en-rerun-20240314"
+          ],
+          "sourceIds": [
+            "en-virtual-tower-rerun-20240314",
+            "wiki-v0812-54300"
+          ]
         }
       ],
-      "stages": [],
+      "stages": [
+        {
+          "id": "historical-sp1-sp4",
+          "kind": "stage",
+          "name": "SP1–SP4",
+          "description": "The original event and light rerun use four normal maps. The final normal map is SP4.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "virtual-tower-en-original-20220324",
+            "virtual-tower-jp-original-20220324",
+            "virtual-tower-cn-original-20220324",
+            "virtual-tower-en-rerun-20240314",
+            "virtual-tower-jp-rerun-20240314",
+            "virtual-tower-cn-rerun-20240314"
+          ],
+          "sourceIds": [
+            "wiki-v0812-54300"
+          ]
+        },
+        {
+          "id": "en-rerun-sp-ex",
+          "kind": "stage",
+          "name": "Daily SP and EX challenge",
+          "description": "The rerun allowed one SP attempt per day. Clearing SP awarded 800 event points and opened EX.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "virtual-tower-en-rerun-20240314"
+          ],
+          "sourceIds": [
+            "en-virtual-tower-rerun-20240314",
+            "wiki-v0812-54300"
+          ]
+        }
+      ],
       "artwork": {
         "url": "https://azurlane.netojuu.com/images/1/1e/Virtual_Tower_Event_Banner_EN.jpg",
         "alt": "Virtual Tower official EN event banner",
@@ -4904,7 +5153,8 @@
         ],
         "sourceUrl": "https://azurlane.koumakan.jp/wiki/File:Virtual_Tower_Event_Banner_EN.jpg",
         "uploadedAt": "2022-03-24T15:34:23Z"
-      }
+      },
+      "synopsis": "A Sardegnian fleet finds a Mirror Sea on the way home. Three groups answer the call for help and converge on the tower that controls the sector."
     },
     {
       "id": "pledge-of-the-radiant-court",
@@ -6350,14 +6600,20 @@
       "id": "a-note-through-the-firmament",
       "title": "A Note Through the Firmament",
       "category": "major",
-      "description": "A Note Through the Firmament: EN event history verified from the dated Yostar maintenance notice. The limited rewards and missions are historical only.",
+      "description": "Regional release history for A Note Through the Firmament, including its selectable Capsule Rerun.",
       "sourceIds": [
         "en-yostar-20251217-parallel-superimposition",
-        "wiki-v0812-8"
+        "wiki-v0812-8",
+        "en-update-20261203",
+        "jp-update-20261203",
+        "jp-completion-20261203",
+        "cn-update-20261203",
+        "cn-hotfix-20261203",
+        "en-completion-20261203"
       ],
-      "verifiedAt": "2026-11-17T12:32:00Z",
+      "verifiedAt": "2026-12-04T15:40:59Z",
       "missing": [
-        "Earlier original/rerun dates and other regional releases have not been verified.",
+        "Earlier JP and CN original runs and historical reruns remain unverified.",
         "Historical shops, stages and rewards need occurrence-specific verification."
       ],
       "occurrences": [
@@ -6387,9 +6643,212 @@
               "en-yostar-20251217-parallel-superimposition"
             ]
           }
+        },
+        {
+          "id": "a-note-through-the-firmament-en-20261203",
+          "kind": "rerun",
+          "region": "EN",
+          "releaseState": "released",
+          "sourceIds": [
+            "en-update-20261203",
+            "en-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "value": "2026-12-09T23:59:00-07:00",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "capsuleOption": true,
+          "note": "Optional Capsule selection. This is the server’s selection window. Each Commander can choose one event.",
+          "releaseConfirmedAt": "2026-12-03T13:32:14Z"
+        },
+        {
+          "id": "a-note-through-the-firmament-jp-20261203",
+          "region": "JP",
+          "kind": "rerun",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T09:35:00Z",
+          "sourceIds": [
+            "jp-update-20261203",
+            "jp-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Tokyo",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          },
+          "capsuleOption": true,
+          "note": "Optional Capsule selection. Only commanders who select this event unlock its stages and rewards.",
+          "end": {
+            "kind": "maintenance-close",
+            "date": "2026-12-10",
+            "zone": "Asia/Tokyo",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          }
+        },
+        {
+          "id": "a-note-through-the-firmament-cn-20261203",
+          "region": "CN",
+          "kind": "rerun",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T11:00:00Z",
+          "sourceIds": [
+            "cn-update-20261203",
+            "cn-hotfix-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          },
+          "capsuleOption": true,
+          "note": "Optional Capsule selection. Only commanders who select this event unlock its stages and rewards.",
+          "end": {
+            "kind": "maintenance-close",
+            "date": "2026-12-10",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          }
         }
       ],
-      "content": [],
+      "content": [
+        {
+          "id": "en-capsule-contents",
+          "kind": "mechanic",
+          "name": "What the selection unlocks",
+          "description": "Selecting this event activates its related events, limited construction and gear skin box.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "a-note-through-the-firmament-en-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203"
+          ]
+        },
+        {
+          "id": "jp-lexington",
+          "kind": "ship",
+          "name": "Lexington II",
+          "description": "Available in the limited construction pool when this event is selected.",
+          "shipId": "10716",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "a-note-through-the-firmament-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-cowpens",
+          "kind": "ship",
+          "name": "Cowpens",
+          "description": "Available in the limited construction pool when this event is selected.",
+          "shipId": "10725",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "a-note-through-the-firmament-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-cleveland",
+          "kind": "ship",
+          "name": "Cleveland META",
+          "description": "Available through selected-event construction, qualifying stage drops or the event supply shop.",
+          "shipId": "970209",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "a-note-through-the-firmament-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-pasadena",
+          "kind": "ship",
+          "name": "Pasadena",
+          "description": "Available in the limited construction pool when this event is selected.",
+          "shipId": "10235",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "a-note-through-the-firmament-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-porter",
+          "kind": "ship",
+          "name": "William D. Porter",
+          "description": "When this event is selected, exchange 200 UR tickets for the first copy and 300 for the second.",
+          "shipId": "10110",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "a-note-through-the-firmament-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "cn-limited-build",
+          "kind": "mechanic",
+          "name": "Selected event construction",
+          "description": "The selection restores the original event construction pool. Check the in-game rates.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "a-note-through-the-firmament-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203"
+          ]
+        }
+      ],
       "stages": []
     },
     {
@@ -10659,11 +11118,12 @@
       ],
       "category": "recurring",
       "description": "Main Campaign stages have an increased chance to drop Super Rare ships. The publisher gives no numerical rate.",
-      "verifiedAt": "2026-11-26T06:32:48Z",
+      "verifiedAt": "2026-12-03T16:22:42Z",
       "sourceIds": [
         "en-black-friday-notice",
         "jp-nov19-notice",
-        "cn-nov19-notice"
+        "cn-nov19-notice",
+        "en-update-20261203"
       ],
       "occurrences": [
         {
@@ -10673,7 +11133,8 @@
           "releaseState": "released",
           "releaseConfirmedAt": "2026-11-22T05:09:43.035Z",
           "sourceIds": [
-            "en-black-friday-notice"
+            "en-black-friday-notice",
+            "en-update-20261203"
           ],
           "start": {
             "kind": "maintenance",
@@ -10688,7 +11149,8 @@
             "value": "2026-12-02T23:59:00-07:00",
             "zone": "Etc/GMT+7",
             "sourceIds": [
-              "en-black-friday-notice"
+              "en-black-friday-notice",
+              "en-update-20261203"
             ]
           },
           "phases": []
@@ -10883,12 +11345,13 @@
       "title": "The Transfer Student of Veritas Academy",
       "category": "mini",
       "description": "Play event stages for points, then claim milestone rewards. Story Mode awards a gear skin.",
-      "verifiedAt": "2026-11-28T17:29:13Z",
+      "verifiedAt": "2026-12-02T05:13:24Z",
       "sourceIds": [
         "wiki-veritas-nov26",
         "en-veritas-notice",
         "jp-veritas-notice",
-        "cn-veritas-notice"
+        "cn-veritas-notice",
+        "codex-en-skin-ids"
       ],
       "occurrences": [
         {
@@ -11046,8 +11509,8 @@
         {
           "id": "limited-construction",
           "kind": "ship",
-          "name": "Molotov and Sinop",
-          "description": "Both ships appear in the limited event construction pool.",
+          "name": "Molotov",
+          "description": "Available through limited event construction.",
           "regions": [
             "EN",
             "JP",
@@ -11061,8 +11524,33 @@
           "sourceIds": [
             "en-veritas-notice",
             "jp-veritas-notice",
-            "cn-veritas-notice"
-          ]
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ],
+          "shipId": "70213"
+        },
+        {
+          "id": "limited-construction-sinop",
+          "kind": "ship",
+          "name": "Sinop",
+          "description": "Available through limited event construction.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "transfer-student-veritas-academy-en-20261124",
+            "transfer-student-veritas-academy-jp-20261124",
+            "transfer-student-veritas-academy-cn-20261124"
+          ],
+          "sourceIds": [
+            "en-veritas-notice",
+            "jp-veritas-notice",
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ],
+          "shipId": "70510"
         },
         {
           "id": "album",
@@ -11107,11 +11595,12 @@
       "title": "Veritas Academy · reward claims",
       "category": "recurring",
       "description": "Collect rewards you earned during the event. Select your server for its claim window and rewards.",
-      "verifiedAt": "2026-11-28T17:29:13Z",
+      "verifiedAt": "2026-12-02T05:13:24Z",
       "sourceIds": [
         "en-veritas-notice",
         "jp-veritas-notice",
-        "cn-veritas-notice"
+        "cn-veritas-notice",
+        "codex-en-skin-ids"
       ],
       "occurrences": [
         {
@@ -11215,8 +11704,10 @@
           "sourceIds": [
             "en-veritas-notice",
             "jp-veritas-notice",
-            "cn-veritas-notice"
-          ]
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ],
+          "shipId": "70511"
         },
         {
           "id": "handbook-medal",
@@ -11343,11 +11834,12 @@
       "title": "Veritas Academy · outfit shop",
       "category": "recurring",
       "description": "Four summer outfits are available for Molotov, Sinop, Cleopatra and Imperatritsa Mariya.",
-      "verifiedAt": "2026-11-26T06:32:48Z",
+      "verifiedAt": "2026-12-02T05:13:24Z",
       "sourceIds": [
         "en-veritas-notice",
         "jp-veritas-notice",
-        "cn-veritas-notice"
+        "cn-veritas-notice",
+        "codex-en-skin-ids"
       ],
       "occurrences": [
         {
@@ -11451,8 +11943,11 @@
           "sourceIds": [
             "en-veritas-notice",
             "jp-veritas-notice",
-            "cn-veritas-notice"
-          ]
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ],
+          "shipId": "70213",
+          "skinId": "702131"
         },
         {
           "id": "outfit-sinop",
@@ -11472,8 +11967,11 @@
           "sourceIds": [
             "en-veritas-notice",
             "jp-veritas-notice",
-            "cn-veritas-notice"
-          ]
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ],
+          "shipId": "70510",
+          "skinId": "705101"
         },
         {
           "id": "outfit-cleopatra",
@@ -11493,8 +11991,11 @@
           "sourceIds": [
             "en-veritas-notice",
             "jp-veritas-notice",
-            "cn-veritas-notice"
-          ]
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ],
+          "shipId": "20235",
+          "skinId": "202352"
         },
         {
           "id": "outfit-imperatritsa-mariya",
@@ -11514,8 +12015,11 @@
           "sourceIds": [
             "en-veritas-notice",
             "jp-veritas-notice",
-            "cn-veritas-notice"
-          ]
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ],
+          "shipId": "70511",
+          "skinId": "705111"
         },
         {
           "id": "cn-trial-packs",
@@ -11716,11 +12220,14 @@
       "title": "Cruise Missions · December 2026–January 2027",
       "category": "recurring",
       "description": "Earn Kersaint META on the regular reward track. The paid pass adds a U-556 outfit.",
-      "verifiedAt": "2026-11-26T06:32:48Z",
+      "verifiedAt": "2026-12-03T16:24:00Z",
       "sourceIds": [
         "en-veritas-notice",
         "jp-veritas-notice",
-        "cn-veritas-notice"
+        "cn-veritas-notice",
+        "codex-en-skin-ids",
+        "jp-update-20261203",
+        "cn-cruise-hotfix"
       ],
       "occurrences": [
         {
@@ -11764,15 +12271,17 @@
               "en-veritas-notice"
             ],
             "value": "2027-01-31T23:59:00-07:00"
-          }
+          },
+          "note": "The EN notice gives December 1 as the start date. A separate live launch observation has not been verified."
         },
         {
           "id": "cruise-missions-december-2026-jp-20261201",
           "kind": "campaign",
           "region": "JP",
-          "releaseState": "announced",
+          "releaseState": "released",
           "sourceIds": [
-            "jp-veritas-notice"
+            "jp-veritas-notice",
+            "jp-update-20261203"
           ],
           "start": {
             "kind": "exact",
@@ -11823,15 +12332,17 @@
               "jp-veritas-notice"
             ]
           },
-          "note": "The JP notice specifies the sales period. The final mission-claim time is unconfirmed."
+          "note": "Yostar lists the season under ongoing content in its December 1 notice. The sales deadline is distinct from the unconfirmed final mission-claim deadline.",
+          "releaseConfirmedAt": "2026-12-01T11:30:00Z"
         },
         {
           "id": "cruise-missions-december-2026-cn-20261201",
           "kind": "campaign",
           "region": "CN",
-          "releaseState": "announced",
+          "releaseState": "released",
           "sourceIds": [
-            "cn-veritas-notice"
+            "cn-veritas-notice",
+            "cn-cruise-hotfix"
           ],
           "start": {
             "kind": "exact",
@@ -11882,14 +12393,1321 @@
               "cn-veritas-notice"
             ],
             "value": "2027-01-31T23:59:00+08:00"
-          }
+          },
+          "releaseConfirmedAt": "2026-12-01T10:05:00Z",
+          "note": "The December 1 live hotfix corrected Kersaint META’s artwork and Cruise Pass purchasing on iOS. This confirms availability without changing the scheduled opening hour."
         }
       ],
-      "content": [],
+      "content": [
+        {
+          "id": "regular-kersaint-meta",
+          "kind": "ship",
+          "name": "Kersaint META",
+          "shipId": "970114",
+          "description": "Earn Kersaint META with progress points on the regular Cruise Missions reward track.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "cruise-missions-december-2026-en-20261201",
+            "cruise-missions-december-2026-jp-20261201",
+            "cruise-missions-december-2026-cn-20261201"
+          ],
+          "sourceIds": [
+            "en-veritas-notice",
+            "jp-veritas-notice",
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "fair-winds-u556",
+          "kind": "outfit",
+          "name": "Little Imp’s Premium Parfait",
+          "shipId": "40804",
+          "skinId": "408043",
+          "description": "U-556’s outfit is a reward on the paid Cruise Pass track.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "cruise-missions-december-2026-en-20261201",
+            "cruise-missions-december-2026-jp-20261201",
+            "cruise-missions-december-2026-cn-20261201"
+          ],
+          "sourceIds": [
+            "en-veritas-notice",
+            "jp-veritas-notice",
+            "cn-veritas-notice",
+            "codex-en-skin-ids"
+          ]
+        }
+      ],
       "stages": [],
       "missing": [
         "The JP notice times the pass sale separately. A final mission deadline still needs confirmation."
       ]
+    },
+    {
+      "id": "whence-flowers-bear-no-fruit",
+      "title": "Whence Flowers Bear No Fruit",
+      "category": "mini",
+      "description": "A Sakura Empire event joining the War Archives. Check the regional schedule for availability.",
+      "verifiedAt": "2026-12-04T15:40:59Z",
+      "sourceIds": [
+        "en-update-20261203",
+        "jp-update-20261203",
+        "jp-completion-20261203",
+        "cn-update-20261203",
+        "cn-hotfix-20261203",
+        "en-completion-20261203"
+      ],
+      "occurrences": [
+        {
+          "id": "whence-flowers-bear-no-fruit-en-war-archives-20261203",
+          "kind": "war-archives",
+          "region": "EN",
+          "releaseState": "released",
+          "sourceIds": [
+            "en-update-20261203",
+            "en-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "note": "The EN maintenance began at 00:00 UTC−7. Yostar confirmed all servers were back online by 06:32 UTC−7.",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "label": "Scheduled start of EN maintenance",
+              "kind": "other",
+              "at": {
+                "kind": "exact",
+                "value": "2026-12-03T00:00:00-07:00",
+                "zone": "Etc/GMT+7",
+                "sourceIds": [
+                  "en-update-20261203"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261203"
+              ]
+            }
+          ],
+          "releaseConfirmedAt": "2026-12-03T13:32:14Z"
+        },
+        {
+          "id": "whence-flowers-bear-no-fruit-jp-war-archives-20261203",
+          "region": "JP",
+          "kind": "war-archives",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T09:35:00Z",
+          "sourceIds": [
+            "jp-update-20261203",
+            "jp-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Tokyo",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          },
+          "note": "Yostar confirmed maintenance completion and the permanent archive, ship and outfit in its December 3 dispatch.",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "kind": "other",
+              "label": "Scheduled maintenance begins (14:00–20:00 JST planned)",
+              "sourceIds": [
+                "jp-update-20261203"
+              ],
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Tokyo",
+                "value": "2026-12-03T14:00:00+09:00",
+                "sourceIds": [
+                  "jp-update-20261203"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "id": "whence-flowers-bear-no-fruit-cn-war-archives-20261203",
+          "region": "CN",
+          "kind": "war-archives",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T11:00:00Z",
+          "sourceIds": [
+            "cn-update-20261203",
+            "cn-hotfix-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          },
+          "note": "The operator scheduled the archive for the December 3 update and reported an in-service hotfix at 19:00 CST. The actual reopening time was not published.",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "kind": "other",
+              "label": "Scheduled maintenance begins (10:00–15:00 CST planned)",
+              "sourceIds": [
+                "cn-update-20261203"
+              ],
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2026-12-03T10:00:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261203"
+                ]
+              }
+            }
+          ]
+        }
+      ],
+      "content": [
+        {
+          "id": "en-zuihou-special",
+          "kind": "ship",
+          "name": "Zuihou · Special Construction",
+          "description": "The EN update adds Zuihou to the permanent Special Construction pool.",
+          "shipId": "30604",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "whence-flowers-bear-no-fruit-en-war-archives-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "en-zuihou-outfit",
+          "kind": "outfit",
+          "name": "Joy Comes on Fledgling Wings",
+          "description": "Zuihou’s outfit is listed for permanent sale with this update.",
+          "shipId": "30604",
+          "skinId": "306041",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "whence-flowers-bear-no-fruit-en-war-archives-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-zuihou-special",
+          "kind": "ship",
+          "name": "Zuihou · Special Construction",
+          "description": "Zuihou joins the permanent Special Construction pool.",
+          "shipId": "30604",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "whence-flowers-bear-no-fruit-jp-war-archives-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-zuihou-outfit",
+          "kind": "outfit",
+          "name": "Joy Comes on Fledgling Wings",
+          "description": "Permanent outfit shop addition on JP.",
+          "shipId": "30604",
+          "skinId": "306041",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "whence-flowers-bear-no-fruit-jp-war-archives-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "cn-zuihou-special",
+          "kind": "ship",
+          "name": "Zuihou · Special Construction",
+          "description": "Zuihou joins the permanent Special Construction pool.",
+          "shipId": "30604",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "whence-flowers-bear-no-fruit-cn-war-archives-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "capsule-rerun-december-2026",
+      "title": "Capsule Rerun · December 2026",
+      "category": "recurring",
+      "description": "Choose one event from the regional Capsule Rerun list.",
+      "verifiedAt": "2026-12-04T15:40:59Z",
+      "sourceIds": [
+        "en-update-20261203",
+        "jp-update-20261203",
+        "jp-completion-20261203",
+        "jp-capsule-sortie-issue",
+        "cn-update-20261203",
+        "cn-hotfix-20261203",
+        "en-completion-20261203"
+      ],
+      "occurrences": [
+        {
+          "id": "capsule-rerun-december-2026-en-20261203",
+          "kind": "campaign",
+          "region": "EN",
+          "releaseState": "released",
+          "sourceIds": [
+            "en-update-20261203",
+            "en-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "value": "2026-12-09T23:59:00-07:00",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "note": "Only one event can be activated during the selection period. The choice cannot be changed.",
+          "releaseConfirmedAt": "2026-12-03T13:32:14Z"
+        },
+        {
+          "id": "capsule-rerun-december-2026-jp-20261203",
+          "region": "JP",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T09:35:00Z",
+          "sourceIds": [
+            "jp-update-20261203",
+            "jp-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Tokyo",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          },
+          "note": "Choose one eligible light rerun. The selection cannot be changed or repeated in a later Capsule. The selected run ends at December 10 maintenance.",
+          "end": {
+            "kind": "maintenance-close",
+            "date": "2026-12-10",
+            "zone": "Asia/Tokyo",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          },
+          "revisions": [
+            {
+              "changedAt": "2026-12-03T11:12:00Z",
+              "note": "Yostar announced a fix for conditional sortie failures on two other Capsule choices (錬翼空翔 and 絳染む丹華の詠歌).",
+              "sourceIds": [
+                "jp-capsule-sortie-issue"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "capsule-rerun-december-2026-cn-20261203",
+          "region": "CN",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T11:00:00Z",
+          "sourceIds": [
+            "cn-update-20261203",
+            "cn-hotfix-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          },
+          "note": "Choose one eligible light rerun. The selection cannot be changed or repeated in a later Capsule. The selected run ends at December 10 maintenance.",
+          "end": {
+            "kind": "maintenance-close",
+            "date": "2026-12-10",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "en-firmament-option",
+          "kind": "mechanic",
+          "name": "A Note Through the Firmament",
+          "description": "New to the EN selection. Its related activities, limited construction and gear skin box depend on choosing this event.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "capsule-rerun-december-2026-en-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203"
+          ]
+        },
+        {
+          "id": "jp-firmament-option",
+          "kind": "mechanic",
+          "name": "A Note Through the Firmament",
+          "description": "Newly added to the JP selection. Its limited construction, companion missions and shop unlock only after selection.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "capsule-rerun-december-2026-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203"
+          ]
+        },
+        {
+          "id": "cn-firmament-option",
+          "kind": "mechanic",
+          "name": "A Note Through the Firmament",
+          "description": "One of eight CN options. The chosen event unlocks its companion activities, construction and gear skin box.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "capsule-rerun-december-2026-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "emergency-module-development",
+      "title": "Emergency Module Development",
+      "category": "recurring",
+      "description": "Challenge the daily raid and complete cumulative missions for augment materials.",
+      "verifiedAt": "2026-12-04T15:40:59Z",
+      "sourceIds": [
+        "en-update-20261203",
+        "jp-update-20261203",
+        "jp-completion-20261203",
+        "cn-update-20261203",
+        "cn-hotfix-20261203",
+        "en-completion-20261203"
+      ],
+      "occurrences": [
+        {
+          "id": "emergency-module-development-en-20261203",
+          "kind": "campaign",
+          "region": "EN",
+          "releaseState": "released",
+          "sourceIds": [
+            "en-update-20261203",
+            "en-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "value": "2026-12-09T23:59:00-07:00",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "releaseConfirmedAt": "2026-12-03T13:32:14Z"
+        },
+        {
+          "id": "emergency-module-development-jp-20261203",
+          "region": "JP",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T09:35:00Z",
+          "sourceIds": [
+            "jp-update-20261203",
+            "jp-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Tokyo",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          },
+          "note": "Daily augment challenge and cumulative missions.",
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2026-12-09T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          },
+          "phases": [
+            {
+              "id": "claim-deadline",
+              "label": "Cumulative mission rewards close",
+              "kind": "claim",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Tokyo",
+                "value": "2026-12-10T23:59:00+09:00",
+                "sourceIds": [
+                  "jp-update-20261203"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261203"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "emergency-module-development-cn-20261203",
+          "region": "CN",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T11:00:00Z",
+          "sourceIds": [
+            "cn-update-20261203",
+            "cn-hotfix-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          },
+          "note": "Daily augment challenge and cumulative missions.",
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-09T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "en-module-materials",
+          "kind": "reward",
+          "name": "Augment Module Cores and Stones",
+          "description": "The raid allows one challenge per day. Cumulative missions also award materials. An S rating unlocks quick battle.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "emergency-module-development-en-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203"
+          ]
+        },
+        {
+          "id": "jp-materials",
+          "kind": "reward",
+          "name": "Augment materials",
+          "description": "One challenge per day. Cumulative clears award additional augment materials.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "emergency-module-development-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203"
+          ]
+        },
+        {
+          "id": "cn-materials",
+          "kind": "reward",
+          "name": "Augment materials",
+          "description": "One challenge per day. Cumulative clears award additional augment materials.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "emergency-module-development-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "december-2026-rental-outfits",
+      "title": "Rental Outfits · December 2026",
+      "category": "recurring",
+      "description": "Try selected outfits during the regional rental window.",
+      "verifiedAt": "2026-12-04T15:40:59Z",
+      "sourceIds": [
+        "en-update-20261203",
+        "jp-update-20261203",
+        "jp-completion-20261203",
+        "en-completion-20261203"
+      ],
+      "occurrences": [
+        {
+          "id": "december-2026-rental-outfits-en-20261203",
+          "kind": "campaign",
+          "region": "EN",
+          "releaseState": "released",
+          "sourceIds": [
+            "en-update-20261203",
+            "en-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "value": "2026-12-16T23:59:00-07:00",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "note": "The EN login reward grants three rental vouchers.",
+          "releaseConfirmedAt": "2026-12-03T13:32:14Z"
+        },
+        {
+          "id": "december-2026-rental-outfits-jp-20261203",
+          "region": "JP",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T09:35:00Z",
+          "sourceIds": [
+            "jp-update-20261203",
+            "jp-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Tokyo",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          },
+          "note": "Obtain trial tickets through the limited login missions.",
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2026-12-09T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "en-amagi",
+          "kind": "outfit",
+          "name": "Throne of Fallen Petals",
+          "description": "Amagi(CV) · eligible for an EN rental voucher.",
+          "shipId": "30715",
+          "skinId": "307151",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "december-2026-rental-outfits-en-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "en-watarase",
+          "kind": "outfit",
+          "name": "Garments of Everlasting Magic",
+          "description": "Watarase · eligible for an EN rental voucher.",
+          "shipId": "30225",
+          "skinId": "302251",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "december-2026-rental-outfits-en-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "en-belfast",
+          "kind": "outfit",
+          "name": "Blissful Service",
+          "description": "Belfast · eligible for an EN rental voucher.",
+          "shipId": "20212",
+          "skinId": "202127",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "december-2026-rental-outfits-en-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-amagi",
+          "kind": "outfit",
+          "name": "Throne of Fallen Petals",
+          "description": "Amagi(CV) · eligible for a JP trial ticket.",
+          "shipId": "30715",
+          "skinId": "307151",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "december-2026-rental-outfits-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-watarase",
+          "kind": "outfit",
+          "name": "Garments of Everlasting Magic",
+          "description": "Watarase · eligible for a JP trial ticket.",
+          "shipId": "30225",
+          "skinId": "302251",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "december-2026-rental-outfits-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "jp-belfast",
+          "kind": "outfit",
+          "name": "Blissful Service",
+          "description": "Belfast · eligible for a JP trial ticket.",
+          "shipId": "20212",
+          "skinId": "202127",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "december-2026-rental-outfits-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "december-2026-supply-packs",
+      "title": "Limited supply packs · December 2026",
+      "category": "recurring",
+      "description": "A timed supply promotion with regional purchase limits.",
+      "verifiedAt": "2026-12-04T15:40:59Z",
+      "sourceIds": [
+        "en-update-20261203",
+        "jp-update-20261203",
+        "jp-completion-20261203",
+        "cn-update-20261203",
+        "cn-hotfix-20261203",
+        "en-completion-20261203"
+      ],
+      "occurrences": [
+        {
+          "id": "december-2026-supply-packs-en-20261203",
+          "kind": "campaign",
+          "region": "EN",
+          "releaseState": "released",
+          "sourceIds": [
+            "en-update-20261203",
+            "en-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "value": "2026-12-09T23:59:00-07:00",
+            "zone": "Etc/GMT+7",
+            "sourceIds": [
+              "en-update-20261203"
+            ]
+          },
+          "releaseConfirmedAt": "2026-12-03T13:32:14Z"
+        },
+        {
+          "id": "december-2026-supply-packs-jp-20261203",
+          "region": "JP",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T09:35:00Z",
+          "sourceIds": [
+            "jp-update-20261203",
+            "jp-completion-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Tokyo",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          },
+          "note": "Limited regional supply packs.",
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2026-12-09T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261203"
+            ]
+          }
+        },
+        {
+          "id": "december-2026-supply-packs-cn-20261203",
+          "region": "CN",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T11:00:00Z",
+          "sourceIds": [
+            "cn-update-20261203",
+            "cn-hotfix-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          },
+          "note": "Limited regional supply packs.",
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-09T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "en-supplies",
+          "kind": "shop",
+          "name": "Limited supplies",
+          "description": "Purchase limits: one build supply pack, five strategic supply packs, two décor token packs and two cognitive chip packs.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "december-2026-supply-packs-en-20261203"
+          ],
+          "sourceIds": [
+            "en-update-20261203"
+          ]
+        },
+        {
+          "id": "jp-supplies",
+          "kind": "shop",
+          "name": "Limited supplies",
+          "description": "Five oil packs, one build pack, two furniture coin packs and two cognitive chip packs may be purchased.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "december-2026-supply-packs-jp-20261203"
+          ],
+          "sourceIds": [
+            "jp-update-20261203"
+          ]
+        },
+        {
+          "id": "cn-supplies",
+          "kind": "shop",
+          "name": "Limited supplies",
+          "description": "Five oil packs, one build pack, two furniture coin packs and two cognitive chip packs may be purchased.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "december-2026-supply-packs-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "december-2026-capsule-outfit-shop",
+      "title": "Capsule outfit shop · CN",
+      "category": "recurring",
+      "description": "The CN operator listed ten returning outfits for the December 3 shop and separate trial packs for three of them.",
+      "sourceIds": [
+        "cn-update-20261203",
+        "cn-hotfix-20261203"
+      ],
+      "verifiedAt": "2026-12-03T16:24:00Z",
+      "occurrences": [
+        {
+          "id": "december-2026-capsule-outfit-shop-cn-20261203",
+          "region": "CN",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T11:00:00Z",
+          "sourceIds": [
+            "cn-update-20261203",
+            "cn-hotfix-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          },
+          "note": "Available after December 3 maintenance. Unlike the JP and EN listings, the CN notice gives Zuihou’s outfit a sale deadline.",
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-09T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "cn-zuihou",
+          "kind": "outfit",
+          "name": "Joy Comes on Fledgling Wings",
+          "description": "Zuihou · limited CN shop return through December 9 at 23:59 CST.",
+          "shipId": "30604",
+          "skinId": "306041",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "december-2026-capsule-outfit-shop-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "cn-amagi",
+          "kind": "outfit",
+          "name": "Throne of Fallen Petals",
+          "description": "Amagi(CV) · returned to the CN outfit shop. Commanders at level 80 or higher can buy a separate 300-Gem pack containing a voucher and a trial ticket for this outfit.",
+          "shipId": "30715",
+          "skinId": "307151",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "december-2026-capsule-outfit-shop-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "cn-watarase",
+          "kind": "outfit",
+          "name": "Garments of Everlasting Magic",
+          "description": "Watarase · returned to the CN outfit shop. Commanders at level 80 or higher can buy a separate 300-Gem pack containing a voucher and a trial ticket for this outfit.",
+          "shipId": "30225",
+          "skinId": "302251",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "december-2026-capsule-outfit-shop-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        },
+        {
+          "id": "cn-belfast",
+          "kind": "outfit",
+          "name": "Blissful Service",
+          "description": "Belfast · returned to the CN outfit shop. Commanders at level 80 or higher can buy a separate 300-Gem pack containing a voucher and a trial ticket for this outfit.",
+          "shipId": "20212",
+          "skinId": "202127",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "december-2026-capsule-outfit-shop-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203",
+            "codex-en-skin-ids"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "popularity-poll-2025-thank-you",
+      "title": "Popularity Poll · thank-you rewards",
+      "category": "recurring",
+      "description": "CN celebrates its 2025 popularity poll with themed gear skins and mission rewards.",
+      "sourceIds": [
+        "cn-update-20261203",
+        "cn-hotfix-20261203"
+      ],
+      "verifiedAt": "2026-12-03T16:24:00Z",
+      "occurrences": [
+        {
+          "id": "popularity-poll-2025-thank-you-cn-20261203",
+          "region": "CN",
+          "kind": "campaign",
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-03T11:00:00Z",
+          "sourceIds": [
+            "cn-update-20261203",
+            "cn-hotfix-20261203"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "date": "2026-12-03",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          },
+          "note": "Collect gear skins and complete missions before December 24 maintenance.",
+          "end": {
+            "kind": "maintenance-close",
+            "date": "2026-12-24",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-update-20261203"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "cn-rewards",
+          "kind": "cosmetic",
+          "name": "Popularity poll rewards",
+          "description": "Collect gear skins themed around the three winning ships. Missions also award a loading screen and chat bubble.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "popularity-poll-2025-thank-you-cn-20261203"
+          ],
+          "sourceIds": [
+            "cn-update-20261203"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "december-2026-two-window-outfit-return",
+      "title": "Two-window outfit return · CN",
+      "category": "recurring",
+      "description": "Nine CN shop outfits return for two separate windows.",
+      "sourceIds": [
+        "cn-december-outfit-reminder",
+        "cn-outfit-closing-confirmation"
+      ],
+      "verifiedAt": "2026-12-04T15:41:00Z",
+      "occurrences": [
+        {
+          "id": "december-2026-two-window-outfit-return-cn-20261203",
+          "kind": "campaign",
+          "region": "CN",
+          "releaseState": "released",
+          "sourceIds": [
+            "cn-december-outfit-reminder",
+            "cn-outfit-closing-confirmation"
+          ],
+          "start": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-03T00:00:00+08:00",
+            "sourceIds": [
+              "cn-december-outfit-reminder"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-04T23:59:00+08:00",
+            "sourceIds": [
+              "cn-december-outfit-reminder",
+              "cn-outfit-closing-confirmation"
+            ]
+          },
+          "releaseConfirmedAt": "2026-12-04T15:41:00Z"
+        },
+        {
+          "id": "december-2026-two-window-outfit-return-cn-20261207",
+          "kind": "campaign",
+          "region": "CN",
+          "releaseState": "announced",
+          "sourceIds": [
+            "cn-december-outfit-reminder"
+          ],
+          "start": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-07T00:00:00+08:00",
+            "sourceIds": [
+              "cn-december-outfit-reminder"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-09T23:59:00+08:00",
+            "sourceIds": [
+              "cn-december-outfit-reminder"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "cn-returning-outfits",
+          "kind": "outfit",
+          "name": "Nine returning outfits",
+          "description": "Enterprise, Helena, Clemenceau, Painlevé, Kersaint, Guichen, Lyon, Suffren and West Virginia.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "december-2026-two-window-outfit-return-cn-20261203",
+            "december-2026-two-window-outfit-return-cn-20261207"
+          ],
+          "sourceIds": [
+            "cn-december-outfit-reminder"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "admiral-nakhimov-blueprint-completion",
+      "title": "Admiral Nakhimov blueprint campaign",
+      "category": "research",
+      "description": "CN announced bonus Admiral Nakhimov blueprints from completed research projects. The bonus stacks with directed catch-up.",
+      "sourceIds": [
+        "cn-nakhimov-announcement"
+      ],
+      "verifiedAt": "2026-12-04T15:41:00Z",
+      "missing": [
+        "Opening and closing dates have not been announced."
+      ],
+      "occurrences": [
+        {
+          "id": "admiral-nakhimov-blueprint-completion-cn-announced-20261204",
+          "region": "CN",
+          "kind": "campaign",
+          "releaseState": "announced",
+          "sourceIds": [
+            "cn-nakhimov-announcement"
+          ],
+          "start": {
+            "kind": "tba",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-nakhimov-announcement"
+            ]
+          },
+          "end": {
+            "kind": "tba",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-nakhimov-announcement"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "cn-blueprints",
+          "kind": "reward",
+          "name": "Admiral Nakhimov blueprints",
+          "description": "Complete research projects during the announced campaign. The number of bonus blueprints has not been specified.",
+          "shipId": "79902",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "admiral-nakhimov-blueprint-completion-cn-announced-20261204"
+          ],
+          "sourceIds": [
+            "cn-nakhimov-announcement"
+          ]
+        }
+      ],
+      "stages": []
+    },
+    {
+      "id": "le-terrible-meta-beacon-sync",
+      "title": "Le Terrible META · beacon synchronization",
+      "category": "recurring",
+      "description": "CN announced the META destroyer as a beacon synchronization reward.",
+      "sourceIds": [
+        "cn-le-terrible-meta-announcement"
+      ],
+      "verifiedAt": "2026-12-04T15:41:00Z",
+      "missing": [
+        "Opening and closing dates have not been announced."
+      ],
+      "occurrences": [
+        {
+          "id": "le-terrible-meta-beacon-sync-cn-announced-20261204",
+          "region": "CN",
+          "kind": "campaign",
+          "releaseState": "announced",
+          "sourceIds": [
+            "cn-le-terrible-meta-announcement"
+          ],
+          "start": {
+            "kind": "tba",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-le-terrible-meta-announcement"
+            ]
+          },
+          "end": {
+            "kind": "tba",
+            "zone": "Asia/Shanghai",
+            "sourceIds": [
+              "cn-le-terrible-meta-announcement"
+            ]
+          }
+        }
+      ],
+      "content": [
+        {
+          "id": "cn-beacon-sync",
+          "kind": "ship",
+          "name": "Le Terrible META",
+          "description": "Reach the required synchronization through META beacon analysis. The publisher did not give a threshold, date or client GroupID.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "le-terrible-meta-beacon-sync-cn-announced-20261204"
+          ],
+          "sourceIds": [
+            "cn-le-terrible-meta-announcement"
+          ]
+        }
+      ],
+      "stages": []
     }
   ]
 }

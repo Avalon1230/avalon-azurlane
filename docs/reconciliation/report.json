@@ -1,0 +1,905 @@
+{
+  "reviewedAt": "2026-12-04",
+  "roster": {
+    "total": 900,
+    "duplicates": [],
+    "matches": {
+      "faction": 900,
+      "portrait": 900,
+      "gallery": 900,
+      "profile": 900,
+      "slots": 858
+    },
+    "unmatched": {
+      "faction": [],
+      "portrait": [],
+      "gallery": [],
+      "profile": [],
+      "slots": ["10156", "10157", "10158", "10236", "10720", "20115", "20119", "20140", "20237", "20238", "20314", "29906", "30119", "30321", "30409", "31703", "39908", "40114", "40115", "40317", "40507", "40815", "49911", "80106", "80602", "81801", "89905", "129901", "960017", "960018", "960019", "960020", "960021", "970112", "970113", "970212", "970213", "970605", "970709", "970710", "1170001", "1170002"]
+    },
+    "factionConflicts": ["1180001", "1180002"],
+    "listDetailConflicts": [],
+    "detailsOutsideRoster": [],
+    "detailedSourceMissingFields": {
+      "stats": [],
+      "skills": [],
+      "limitBreaks": ["10000", "10001", "10002", "970101", "970102", "970103", "970104", "970105", "970106", "970107", "970108", "970109", "970110", "970111", "970112", "970113", "970114", "970201", "970202", "970203", "970204", "970205", "970206", "970207", "970208", "970209", "970210", "970211", "970212", "970213", "970301", "970302", "970303", "970304", "970305", "970306", "970401", "970402", "970403", "970404", "970405", "970406", "970501", "970502", "970503", "970504", "970505", "970506", "970507", "970508", "970509", "970510", "970601", "970602", "970603", "970604", "970605", "970701", "970702", "970703", "970704", "970705", "970706", "970707", "970708", "970709", "970710", "970801", "971201", "971301"],
+      "retrofitFlag": [],
+      "slotEfficiencies": [],
+      "acquisition": []
+    },
+    "reviewedTargets": [
+      {
+        "id": "70213",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "70510",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "70511",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "970114",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      }
+    ]
+  },
+  "gallery": {
+    "sourceSkinIds": 2498,
+    "missingSkinIds": [],
+    "ownership": {
+      "distinctSkinIds": 2498,
+      "multipleGallerySkinIds": ["101172", "101173", "101174", "101175", "101176", "101177", "101178", "101251", "101252", "101253", "101254", "101255", "101501", "101502", "101511", "101512", "102091", "102092", "102093", "102094", "102095", "102096", "102097", "102098", "102291", "102292", "102293", "102294", "102311", "103161", "103162", "103163", "103164", "103165", "103168", "103261", "103262", "107021", "107051", "107052", "107058", "107071", "107072", "107073", "107101", "107102", "107103", "107121", "107161", "107271", "108021", "108022", "131170", "131171", "131172", "202041", "202081", "202082", "202083", "202084", "202085", "207031", "207032", "207033", "207035", "207036", "207037", "207038", "207051", "207052", "207053", "207054", "207055", "237030", "237031", "302211", "302212", "302213", "302214", "302215", "302216", "302217", "302218", "304011", "304012", "304013", "304014", "307011", "307012", "307013", "307014", "307015", "307018", "307071", "307072", "307073", "307074", "307075", "307076", "307078", "332210", "403012", "403031", "403032", "403033", "403034", "403035", "403036", "403037", "403038", "405011", "405012", "405013", "405018", "405051", "405052", "499011", "499012", "499013", "499018", "701041", "701042", "701043", "801031", "801032", "801033", "901111", "901112", "901113", "999011", "999012"],
+      "nonOwnerLinks": 131,
+      "permittedSharing": [
+        {
+          "gallery": "10117",
+          "skin": "101511",
+          "owner": "10151",
+          "condition": "common"
+        },
+        {
+          "gallery": "10117",
+          "skin": "101512",
+          "owner": "10151",
+          "condition": "common"
+        },
+        {
+          "gallery": "10125",
+          "skin": "101501",
+          "owner": "10150",
+          "condition": "common"
+        },
+        {
+          "gallery": "10125",
+          "skin": "101502",
+          "owner": "10150",
+          "condition": "common"
+        },
+        {
+          "gallery": "10150",
+          "skin": "101251",
+          "owner": "10125",
+          "condition": "common"
+        },
+        {
+          "gallery": "10150",
+          "skin": "101252",
+          "owner": "10125",
+          "condition": "common"
+        },
+        {
+          "gallery": "10150",
+          "skin": "101253",
+          "owner": "10125",
+          "condition": "common"
+        },
+        {
+          "gallery": "10150",
+          "skin": "101254",
+          "owner": "10125",
+          "condition": "common"
+        },
+        {
+          "gallery": "10150",
+          "skin": "101255",
+          "owner": "10125",
+          "condition": "common"
+        },
+        {
+          "gallery": "10151",
+          "skin": "101172",
+          "owner": "10117",
+          "condition": "common"
+        },
+        {
+          "gallery": "10151",
+          "skin": "101173",
+          "owner": "10117",
+          "condition": "common"
+        },
+        {
+          "gallery": "10151",
+          "skin": "101174",
+          "owner": "10117",
+          "condition": "common"
+        },
+        {
+          "gallery": "10151",
+          "skin": "101175",
+          "owner": "10117",
+          "condition": "ownedHidden"
+        },
+        {
+          "gallery": "10151",
+          "skin": "101176",
+          "owner": "10117",
+          "condition": "common"
+        },
+        {
+          "gallery": "10151",
+          "skin": "101177",
+          "owner": "10117",
+          "condition": "ownedHidden"
+        },
+        {
+          "gallery": "10151",
+          "skin": "101178",
+          "owner": "10117",
+          "condition": "oath"
+        },
+        {
+          "gallery": "10151",
+          "skin": "131170",
+          "owner": "10117",
+          "condition": "common"
+        },
+        {
+          "gallery": "10151",
+          "skin": "131171",
+          "owner": "10117",
+          "condition": "common"
+        },
+        {
+          "gallery": "10151",
+          "skin": "131172",
+          "owner": "10117",
+          "condition": "common"
+        },
+        {
+          "gallery": "10224",
+          "skin": "102091",
+          "owner": "10209",
+          "condition": "common"
+        },
+        {
+          "gallery": "10224",
+          "skin": "102092",
+          "owner": "10209",
+          "condition": "common"
+        },
+        {
+          "gallery": "10224",
+          "skin": "102093",
+          "owner": "10209",
+          "condition": "common"
+        },
+        {
+          "gallery": "10224",
+          "skin": "102094",
+          "owner": "10209",
+          "condition": "common"
+        },
+        {
+          "gallery": "10224",
+          "skin": "102095",
+          "owner": "10209",
+          "condition": "common"
+        },
+        {
+          "gallery": "10224",
+          "skin": "102096",
+          "owner": "10209",
+          "condition": "common"
+        },
+        {
+          "gallery": "10224",
+          "skin": "102097",
+          "owner": "10209",
+          "condition": "common"
+        },
+        {
+          "gallery": "10224",
+          "skin": "102098",
+          "owner": "10209",
+          "condition": "oath"
+        },
+        {
+          "gallery": "10232",
+          "skin": "102291",
+          "owner": "10229",
+          "condition": "common"
+        },
+        {
+          "gallery": "10232",
+          "skin": "102292",
+          "owner": "10229",
+          "condition": "common"
+        },
+        {
+          "gallery": "10232",
+          "skin": "102293",
+          "owner": "10229",
+          "condition": "common"
+        },
+        {
+          "gallery": "10232",
+          "skin": "102294",
+          "owner": "10229",
+          "condition": "common"
+        },
+        {
+          "gallery": "10303",
+          "skin": "103261",
+          "owner": "10326",
+          "condition": "common"
+        },
+        {
+          "gallery": "10303",
+          "skin": "103262",
+          "owner": "10326",
+          "condition": "common"
+        },
+        {
+          "gallery": "10305",
+          "skin": "102311",
+          "owner": "10231",
+          "condition": "common"
+        },
+        {
+          "gallery": "10325",
+          "skin": "103161",
+          "owner": "10316",
+          "condition": "common"
+        },
+        {
+          "gallery": "10325",
+          "skin": "103162",
+          "owner": "10316",
+          "condition": "common"
+        },
+        {
+          "gallery": "10325",
+          "skin": "103163",
+          "owner": "10316",
+          "condition": "common"
+        },
+        {
+          "gallery": "10325",
+          "skin": "103164",
+          "owner": "10316",
+          "condition": "common"
+        },
+        {
+          "gallery": "10325",
+          "skin": "103165",
+          "owner": "10316",
+          "condition": "common"
+        },
+        {
+          "gallery": "10325",
+          "skin": "103168",
+          "owner": "10316",
+          "condition": "oath"
+        },
+        {
+          "gallery": "10701",
+          "skin": "107271",
+          "owner": "10727",
+          "condition": "common"
+        },
+        {
+          "gallery": "10702",
+          "skin": "107161",
+          "owner": "10716",
+          "condition": "common"
+        },
+        {
+          "gallery": "10705",
+          "skin": "107101",
+          "owner": "10710",
+          "condition": "common"
+        },
+        {
+          "gallery": "10705",
+          "skin": "107102",
+          "owner": "10710",
+          "condition": "common"
+        },
+        {
+          "gallery": "10705",
+          "skin": "107103",
+          "owner": "10710",
+          "condition": "common"
+        },
+        {
+          "gallery": "10707",
+          "skin": "107121",
+          "owner": "10712",
+          "condition": "common"
+        },
+        {
+          "gallery": "10710",
+          "skin": "107051",
+          "owner": "10705",
+          "condition": "common"
+        },
+        {
+          "gallery": "10710",
+          "skin": "107052",
+          "owner": "10705",
+          "condition": "common"
+        },
+        {
+          "gallery": "10710",
+          "skin": "107058",
+          "owner": "10705",
+          "condition": "oath"
+        },
+        {
+          "gallery": "10712",
+          "skin": "107071",
+          "owner": "10707",
+          "condition": "common"
+        },
+        {
+          "gallery": "10712",
+          "skin": "107072",
+          "owner": "10707",
+          "condition": "common"
+        },
+        {
+          "gallery": "10712",
+          "skin": "107073",
+          "owner": "10707",
+          "condition": "common"
+        },
+        {
+          "gallery": "10716",
+          "skin": "107021",
+          "owner": "10702",
+          "condition": "common"
+        },
+        {
+          "gallery": "10805",
+          "skin": "108021",
+          "owner": "10802",
+          "condition": "common"
+        },
+        {
+          "gallery": "10805",
+          "skin": "108022",
+          "owner": "10802",
+          "condition": "common"
+        },
+        {
+          "gallery": "20225",
+          "skin": "202081",
+          "owner": "20208",
+          "condition": "common"
+        },
+        {
+          "gallery": "20225",
+          "skin": "202082",
+          "owner": "20208",
+          "condition": "common"
+        },
+        {
+          "gallery": "20225",
+          "skin": "202083",
+          "owner": "20208",
+          "condition": "common"
+        },
+        {
+          "gallery": "20225",
+          "skin": "202084",
+          "owner": "20208",
+          "condition": "common"
+        },
+        {
+          "gallery": "20225",
+          "skin": "202085",
+          "owner": "20208",
+          "condition": "common"
+        },
+        {
+          "gallery": "20228",
+          "skin": "202041",
+          "owner": "20204",
+          "condition": "common"
+        },
+        {
+          "gallery": "20711",
+          "skin": "207031",
+          "owner": "20703",
+          "condition": "common"
+        },
+        {
+          "gallery": "20711",
+          "skin": "207032",
+          "owner": "20703",
+          "condition": "common"
+        },
+        {
+          "gallery": "20711",
+          "skin": "207033",
+          "owner": "20703",
+          "condition": "common"
+        },
+        {
+          "gallery": "20711",
+          "skin": "207035",
+          "owner": "20703",
+          "condition": "common"
+        },
+        {
+          "gallery": "20711",
+          "skin": "207036",
+          "owner": "20703",
+          "condition": "common"
+        },
+        {
+          "gallery": "20711",
+          "skin": "207037",
+          "owner": "20703",
+          "condition": "common"
+        },
+        {
+          "gallery": "20711",
+          "skin": "207038",
+          "owner": "20703",
+          "condition": "oath"
+        },
+        {
+          "gallery": "20711",
+          "skin": "237030",
+          "owner": "20703",
+          "condition": "common"
+        },
+        {
+          "gallery": "20711",
+          "skin": "237031",
+          "owner": "20703",
+          "condition": "common"
+        },
+        {
+          "gallery": "20714",
+          "skin": "207051",
+          "owner": "20705",
+          "condition": "common"
+        },
+        {
+          "gallery": "20714",
+          "skin": "207052",
+          "owner": "20705",
+          "condition": "common"
+        },
+        {
+          "gallery": "20714",
+          "skin": "207053",
+          "owner": "20705",
+          "condition": "common"
+        },
+        {
+          "gallery": "20714",
+          "skin": "207054",
+          "owner": "20705",
+          "condition": "common"
+        },
+        {
+          "gallery": "20714",
+          "skin": "207055",
+          "owner": "20705",
+          "condition": "common"
+        },
+        {
+          "gallery": "30224",
+          "skin": "302211",
+          "owner": "30221",
+          "condition": "common"
+        },
+        {
+          "gallery": "30224",
+          "skin": "302212",
+          "owner": "30221",
+          "condition": "common"
+        },
+        {
+          "gallery": "30224",
+          "skin": "302213",
+          "owner": "30221",
+          "condition": "common"
+        },
+        {
+          "gallery": "30224",
+          "skin": "302214",
+          "owner": "30221",
+          "condition": "common"
+        },
+        {
+          "gallery": "30224",
+          "skin": "302215",
+          "owner": "30221",
+          "condition": "common"
+        },
+        {
+          "gallery": "30224",
+          "skin": "302216",
+          "owner": "30221",
+          "condition": "common"
+        },
+        {
+          "gallery": "30224",
+          "skin": "302217",
+          "owner": "30221",
+          "condition": "common"
+        },
+        {
+          "gallery": "30224",
+          "skin": "302218",
+          "owner": "30221",
+          "condition": "oath"
+        },
+        {
+          "gallery": "30224",
+          "skin": "332210",
+          "owner": "30221",
+          "condition": "common"
+        },
+        {
+          "gallery": "30408",
+          "skin": "304011",
+          "owner": "30401",
+          "condition": "common"
+        },
+        {
+          "gallery": "30408",
+          "skin": "304012",
+          "owner": "30401",
+          "condition": "common"
+        },
+        {
+          "gallery": "30408",
+          "skin": "304013",
+          "owner": "30401",
+          "condition": "common"
+        },
+        {
+          "gallery": "30408",
+          "skin": "304014",
+          "owner": "30401",
+          "condition": "common"
+        },
+        {
+          "gallery": "30710",
+          "skin": "307011",
+          "owner": "30701",
+          "condition": "common"
+        },
+        {
+          "gallery": "30710",
+          "skin": "307012",
+          "owner": "30701",
+          "condition": "common"
+        },
+        {
+          "gallery": "30710",
+          "skin": "307013",
+          "owner": "30701",
+          "condition": "common"
+        },
+        {
+          "gallery": "30710",
+          "skin": "307014",
+          "owner": "30701",
+          "condition": "common"
+        },
+        {
+          "gallery": "30710",
+          "skin": "307015",
+          "owner": "30701",
+          "condition": "common"
+        },
+        {
+          "gallery": "30710",
+          "skin": "307018",
+          "owner": "30701",
+          "condition": "oath"
+        },
+        {
+          "gallery": "30711",
+          "skin": "307071",
+          "owner": "30707",
+          "condition": "common"
+        },
+        {
+          "gallery": "30711",
+          "skin": "307072",
+          "owner": "30707",
+          "condition": "common"
+        },
+        {
+          "gallery": "30711",
+          "skin": "307073",
+          "owner": "30707",
+          "condition": "common"
+        },
+        {
+          "gallery": "30711",
+          "skin": "307074",
+          "owner": "30707",
+          "condition": "common"
+        },
+        {
+          "gallery": "30711",
+          "skin": "307075",
+          "owner": "30707",
+          "condition": "common"
+        },
+        {
+          "gallery": "30711",
+          "skin": "307076",
+          "owner": "30707",
+          "condition": "common"
+        },
+        {
+          "gallery": "30711",
+          "skin": "307078",
+          "owner": "30707",
+          "condition": "oath"
+        },
+        {
+          "gallery": "40307",
+          "skin": "403012",
+          "owner": "40301",
+          "condition": "common"
+        },
+        {
+          "gallery": "40308",
+          "skin": "499011",
+          "owner": "49901",
+          "condition": "common"
+        },
+        {
+          "gallery": "40308",
+          "skin": "499012",
+          "owner": "49901",
+          "condition": "common"
+        },
+        {
+          "gallery": "40308",
+          "skin": "499013",
+          "owner": "49901",
+          "condition": "common"
+        },
+        {
+          "gallery": "40308",
+          "skin": "499018",
+          "owner": "49901",
+          "condition": "oath"
+        },
+        {
+          "gallery": "40315",
+          "skin": "403031",
+          "owner": "40303",
+          "condition": "common"
+        },
+        {
+          "gallery": "40315",
+          "skin": "403032",
+          "owner": "40303",
+          "condition": "common"
+        },
+        {
+          "gallery": "40315",
+          "skin": "403033",
+          "owner": "40303",
+          "condition": "common"
+        },
+        {
+          "gallery": "40315",
+          "skin": "403034",
+          "owner": "40303",
+          "condition": "common"
+        },
+        {
+          "gallery": "40315",
+          "skin": "403035",
+          "owner": "40303",
+          "condition": "common"
+        },
+        {
+          "gallery": "40315",
+          "skin": "403036",
+          "owner": "40303",
+          "condition": "common"
+        },
+        {
+          "gallery": "40315",
+          "skin": "403037",
+          "owner": "40303",
+          "condition": "common"
+        },
+        {
+          "gallery": "40315",
+          "skin": "403038",
+          "owner": "40303",
+          "condition": "oath"
+        },
+        {
+          "gallery": "40501",
+          "skin": "405051",
+          "owner": "40505",
+          "condition": "common"
+        },
+        {
+          "gallery": "40501",
+          "skin": "405052",
+          "owner": "40505",
+          "condition": "common"
+        },
+        {
+          "gallery": "40505",
+          "skin": "405011",
+          "owner": "40501",
+          "condition": "common"
+        },
+        {
+          "gallery": "40505",
+          "skin": "405012",
+          "owner": "40501",
+          "condition": "common"
+        },
+        {
+          "gallery": "40505",
+          "skin": "405013",
+          "owner": "40501",
+          "condition": "common"
+        },
+        {
+          "gallery": "40505",
+          "skin": "405018",
+          "owner": "40501",
+          "condition": "oath"
+        },
+        {
+          "gallery": "70105",
+          "skin": "701041",
+          "owner": "70104",
+          "condition": "common"
+        },
+        {
+          "gallery": "70105",
+          "skin": "701042",
+          "owner": "70104",
+          "condition": "common"
+        },
+        {
+          "gallery": "70105",
+          "skin": "701043",
+          "owner": "70104",
+          "condition": "common"
+        },
+        {
+          "gallery": "80109",
+          "skin": "801031",
+          "owner": "80103",
+          "condition": "common"
+        },
+        {
+          "gallery": "80109",
+          "skin": "801032",
+          "owner": "80103",
+          "condition": "common"
+        },
+        {
+          "gallery": "80109",
+          "skin": "801033",
+          "owner": "80103",
+          "condition": "common"
+        },
+        {
+          "gallery": "90112",
+          "skin": "901111",
+          "owner": "90111",
+          "condition": "common"
+        },
+        {
+          "gallery": "90112",
+          "skin": "901112",
+          "owner": "90111",
+          "condition": "common"
+        },
+        {
+          "gallery": "90112",
+          "skin": "901113",
+          "owner": "90111",
+          "condition": "common"
+        },
+        {
+          "gallery": "90503",
+          "skin": "999011",
+          "owner": "99901",
+          "condition": "common"
+        },
+        {
+          "gallery": "90503",
+          "skin": "999012",
+          "owner": "99901",
+          "condition": "common"
+        }
+      ],
+      "unresolved": []
+    },
+    "duplicateRows": [],
+    "brokenAssets": [],
+    "unverifiedAssets": ["10312/103122/wiki", "10312/103122/wikiNoBackground", "69902/699022/wiki", "69902/699022/wikiNoBackground", "70213/702130/wiki", "70213/702131/wiki", "70213/702131/wikiNoBackground", "70213/fallback", "70510/705100/wiki", "70510/705100/wikiNoBackground", "70510/705101/wiki", "70510/705101/wikiNoBackground", "70510/fallback", "70511/705110/wiki", "70511/705111/wiki", "70511/705111/wikiNoBackground", "70511/fallback", "80702/807023/wiki", "80702/807023/wikiNoBackground", "970114/9701140/wiki", "970114/fallback", "1180001/11800010/wiki", "1180001/11800010/wikiNoBackground", "1180001/11800011/wiki", "1180001/11800011/wikiNoBackground", "1180001/portrait", "1180002/11800020/wiki", "1180002/11800020/wikiNoBackground", "1180002/11800021/wiki", "1180002/11800021/wikiNoBackground", "1180002/portrait"]
+  },
+  "equipment": {
+    "total": 937,
+    "missingType": [],
+    "missingEligibility": [],
+    "missingEnhancements": [],
+    "unmatchedEquipmentIcons": ["151320"],
+    "missingDropRecord": ["2700", "2720", "3700", "5320", "5420", "5680", "6100", "6120", "7020", "7120", "7140", "7200", "7320", "11280", "14000", "14020", "14040", "14400", "14420", "14440", "22220", "22300", "22320", "24300", "24320", "24420", "25100", "25120", "31320", "34200", "34220", "35280", "35300", "35320", "36520", "48060", "49080", "85820", "85840", "85860", "85880", "90020", "90220", "90640", "90660", "91120", "91400", "95320", "95340", "95620", "151080", "151100", "151120", "151140", "151160", "151180", "151200", "151220", "151240", "151260", "151280", "151300", "151320"],
+    "missingDatedDropOrCraftLocation": ["1000", "1300", "1320", "2400", "2700", "2720", "3700", "5320", "5420", "5680", "6020", "6100", "6120", "7020", "7120", "7140", "7200", "7320", "11280", "14000", "14020", "14040", "14400", "14420", "14440", "22220", "22300", "22320", "24300", "24320", "24420", "25100", "25120", "31320", "34200", "34220", "35000", "35020", "35040", "35100", "35120", "35280", "35300", "35320", "36520", "43100", "43120", "48060", "49080", "85180", "85720", "85760", "85820", "85840", "85860", "85880", "90020", "90220", "90640", "90660", "91120", "91400", "95320", "95340", "95420", "95620", "95740", "95820", "151080", "151100", "151120", "151140", "151160", "151180", "151200", "151220", "151240", "151260", "151280", "151300", "151320"],
+    "acquisitionSnapshot": "2026-05-02"
+  },
+  "augments": {
+    "identified": 241,
+    "exclusive": 217,
+    "missingEligibility": [],
+    "duplicateIds": [],
+    "announcedOnly": ["aug-announced-960017", "aug-announced-960018", "aug-announced-960019", "aug-announced-960020", "aug-announced-960021", "aug-announced-10324", "aug-announced-30507", "aug-announced-20301", "aug-announced-30401", "aug-announced-40807"]
+  },
+  "events": {
+    "total": 92,
+    "occurrences": 285,
+    "coverage": "partial",
+    "contentItems": 149,
+    "contentWithThumbnails": 41,
+    "duplicateIds": [],
+    "duplicateOccurrences": [],
+    "warArchives": {
+      "EN": 55,
+      "JP": 53,
+      "CN": 53
+    },
+    "missing": {
+      "content": ["pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "campaign-drop-support-2026", "autumnal-waterworld"],
+      "stages": ["divergent-chessboard", "visitors-dyed-in-red", "the-fools-scales", "bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "transfer-student-veritas-academy", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync"],
+      "artwork": ["bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "confluence-of-nothingness", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync"],
+      "synopsis": ["angels-azur-stage", "effulgence-before-eclipse", "divergent-chessboard", "visitors-dyed-in-red", "the-fools-scales", "tempesta-corridor-of-fog", "bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "transfer-student-veritas-academy", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync"]
+    },
+    "withheld": ["Virtual Tower map-drop references conflict: the War Archives index lists B3/D3 despite this event using SP maps. Drops and guaranteed-clear rewards are withheld pending corroboration."]
+  }
+}
