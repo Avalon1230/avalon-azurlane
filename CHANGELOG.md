@@ -2,9 +2,9 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
-## [0.8.16] - 2026-12-01
+## [0.8.16] - 2026-12-06
 
-Unreleased; Operation CODEX is in development.
+Released on 2026-12-06; this is the Manila date of release metadata finalization on PR #41. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/41#issuecomment-7460190278).
 
 ### Operation CODEX — Data Integrity and Wiki Reconciliation
 

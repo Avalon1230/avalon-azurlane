@@ -2,7 +2,17 @@
 
 _Last updated December 6, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Active development — v0.8.16 Operation CODEX (unreleased)
+## Current release — v0.8.16 Operation CODEX (released 2026-12-06)
+
+Released on 2026-12-06; this is the Manila date of metadata finalization on the existing PR #41 branch. Independent implementation QA accepted `24d86dae4770bdcd7b3746ad462efb83595b97ad` after all 409 tests and both CI jobs passed. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/41#issuecomment-7460190278) · [Accepted implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/41#pullrequestreview-6211622584) · [Implementation CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/47543551796).
+
+The release carries forward 92 event identities, 285 regional occurrences and 131 client-supported skin-sharing links. Molotov (70213), Sinop (70510), Imperatritsa Mariya (70511) and Kersaint META (970114) retain their corrected classifications, seven original skins and saved loadout IDs. [Reconciliation report](reconciliation/REPORT.md).
+
+All 409 tests and strict released-state validation passed locally. The 81-file deployment manifest and generated BUILD module share fingerprint `ac5f2ece4016d6882f0983aa7c12906392793754e2cdbf41e14102d90d948548`. Chrome displayed exactly `v0.8.16` on the finalized checkout and preserved the seeded loadout. The PR checks identify the workflow and browser evidence for the finalized head.
+
+Regular ChatGPT handles independent release-state QA and production release management. The last verified production release is OVERWATCH at `9b736b87e2f3aec32cde9b3c3a27689b2c402e64`. A separate Commander decision governs merge and deployment. Operation FORGE follows verification of CODEX in production. The Black Sun announcement is queued for the next scoped content update. [Finalized branch checks](https://github.com/Avalon1230/avalon-azurlane/pull/41/checks) · [Black Sun intake](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7460165844).
+
+## Historical development — v0.8.16 Operation CODEX (unreleased)
 
 Development starts from OVERWATCH production commit `9b736b87e2f3aec32cde9b3c3a27689b2c402e64`. The Commander reported four ships under Unclassified with hull placeholders. CODEX audits the full roster by stable ID and prioritizes those four records. [Priority intake](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7284432025).
 
@@ -20,7 +30,7 @@ Development starts from OVERWATCH production commit `9b736b87e2f3aec32cde9b3c3a2
 
 **December 6 QA handoff.** At the 00:38 Manila source check, the catalog held 92 event identities and 285 regional occurrences, including 55 confirmed EN, 53 JP and 53 CN War Archives entries. JP and CN have independent evidence of the December Cruise season in service. EN has an announced December 1 start date and an unconfirmed live status. CN announced Admiral Nakhimov blueprint missions and Le Terrible META beacon synchronization without dates. The PR remains a v0.8.16 preview for independent QA. [Publisher ledger](reconciliation/december-publishers.md) · [PR #41](https://github.com/Avalon1230/avalon-azurlane/pull/41).
 
-## Current release — v0.8.15 Operation OVERWATCH (released 2026-11-30)
+## Previous release — v0.8.15 Operation OVERWATCH (released 2026-11-30)
 
 Released on 2026-11-30; PR #40 recorded that Manila date at finalization. [Commander authorization for finalization](https://github.com/Avalon1230/avalon-azurlane/pull/40#issuecomment-7281240764).
 

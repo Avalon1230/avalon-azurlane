@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.8.16",
-  "status": "unreleased",
-  "fingerprint": "c57097d93dca8adbdb39e4508a0884fe14b6db9ef4c5b064477f49b966aacf44",
+  "status": "released",
+  "fingerprint": "ac5f2ece4016d6882f0983aa7c12906392793754e2cdbf41e14102d90d948548",
   "files": {
-    "CHANGELOG.md": "c745316c7ec49c9eb511e32564c3dad985838a20ab76529095d39d69e8a0a6fb",
+    "CHANGELOG.md": "0d1f9be5373f357ad4f4f091c8db5794e903317a71c125d9c14a6261bbbf2c66",
     "assets/bridge.css": "012f52aa153334829bb4d26e24cd69afe1303dd06e2090a2ccaf07dc44f6a9e5",
     "assets/events.css": "80f6b13c00720724e9ff106be4fb4737493d0e58badd95b8e2de2b660750c2e0",
     "assets/styles.css": "5cc95d6e23567b38a0b5fbdd5b830ba34d686557ceac8522692b29d7d112b1d1",
@@ -15,7 +15,7 @@
     "data/events/integrity-evidence.json": "79f18137e4e2b2f00024c4d3d11603491f5a934d1f5d933c84beca0e21c34df9",
     "data/live-content/december-2026.json": "c16e351a2c572fa77699945d51f1c7a62a8ff75ac63291b1100fa9104bf93928",
     "data/live-content/november-2026.json": "a068703cb74c9d38272ceb3fd5cd6b8fe8ff054f1d14aae4b12b73b489b50d24",
-    "data/release-status.json": "beb4d1ed3f54ce5e9c16d8873c8849e9b0d6dd548876cc16882245860f31f6d3",
+    "data/release-status.json": "d39be35834a0837bf96cb98e82418616cee227e9cddd8ce78c8113b1260885a8",
     "data/ship-artwork.json": "dde1df0b7993f0019f2fd2fe9e91c44cdd286d658def77447b3f6bb697cc33b1",
     "index.html": "1bac1017460c321e02bca089d2cd1833afee068220d891cbb1a39139aad6a93b",
     "src/app.js": "7d8b2028a0d2a2f48986e87704e7b224cc2c501080099073645c1f982a2e3c2f",
