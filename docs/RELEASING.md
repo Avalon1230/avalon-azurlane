@@ -1,6 +1,6 @@
 # Commander-authorized release sequence
 
-PR #36 remains **unreleased**. This procedure prepares a later authorized release; neither this document nor a passing rehearsal grants approval. Independent QA review and Commander AVALON's explicit release authorization remain separate steps.
+Use this procedure on the existing feature PR after independent implementation QA and Commander AVALON's explicit authorization for release preparation. Read the authorization record for the exact commit and scope before proceeding to merge or deployment.
 
 ## State contract
 

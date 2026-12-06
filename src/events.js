@@ -7,6 +7,9 @@ const ID = /^[a-z0-9][a-z0-9-]{0,95}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:\d{2})$/;
 const CONTENT_KINDS=['ship','equipment','augment','gear-skin','outfit','cosmetic','furniture','currency','mission','reward','shop','mechanic','requirement','other'];
+export function eventOccurrenceTitle(event,occurrence){
+  return occurrence?.capsuleOption ? event.title+' · Capsule option' : event.title;
+}
 export function safeEventUrl(value){
   try {const u=new URL(value);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null;}catch{return null;}
 }

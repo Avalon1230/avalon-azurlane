@@ -1,3 +1,5 @@
+import {liveShip} from './live-content.js';
+
 /**
  * Minimal, source-attributed game facts for nation & potential equipment/hull filters.
  * Ship nation lookup derived from Lycoris-AzurAPI data/ships.json generated 2026-11-09
@@ -18,7 +20,7 @@ export function displayNation(value) {
 }
 export function nationForShip(ship) {
   const code = String(ship?.sourceId || '');
-  return displayNation(ship?.nation || SHIP_NATION_BY_SOURCE_ID[code]);
+  return displayNation(liveShip(code)?.index.nation || ship?.nation || SHIP_NATION_BY_SOURCE_ID[code]);
 }
 export function nationForEquipment(gear) {
   const raw=gear?.nation;

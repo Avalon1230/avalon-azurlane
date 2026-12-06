@@ -2,6 +2,7 @@ import test from 'node:test';
 import {auditBackfillEvidence} from '../scripts/event-evidence.mjs';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {createHash} from 'node:crypto';
 import {validateEventCatalog,validInstant,validZone,dateInZone,occurrenceStatus,eventSection,eventRows,formatEventTime,eventCountdown,eventStateSignature,normalizeEventFilters,parseEventRoute} from '../src/events.js';
 import {loadEventCatalog,readEventFilters,saveEventFilters} from '../src/events-store.js';
 import {renderEvents,renderEventDetail} from '../src/events-view.js';
@@ -16,13 +17,28 @@ const exact=value=>({kind:'exact',zone:'UTC',value,sourceIds:[en.sourceIds[0]]})
 const run={...en,start:exact('2026-11-16T03:00:00Z'),end:exact('2026-11-16T05:00:00Z'),releaseState:'announced'};
 
 test('verified expanded catalog preserves regional releases and source revisions',()=>{
- assert.deepEqual(validateEventCatalog(catalog),[]);assert.equal(catalog.events.length,82);
- assert.equal(new Set(catalog.events.flatMap(e=>e.occurrences.map(o=>o.id))).size,261);
+ assert.deepEqual(validateEventCatalog(catalog),[]);
+ // Prefix lengths in reviewed commit abadaa94. New runs can extend an existing identity.
+ const counts=[3,9,9,9,9,3,2,1,9,3,3,3,3,4,7,3,6,7,6,3,3,1,1,1,1,1,1,1,1,3,3,3,3,3,3,3,3,3,3,3,3,
+   3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,3,1,1,1,1,3,3,2,3,3,3,3,3,3,2,2,3];
+ const reviewed=counts.map((count,i)=>[catalog.events[i].id,catalog.events[i].occurrences.slice(0,count).map(o=>o.id)]);
+ assert.equal(createHash('sha256').update(JSON.stringify(reviewed)).digest('hex'),'6a2985d0b678f32163e9e09430f381da65c5997478298474f9ce2b0b61b306a3');
  assert.equal(collab.occurrences.length,3);assert.equal(catalog.coverage,'partial');
 });
 test('schema rejects identity, occurrence and regional-run duplicates',()=>{
  for(const mutate of [c=>c.events.push(c.events[0]),c=>c.events[0].occurrences.push(c.events[0].occurrences[0]),c=>c.events[0].occurrences.push({...c.events[0].occurrences[0],id:'other-id'})]){
   const c=clone();mutate(c);assert.match(validateEventCatalog(c).join(),/duplicate/);
+ }
+});
+test('selectable Capsule runs are identified in Cards and Timeline while historical links keep their title',()=>{
+ const event=catalog.events.find(e=>e.id==='a-note-through-the-firmament');
+ for(const region of ['EN','JP','CN']){
+  for(const view of ['cards','timeline']){
+   const html=renderEvents({catalog,filters:{...filters,region,view,query:event.title},now:Date.parse('2026-12-04T12:00Z')});
+   const option=event.occurrences.find(o=>o.region===region&&o.capsuleOption);
+   assert(html.includes('occurrence='+option.id+'">'+event.title+' · Capsule option</a>'));
+   if(region==='EN')assert(html.includes('occurrence=a-note-through-the-firmament-en-original-20251218">'+event.title+'</a>'));
+  }
  }
 });
 test('schema rejects fabricated sources, reversed schedules, non-offset times and estimates',()=>{
@@ -135,7 +151,7 @@ test('unknown art, incomplete content and malicious source text render safely',(
 });
 test('local catalog loader handles HTTP failures, invalid JSON/schema and timeouts without partial publication',async()=>{
  const response=body=>({ok:true,text:async()=>body});
- assert.equal((await loadEventCatalog(async()=>response(JSON.stringify(catalog)))).events.length,82);
+ assert.deepEqual((await loadEventCatalog(async()=>response(JSON.stringify(catalog)))).events.map(e=>e.id),catalog.events.map(e=>e.id));
  await assert.rejects(loadEventCatalog(async()=>({ok:false,status:503})),/HTTP 503/);
  await assert.rejects(loadEventCatalog(async()=>response('{bad')));
  await assert.rejects(loadEventCatalog(async()=>response(JSON.stringify({...catalog,schemaVersion:99}))),/validation/);
@@ -193,7 +209,7 @@ test('completed runs and verified permanent availability have independent region
  }
  const jp=eventRows(catalog,{region:'JP'},now).filter(r=>r.event.id==='effulgence-before-eclipse');
  assert.deepEqual(jp.map(r=>r.section).sort(),['past','upcoming']);
- assert.equal(new Set(enRows.map(r=>r.event.id)).size,82);
+ assert.deepEqual(new Set(enRows.map(r=>r.event.id)),new Set(catalog.events.filter(e=>e.occurrences.some(o=>o.region==='EN')).map(e=>e.id)));
 });
 test('four sections and counts agree between cards and timeline, with occurrence-specific links',()=>{
  for(const view of ['cards','timeline']){
@@ -296,7 +312,7 @@ test('filter disclosure hides controls by default but retains region, search and
 
 const backfill=JSON.parse(readFileSync(new URL('../data/events/backfill-evidence.json',import.meta.url)));
 test('all reviewed source dates and pre-backfill stable IDs agree with the separate evidence ledger',()=>{
- assert.deepEqual(auditBackfillEvidence(catalog,backfill),{indexedIdentities:51,publisherOccurrences:27,selectedHistories:8,verifiedPermanent:158});
+ assert.deepEqual(auditBackfillEvidence(catalog,backfill),{indexedIdentities:51,publisherOccurrences:30,selectedHistories:8,verifiedPermanent:161});
 });
 test('evidence audit rejects regional date drift, invented availability and removed stable history',()=>{
  for(const mutate of [

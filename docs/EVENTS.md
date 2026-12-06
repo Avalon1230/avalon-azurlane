@@ -1,6 +1,8 @@
 # Events & live content — Operation CHRONICLE
 
-v0.8.13 is the live release. The v0.8.12 regional backfill established the baseline (66 identities / 221 occurrences; War Archives: EN 53, JP 51, CN 51); see [backfill ledger](EVENTS_BACKFILL.md). The catalog is deliberately partial. An empty section means no matching verified record is present, not that the game has no events.
+The v0.8.15 production catalog contains 82 identities and 261 regional occurrences, including 54 EN, 52 JP and 52 CN War Archives entries. The v0.8.12 regional backfill established the earlier baseline of 66 identities and 221 occurrences. Coverage is partial. An empty section means the catalog has no matching verified record. [Historical backfill ledger](EVENTS_BACKFILL.md).
+
+The v0.8.16 candidate adds the December publisher schedules and regional acquisition terms. The Capsule choice applies to the selecting account. Archive availability and Cruise launch observations are recorded separately for each server. [December source ledger](reconciliation/december-publishers.md) · [Candidate coverage](reconciliation/REPORT.md).
 
 ## Architecture
 
@@ -66,7 +68,7 @@ Implement that registry through the existing [Fleet Optimizer Specification](FLE
 
 | Identity | Recorded history | Remaining gaps |
 | --- | --- | --- |
-| It’s Showtime! Angels’ Azur Stage | EN/JP/CN Nov 12–26, 2026, regional sales deadlines, mission unlocks/rewards, 2 ships, 2 augments, 14 cosmetic gear-skin IDs, outfits, furniture theme, Battle UI and challenge rewards | Enemy/boss data, synopsis, furniture item inventory; exact EN/JP unlock hours; no verified currency shop/drop rates/post-event grace period |
+| It’s Showtime! Angels’ Azur Stage | EN/JP/CN Nov 12–26, 2026, regional sales deadlines, mission unlocks/rewards, 2 ships, 2 augments, 14 cosmetic gear-skin IDs, outfits, furniture theme, Battle UI and challenge rewards. EN reward claims ended Dec 2 at 23:59 UTC−7. | Enemy/boss data, synopsis, furniture item inventory, exact EN/JP unlock hours, currency shop and drop rates. Reward-claim evidence is specific to each region. |
 | Effulgence Before Eclipse | Original and rerun for EN/JP/CN; permanent EN/JP/CN releases after November 19 maintenance | Detailed archive stage drops and enemies |
 | Divergent Chessboard / Opposite-Colored | Original and rerun for EN/JP/CN; selected historical ship acquisition | Permanent dates, full stages/shops/drop tables |
 | Visitors Dyed in Red | Original and rerun for EN/JP/CN; selected historical ship acquisition | Permanent dates, full stages/shops/drop tables |

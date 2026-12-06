@@ -6,6 +6,7 @@ import {augmentIconKey,augmentIconUrl,augmentImageMarkup,AUGMENT_ICON_ALIASES,AU
 import {filterAugmentRecords,renderAugmentIndex} from '../src/augment-index.js';
 import {renderAugmentDetails} from '../src/augment-view.js';
 import {renderLoadoutPanel,renderLoadoutAlternatives} from '../src/loadout-view.js';
+import {loadoutDisplaySlots} from '../src/loadout-intelligence.js';
 import {renderShipProfile} from '../src/ship-profiles.js';
 import {AVALON_ASSESSMENTS,validateAssessments} from '../src/assessments.js';
 import {matchAssessmentCatalogItem,renderAssessmentBoard} from '../src/assessment-view.js';
@@ -18,10 +19,10 @@ test('augment IDs have 239 source-matched icon keys and precisely 12 source alia
   assert.equal(AUGMENT_RECORDS,239);
   assert.equal(AUGMENT_ICON_COUNT,239);
   assert.equal(verified.length,239);
-  assert.equal(announced.length,5);
-  assert.equal(records.length,246);
+  assert.equal(announced.length,10);
+  assert.equal(records.length,251);
   assert.equal(Object.keys(AUGMENT_ICON_ALIASES).length,12);
-  assert.equal(new Set(records.map(x=>x.id)).size,246);
+  assert.equal(new Set(records.map(x=>x.id)).size,records.length);
   for(const row of verified){
     assert.match(row.sourceId,/^\d{4,8}$/);
     assert.match(augmentIconKey(row),/^\d{4,8}$/);
@@ -32,7 +33,7 @@ test('augment IDs have 239 source-matched icon keys and precisely 12 source alia
   assert.equal(augmentIconKey(augmentRecord('1080220')),'1080200');
   assert.equal(augmentIconKey(augmentRecord('10000')),'10000');
 });
-test('unverified October announcements never receive invented artwork or item identity',()=>{
+test('publisher announcements never receive invented artwork or item identity',()=>{
   for(const row of announced){
     assert.equal(augmentIconKey(row),null);
     assert.equal(augmentIconUrl(row),null);
@@ -48,18 +49,38 @@ test('augments have searchable and progressively accessible first-class director
   const html=renderAugmentIndex({records});
   assert.match(html,/Augment Modules|Source-linked augment directory/);
   assert.equal((html.match(/data-action="augment-details"/g)||[]).length,60);
-  assert.match(html,/Show more \(186 remaining\)/);
+  assert.match(html,/Show more \(191 remaining\)/);
   assert.match(html,/augment-type-filter/);
   assert.match(html,/augment-rarity-filter/);
   const match=filterAugmentRecords(records,{query:'Huggy Pillow of Bravery'});
   assert.equal(match.length,1);
   assert.equal(match[0].sourceId,'10000');
   const all=renderAugmentIndex({records,limit:1000});
-  assert.equal((all.match(/data-action="augment-details"/g)||[]).length,246);
+  assert.equal((all.match(/data-action="augment-details"/g)||[]).length,records.length);
   assert.doesNotMatch(all,/data-action="augment-load-more"/);
   const empty=renderAugmentIndex({records,query:'unlikely_zzz_ <script>alert(1)</script>'});
   assert.match(empty,/No augments match these filters/);
   assert.doesNotMatch(empty,/<script>alert/);
+});
+test('December modules point to their owner and source without aliasing Kaga or Kongou variants',()=>{
+  for(const [id,name] of [['10324','Counselor’s Shades'],['30507','Aratama Fox Mask'],['20301','Operator’s Spectacles'],['30401','No Elegance Without Tea'],['40807','Open Ocean Hunter']]){
+    const module=announcedAugmentForShip(id);
+    assert.equal(module.name,name);
+    assert.equal(module.id,'aug-announced-'+id);
+    assert.equal(module.obtainable,null);
+    assert.equal(module.craftable,null);
+    assert.deepEqual(module.stats,[]);
+    assert(filterAugmentRecords(records,{query:module.shipName}).some(row=>row.id===module.id));
+    const slot=loadoutDisplaySlots({id}).find(slot=>slot.kind==='augment');
+    assert(slot.augmentCandidates.some(row=>row.id===module.id));
+    const html=renderAugmentDetails(module);
+    assert(html.includes('href="#/ships/'+id+'"'));
+    assert(html.includes('href="'+module.sourceUrl+'"'));
+    assert.match(html,/2026-12-02/);
+  }
+  assert.equal(announcedAugmentForShip('30702'),null);
+  assert.equal(announcedAugmentForShip('30408'),null);
+  assert.match(renderAugmentDetails(announcedAugmentForShip('960017')),/2026-10-21/);
 });
 test('augment art appears in equipped tile, alternatives and stats drawer without regular gear aliasing',()=>{
   const row=augmentRecord('1010120');

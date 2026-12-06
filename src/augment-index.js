@@ -23,8 +23,8 @@ export function filterAugmentRecords(records,{query='',type='all',rarity='all'}=
     if(item?.kind!=='augment')return false;
     if(type!=='all'&&typeKey(item)!==type)return false;
     if(rarity!=='all'&&rarityOf(item)!==rarity)return false;
-    const text=[item.name,item.sourceId,item.rarity,AUGMENT_TYPE_NAMES[typeKey(item)],
-      item.limitGroup>0?'ship exclusive':'general',
+    const text=[item.name,item.shipName,item.sourceId,item.rarity,AUGMENT_TYPE_NAMES[typeKey(item)],
+      item.limitGroup>0||item.source==='official-announcement'?'ship exclusive':'general',
       item.source==='official-announcement'?'announcement only':'source verified']
       .filter(Boolean).join(' ').toLocaleLowerCase();
     return !term||text.includes(term);
@@ -47,7 +47,7 @@ export function renderAugmentIndex({records=[],query='',type='all',rarity='all',
   const cards=visible.map(item=>{
     const announced=item.source==='official-announcement';
     const scope=announced?'Announcement only':item.limitGroup>0?'Ship-exclusive':'General / class eligible';
-    const sub=announced?'Stats and artwork are not available yet':'Source ID '+E(item.sourceId)+' · '+E(AUGMENT_TYPE_NAMES[typeKey(item)]||'Unknown type');
+    const sub=announced?E(item.shipName)+' · '+E(item.sourceDate):'Source ID '+E(item.sourceId)+' · '+E(AUGMENT_TYPE_NAMES[typeKey(item)]||'Unknown type');
     return '<button type="button" class="augment-tile'+(announced?' augment-announced':'')+
       '" data-action="augment-details" data-augment="'+E(item.id)+'" aria-label="Inspect '+E(item.name)+' augment details">'+
       '<span class="augment-art">'+augmentImageMarkup(item,'asset-augment-tile')+'</span>'+
@@ -57,7 +57,7 @@ export function renderAugmentIndex({records=[],query='',type='all',rarity='all',
   }).join('');
   return '<section class="augment-index" id="augment-catalog-start">'+
     '<div class="augment-intro"><strong>Source-linked augment directory</strong>'+
-    '<p>'+AUGMENT_ICON_COUNT+' dated game records, '+records.filter(x=>x.source==='avalon-verified').length+' AVALON-verified additions and five October 2026 name-only announcements. Source compatibility is not an effectiveness ranking.</p></div>'+
+    '<p>'+AUGMENT_ICON_COUNT+' dated game records, '+records.filter(x=>x.source==='avalon-verified').length+' AVALON-verified additions and '+records.filter(x=>x.source==='official-announcement').length+' publisher announcements.</p></div>'+
     '<div class="augment-toolbar"><label class="search-wrap"><span aria-hidden="true">⌕</span>'+
     '<input id="augment-search" type="search" value="'+E(query)+'" aria-label="Search augments" placeholder="Search augment name, ID, class…" autocomplete="off"></label>'+
     '<label class="augment-filter"><span>Hull class</span><select id="augment-type-filter" aria-label="Augment compatible class">'+
