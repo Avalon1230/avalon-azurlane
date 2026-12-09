@@ -12,14 +12,15 @@ jobs:
       - name: Read dated wiki revisions for the reviewed batch
         run: |
           node --input-type=module <<'JS'
-          const endpoint=new URL('https://azurlane.koumakan.jp/w/api.php');
-          endpoint.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',redirects:'1',prop:'revisions',rvslots:'main',rvprop:'ids|timestamp|content',rvlimit:'1',rvstart:'2026-12-09T16:10:00Z',titles:'Gear Lab|Augmentation|Aratama Fox Mask|Collett|Harrison|John Rodgers|Vicksburg|Bennington'}).toString();
-          const res=await fetch(endpoint,{headers:{'user-agent':'AVALON-FORGE/0.8.17 (bounded factual audit; github.com/Avalon1230/avalon-azurlane)'},signal:AbortSignal.timeout(45000)});
-          console.log('Wiki HTTP',res.status);
-          if(!res.ok) throw Error('Wiki returned '+res.status);
-          const body=await res.json();
-          for(const page of body.query.pages){
-            const rev=page.revisions?.[0],src=rev?.slots?.main?.content||'';
-            console.log('WIKI',JSON.stringify({title:page.title,id:rev?.revid,date:rev?.timestamp,ship:src.split('\n').filter(l=>/^\s*\|\s*(GroupID|LB[123]|LimitBreak[123]|Eq[123](Base|Max|Type)|Equipment[123](Type|Max))\s*=/i.test(l)).slice(0,20),gear:page.title==='Gear Lab'?src.split('\n').filter(l=>/consum|convert|material|recipe/i.test(l)).slice(0,2).map(l=>l.slice(0,130)):undefined}));
+          const titles=['Gear Lab','Augmentation','Aratama Fox Mask','Collett','Harrison','John Rodgers','Vicksburg','Bennington'];
+          for(const title of titles){
+            const endpoint=new URL('https://azurlane.koumakan.jp/w/api.php');
+            endpoint.search=new URLSearchParams({action:'query',format:'json',formatversion:'2',redirects:'1',prop:'revisions',rvslots:'main',rvprop:'ids|timestamp|content',rvlimit:'1',rvstart:'2026-12-09T16:10:00Z',titles:title}).toString();
+            const res=await fetch(endpoint,{headers:{'user-agent':'AVALON-FORGE/0.8.17 (bounded factual audit; github.com/Avalon1230/avalon-azurlane)'},signal:AbortSignal.timeout(20000)});
+            if(!res.ok) throw Error('Wiki returned '+res.status);
+            const body=await res.json();
+            if(body.error) throw Error(JSON.stringify(body.error));
+            const page=body.query.pages[0],rev=page.revisions?.[0],src=rev?.slots?.main?.content||'';
+            console.log('WIKI',JSON.stringify({title:page.title,id:rev?.revid,date:rev?.timestamp,ship:src.split('\n').filter(l=>/^\s*\|\s*(GroupID|LB[123]|LimitBreak[123]|Eq[123](BaseMax|EffInit|EffInitMax|EffMax|Type))\s*=/i.test(l)).slice(0,21),gear:page.title==='Gear Lab'?src.split('\n').filter(l=>/consum|convert|material|recipe/i.test(l)).slice(0,2).map(l=>l.slice(0,130)):undefined}));
           }
           JS
