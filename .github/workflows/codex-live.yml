@@ -1,0 +1,71 @@
+name: CODEX public release verification
+on:
+  push:
+    branches: [qa/codex-live-v0816]
+    paths: [.github/workflows/codex-live.yml]
+permissions:
+  contents: read
+jobs:
+  public-release:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: 16aca4debcb0916a716e411c2593adbf1b5234c5
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify every served file against released CODEX
+        run: |
+          test "$(git rev-parse HEAD)" = 16aca4debcb0916a716e411c2593adbf1b5234c5
+          node scripts/verify-deployment.mjs --url https://avalon1230.github.io/avalon-azurlane/ --require-released
+      - run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+      - name: Check live footer and saved loadout in a fresh browser
+        run: |
+          node --input-type=module <<'JS'
+          import assert from 'node:assert/strict';
+          import {mkdir, writeFile} from 'node:fs/promises';
+          import {chromium} from 'playwright';
+          const url = 'https://avalon1230.github.io/avalon-azurlane/';
+          const fingerprint = 'ac5f2ece4016d6882f0983aa7c12906392793754e2cdbf41e14102d90d948548';
+          const key = 'avalon.azurlane.loadouts.v1';
+          const value = JSON.stringify({'40303':{general:{0:'fer-33120'}}});
+          const browser = await chromium.launch({channel:'chrome', headless:true});
+          try {
+            const ctx = await browser.newContext({viewport:{width:1280,height:900}});
+            const page = await ctx.newPage();
+            const errors = [];
+            page.on('pageerror', error => errors.push(error.message));
+            const manifestResponse = () => page.waitForResponse(r => r.url() === url + 'data/deployment.json' && r.status() === 200);
+            const [first] = await Promise.all([manifestResponse(),page.goto(url + '#/overview',{waitUntil:'domcontentloaded'})]);
+            assert.equal((await first.json()).fingerprint, fingerprint);
+            const footer = page.locator('.build-version');
+            await footer.waitFor({state:'attached'});
+            assert.equal(await footer.textContent(),'v0.8.16');
+            assert.equal(await page.locator('.deployment-notice').count(),0);
+            await page.evaluate(({key,value}) => localStorage.setItem(key,value),{key,value});
+            const [second] = await Promise.all([manifestResponse(),page.reload({waitUntil:'domcontentloaded'})]);
+            assert.equal((await second.json()).fingerprint, fingerprint);
+            await footer.waitFor({state:'attached'});
+            assert.equal(await footer.textContent(),'v0.8.16');
+            assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),value);
+            await mkdir('live-evidence',{recursive:true});
+            await footer.screenshot({path:'live-evidence/footer.png'});
+            await page.goto(url+'#/ships/70213',{waitUntil:'domcontentloaded'});
+            await page.locator('[data-loadout-slot]').first().waitFor();
+            assert.equal(await page.locator('[data-loadout-slot]').count(),6);
+            assert.equal(await page.locator('.deployment-notice').count(),0);
+            assert.equal(await page.evaluate(k=>localStorage.getItem(k),key),value);
+            assert.deepEqual(errors,[]);
+            const report = {url,fingerprint,version:await footer.textContent(),browser:browser.version(),verifiedAt:new Date().toISOString(),manifestFiles:81,reloadNotice:false,loadout:'Preserved after reload and navigation in a new browser context',slots:6};
+            await writeFile('live-evidence/report.json',JSON.stringify(report,null,2)+'\n');
+            console.log(JSON.stringify(report));
+          } finally { await browser.close(); }
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: codex-public-release
+          path: live-evidence
