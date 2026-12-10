@@ -1,6 +1,10 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 6, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 10, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+
+## Active development — v0.8.17 Operation FORGE (unreleased)
+
+The Commander authorized equipment intelligence on the released CODEX base `16aca4debcb0916a716e411c2593adbf1b5234c5`. Branch `feat/forge-v0817` already held the reviewed December 10 EN, JP and CN notices at `c55d9cf85e9b36157d7c1a95c62628848ece5079`. The catalog now has 97 identities and 298 regional occurrences. [Development intake](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7539723988).
 
 ## Current release — v0.8.16 Operation CODEX (released 2026-12-06)
 
@@ -10,7 +14,7 @@ The release carries forward 92 event identities, 285 regional occurrences and 13
 
 All 409 tests and strict released-state validation passed locally. The 81-file deployment manifest and generated BUILD module share fingerprint `ac5f2ece4016d6882f0983aa7c12906392793754e2cdbf41e14102d90d948548`. Chrome displayed exactly `v0.8.16` on the finalized checkout and preserved the seeded loadout. The PR checks identify the workflow and browser evidence for the finalized head.
 
-Regular ChatGPT handles independent release-state QA and production release management. The last verified production release is OVERWATCH at `9b736b87e2f3aec32cde9b3c3a27689b2c402e64`. A separate Commander decision governs merge and deployment. Operation FORGE follows verification of CODEX in production. The Black Sun announcement is queued for the next scoped content update. [Finalized branch checks](https://github.com/Avalon1230/avalon-azurlane/pull/41/checks) · [Black Sun intake](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7460165844).
+PR #41 merged at `16aca4debcb0916a716e411c2593adbf1b5234c5` after independent release-state QA and Commander approval. Main CI passed 409 tests, and Pages deployed that commit. [Production handoff](https://github.com/Avalon1230/avalon-azurlane/pull/41#issuecomment-7539723409).
 
 ## Historical development — v0.8.16 Operation CODEX (unreleased)
 

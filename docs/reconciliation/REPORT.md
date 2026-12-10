@@ -28,7 +28,7 @@ A portrait match means the application declares an image. Gallery coverage requi
 - 131 distinct skin IDs appear in multiple application galleries. 131 gallery links reference a different catalog owner. These counts overlap. 131 links match the pinned EN client sharing groups and skin classes (118 common, 11 oath, 2 ownership-gated, 0 time-limited). 0 ownership mappings remain unresolved. 0 repeated GroupID/skin rows occur within individual input collections. Shared listing eligibility does not establish an individual player’s ability to equip a skin. [Ownership evidence and method](README.md#skin-ownership-and-sharing).
 - 937 equipment IDs, 1 without a local icon mapping, 81 without a usable route in the May 2 snapshot. Current routes remain unreviewed outside separately sourced records.
 - 241 identified augments (217 exclusive), plus 10 publisher announcements without verified item IDs.
-- 92 event identities and 285 regional occurrences. Confirmed War Archives: 55 EN, 53 JP, 53 CN. 58 without content, 88 without stages, 80 without artwork, 91 without synopsis. 41 of 149 content entries carry their own thumbnail.
+- 97 event identities and 298 regional occurrences. Confirmed War Archives: 55 EN, 53 JP, 53 CN. 58 without content, 93 without stages, 85 without artwork, 96 without synopsis. 41 of 159 content entries carry their own thumbnail.
 - Virtual Tower map-drop references conflict: the War Archives index lists B3/D3 despite this event using SP maps. Drops and guaranteed-clear rewards are withheld pending corroboration.
 
 ## Review queue

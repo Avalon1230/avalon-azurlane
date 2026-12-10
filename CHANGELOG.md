@@ -2,6 +2,14 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.8.17] - 2026-12-10
+
+Unreleased; development for independent review.
+
+### Operation FORGE — Equipment intelligence
+
+- Track Black Sun preparations, mission and frame deadlines by server, the Prelude cosmetic reward, Admiral Nakhimov blueprints and the new META Showdown.
+
 ## [0.8.16] - 2026-12-06
 
 Released on 2026-12-06; this is the Manila date of release metadata finalization on PR #41. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/41#issuecomment-7460190278).
