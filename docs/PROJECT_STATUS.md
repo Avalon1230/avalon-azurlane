@@ -12,7 +12,9 @@ The Commander authorized FORGE on the released CODEX base `16aca4debcb0916a716e4
 
 **Regional evidence.** Black Sun preparation, the Prelude, research blueprints, META Showdown and related offers retain 97 event identities and 298 regional occurrences. December 10 service evidence is recorded separately for EN, JP and CN. The EN maintenance extension and the JP and CN observation bounds leave the December 16 missions on their own schedules. [Regional ledger](reconciliation/december-publishers.md).
 
-**Verification and next step.** The source audit reconstructs the equipment and weapon manifests. Regression tests follow every crafting path and check saved and numeric item IDs. The FORGE browser pass exercises mobile and desktop crafting, gear enhancement changes, a loadout selection and reload, and a dossier with optional feeds unavailable. The workflow publishes its screenshots and report in the `forge` directory of the ship-profiles artifact. Review the current head and matching [PR checks](https://github.com/Avalon1230/avalon-azurlane/pull/42/checks) for independent implementation QA.
+**Implementation verification.** At `5e09efaf91a59f3c9592e23262c8a067ca3082fb`, all 414 Node tests passed. Both FORGE manifests reproduced from the pinned EN tables. Chrome tested 390- and 1280-pixel layouts, including alternative recipe totals, the selected enhancement level, a Collett loadout after reload, and Kaga(BB)’s numeric and historical module links. All five original augment icon files matched their recorded SHA-256 values. With optional catalog requests blocked, the linked gun still showed its local crafting and firing data. [Implementation workflow](https://github.com/Avalon1230/avalon-azurlane/actions/runs/48758511426) · [Browser screenshots and report](https://github.com/Avalon1230/avalon-azurlane/actions/runs/48758511426/artifacts/16506473815).
+
+Independent implementation QA reviews the current head of [PR #42](https://github.com/Avalon1230/avalon-azurlane/pull/42/checks).
 
 ## Current release — v0.8.16 Operation CODEX (released 2026-12-06)
 
