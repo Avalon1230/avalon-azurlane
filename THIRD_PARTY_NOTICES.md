@@ -30,3 +30,7 @@ SOFTWARE.
 ## Research ship factual records (v0.8.8)
 
 Research series, mission identifiers, functional objectives, time gates, progression attributes, weapon-slot effects, Fate-stage identifiers and functional skill descriptions are selected factual references to EN game-client data, pinned at AzurLaneTools/AzurLaneLuaScripts commit 3fb6befa2f969bd879de2341cdf41a571852a95f. No root LICENSE was found there; no open-source license or redistribution right for its client code is claimed. Full client scripts and descriptive flavor text are not included. Development milestone descriptions use the existing MIT MrLar-derived snapshot attribution above. Original AVALON SVG research ornaments contain no REGAL graphics or game character art. See docs/RESEARCH_SHIPS.md for exact source paths, hashes and limitations.
+
+## Operation FORGE
+
+AVALON uses a compact factual extract of Gear Lab recipes, costs, weapon properties, mount restrictions, augment skills and ship slot types from the [pinned EN client tables](https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/592a0a0cae0ed8e6b3fc41d2a22135086f029e4b/EN). Game data, names and artwork belong to their respective rights holders. The five December icons are original in-game images hosted by the Azur Lane Wiki. The [FORGE ledger](docs/reconciliation/forge.md) lists the six wiki revisions, publisher notice and matching numeric IDs. AVALON supplies the route calculations and summaries.

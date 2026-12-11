@@ -1,10 +1,18 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 10, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 11, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
 ## Active development — v0.8.17 Operation FORGE (unreleased)
 
-The Commander authorized equipment intelligence on the released CODEX base `16aca4debcb0916a716e411c2593adbf1b5234c5`. Branch `feat/forge-v0817` already held the reviewed December 10 EN, JP and CN notices at `c55d9cf85e9b36157d7c1a95c62628848ece5079`. The catalog now has 97 identities and 298 regional occurrences. [Development intake](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7539723988).
+The Commander authorized FORGE on the released CODEX base `16aca4debcb0916a716e411c2593adbf1b5234c5`. The feature branch is `feat/forge-v0817`. Independent implementation QA reviews the current head of [PR #42](https://github.com/Avalon1230/avalon-azurlane/pull/42). [Development authorization](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7539723988).
+
+**Production verification.** On December 10 at 13:22 Manila, Chrome opened the public Pages site and displayed exactly `v0.8.16`. All 81 deployment files matched fingerprint `ac5f2ece4016d6882f0983aa7c12906392793754e2cdbf41e14102d90d948548`. A new browser profile equipped `fer-33120` on Prinz Eugen (40303), navigated to the Bridge and reloaded. Both the selected item and an independently seeded ship loadout survived. The profile showed six positions and the run recorded zero page errors. [Public-origin verification](https://github.com/Avalon1230/avalon-azurlane/actions/runs/48478968406/job/148921466727) · [Checksums, screenshot and browser report](https://github.com/Avalon1230/avalon-azurlane/actions/runs/48478968406/artifacts/16368973437).
+
+**Equipment and loadouts.** The existing Equipment index now opens 289 recipes for 278 targets. Each direct route shows its costs, and alternate paths sum separately from their starting equipment. A shared dossier displays enhancement values and verified firing characteristics from the index or the ship’s six-position loadout. The December EN extract includes 176 gun and torpedo firing profiles. Five exclusive augments retain their saved IDs and gain numeric item links, original icons, +10 skills and stats. Three destroyer slot manifests bring exact coverage to 861 of 900. [Equipment evidence and remaining gaps](reconciliation/forge.md).
+
+**Regional evidence.** Black Sun preparation, the Prelude, research blueprints, META Showdown and related offers retain 97 event identities and 298 regional occurrences. December 10 service evidence is recorded separately for EN, JP and CN. The EN maintenance extension and the JP and CN observation bounds leave the December 16 missions on their own schedules. [Regional ledger](reconciliation/december-publishers.md).
+
+**Verification and next step.** The source audit reconstructs the equipment and weapon manifests. Regression tests follow every crafting path and check saved and numeric item IDs. The FORGE browser pass exercises mobile and desktop crafting, gear enhancement changes, a loadout selection and reload, and a dossier with optional feeds unavailable. The workflow publishes its screenshots and report in the `forge` directory of the ship-profiles artifact. Review the current head and matching [PR checks](https://github.com/Avalon1230/avalon-azurlane/pull/42/checks) for independent implementation QA.
 
 ## Current release — v0.8.16 Operation CODEX (released 2026-12-06)
 

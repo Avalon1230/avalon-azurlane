@@ -11,6 +11,8 @@ The static website optionally requests two **independently maintained, third-par
 
 Primary upstream projects: [iujab/Lycoris-AzurAPI](https://github.com/iujab/Lycoris-AzurAPI) and [Fernando2603/AzurLane](https://github.com/Fernando2603/AzurLane). AVALON's independently authored adapter code does not incorporate their source code. If upstream owners restrict these fetches, we must stop ingesting or obtain authorization.
 
+The [December FORGE ledger](reconciliation/forge.md) records current equipment coverage, enhancement and weapon evidence, recipe costs, craftability, regional release dates and outstanding gaps. The table above describes the earlier November intake.
+
 ## Why not mirror the original Koumakan wiki?
 
 A web crawler's cached/indexed response for Koumakan (`https://azurlane.koumakan.jp/wiki/Azur_Lane_Wiki`) contained unrelated literature on November 10, 2026; another wiki route behaved similarly. This **does not establish a live website failure**, and the user reports normal browser access. The exact cause is unknown. An independent GitHub Actions runner has since confirmed valid read-only JSON access at `/w/api.php` and successful Musashi wikitext retrieval, while HTML pages gave HTTP 403. Automatic data ingestion remains paused pending schema interpretation and reuse/attribution review. The separate fan-run wiki remains a supplementary manual reference, not a Koumakan mirror.

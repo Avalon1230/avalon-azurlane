@@ -2,9 +2,9 @@
   "schemaVersion": 1,
   "version": "0.8.17",
   "status": "unreleased",
-  "fingerprint": "c21035d7deef852d9d39f3a652446790613ffb36b8ac78e96d066b48e83f111f",
+  "fingerprint": "98341833549eb8a815059c47ab78cd27df8a41a1423d2e142bc76c13757d06ef",
   "files": {
-    "CHANGELOG.md": "c76a9538761dd6692a36085f7825e1dbdf5de94633c7b946a4566ca2b8c6562f",
+    "CHANGELOG.md": "4f13f07a89027b67795cac54ab9a1be1a5e8135f9554e09d8a23fcdae9463d1a",
     "assets/bridge.css": "012f52aa153334829bb4d26e24cd69afe1303dd06e2090a2ccaf07dc44f6a9e5",
     "assets/events.css": "80f6b13c00720724e9ff106be4fb4737493d0e58badd95b8e2de2b660750c2e0",
     "assets/forge.css": "e1399cec66aef227fc45e3f304a68e7001ec5fbdca88ef1df742e8762beedb3f",
