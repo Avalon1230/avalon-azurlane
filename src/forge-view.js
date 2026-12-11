@@ -1,0 +1,86 @@
+import {FORGE_GEAR,FORGE_MATERIALS} from './forge-data.js';
+import {CLIENT_URL,craftingPaths,pathCost,recipesFrom,recipesTo,recipeTargets,statNames} from './forge.js';
+import {COMBAT_DATA} from './combat-data.js';
+import {reloadSeconds,supportedGun} from './combat-mechanics.js';
+import {EQUIPMENT_TYPE_HULL_SLOTS,possibleEquipmentHulls} from './catalog-filters.js';
+
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n.toLocaleString('en-US');
+const gearName=id=>FORGE_GEAR[id].name+' T'+FORGE_GEAR[id].tech;
+const gearLink=id=>'<a class="text-link" href="#/equipment/'+id+'">'+esc(gearName(id))+'</a>';
+const link=(url,label)=>'<a class="text-link" href="'+url+'" target="_blank" rel="noopener noreferrer">'+label+'</a>';
+const clientLink=link(CLIENT_URL,'Pinned EN client tables');
+const field=(key,value)=>'<div><dt>'+esc(key)+'</dt><dd>'+esc(value)+'</dd></div>';
+function costList(coins,materials){
+  return '<ul class="forge-cost"><li>'+fmt(coins)+' coins</li>'+Object.entries(materials).map(([id,count])=>
+    '<li>'+fmt(count)+' × '+esc(FORGE_MATERIALS[id])+'</li>').join('')+'</ul>';
+}
+function pathDetails(steps){
+  const costs=pathCost(steps);
+  return '<details><summary>From '+esc(gearName(steps[0].from))+' · '+steps.length+' crafts · '+fmt(costs.coins)+' coins</summary>'+
+    '<ol>'+steps.map(step=>'<li>'+gearLink(step.from)+' → '+gearLink(step.to)+costList(step.coins,Object.fromEntries(step.materials))+'</li>').join('')+
+    '</ol><strong>Total from one starting item</strong>'+costList(costs.coins,costs.materials)+'</details>';
+}
+export function renderRecipe(id){
+  if(!Object.hasOwn(FORGE_GEAR,id))return '';
+  const next=[...new Set(recipesFrom(id).map(step=>step.to))];
+  const steps=recipesTo(id);
+  const routes=steps.map((last,i)=>{
+    const paths=craftingPaths(last.from).filter(p=>p.length);
+    return '<article class="forge-route"><h4>'+(steps.length>1?'Option '+(i+1)+' · ':'')+'Craft from '+gearLink(last.from)+'</h4>'+
+      costList(last.coins,Object.fromEntries(last.materials))+paths.map(path=>pathDetails([...path,last])).join('')+'</article>';
+  }).join('');
+  return '<section class="forge-panel" aria-label="Gear Lab recipe"><h3>Gear Lab</h3>'+
+    (routes||'<p>This item starts a Gear Lab branch. See its acquisition records for other sources.</p>')+
+    (next.length?'<p><strong>Builds into</strong> '+next.map(gearLink).join(' · ')+'</p>':'')+
+    '<p class="equipment-acquisition-provenance">'+clientLink+'</p></section>';
+}
+const targets=[...recipeTargets].sort((a,b)=>gearName(a).localeCompare(gearName(b))||a-b);
+export function renderRecipeResult(id){
+  return Object.hasOwn(FORGE_GEAR,id)?gearLink(id)+renderRecipe(id):'';
+}
+export function renderGearLabPicker(selected='',open=false){
+  return '<details class="forge-directory" id="forge-directory"'+(open?' open':'')+'><summary>Gear Lab recipes</summary>'+
+    '<div class="forge-directory-body"><label for="forge-target">Equipment to craft</label><select id="forge-target">'+
+    '<option value="">Choose equipment</option>'+targets.map(id=>'<option value="'+id+'"'+(String(id)===String(selected)?' selected':'')+'>'+
+    esc(gearName(id))+' · '+id+'</option>').join('')+'</select><div id="forge-recipe-result">'+renderRecipeResult(selected)+'</div></div></details>';
+}
+export function renderGearLevel(item,level){
+  const data=COMBAT_DATA.equipment[item.sourceId], w=data?.weapon;
+  const row=item.enhancementRows?.find(r=>r.level===level);
+  let out=Object.entries(row?.stats||{}).map(([k,v])=>field(statNames[k]||k,v)).join('');
+  if(w && Number.isInteger(level) && level>=0 && level<=data.max){
+    const reload=reloadSeconds(w,level,100);
+    if(reload.status==='calculated')out+=field('Reload at 100 RLD',reload.value.toFixed(2)+' s');
+    if(supportedGun(data)){
+      if(Number.isFinite(w.damage?.[level]))out+=field('Damage per projectile',w.damage[level]);
+      if(Number.isFinite(w.coefficient?.[level]))out+=field('Damage coefficient',Math.round(w.coefficient[level]*100)+'%');
+    }
+  }
+  return out?'<dl class="forge-stats">'+out+'</dl>':'<p>Values for this level await verification.</p>';
+}
+const hullCodes=new Map(Object.values(EQUIPMENT_TYPE_HULL_SLOTS).flat().map(([id,code])=>[id,code]));
+export function renderForgeDossier(item){
+  if(!['fernando','forge-client'].includes(item?.source) || !/^\d+$/.test(String(item.sourceId)))return '';
+  const id=item.sourceId, gear=FORGE_GEAR[id], data=COMBAT_DATA.equipment[id], w=data?.weapon;
+  const levels=[...new Set([...(item.enhancementRows||[]).map(r=>r.level),...(w?.reload||[]).map((_,i)=>i)])].sort((a,b)=>a-b);
+  let firing='';
+  if(supportedGun(data)&&Array.isArray(w.armor_mod)&&w.armor_mod.length===3){
+    firing+=['Light armor','Medium armor','Heavy armor'].map((name,i)=>field(name,Math.round(w.armor_mod[i]*100)+'%')).join('');
+    if(Number.isFinite(w.count))firing+=field('Projectiles per volley',w.count);
+    if(Array.isArray(w.range))firing+=field('Weapon range',w.range.join('–')+' game units');
+    if(Number.isFinite(w.delay))firing+=field('Volley duration',w.delay+' s');
+  }
+  const hulls=gear?possibleEquipmentHulls({typeCode:gear.type,forbiddenHullIds:gear.forbidden}):[];
+  const currentSource=item.enhancementRows?.length?link('https://github.com/Fernando2603/AzurLane/blob/main/equipment.json','Equipment enhancement feed'):'';
+  const source=[currentSource,data?link('https://github.com/'+COMBAT_DATA.source.repository+'/tree/'+COMBAT_DATA.source.commit,'May 2 firing data'):''].filter(Boolean).join(' · ');
+  return renderRecipe(id)+(gear?'<section class="forge-panel"><h3>Equipment restrictions</h3><dl class="forge-stats">'+
+    field('Candidate classes',hulls.join(', ')||'Check ship slots')+field('Forbidden hulls',gear.forbidden.map(n=>hullCodes.get(n)||'Hull '+n).join(', ')||'None listed')+
+    field('Shared equipment limit',gear.limit?'One item from group '+gear.limit+' per ship':'None listed')+
+    '</dl><p>The selected ship slot must accept this equipment type.</p></section>':'')+
+    (levels.length||firing?'<section class="forge-panel" aria-label="Equipment performance"><h3>Enhancement & firing data</h3>'+
+    (levels.length?'<label for="forge-level">Enhancement level</label><select id="forge-level" data-equipment-id="'+id+'">'+
+    levels.map(n=>'<option value="'+n+'">+'+n+'</option>').join('')+'</select><div id="forge-level-readout">'+renderGearLevel(item,levels[0])+'</div>':'')+
+    (firing?'<h4>Firing characteristics</h4><dl class="forge-stats">'+firing+'</dl>':'')+
+    '<p class="equipment-acquisition-provenance">'+source+'</p></section>':'');
+}

@@ -11,7 +11,7 @@
  */
 import { possibleEquipmentHulls, EQUIPMENT_TYPE_HULL_SLOTS } from './catalog-filters.js';
 import { gameShipSlots } from './game-slot-manifest.js';
-import { candidateAugmentsForShip, announcedAugmentForShip } from './augment-manifest.js';
+import { candidateAugmentsForShip, announcedAugmentForShip, augmentHullIds } from './augment-manifest.js';
 
 export const LOADOUT_MODES = Object.freeze([
   {id:'general',name:'General',description:'Start with gear that fits, then check how it supports your ship’s role.'},
@@ -192,10 +192,11 @@ export function loadoutDisplaySlots(data,wikiFacts=null,gameFacts=undefined,ship
   });
   const hullId=wikiHull(wikiFacts,data)??game?.hullId??HULL_ID[ship?.hull]??null;
   const augmentCandidates=candidateAugmentsForShip({shipId:game?.shipId??null,hullId});
-  // Publisher-announced modules postdate the May extract.
-  // Surface the sourced NAME only; no guessed game ID or simulated stats.
+  // Keep the original per-ship saved ID when an announcement gains client evidence.
   const announcement=announcedAugmentForShip(data?.id);
-  if(announcement&&!augmentCandidates.some(a=>a.matchLevel==='ship-specific'))
+  if(announcement && !augmentCandidates.some(a=>a.id===announcement.id) &&
+    (announcement.source!=='forge-client' || ((hullId==null || augmentHullIds(announcement.typeCode).includes(hullId)) &&
+      (game?.shipId==null || game.shipId===announcement.limitGroup))))
     augmentCandidates.unshift(announcement);
   const wikiType=typeof wikiFacts?.augmentType==='string'&&sameShip(wikiFacts,data)
     ?wikiFacts.augmentType.trim():null;
@@ -206,7 +207,7 @@ export function loadoutDisplaySlots(data,wikiFacts=null,gameFacts=undefined,ship
   slots.push({
     index:slots.length,kind:'augment',type:selectedType?'Augment · '+selectedType:'Augment',
     augmentType:selectedType||null,
-    source:augmentCandidates.some(a=>a.source==='avalon-verified')?'AVALON · pinned EN client / exact ship ID':
+    source:augmentCandidates.some(a=>a.source==='avalon-verified'||a.source==='forge-client')?'AVALON · pinned EN client / exact ship ID':
       announcement?'Yostar EN announcement · '+announcement.sourceDate:
       game?'AzurLaneData · exact ship ID / augment type':'Augment class eligibility only',
     categories:[],typeCodes:[],hullId,
@@ -256,6 +257,7 @@ export function candidatesForSlot(ship,slot,equipment,mode='general') {
 export function candidateEvidence(slot,item,mode='general') {
   if(slot?.kind==='augment'){
     if(!item)return 'We haven’t found a matching augment. A listed augment type does not confirm a specific module.';
+    if(item.source==='forge-client')return 'The EN client assigns this module to this ship. At +10 it upgrades '+item.from+' to '+item.to+'.';
     if(item.matchLevel==='announced-specific')
       return 'The publisher announced this module for this exact ship on October 21, 2026 (released October 22). The item ID, gameplay stats, crafting details and icon have not been independently verified. No combat effectiveness is inferred.';
     const evidence=item.matchLevel==='ship-specific'

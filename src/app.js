@@ -1,3 +1,5 @@
+import {FORGE_GEAR} from './forge-data.js';
+import {renderForgeDossier,renderGearLabPicker,renderGearLevel,renderRecipeResult} from './forge-view.js';
 import { researchShip, researchSelection, readResearchState, saveResearchState, missionCountdown, countdownLabel } from './research-ships.js';
 import { renderResearchModal } from './research-view.js';
 import { captureResearchDialog, restoreResearchDialog } from './research-dialog-state.js';
@@ -89,6 +91,7 @@ const suggestStorageKey = 'avalon.azurlane.suggest.v1';
 const loadoutStorageKey = 'avalon.azurlane.loadouts.v1';
 const AUGMENT_CATALOG=allAugmentRecords();
 const AUGMENT_BY_ID=new Map(AUGMENT_CATALOG.map(item=>[item.id,item]));
+for(const item of AUGMENT_CATALOG)if(item.source==='forge-client')AUGMENT_BY_ID.set('aug-'+item.sourceId,item);
 const pages = [
   { id: 'overview', label: 'The Bridge', icon: '⌂' },
   { id: 'modes', label: 'Game Modes', icon: '◈' },
@@ -332,8 +335,10 @@ function renderAugments() {
   return sectionHeading('Augment Modules','SPECIAL EQUIPMENT','Browse augment modules and their sources. We are still checking how their skills affect the best choice.',true)+
     renderAugmentIndex({records:AUGMENT_CATALOG,query:state.augmentQuery,type:state.augmentType,rarity:state.augmentRarity,limit:state.augmentVisibleCount});
 }
+let forgeTarget='', forgeOpen=false;
 function renderEquipment() {
-  return `${sectionHeading('Equipment', 'EQUIPMENT INDEX', 'Equipment browsing works; performance recommendations are still in development.',true)}${warning()}
+  return `${sectionHeading('Equipment', 'EQUIPMENT INDEX', 'Browse equipment, trace crafting recipes and inspect enhancement levels.',true)}${warning()}
+  ${renderGearLabPicker(forgeTarget,forgeOpen)}
   ${renderCatalogIndex({kind:'equipment',records:EQUIPMENT,query:state.query,nation:state.gearNation,hull:state.gearHull,category:state.category,equipmentLimit:state.gearVisibleCount,rarity:state.gearRarity,sort:state.gearSort,descending:state.gearDescending,broadType:state.gearBroadType,equipmentGroup:state.gearGroup,equipmentAdvancedOpen:state.gearAdvancedOpen,renderCard:renderEquipmentRosterTile,sourceStatus:state.sync.status})}`;
 }
 function evidenceLine(record) {
@@ -343,12 +348,10 @@ function evidenceLine(record) {
 }
 function refreshEquipmentDetail() {
   if(state.detail?.kind!=='equipment'&&!state.profileGearId)return;
-  // A network response must not throw the reader back to the top while they
-  // are scrolling through the large stats table.
-  const previous=document.querySelector('.detail-panel .detail-scroll')?.scrollTop||0;
-  render();
-  const pane=document.querySelector('.detail-panel .detail-scroll');
-  if(pane)pane.scrollTop=previous;
+  const panel=document.querySelector('.detail-panel .equipment-acquisition-panel');
+  const id=state.profileGearId||state.detail?.id;
+  const item=EQUIPMENT.find(e=>e.id===id);
+  if(panel&&item)panel.outerHTML=renderEquipmentAcquisition(item,state.equipmentAcquisition);
 }
 async function ensureEquipmentAcquisition() {
   if(state.equipmentAcquisition.status==='ready'||state.equipmentAcquisition.status==='loading')return;
@@ -367,6 +370,10 @@ function renderDetails(gearId=null) {
   if(d?.kind==='equipment-family')
     return renderEquipmentFamilyDetails(equipmentFamilyMembers(EQUIPMENT,d.id));
   const item=d.kind==='ship'?SHIP_MAP.get(d.id):EQUIPMENT.find(x=>x.id===d.id||d.sourceId&&String(x.sourceId)===d.sourceId);
+  const pinnedId=d.sourceId || String(d.id||'').replace(/^fer-/,'');
+  if(!item && /^\d+$/.test(pinnedId) && FORGE_GEAR[pinnedId]){
+    return '<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Inspect equipment"><div class="picker-head"><h2>'+E(FORGE_GEAR[pinnedId].name)+'</h2><button type="button" class="icon-btn" data-action="close-detail" aria-label="Close detail">×</button></div><div class="detail-scroll">'+renderForgeDossier({source:'forge-client',sourceId:pinnedId})+'</div></aside></div>';
+  }
   if (!item) return `<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Equipment record"><div class="picker-head"><h2>Equipment record unavailable</h2><button class="icon-btn" data-action="close-detail" aria-label="Close detail">✕</button></div><p>${state.sync.status==='loading'?'Loading the equipment catalog…':'This equipment is not available in the current catalog. Its event reference remains in Events.'}</p></aside></div>`;
   const ship=d.kind==='ship';
   const rows=ship?[
@@ -377,7 +384,7 @@ function renderDetails(gearId=null) {
   const statRows=!ship?Object.entries(item.stats||{}).map(([k,v])=>[k.replaceAll('_',' ').toUpperCase(),String(v)]):[];
   return `<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Inspect ${ship?'ship':'equipment'}"><div class="picker-head"><div>${eyebrow(ship?'SHIP INTELLIGENCE':'EQUIPMENT INTELLIGENCE')}<h2>${E(item.name)}</h2></div><button class="icon-btn" data-action="close-detail" aria-label="Close detail">✕</button></div>
   <div class="detail-scroll"><div class="profile-art">${imageMarkup(item,ship?'ship':'equipment','asset-profile')}</div>
-  ${ship?'':renderEquipmentAcquisition(item,state.equipmentAcquisition)}
+  ${ship?'':renderForgeDossier(item)+renderEquipmentAcquisition(item,state.equipmentAcquisition)}
   <div class="profile-table">${[...rows,...statRows].map(([k,v])=>`<div><span>${E(k)}</span><strong>${E(v)}</strong></div>`).join('')}</div>
   <details class="method-disclosure"><summary>Research criteria</summary><section class="context-panel">${eyebrow('MODE-SPECIFIC RESEARCH')}<h3>${E(selectedMode().name)} · assessment pending</h3><p>Additional data needed to analyze performance in this game mode:</p><div class="tag-row">${contextCriteria(state.modeId).map(tag).join('')}</div></section></details>
   <section class="evidence-box"><h3>Evidence trail</h3>${evidenceLine(item)}<p>${link(wikiLookupUrl(item.name),'Search Azur Lane fan wiki')}</p></section></div>
@@ -974,7 +981,21 @@ document.addEventListener('click', event => {
   if(target.dataset.action==='profile-art-close' && target.classList.contains('ship-art-overlay') && event.target!==target) return;
   handleAction(target);
 });
+document.addEventListener('toggle', event=>{
+  if(event.target.id==='forge-directory'&&event.target.isConnected)forgeOpen=event.target.open;
+},true);
 document.addEventListener('change', event => {
+    if(event.target.id==='forge-target'){
+      forgeTarget=event.target.value;
+      document.getElementById('forge-recipe-result').innerHTML=renderRecipeResult(forgeTarget);
+      return;
+    }
+    if(event.target.id==='forge-level'){
+      const sourceId=event.target.dataset.equipmentId;
+      const item=EQUIPMENT.find(e=>String(e.sourceId)===sourceId)||{sourceId};
+      document.getElementById('forge-level-readout').innerHTML=renderGearLevel(item,Number(event.target.value));
+      return;
+    }
   const eventField=event.target.dataset.eventFilter;
   if(eventField&&state.page==='events'){
     if(eventField==='occurrence'){eventState.occurrenceId=event.target.value;refreshEventView();}

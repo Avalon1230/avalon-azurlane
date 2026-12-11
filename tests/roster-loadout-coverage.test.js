@@ -32,7 +32,8 @@ test('verified game manifest uses exact source GroupIDs and five regular equipme
   assert.equal(Object.keys(artwork.ships).length,894);
   assert.equal(VERIFIED_SLOT_RECORDS,860);
   const overlap=Object.keys(artwork.ships).filter(id=>!!gameShipSlots(id));
-  assert.equal(overlap.length,852);
+  assert.equal(overlap.length,855);
+  for(const id of ['10156','10157','10158'])assert(overlap.includes(id));
   const knownTypes=new Set(Object.keys(EQUIPMENT_TYPE_HULL_SLOTS).map(Number));
   for(const id of overlap){
     const rec=gameShipSlots(id);

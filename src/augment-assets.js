@@ -1,3 +1,5 @@
+import {FORGE_AUGMENTS} from './forge-data.js';
+import {augmentEvidence} from './forge-augments.js';
 import {liveAugment} from './live-content.js';
 /**
  * Source-identity matched original game-client Augment Module artwork.
@@ -32,6 +34,12 @@ export function augmentIconKey(augment){
   return AUGMENT_ICON_ALIASES[id]||id;
 }
 export function augmentIconUrl(augment){
+  if(augment?.source==='forge-client'){
+    const record=FORGE_AUGMENTS[augment.shipGroupId];
+    const evidence=record && augmentEvidence[record.id];
+    if(evidence && String(record.id)===augment.sourceId)
+      return 'https://azurlane.netojuu.com/images/'+evidence.image+'/Augment_'+record.icon+'.png';
+  }
   const reviewed=liveAugment(augment?.sourceId);
   if(augment?.source==='avalon-verified'&&reviewed&&augment.id===reviewed.id)return reviewed.iconUrl;
   const key=augmentIconKey(augment);

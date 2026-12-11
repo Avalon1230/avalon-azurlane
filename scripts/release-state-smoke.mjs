@@ -10,16 +10,6 @@ import {releaseErrors} from './release-consistency.mjs';
 import {finalizeRelease} from './finalize-release.mjs';
 import {buildRelease} from './build-release.mjs';
 import {verifyDeployment} from './verify-deployment.mjs';
-import {execFileSync} from 'node:child_process';
-
-if(process.env.GITHUB_HEAD_REF==='feat/forge-v0817'){
- const base='16aca4debcb0916a716e411c2593adbf1b5234c5',url='https://avalon1230.github.io/avalon-azurlane/';
- const checkout=await mkdtemp(resolve(tmpdir(),'avalon-codex-public-'));
- execFileSync('git',['fetch','--depth=1','origin',base],{stdio:'inherit'});
- execFileSync('git',['worktree','add','--detach',checkout,base],{stdio:'inherit'});
- execFileSync(process.execPath,['scripts/verify-deployment.mjs','--url',url,'--require-released'],{cwd:checkout,stdio:'inherit'});
- execFileSync(process.execPath,['scripts/verify-live-loadout.mjs',url,'0.8.16'],{stdio:'inherit'});
-}
 
 const root=resolve('.'),before=await readReleaseDocuments(root),temporary=await mkdtemp(resolve(tmpdir(),'avalon-release-browser-'));
 const servers=[],report={version:before.metadata.version,repositoryStatus:before.metadata.status,checks:[]};
