@@ -113,7 +113,8 @@ try{
   await page.getByLabel('Year',{exact:true}).selectOption('2018');await page.getByLabel('Chronology').selectOption('oldest');
   assert.ok(await page.locator('[data-event-card]').count()>0);
   await page.getByRole('button',{name:'Timeline',exact:true}).click();assert.ok(await page.locator('.event-timeline>li').count()>0);
-  await page.getByRole('button',{name:'Reset filters',exact:true}).click();await page.getByLabel('Category',{exact:true}).selectOption('research');assert.equal(await page.locator('[data-event-card]').count(),1);
+  await page.getByRole('button',{name:'Reset filters',exact:true}).click();await page.getByLabel('Category',{exact:true}).selectOption('research');
+  assert.deepEqual((await page.locator('[data-event-card]').evaluateAll(cards=>cards.map(card=>card.dataset.eventCard))).sort(),['admiral-nakhimov-blueprint-completion','bayard-blueprint-completion']);
   await page.getByRole('button',{name:'Reset filters',exact:true}).click();await page.locator('[data-event-card="angels-azur-stage"] h3 a').click();
   await page.getByRole('heading',{name:'Schedule & deadlines',exact:true}).waitFor();assert.match(await page.locator('.event-schedules-compact').innerText(),/27 Nov 2026, 14:59/);
   assert.equal(await page.getByLabel('Content for server').inputValue(),'EN');await overflow(page);
