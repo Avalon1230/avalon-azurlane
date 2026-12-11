@@ -350,8 +350,10 @@ function refreshEquipmentDetail() {
   if(state.detail?.kind!=='equipment'&&!state.profileGearId)return;
   const panel=document.querySelector('.detail-panel .equipment-acquisition-panel');
   const id=state.profileGearId||state.detail?.id;
-  const item=EQUIPMENT.find(e=>e.id===id);
-  if(panel&&item)panel.outerHTML=renderEquipmentAcquisition(item,state.equipmentAcquisition);
+  const sourceId=state.detail?.sourceId||String(id||'').replace(/^fer-/,'');
+  const item=EQUIPMENT.find(e=>e.id===id||String(e.sourceId)===sourceId);
+  const record=item||(/^\d+$/.test(sourceId)&&FORGE_GEAR[sourceId]?{source:'forge-client',sourceId}:null);
+  if(panel&&record)panel.outerHTML=renderEquipmentAcquisition(record,state.equipmentAcquisition);
 }
 async function ensureEquipmentAcquisition() {
   if(state.equipmentAcquisition.status==='ready'||state.equipmentAcquisition.status==='loading')return;
@@ -371,8 +373,9 @@ function renderDetails(gearId=null) {
     return renderEquipmentFamilyDetails(equipmentFamilyMembers(EQUIPMENT,d.id));
   const item=d.kind==='ship'?SHIP_MAP.get(d.id):EQUIPMENT.find(x=>x.id===d.id||d.sourceId&&String(x.sourceId)===d.sourceId);
   const pinnedId=d.sourceId || String(d.id||'').replace(/^fer-/,'');
-  if(!item && /^\d+$/.test(pinnedId) && FORGE_GEAR[pinnedId]){
-    return '<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Inspect equipment"><div class="picker-head"><h2>'+E(FORGE_GEAR[pinnedId].name)+'</h2><button type="button" class="icon-btn" data-action="close-detail" aria-label="Close detail">×</button></div><div class="detail-scroll">'+renderForgeDossier({source:'forge-client',sourceId:pinnedId})+'</div></aside></div>';
+  if(d.kind==='equipment' && !item && /^\d+$/.test(pinnedId) && FORGE_GEAR[pinnedId]){
+    const record={source:'forge-client',sourceId:pinnedId};
+    return '<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Inspect equipment"><div class="picker-head"><h2>'+E(FORGE_GEAR[pinnedId].name)+'</h2><button type="button" class="icon-btn" data-action="close-detail" aria-label="Close detail">×</button></div><div class="detail-scroll">'+renderForgeDossier(record)+renderEquipmentAcquisition(record,state.equipmentAcquisition)+'</div></aside></div>';
   }
   if (!item) return `<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Equipment record"><div class="picker-head"><h2>Equipment record unavailable</h2><button class="icon-btn" data-action="close-detail" aria-label="Close detail">✕</button></div><p>${state.sync.status==='loading'?'Loading the equipment catalog…':'This equipment is not available in the current catalog. Its event reference remains in Events.'}</p></aside></div>`;
   const ship=d.kind==='ship';

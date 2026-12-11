@@ -8,6 +8,11 @@ export const augmentEvidence = {
   15820:{revision:309015,image:'4/49',change:'Sakura Empire gear shortens Kongou’s main-gun loading time by 10%. Allied Kongou-class battleships can gain stacking shelling damage when they fire, up to three stacks.'},
   15840:{revision:309016,image:'3/3a',change:'U-522 lays mines after 3 seconds. With another Iron Blood submarine in the fleet, a triggered mine launches a barrage that can cause flooding.'}
 };
+export function forgeAugmentIconUrl(owner,id){
+  const record=FORGE_AUGMENTS[owner];
+  if(!record || String(record.id)!==String(id))return null;
+  return 'https://azurlane.netojuu.com/images/'+augmentEvidence[record.id].image+'/Augment_'+record.icon+'.png';
+}
 export function forgeAugment(notice){
   const r=FORGE_AUGMENTS[notice.shipGroupId];
   if(!r)return null;
@@ -16,6 +21,5 @@ export function forgeAugment(notice){
     name:notice.name,category:'Augment',typeCode:r.type,limitGroup:r.collection,rarityCode:5,rarity:'Super Rare',
     obtainable:null,craftable:r.craftable,serverEN:true,stats:r.stats.map(s=>({...s})),matchLevel:'ship-specific',
     originalSkillId:r.oldSkill,upgradedSkillId:r.newSkill,from:r.from,to:r.to,change:evidence.change,
-    wikiUrl:'https://azurlane.koumakan.jp/w/index.php?oldid='+evidence.revision,
-    iconUrl:'https://azurlane.netojuu.com/images/'+evidence.image+'/Augment_'+r.icon+'.png'};
+    wikiUrl:'https://azurlane.koumakan.jp/w/index.php?oldid='+evidence.revision};
 }

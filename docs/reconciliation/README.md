@@ -1,6 +1,6 @@
 # CODEX source ledger and review procedure
 
-The [report](REPORT.md) compares the released OVERWATCH application and the CODEX candidate against one inventory. [report.json](report.json) gives exact IDs for each discrepancy. A missing entry identifies a gap in the named catalog or mapping. It does not imply that a ship, outfit or acquisition route is absent from the game.
+The [report](REPORT.md) compares OVERWATCH and the current implementation against the same CODEX source inventory. The [FORGE evidence ledger](forge.md) documents the December equipment and loadout additions. [report.json](report.json) gives exact IDs for each discrepancy. A missing entry identifies a gap in the named catalog or mapping. It does not imply that a ship, outfit or acquisition route is absent from the game.
 
 ## Evidence reviewed on December 2, 2026
 

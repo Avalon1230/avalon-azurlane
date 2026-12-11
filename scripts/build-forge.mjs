@@ -40,6 +40,11 @@ for (const id of new Set(recipes.flatMap(r=>[r.from,r.to]))) {
   assert.equal(s.id,id); assert.equal(t.id,id); assert.equal(t.type,s.type); assert.equal(t.prev,0);
   assert(s.name && Array.isArray(t.ship_type_forbidden));
   gear[id] = {name:s.name,tech:s.tech,type:s.type,nation:s.nationality,rarity:s.rarity,forbidden:t.ship_type_forbidden,limit:t.equip_limit};
+  if([1,2,3,4,11].includes(s.type)){
+    assert(Array.isArray(s.part_main)&&Array.isArray(s.part_sub));
+    gear[id].mainMount=s.part_main;
+    gear[id].secondaryMount=s.part_sub;
+  }
 }
 for (const id of new Set(recipes.flatMap(r=>r.materials.map(([id])=>id)))) {
   const s = record('item_data_statistics',id);

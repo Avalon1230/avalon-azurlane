@@ -39,7 +39,7 @@ export async function loadEquipmentDrops(fetcher=fetch) {
   return parseEquipmentDrops(raw);
 }
 export function equipmentAcquisitionFor(record,index) {
-  if(!(index instanceof Map)||record?.source!=='fernando')return null;
+  if(!(index instanceof Map)||!['fernando','forge-client'].includes(record?.source))return null;
   const id=String(record.sourceId||'');
   return validId(id)?index.get(id)||null:null;
 }

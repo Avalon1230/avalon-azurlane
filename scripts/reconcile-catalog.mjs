@@ -92,6 +92,7 @@ export function coverageRegressions(roster,before){
 async function runtimeModules(runtime){
   const eventArt=existsSync(resolve(runtime,'src/event-artwork.js'))?'event-artwork':'black-friday-artwork';
   const names=['live-content','catalog-filters','game-slot-manifest','media','artwork-catalog','artwork-merge',eventArt,'ship-profiles','augment-manifest','equipment-assets'];
+  if(existsSync(resolve(runtime,'src/forge-data.js')))names.push('forge-data','forge-weapon-data');
   return Object.assign({},...await Promise.all(names.map(name=>import(pathToFileURL(resolve(runtime,'src',name+'.js')).href))));
 }
 
@@ -141,11 +142,18 @@ export async function reconcile(input,runtime=root){
   }
   const augments=api.allAugmentRecords(),identified=augments.filter(a=>a.source!=='official-announcement');
   const equipment=input.equipment,unmatchedEquipmentIcons=equipment.ids.filter(id=>!api.verifiedEquipmentIconUrl(id));
+  const recipes=api.FORGE_RECIPES||[];
+  const targets=new Set(recipes.map(step=>String(step.to)));
+  const previousGaps=equipment.missingDropOrCraftLocation;
+  const gearLab={revision:api.FORGE_REVISION||null,recipes:recipes.length,targets:targets.size,linkedEquipment:Object.keys(api.FORGE_GEAR||{}).length,
+    materials:Object.keys(api.FORGE_MATERIALS||{}).length,firingProfiles:Object.keys(api.FORGE_WEAPONS||{}).length,
+    verifiedCraftsInPreviousGaps:previousGaps.filter(id=>targets.has(id)),withoutEitherRoute:previousGaps.filter(id=>!targets.has(id))};
   const occurrences=events.events.flatMap(e=>e.occurrences);
   const content=events.events.flatMap(e=>e.content??[]);
   const eventFields={content:e=>!!e.content?.length,stages:e=>!!e.stages?.length,artwork:e=>!!e.artwork?.url,synopsis:e=>!!e.synopsis};
   return {
-    reviewedAt:sources.reviewDate,
+    reviewedAt:api.FORGE_REVISION?'2026-12-11':sources.reviewDate,
+    baseInventoryReviewedAt:sources.reviewDate,
     roster:{total:ids.length,duplicates:duplicates(input.roster.ids),matches:makeTotals(rows),
       unmatched:Object.fromEntries(Object.keys(makeTotals(rows)).map(k=>[k,rows.filter(r=>!r[k]).map(r=>r.id)])),
       factionConflicts,listDetailConflicts:input.details.conflicts,detailsOutsideRoster:missing(input.details.ids,idSet),
@@ -155,7 +163,7 @@ export async function reconcile(input,runtime=root){
       missingSkinIds,ownership:reconcileOwnership(input.skinGroups,referencedSkins,input.sharing),duplicateRows,brokenAssets,unverifiedAssets},
     equipment:{total:equipment.ids.length,missingType:equipment.missingType,missingEligibility:equipment.missingEligibility,
       missingEnhancements:equipment.missingEnhancements,unmatchedEquipmentIcons,missingDropRecord:equipment.missingDropRecord,
-      missingDatedDropOrCraftLocation:equipment.missingDropOrCraftLocation,acquisitionSnapshot:'2026-05-02'},
+      missingDatedDropOrCraftLocation:equipment.missingDropOrCraftLocation,acquisitionSnapshot:'2026-05-02',gearLab},
     augments:{identified:identified.length,exclusive:identified.filter(a=>a.limitGroup>0).length,
       missingEligibility:identified.filter(a=>!api.augmentHullIds(a.typeCode).length).map(a=>a.sourceId),
       duplicateIds:duplicates(identified.map(a=>a.sourceId)),announcedOnly:augments.filter(a=>a.source==='official-announcement').map(a=>a.id)},
@@ -194,7 +202,7 @@ function markdown(report,before){
   const lines=[
     '# CODEX reconciliation report','',
     'The denominator is the '+r.total+' unique GroupIDs in the pinned runtime ship list. Both columns use the same source inventory. [Source ledger and reproduction instructions](README.md) · [Exact IDs and discrepancies](report.json).','',
-    '| Matched by GroupID | OVERWATCH | CODEX |','| --- | ---: | ---: |',
+    '| Matched by GroupID | OVERWATCH | Current FORGE |','| --- | ---: | ---: |',
     ...Object.entries(r.matches).map(([k,n])=>'| '+k+' | '+before.matches[k]+' | '+n+' |'),'',
     'A portrait match means the application declares an image. Gallery coverage requires at least one accepted painting. The profile count includes ID-validated optional detailed-feed records. Slot coverage requires an exact five-slot manifest. Source field presence does not establish mechanics, player ownership, or regional availability.','',
     '## Priority batch','',
@@ -207,7 +215,8 @@ function markdown(report,before){
     '- '+r.duplicates.length+' duplicate roster IDs, '+r.factionConflicts.length+' faction disagreements and '+r.listDetailConflicts.length+' list/detail hull or rarity disagreements. See the JSON for the source-specific stats, skills, limit break, retrofit, efficiency and acquisition field gaps.',
     '- '+g.missingSkinIds.length+' of '+g.sourceSkinIds+' source-listed skin IDs on this roster lack a linked painting. '+g.brokenAssets.length+' declared image links are absent from a complete pinned tree. '+g.unverifiedAssets.length+' links require separate host evidence. File listings do not establish live HTTP availability.',
     '- '+gallerySummary(g),
-    '- '+e.total+' equipment IDs, '+e.unmatchedEquipmentIcons.length+' without a local icon mapping, '+e.missingDatedDropOrCraftLocation.length+' without a usable route in the May 2 snapshot. Current routes remain unreviewed outside separately sourced records.',
+    '- '+e.total+' equipment IDs, '+e.unmatchedEquipmentIcons.length+' without a local icon mapping, '+e.missingDatedDropOrCraftLocation.length+' without a usable route in the May 2 snapshot. The pinned EN client provides '+e.gearLab.recipes+' recipes for '+e.gearLab.targets+' targets across '+e.gearLab.linkedEquipment+' equipment IDs and '+e.gearLab.materials+' materials. '+e.gearLab.firingProfiles+' gun and torpedo profiles have verified firing data.',
+    '- The Gear Lab confirms craft paths for '+e.gearLab.verifiedCraftsInPreviousGaps.join(', ')+'. '+e.gearLab.withoutEitherRoute.length+' of the older gaps still lack either documented route. [FORGE sources and scope](forge.md).',
     '- '+a.identified+' identified augments ('+a.exclusive+' exclusive), plus '+a.announcedOnly.length+' publisher announcements without verified item IDs.',
     '- '+v.total+' event identities and '+v.occurrences+' regional occurrences. Confirmed War Archives: '+v.warArchives.EN+' EN, '+v.warArchives.JP+' JP, '+v.warArchives.CN+' CN. '+Object.entries(v.missing).map(([key,items])=>items.length+' without '+key).join(', ')+'. '+v.contentWithThumbnails+' of '+v.contentItems+' content entries carry their own thumbnail.',
     '- '+v.withheld.join(' '),'',

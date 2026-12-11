@@ -1,5 +1,6 @@
 import {FORGE_GEAR,FORGE_MATERIALS} from './forge-data.js';
 import {CLIENT_URL,craftingPaths,pathCost,recipesFrom,recipesTo,recipeTargets,statNames} from './forge.js';
+import {FORGE_WEAPONS} from './forge-weapon-data.js';
 import {COMBAT_DATA} from './combat-data.js';
 import {reloadSeconds,supportedGun} from './combat-mechanics.js';
 import {EQUIPMENT_TYPE_HULL_SLOTS,possibleEquipmentHulls} from './catalog-filters.js';
@@ -49,7 +50,12 @@ export function renderGearLevel(item,level){
   const data=COMBAT_DATA.equipment[item.sourceId], w=data?.weapon;
   const row=item.enhancementRows?.find(r=>r.level===level);
   let out=Object.entries(row?.stats||{}).map(([k,v])=>field(statNames[k]||k,v)).join('');
-  if(w && Number.isInteger(level) && level>=0 && level<=data.max){
+  const profile=FORGE_WEAPONS[item.sourceId];
+  if(profile && Number.isInteger(level) && level>=0 && level<profile.damage.length){
+    const reload=reloadSeconds(profile,level,100);
+    if(reload.status==='calculated')out+=field('Reload at 100 RLD',reload.value.toFixed(2)+' s');
+    out+=field('Damage per projectile',profile.damage[level])+field('Damage coefficient',profile.coefficient[level]+'%');
+  }else if(w && Number.isInteger(level) && level>=0 && level<=data.max){
     const reload=reloadSeconds(w,level,100);
     if(reload.status==='calculated')out+=field('Reload at 100 RLD',reload.value.toFixed(2)+' s');
     if(supportedGun(data)){
@@ -60,12 +66,19 @@ export function renderGearLevel(item,level){
   return out?'<dl class="forge-stats">'+out+'</dl>':'<p>Values for this level await verification.</p>';
 }
 const hullCodes=new Map(Object.values(EQUIPMENT_TYPE_HULL_SLOTS).flat().map(([id,code])=>[id,code]));
+hullCodes.set(20,'DDG (vanguard)');
+hullCodes.set(21,'DDG (main fleet)');
+const classList=ids=>ids.map(n=>hullCodes.get(n)||'Hull '+n).join(', ')||'None listed';
 export function renderForgeDossier(item){
   if(!['fernando','forge-client'].includes(item?.source) || !/^\d+$/.test(String(item.sourceId)))return '';
   const id=item.sourceId, gear=FORGE_GEAR[id], data=COMBAT_DATA.equipment[id], w=data?.weapon;
-  const levels=[...new Set([...(item.enhancementRows||[]).map(r=>r.level),...(w?.reload||[]).map((_,i)=>i)])].sort((a,b)=>a-b);
+  const profile=FORGE_WEAPONS[id];
+  const levels=[...new Set([...(item.enhancementRows||[]).map(r=>r.level),...(profile?.reload||w?.reload||[]).map((_,i)=>i)])].sort((a,b)=>a-b);
   let firing='';
-  if(supportedGun(data)&&Array.isArray(w.armor_mod)&&w.armor_mod.length===3){
+  if(profile){
+    firing=['Light armor','Medium armor','Heavy armor'].map((name,i)=>field(name,Math.round(profile.armor[i]*100)+'%')).join('')+
+      field('Projectiles per volley',profile.projectiles)+field('Targeting range',profile.range.join('–')+' game units')+field('Firing arc',profile.angle+'°');
+  }else if(supportedGun(data)&&Array.isArray(w.armor_mod)&&w.armor_mod.length===3){
     firing+=['Light armor','Medium armor','Heavy armor'].map((name,i)=>field(name,Math.round(w.armor_mod[i]*100)+'%')).join('');
     if(Number.isFinite(w.count))firing+=field('Projectiles per volley',w.count);
     if(Array.isArray(w.range))firing+=field('Weapon range',w.range.join('–')+' game units');
@@ -73,11 +86,12 @@ export function renderForgeDossier(item){
   }
   const hulls=gear?possibleEquipmentHulls({typeCode:gear.type,forbiddenHullIds:gear.forbidden}):[];
   const currentSource=item.enhancementRows?.length?link('https://github.com/Fernando2603/AzurLane/blob/main/equipment.json','Equipment enhancement feed'):'';
-  const source=[currentSource,data?link('https://github.com/'+COMBAT_DATA.source.repository+'/tree/'+COMBAT_DATA.source.commit,'May 2 firing data'):''].filter(Boolean).join(' · ');
+  const source=[currentSource,profile?clientLink:data?link('https://github.com/'+COMBAT_DATA.source.repository+'/tree/'+COMBAT_DATA.source.commit,'May 2 firing data'):''].filter(Boolean).join(' · ');
   return renderRecipe(id)+(gear?'<section class="forge-panel"><h3>Equipment restrictions</h3><dl class="forge-stats">'+
-    field('Candidate classes',hulls.join(', ')||'Check ship slots')+field('Forbidden hulls',gear.forbidden.map(n=>hullCodes.get(n)||'Hull '+n).join(', ')||'None listed')+
+    field('Candidate classes',hulls.join(', ')||'Check ship slots')+field('Forbidden hulls',classList(gear.forbidden))+
+    (gear.mainMount?field('Main gun mount',classList(gear.mainMount))+field('Secondary gun mount',classList(gear.secondaryMount)):'')+
     field('Shared equipment limit',gear.limit?'One item from group '+gear.limit+' per ship':'None listed')+
-    '</dl><p>The selected ship slot must accept this equipment type.</p></section>':'')+
+    '</dl><p>The selected ship slot must accept this equipment type.</p><p class="equipment-acquisition-provenance">'+clientLink+'</p></section>':'')+
     (levels.length||firing?'<section class="forge-panel" aria-label="Equipment performance"><h3>Enhancement & firing data</h3>'+
     (levels.length?'<label for="forge-level">Enhancement level</label><select id="forge-level" data-equipment-id="'+id+'">'+
     levels.map(n=>'<option value="'+n+'">+'+n+'</option>').join('')+'</select><div id="forge-level-readout">'+renderGearLevel(item,levels[0])+'</div>':'')+

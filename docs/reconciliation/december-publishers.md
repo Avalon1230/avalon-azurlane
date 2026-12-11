@@ -2,7 +2,7 @@
 
 ## December 10 update notices
 
-The December 8 JP and CN notices and December 9 EN notice schedule a mandatory update. At this review the maintenance windows were still ahead. EN scheduled 00:00 UTC−7 for about six hours, JP 14:00–20:00 JST and CN 10:00–17:00 CST. Scheduled reopening times do not establish a release observation.
+The December 8 JP and CN notices and December 9 EN notice schedule a mandatory update. EN scheduled 00:00 UTC−7 for about six hours, JP 14:00–20:00 JST and CN 10:00–17:00 CST. Scheduled reopening times do not establish a release observation.
 
 | Activity | EN | JP | CN |
 | --- | --- | --- | --- |
@@ -14,6 +14,16 @@ The December 8 JP and CN notices and December 9 EN notice schedule a mandatory u
 Black Sun names Clemenceau, Lexington II, Yorktown META, Lion and Fritz Rumey for preparation. The Prelude reward is an equipment appearance in JP and CN. EN calls the same Orb “limited gear.” Its record has no combat equipment ID. All three regions announce up to 30 bonus research blueprints. The existing CN occurrence IDs for research and Showdown still resolve. CN also publishes separate voucher, winter cruise and outfit-sale deadlines. Historical and current acquisition remain tied to the named regional run.
 
 [EN publisher notice](https://azurlane.yo-star.com/news/2026/12/09/maintenance-notice-12-10-12-a-m-utc-7-2/) · [JP publisher notice](https://azurlane.jp/news/776) · [CN operator notice](https://www.taptap.cn/moment/879424842892315148)
+
+### Service confirmations on December 10
+
+| Region | Confirmed service time (UTC) | Evidence |
+| --- | --- | --- |
+| EN | 15:46:06 | Yostar reported that all servers were available after the maintenance extension. [Publisher post](https://x.com/AzurLane_EN/status/2131052848360366400) |
+| JP | By 12:38 | Yostar marked bulletin 776 complete. The time records when the updated bulletin had been observed. [Publisher bulletin](https://azurlane.jp/api/news/776) |
+| CN | By 14:30 | The operator issued an in-service hotfix at 22:30 China time. It added the Le Terrible META entry to the activity overview. [Operator hotfix](https://www.taptap.cn/moment/880219442259168270) |
+
+The 15 affected records keep their published maintenance-based starts and separate December 16 mission dates. Their regional service confirmations determine when the Bridge can show them as available.
 
 ## December 6 review
 

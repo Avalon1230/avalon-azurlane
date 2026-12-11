@@ -90,9 +90,5 @@ const lines=Object.entries(profiles).map(([id,p])=>'  '+JSON.stringify(id)+': '+
 const content='// Generated from pinned EN client weapon, bullet and barrage tables.\nexport const FORGE_WEAPONS = {\n'+lines.join(',\n')+'\n};\n';
 const target=new URL('../src/forge-weapon-data.js',import.meta.url);
 if(process.argv.includes('--check'))assert.equal(await readFile(target,'utf8'),content,'Stored firing profiles differ from pinned tables');
-else if(process.argv.includes('--export')){
-  const {gzipSync}=await import('node:zlib');
-  const encoded=gzipSync(content).toString('base64');
-  for(let i=0;i<encoded.length;i+=3000)console.log('AVALON-PINNED-FIRING '+encoded.slice(i,i+3000));
-}else await writeFile(target,content);
+else await writeFile(target,content);
 console.log('PASS verified '+lines.length+' EN gun and torpedo firing profiles');

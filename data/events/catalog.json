@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-09T16:10:00Z",
+  "updatedAt": "2026-12-11T03:50:52Z",
   "coverage": "partial",
   "sources": {
     "official-en-collab-20261112": {
@@ -956,6 +956,30 @@
       "url": "https://www.taptap.cn/moment/879424842892315148",
       "publishedAt": "2026-12-08",
       "checkedAt": "2026-12-09T16:10:00Z"
+    },
+    "en-completion-20261210": {
+      "type": "official",
+      "title": "Yostar EN · service restored after extended maintenance",
+      "shortTitle": "EN servers reopened",
+      "url": "https://x.com/AzurLane_EN/status/2131052848360366400",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-11T03:50:52Z"
+    },
+    "jp-completion-20261210": {
+      "type": "official",
+      "title": "Yostar JP · December 10 bulletin marked complete",
+      "shortTitle": "JP maintenance completed",
+      "url": "https://azurlane.jp/api/news/776",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-11T03:50:52Z"
+    },
+    "cn-hotfix-20261210": {
+      "type": "official",
+      "title": "Azur Lane CN · December 10 live hotfix and META Showdown entry",
+      "shortTitle": "CN live hotfix",
+      "url": "https://www.taptap.cn/moment/880219442259168270",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-11T03:50:52Z"
     }
   },
   "events": [
@@ -13638,10 +13662,11 @@
           "id": "admiral-nakhimov-blueprint-completion-cn-announced-20261204",
           "region": "CN",
           "kind": "campaign",
-          "releaseState": "announced",
+          "releaseState": "released",
           "sourceIds": [
             "cn-nakhimov-announcement",
-            "cn-update-20261210"
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -13658,14 +13683,16 @@
             "sourceIds": [
               "cn-update-20261210"
             ]
-          }
+          },
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
         },
         {
           "id": "admiral-nakhimov-blueprint-completion-en-20261210",
           "region": "EN",
           "kind": "campaign",
           "sourceIds": [
-            "en-update-20261210"
+            "en-update-20261210",
+            "en-completion-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -13683,14 +13710,16 @@
               "en-update-20261210"
             ]
           },
-          "releaseState": "announced"
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-10T15:46:06Z"
         },
         {
           "id": "admiral-nakhimov-blueprint-completion-jp-20261210",
           "region": "JP",
           "kind": "campaign",
           "sourceIds": [
-            "jp-update-20261210"
+            "jp-update-20261210",
+            "jp-completion-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -13708,7 +13737,8 @@
               "jp-update-20261210"
             ]
           },
-          "releaseState": "announced"
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-10T12:38:00Z"
         }
       ],
       "content": [
@@ -13769,10 +13799,11 @@
           "id": "le-terrible-meta-beacon-sync-cn-announced-20261204",
           "region": "CN",
           "kind": "campaign",
-          "releaseState": "announced",
+          "releaseState": "released",
           "sourceIds": [
             "cn-le-terrible-meta-announcement",
-            "cn-update-20261210"
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -13789,14 +13820,16 @@
             "sourceIds": [
               "cn-update-20261210"
             ]
-          }
+          },
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
         },
         {
           "id": "le-terrible-meta-beacon-sync-en-20261210",
           "region": "EN",
           "kind": "campaign",
           "sourceIds": [
-            "en-update-20261210"
+            "en-update-20261210",
+            "en-completion-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -13814,14 +13847,16 @@
               "en-update-20261210"
             ]
           },
-          "releaseState": "announced"
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-10T15:46:06Z"
         },
         {
           "id": "le-terrible-meta-beacon-sync-jp-20261210",
           "region": "JP",
           "kind": "campaign",
           "sourceIds": [
-            "jp-update-20261210"
+            "jp-update-20261210",
+            "jp-completion-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -13838,8 +13873,9 @@
               "jp-update-20261210"
             ]
           },
-          "releaseState": "announced",
-          "note": "The JP notice names the new showdown target. Its closing date is unconfirmed."
+          "releaseState": "released",
+          "note": "The JP notice names the new showdown target. Its closing date is unconfirmed.",
+          "releaseConfirmedAt": "2026-12-10T12:38:00Z"
         }
       ],
       "content": [
@@ -13918,7 +13954,8 @@
           "region": "EN",
           "kind": "campaign",
           "sourceIds": [
-            "en-update-20261210"
+            "en-update-20261210",
+            "en-completion-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -13936,7 +13973,7 @@
               "en-update-20261210"
             ]
           },
-          "releaseState": "announced",
+          "releaseState": "released",
           "phases": [
             {
               "id": "maintenance-start",
@@ -13970,14 +14007,16 @@
                 "en-update-20261210"
               ]
             }
-          ]
+          ],
+          "releaseConfirmedAt": "2026-12-10T15:46:06Z"
         },
         {
           "id": "call-to-arms-black-sun-jp-20261210",
           "region": "JP",
           "kind": "campaign",
           "sourceIds": [
-            "jp-update-20261210"
+            "jp-update-20261210",
+            "jp-completion-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -13995,7 +14034,7 @@
               "jp-update-20261210"
             ]
           },
-          "releaseState": "announced",
+          "releaseState": "released",
           "phases": [
             {
               "id": "maintenance-start",
@@ -14029,14 +14068,16 @@
                 "jp-update-20261210"
               ]
             }
-          ]
+          ],
+          "releaseConfirmedAt": "2026-12-10T12:38:00Z"
         },
         {
           "id": "call-to-arms-black-sun-cn-20261210",
           "region": "CN",
           "kind": "campaign",
           "sourceIds": [
-            "cn-update-20261210"
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -14054,7 +14095,7 @@
               "cn-update-20261210"
             ]
           },
-          "releaseState": "announced",
+          "releaseState": "released",
           "phases": [
             {
               "id": "maintenance-start",
@@ -14104,7 +14145,8 @@
                 "cn-update-20261210"
               ]
             }
-          ]
+          ],
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
         }
       ],
       "content": [
@@ -14171,7 +14213,8 @@
           "region": "EN",
           "kind": "campaign",
           "sourceIds": [
-            "en-update-20261210"
+            "en-update-20261210",
+            "en-completion-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -14189,15 +14232,17 @@
               "en-update-20261210"
             ]
           },
-          "releaseState": "announced",
-          "note": "New mission groups unlock daily through December 16."
+          "releaseState": "released",
+          "note": "New mission groups unlock daily through December 16.",
+          "releaseConfirmedAt": "2026-12-10T15:46:06Z"
         },
         {
           "id": "prelude-of-the-entombed-jp-20261210",
           "region": "JP",
           "kind": "campaign",
           "sourceIds": [
-            "jp-update-20261210"
+            "jp-update-20261210",
+            "jp-completion-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -14215,15 +14260,17 @@
               "jp-update-20261210"
             ]
           },
-          "releaseState": "announced",
-          "note": "New mission groups unlock daily through December 16."
+          "releaseState": "released",
+          "note": "New mission groups unlock daily through December 16.",
+          "releaseConfirmedAt": "2026-12-10T12:38:00Z"
         },
         {
           "id": "prelude-of-the-entombed-cn-20261210",
           "region": "CN",
           "kind": "campaign",
           "sourceIds": [
-            "cn-update-20261210"
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -14241,8 +14288,9 @@
               "cn-update-20261210"
             ]
           },
-          "releaseState": "announced",
-          "note": "Tasks open on day one. Reward claims unlock daily through December 16."
+          "releaseState": "released",
+          "note": "Tasks open on day one. Reward claims unlock daily through December 16.",
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
         }
       ],
       "content": [
@@ -14286,7 +14334,8 @@
           "region": "CN",
           "kind": "campaign",
           "sourceIds": [
-            "cn-update-20261210"
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -14304,7 +14353,7 @@
               "cn-update-20261210"
             ]
           },
-          "releaseState": "announced",
+          "releaseState": "released",
           "phases": [
             {
               "id": "voucher-expiry",
@@ -14322,7 +14371,8 @@
                 "cn-update-20261210"
               ]
             }
-          ]
+          ],
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
         }
       ],
       "content": [
@@ -14360,7 +14410,8 @@
           "region": "CN",
           "kind": "campaign",
           "sourceIds": [
-            "cn-update-20261210"
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -14378,7 +14429,7 @@
               "cn-update-20261210"
             ]
           },
-          "releaseState": "announced",
+          "releaseState": "released",
           "phases": [
             {
               "id": "pass-sale",
@@ -14396,7 +14447,8 @@
                 "cn-update-20261210"
               ]
             }
-          ]
+          ],
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
         }
       ],
       "content": [
@@ -14434,7 +14486,8 @@
           "region": "CN",
           "kind": "campaign",
           "sourceIds": [
-            "cn-update-20261210"
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
             "kind": "maintenance",
@@ -14452,7 +14505,8 @@
               "cn-update-20261210"
             ]
           },
-          "releaseState": "announced"
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
         }
       ],
       "content": [

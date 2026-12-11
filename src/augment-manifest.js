@@ -302,6 +302,7 @@ export function announcedAugmentForShip(sourceId) {
 }
 export function augmentRecord(sourceId){
   const id=String(sourceId??'').replace(/^aug-/,'');
+  if(/^announced-\d{4,8}$/.test(id))return announcedAugmentForShip(id.slice('announced-'.length));
   const owner=Object.keys(FORGE_AUGMENTS).find(ship=>String(FORGE_AUGMENTS[ship].id)===id);
   if(owner)return announcedAugmentForShip(owner);
   if(liveAugment(id))return structuredClone(liveAugment(id));

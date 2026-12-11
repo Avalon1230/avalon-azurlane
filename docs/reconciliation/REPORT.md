@@ -2,7 +2,7 @@
 
 The denominator is the 900 unique GroupIDs in the pinned runtime ship list. Both columns use the same source inventory. [Source ledger and reproduction instructions](README.md) · [Exact IDs and discrepancies](report.json).
 
-| Matched by GroupID | OVERWATCH | CODEX |
+| Matched by GroupID | OVERWATCH | Current FORGE |
 | --- | ---: | ---: |
 | faction | 896 | 900 |
 | portrait | 896 | 900 |
@@ -26,7 +26,8 @@ A portrait match means the application declares an image. Gallery coverage requi
 - 0 duplicate roster IDs, 2 faction disagreements and 0 list/detail hull or rarity disagreements. See the JSON for the source-specific stats, skills, limit break, retrofit, efficiency and acquisition field gaps.
 - 0 of 2498 source-listed skin IDs on this roster lack a linked painting. 0 declared image links are absent from a complete pinned tree. 31 links require separate host evidence. File listings do not establish live HTTP availability.
 - 131 distinct skin IDs appear in multiple application galleries. 131 gallery links reference a different catalog owner. These counts overlap. 131 links match the pinned EN client sharing groups and skin classes (118 common, 11 oath, 2 ownership-gated, 0 time-limited). 0 ownership mappings remain unresolved. 0 repeated GroupID/skin rows occur within individual input collections. Shared listing eligibility does not establish an individual player’s ability to equip a skin. [Ownership evidence and method](README.md#skin-ownership-and-sharing).
-- 937 equipment IDs, 1 without a local icon mapping, 81 without a usable route in the May 2 snapshot. Current routes remain unreviewed outside separately sourced records.
+- 937 equipment IDs, 1 without a local icon mapping, 81 without a usable route in the May 2 snapshot. The pinned EN client provides 289 recipes for 278 targets across 330 equipment IDs and 27 materials. 176 gun and torpedo profiles have verified firing data.
+- The Gear Lab confirms craft paths for 31320, 48060, 85840, 85860, 85880, 90640, 90660. 74 of the older gaps still lack either documented route. [FORGE sources and scope](forge.md).
 - 246 identified augments (222 exclusive), plus 5 publisher announcements without verified item IDs.
 - 97 event identities and 298 regional occurrences. Confirmed War Archives: 55 EN, 53 JP, 53 CN. 58 without content, 93 without stages, 85 without artwork, 96 without synopsis. 41 of 159 content entries carry their own thumbnail.
 - Virtual Tower map-drop references conflict: the War Archives index lists B3/D3 despite this event using SP maps. Drops and guaranteed-clear rewards are withheld pending corroboration.
