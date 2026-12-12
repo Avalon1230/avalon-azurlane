@@ -1159,3 +1159,5 @@
 .ship-art-acquisition a{display:block;margin-top:.35rem}
 
 .deployment-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#293121;border-bottom:1px solid #b8a564;font-size:13px;line-height:1.5}.deployment-notice span{flex:1;min-width:180px}.build-version{white-space:nowrap}
+
+.forge-material-sources{margin:.6rem 0}.forge-material-sources dt{font-weight:650;margin-top:.55rem}.forge-material-sources dd{margin:.12rem 0 .45rem;line-height:1.45}

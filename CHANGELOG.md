@@ -9,9 +9,12 @@ Unreleased; development for independent review.
 ### Operation FORGE — Equipment intelligence
 
 - Trace 289 Gear Lab recipes for 278 pieces of equipment. Compare the cost of crafting from the item you own or from the beginning of each possible route.
+- See which material packs, port supplies and report conversions can help with a recipe. Confirmed Gear Lab routes stay visible when the drop list is unavailable.
 - Inspect enhancement levels and armor performance from the Equipment index or a ship’s loadout. The new client data covers 176 gun and torpedo firing profiles.
 - Open five ship-exclusive augments for their original icons, stat ranges and +10 skill upgrades. Previously saved module choices still open the matching record.
 - Plan loadouts for Collett, Harrison and John Rodgers with their verified slot types, weapon mounts and efficiencies.
+- Open Le Terrible META from the Ship Index or any of the three regional Showdown records. Her profile includes original artwork, starting stats, limit breaks and six loadout positions.
+- Keep valid ship-specific choices such as Kongou’s secondary gun when a shorter equipment label omits an allowed type. The picker checks hull restrictions and shared limits.
 - Track Black Sun preparations, mission and frame deadlines by server, the Prelude cosmetic reward, Admiral Nakhimov blueprints and the new META Showdown.
 
 ## [0.8.16] - 2026-12-06

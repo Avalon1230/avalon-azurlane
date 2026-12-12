@@ -96,17 +96,49 @@ async function runtimeModules(runtime){
   return Object.assign({},...await Promise.all(names.map(name=>import(pathToFileURL(resolve(runtime,'src',name+'.js')).href))));
 }
 
+// Count the same dated roster reviewed by QA, before shared limits consume a slot.
+function gunMountReview(api,feedIds){
+  const guns=Object.values(api.FORGE_GEAR??{}).filter(gun=>gun.mainMount);
+  const outsideDisplayByShip={};
+  let eligible=0, outsideDisplay=0;
+  for(const id of feedIds){
+    const manifest=api.gameShipSlots(id);
+    if(!manifest)continue;
+    const hull=manifest.hullId;
+    for(const slot of manifest.slots)for(const gun of guns){
+      if(!slot.types.includes(gun.type)||gun.forbidden.includes(hull))continue;
+      eligible++;
+      if(gun.mainMount.includes(hull)||gun.secondaryMount.includes(hull))continue;
+      outsideDisplay++;
+      outsideDisplayByShip[id]=(outsideDisplayByShip[id]??0)+1;
+    }
+  }
+  return {eligible,outsideDisplay,outsideDisplayByShip};
+}
+
 export async function reconcile(input,runtime=root){
   const api=await runtimeModules(runtime),art=await readJson(resolve(runtime,'data/ship-artwork.json'));
   const events=await readJson(resolve(runtime,'data/events/catalog.json'));
-  const ids=unique(input.roster.ids),idSet=new Set(ids),factions=flattenGroups(input.details.faction);
+  const feedIds=new Set(input.roster.ids);
+  const clientAdditions=api.LIVE_SHIPS.map(ship=>String(ship.sourceId)).filter(id=>!feedIds.has(id));
+  const ids=unique([...feedIds,...clientAdditions]),idSet=new Set(ids),factions=flattenGroups(input.details.faction);
+  const skinGroups={...input.skinGroups};
+  const verifiedImages=new Map();
+  for(const id of clientAdditions){
+    const ship=api.liveShip(id);
+    skinGroups[id]=ship.artwork.filter(skin=>skin.shipId===id).map(skin=>skin.id);
+    for(const [url,hash] of Object.entries(ship.provenance.assetSha256??{})){
+      assert.match(hash,/^[0-9a-f]{64}$/);
+      verifiedImages.set(url,hash);
+    }
+  }
   const detailIds=new Set(input.details.ids),trees=Object.fromEntries(Object.entries(input.assets).map(([k,v])=>[k,new Set(v)]));
   const rows=[],factionConflicts=[],missingSkinIds=[],duplicateRows=[],brokenAssets=[],unverifiedAssets=[];
   const eventArtwork=api.reviewedEventArtwork??api.blackFridayArtwork;
   const referencedSkins=new Map(),registeredSkins=new Map();
   for(const [group,ids] of Object.entries(input.skinGroups))duplicateRows.push(...repeatedSkinRows('skin-list',group,ids));
   function inspectLink(key,url){
-    if(!url)return;
+    if(!url||verifiedImages.has(url))return;
     const state=classifyAsset(url,trees);
     if(state==='broken-at-pin')brokenAssets.push(key);
     if(['source-unavailable','unverified-source'].includes(state))unverifiedAssets.push(key);
@@ -137,7 +169,7 @@ export async function reconcile(input,runtime=root){
     rows.push({id,faction:nation!=='Unclassified',portrait:!!portrait.primary,gallery:localSkins.size>0,
       profile:!!live?.detail||detailIds.has(id),slots:slots?.slots?.length===5});
   }
-  for(const id of ids)for(const skin of input.skinGroups[id]??[]){
+  for(const id of ids)for(const skin of skinGroups[id]??[]){
     if(!registeredSkins.get(id)?.has(skin))missingSkinIds.push(id+'/'+skin);
   }
   const augments=api.allAugmentRecords(),identified=augments.filter(a=>a.source!=='official-announcement');
@@ -146,21 +178,26 @@ export async function reconcile(input,runtime=root){
   const targets=new Set(recipes.map(step=>String(step.to)));
   const previousGaps=equipment.missingDropOrCraftLocation;
   const gearLab={revision:api.FORGE_REVISION||null,recipes:recipes.length,targets:targets.size,linkedEquipment:Object.keys(api.FORGE_GEAR||{}).length,
-    materials:Object.keys(api.FORGE_MATERIALS||{}).length,firingProfiles:Object.keys(api.FORGE_WEAPONS||{}).length,
+    materials:Object.keys(api.FORGE_MATERIALS||{}).length,
+    pinnedRosterGunChoices:gunMountReview(api,feedIds),
+    selectablePackMaterials:Object.values(api.FORGE_MATERIAL_SOURCES||{}).filter(route=>route.pack).length,
+    portSources:Object.values(api.FORGE_MATERIAL_SOURCES||{}).filter(route=>route.port).length,
+    randomContainerPoolUnverified:Object.keys(api.FORGE_MATERIAL_SOURCES||{}).filter(id=>api.FORGE_MATERIAL_SOURCES[id].randomContainer),
+    firingProfiles:Object.keys(api.FORGE_WEAPONS||{}).length,
     verifiedCraftsInPreviousGaps:previousGaps.filter(id=>targets.has(id)),withoutEitherRoute:previousGaps.filter(id=>!targets.has(id))};
   const occurrences=events.events.flatMap(e=>e.occurrences);
   const content=events.events.flatMap(e=>e.content??[]);
   const eventFields={content:e=>!!e.content?.length,stages:e=>!!e.stages?.length,artwork:e=>!!e.artwork?.url,synopsis:e=>!!e.synopsis};
   return {
-    reviewedAt:api.FORGE_REVISION?'2026-12-11':sources.reviewDate,
+    reviewedAt:api.FORGE_REVISION?'2026-12-12':sources.reviewDate,
     baseInventoryReviewedAt:sources.reviewDate,
-    roster:{total:ids.length,duplicates:duplicates(input.roster.ids),matches:makeTotals(rows),
+    roster:{total:ids.length,pinnedFeed:feedIds.size,clientAdditions,feedMatches:makeTotals(rows.filter(row=>feedIds.has(row.id))),duplicates:duplicates(input.roster.ids),matches:makeTotals(rows),
       unmatched:Object.fromEntries(Object.keys(makeTotals(rows)).map(k=>[k,rows.filter(r=>!r[k]).map(r=>r.id)])),
       factionConflicts,listDetailConflicts:input.details.conflicts,detailsOutsideRoster:missing(input.details.ids,idSet),
       detailedSourceMissingFields:input.details.missing,
-      reviewedTargets:rows.filter(r=>sources.priorityGroupIds.includes(r.id))},
-    gallery:{sourceSkinIds:ids.reduce((n,id)=>n+(input.skinGroups[id]?.length??0),0),
-      missingSkinIds,ownership:reconcileOwnership(input.skinGroups,referencedSkins,input.sharing),duplicateRows,brokenAssets,unverifiedAssets},
+      reviewedTargets:rows.filter(r=>sources.priorityGroupIds.includes(r.id)||clientAdditions.includes(r.id))},
+    gallery:{sourceSkinIds:ids.reduce((n,id)=>n+(skinGroups[id]?.length??0),0),verifiedImageHashes:Object.fromEntries(verifiedImages),
+      missingSkinIds,ownership:reconcileOwnership(skinGroups,referencedSkins,input.sharing),duplicateRows,brokenAssets,unverifiedAssets},
     equipment:{total:equipment.ids.length,missingType:equipment.missingType,missingEligibility:equipment.missingEligibility,
       missingEnhancements:equipment.missingEnhancements,unmatchedEquipmentIcons,missingDropRecord:equipment.missingDropRecord,
       missingDatedDropOrCraftLocation:equipment.missingDropOrCraftLocation,acquisitionSnapshot:'2026-05-02',gearLab},
@@ -199,23 +236,27 @@ export function galleryQueue(gallery){
 }
 function markdown(report,before){
   const {roster:r,gallery:g,equipment:e,augments:a,events:v}=report;
+  const guns=e.gearLab.pinnedRosterGunChoices;
   const lines=[
     '# CODEX reconciliation report','',
-    'The denominator is the '+r.total+' unique GroupIDs in the pinned runtime ship list. Both columns use the same source inventory. [Source ledger and reproduction instructions](README.md) · [Exact IDs and discrepancies](report.json).','',
-    '| Matched by GroupID | OVERWATCH | Current FORGE |','| --- | ---: | ---: |',
-    ...Object.entries(r.matches).map(([k,n])=>'| '+k+' | '+before.matches[k]+' | '+n+' |'),'',
+    'The pinned Lycoris list contains '+r.pinnedFeed+' GroupIDs. Adding the EN client record for Le Terrible META ('+r.clientAdditions.join(', ')+') gives '+r.total+' reviewed ships. The final column includes the client addition. [Source ledger and reproduction instructions](README.md) · [Exact IDs and discrepancies](report.json).','',
+    '| Matched by GroupID | OVERWATCH (pinned feed) | FORGE (same feed) | FORGE (reviewed roster) |','| --- | ---: | ---: | ---: |',
+    ...Object.entries(r.matches).map(([k,n])=>'| '+k+' | '+before.matches[k]+' | '+r.feedMatches[k]+' | '+n+' |'),'',
     'A portrait match means the application declares an image. Gallery coverage requires at least one accepted painting. The profile count includes ID-validated optional detailed-feed records. Slot coverage requires an exact five-slot manifest. Source field presence does not establish mechanics, player ownership, or regional availability.','',
     '## Priority batch','',
     '| GroupID | Previously unmatched fields | Currently unmatched fields |','| --- | --- | --- |',
     ...r.reviewedTargets.map(row=>{
       const gaps=record=>Object.keys(r.matches).filter(k=>!record?.[k]).join(', ')||'None';
-      return '| '+row.id+' | '+gaps(before.reviewedTargets.find(b=>b.id===row.id))+' | '+gaps(row)+' |';
+      return '| '+row.id+' | '+(r.clientAdditions.includes(row.id)?'Outside pinned feed':gaps(before.reviewedTargets.find(b=>b.id===row.id)))+' | '+gaps(row)+' |';
     }),'',
     '## Open evidence','',
     '- '+r.duplicates.length+' duplicate roster IDs, '+r.factionConflicts.length+' faction disagreements and '+r.listDetailConflicts.length+' list/detail hull or rarity disagreements. See the JSON for the source-specific stats, skills, limit break, retrofit, efficiency and acquisition field gaps.',
     '- '+g.missingSkinIds.length+' of '+g.sourceSkinIds+' source-listed skin IDs on this roster lack a linked painting. '+g.brokenAssets.length+' declared image links are absent from a complete pinned tree. '+g.unverifiedAssets.length+' links require separate host evidence. File listings do not establish live HTTP availability.',
+    '- The new ship’s original portrait and painting are checked against recorded SHA-256 values in the browser workflow. [Original image evidence and client intake](forge.md).',
     '- '+gallerySummary(g),
     '- '+e.total+' equipment IDs, '+e.unmatchedEquipmentIcons.length+' without a local icon mapping, '+e.missingDatedDropOrCraftLocation.length+' without a usable route in the May 2 snapshot. The pinned EN client provides '+e.gearLab.recipes+' recipes for '+e.gearLab.targets+' targets across '+e.gearLab.linkedEquipment+' equipment IDs and '+e.gearLab.materials+' materials. '+e.gearLab.firingProfiles+' gun and torpedo profiles have verified firing data.',
+    '- Of '+guns.eligible.toLocaleString('en-US')+' eligible gun and slot combinations on the pinned roster, '+guns.outsideDisplay.toLocaleString('en-US')+' across '+Object.keys(guns.outsideDisplayByShip).length+' ships fall outside both display lists. They pass the client slot and hull checks. Shared limits still apply to a complete loadout. [Client rules and exceptions](forge.md#equipment-eligibility).',
+    '- '+e.gearLab.selectablePackMaterials+' material IDs have an exact selectable pack, and '+e.gearLab.portSources+' plan or report IDs have a port supply route. The individual random container contents for '+e.gearLab.randomContainerPoolUnverified.length+' components are unverified. Eight T2 reports combine into one T3.',
     '- The Gear Lab confirms craft paths for '+e.gearLab.verifiedCraftsInPreviousGaps.join(', ')+'. '+e.gearLab.withoutEitherRoute.length+' of the older gaps still lack either documented route. [FORGE sources and scope](forge.md).',
     '- '+a.identified+' identified augments ('+a.exclusive+' exclusive), plus '+a.announcedOnly.length+' publisher announcements without verified item IDs.',
     '- '+v.total+' event identities and '+v.occurrences+' regional occurrences. Confirmed War Archives: '+v.warArchives.EN+' EN, '+v.warArchives.JP+' JP, '+v.warArchives.CN+' CN. '+Object.entries(v.missing).map(([key,items])=>items.length+' without '+key).join(', ')+'. '+v.contentWithThumbnails+' of '+v.contentItems+' content entries carry their own thumbnail.',
@@ -239,16 +280,25 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
       const {fetchJson,REMOTE_FEEDS}=await import('../src/remote.js');
       try{rows=await fetchJson(fetch,REMOTE_FEEDS.ships);}catch(error){throw Error('Current roster source unavailable; coverage is unverified: '+error.message);}
     }
-    const delta=compareFeed(rows,input.roster);
+    const {LIVE_SHIPS}=await import('../src/live-content.js');
+    const pinnedIds=new Set(input.roster.ids);
+    const additions=new Map(LIVE_SHIPS.filter(ship=>!pinnedIds.has(ship.sourceId)).map(ship=>[ship.sourceId,ship]));
+    const caughtUp=rows.filter(row=>additions.has(row?.id));
+    assert.deepEqual(duplicates(caughtUp.map(row=>row.id)),[],'Duplicate client addition in feed');
+    for(const row of caughtUp){
+      const known=additions.get(row.id);
+      assert.deepEqual([row.name,row.hullType,row.rarity],[known.name,known.sourceHull,known.rarity],'Feed conflicts with the reviewed EN client addition');
+    }
+    const delta=compareFeed(rows.filter(row=>!additions.has(row?.id)),input.roster);
     assert.deepEqual(delta,{invalid:0,duplicates:[],added:[],removed:[],changed:[]},'Current roster differs from reviewed inventory: '+JSON.stringify(delta));
     const {SHIPS}=await import('../src/catalog.js');
     const {normalizeShips,mergeShipCatalog}=await import('../src/remote.js');
     const merged=mergeShipCatalog(SHIPS,normalizeShips(rows));
     const groups=merged.map(ship=>String(ship.sourceId??'')).filter(Boolean);
-    assert.deepEqual(missing(input.roster.ids,new Set(groups)),[],'Runtime merge dropped a GroupID');
+    assert.deepEqual(missing([...pinnedIds,...additions.keys()],new Set(groups)),[],'Runtime merge dropped a GroupID');
     assert.deepEqual(duplicates(groups),[],'Runtime merge duplicated a GroupID');
     assert.deepEqual(duplicates(merged.map(ship=>ship.id)),[],'Runtime merge duplicated a saved ID');
-    console.log('PASS current roster matches reviewed ID, hull and rarity inventory');
+    console.log('PASS live feed verified:',rows.length,'rows;',pinnedIds.size,'pinned IDs plus',additions.size,'reviewed client addition(s) in the catalog');
   }else if(mode==='--baseline'){
     assert(process.argv[3],'Provide a checkout of the recorded production baseline');
     const runtime=resolve(process.argv[3]);
@@ -270,7 +320,7 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
       const regression=coverageRegressions(report.roster,before);
       assert(Object.values(regression).every(ids=>!ids.length),'New exact-ID coverage gaps: '+JSON.stringify(regression));
       assert.equal(report.roster.duplicates.length,0,'Duplicate roster GroupIDs');
-      assert.equal(report.roster.reviewedTargets.length,sources.priorityGroupIds.length,'Missing priority GroupID');
+      assert.equal(report.roster.reviewedTargets.length,new Set([...sources.priorityGroupIds,...report.roster.clientAdditions]).size,'Missing priority GroupID');
       for(const row of report.roster.reviewedTargets){
         assert(Object.keys(report.roster.matches).every(field=>row[field]),'Priority ship lost coverage: '+row.id);
       }

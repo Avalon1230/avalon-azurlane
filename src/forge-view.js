@@ -1,4 +1,4 @@
-import {FORGE_GEAR,FORGE_MATERIALS} from './forge-data.js';
+import {FORGE_GEAR,FORGE_MATERIALS,FORGE_MATERIAL_SOURCES} from './forge-data.js';
 import {CLIENT_URL,craftingPaths,pathCost,recipesFrom,recipesTo,recipeTargets,statNames} from './forge.js';
 import {FORGE_WEAPONS} from './forge-weapon-data.js';
 import {COMBAT_DATA} from './combat-data.js';
@@ -22,6 +22,26 @@ function pathDetails(steps){
     '<ol>'+steps.map(step=>'<li>'+gearLink(step.from)+' → '+gearLink(step.to)+costList(step.coins,Object.fromEntries(step.materials))+'</li>').join('')+
     '</ol><strong>Total from one starting item</strong>'+costList(costs.coins,costs.materials)+'</details>';
 }
+function materialRoute(id){
+  const route=FORGE_MATERIAL_SOURCES[id];
+  if(!Object.hasOwn(FORGE_MATERIAL_SOURCES,id))return 'Acquisition route awaiting verification.';
+  const parts=[];
+  if(route.pack)parts.push('Choose this material from '+esc(route.pack)+'.');
+  if(route.port)parts.push('Operation Siren · '+esc(route.port)+' port supply lists '+esc(route.pack||FORGE_MATERIALS[id])+'.');
+  if(route.randomContainer)parts.push('Operation Siren · Liverpool port supply lists the '+esc(route.randomContainer)+' with a random reward of this tier. Its chance of yielding this specific material is unverified.');
+  if(route.conversion)parts.push('Combine '+route.conversion.count+' × '+esc(FORGE_MATERIALS[route.conversion.from])+'.');
+  return parts.join(' ');
+}
+export function renderMaterialSources(ids){
+  if(!ids.length)return '';
+  const rows=ids.map(id=>'<dt>'+esc(FORGE_MATERIALS[id]||'Material '+id)+'</dt><dd>'+materialRoute(id)+'</dd>').join('');
+  const hasComponents=ids.some(id=>FORGE_MATERIAL_SOURCES[id]?.randomContainer);
+  return '<details class="forge-material-sources"><summary>Where to get the materials</summary><dl>'+rows+'</dl>'+
+    '<p>Port supplies can vary. Check the current shop before planning a purchase.</p>'+
+    (hasComponents?'<p>The level 95 Fierce Assault daily raid also awards Gear Lab materials. The exact item pool for this raid awaits verification.</p>':'')+
+    '<p class="equipment-acquisition-provenance">'+[clientLink,link('https://azurlane.koumakan.jp/w/index.php?oldid=309099','Operation Siren port supplies'),
+      ...(hasComponents?[link('https://azurlane.koumakan.jp/w/index.php?oldid=309002','Fierce Assault rewards')]:[])].join(' · ')+'</p></details>';
+}
 export function renderRecipe(id){
   if(!Object.hasOwn(FORGE_GEAR,id))return '';
   const next=[...new Set(recipesFrom(id).map(step=>step.to))];
@@ -31,8 +51,10 @@ export function renderRecipe(id){
     return '<article class="forge-route"><h4>'+(steps.length>1?'Option '+(i+1)+' · ':'')+'Craft from '+gearLink(last.from)+'</h4>'+
       costList(last.coins,Object.fromEntries(last.materials))+paths.map(path=>pathDetails([...path,last])).join('')+'</article>';
   }).join('');
+  const materialIds=[...new Set(craftingPaths(id).flat(1).flatMap(step=>step.materials.map(([key])=>key)))];
   return '<section class="forge-panel" aria-label="Gear Lab recipe"><h3>Gear Lab</h3>'+
     (routes||'<p>This item starts a Gear Lab branch. See its acquisition records for other sources.</p>')+
+    renderMaterialSources(materialIds)+
     (next.length?'<p><strong>Builds into</strong> '+next.map(gearLink).join(' · ')+'</p>':'')+
     '<p class="equipment-acquisition-provenance">'+clientLink+'</p></section>';
 }
@@ -88,10 +110,12 @@ export function renderForgeDossier(item){
   const currentSource=item.enhancementRows?.length?link('https://github.com/Fernando2603/AzurLane/blob/main/equipment.json','Equipment enhancement feed'):'';
   const source=[currentSource,profile?clientLink:data?link('https://github.com/'+COMBAT_DATA.source.repository+'/tree/'+COMBAT_DATA.source.commit,'May 2 firing data'):''].filter(Boolean).join(' · ');
   return renderRecipe(id)+(gear?'<section class="forge-panel"><h3>Equipment restrictions</h3><dl class="forge-stats">'+
-    field('Candidate classes',hulls.join(', ')||'Check ship slots')+field('Forbidden hulls',classList(gear.forbidden))+
-    (gear.mainMount?field('Main gun mount',classList(gear.mainMount))+field('Secondary gun mount',classList(gear.secondaryMount)):'')+
+    field('Typical classes by equipment type',hulls.join(', ')||'Check ship slots')+field('Forbidden hulls',classList(gear.forbidden))+
+    (gear.mainMount?field('Main mount display classes',classList(gear.mainMount))+field('Secondary mount display classes',classList(gear.secondaryMount)):'')+
     field('Shared equipment limit',gear.limit?'One item from group '+gear.limit+' per ship':'None listed')+
-    '</dl><p>The selected ship slot must accept this equipment type.</p><p class="equipment-acquisition-provenance">'+clientLink+'</p></section>':'')+
+    '</dl><p>The client checks the ship’s exact slot types, forbidden hulls and shared limit groups.'+
+    (gear.mainMount?' The main and secondary classes are display labels. Individual ship slots can accept additional mounts.':'')+
+    '</p><p class="equipment-acquisition-provenance">'+link(CLIENT_URL.replace('/tree/','/blob/')+'/model/vo/ship.lua','EN client equip rules')+'</p></section>':'')+
     (levels.length||firing?'<section class="forge-panel" aria-label="Equipment performance"><h3>Enhancement & firing data</h3>'+
     (levels.length?'<label for="forge-level">Enhancement level</label><select id="forge-level" data-equipment-id="'+id+'">'+
     levels.map(n=>'<option value="'+n+'">+'+n+'</option>').join('')+'</select><div id="forge-level-readout">'+renderGearLevel(item,levels[0])+'</div>':'')+

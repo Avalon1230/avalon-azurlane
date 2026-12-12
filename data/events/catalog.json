@@ -13882,6 +13882,7 @@
         {
           "id": "cn-beacon-sync",
           "kind": "ship",
+          "shipId": "970115",
           "name": "Le Terrible META",
           "description": "Build synchronization in the CN META beacon challenge to obtain Le Terrible META.",
           "regions": [
@@ -13898,6 +13899,7 @@
         {
           "id": "showdown-target",
           "kind": "ship",
+          "shipId": "970115",
           "name": "Le Terrible META",
           "description": "The December 10 update changes the META Showdown target.",
           "regions": [

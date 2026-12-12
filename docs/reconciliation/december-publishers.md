@@ -15,6 +15,10 @@ Black Sun names Clemenceau, Lexington II, Yorktown META, Lion and Fritz Rumey fo
 
 [EN publisher notice](https://azurlane.yo-star.com/news/2026/12/09/maintenance-notice-12-10-12-a-m-utc-7-2/) · [JP publisher notice](https://azurlane.jp/news/776) · [CN operator notice](https://www.taptap.cn/moment/879424842892315148)
 
+### Le Terrible META
+
+The CN announcement and the EN and JP Showdown runs link to the same [client-verified GroupID 970115](forge.md#le-terrible-meta). The December 11 client revision supplies the identity and EN synchronization reward. The publisher evidence above determines regional availability. EN closes March 10, 2027 at 23:59 UTC−7, CN at March 11 maintenance and JP has no confirmed closing date in the reviewed notice. The separate Kawakaze META archive entry retains its own ID.
+
 ### Service confirmations on December 10
 
 | Region | Confirmed service time (UTC) | Evidence |

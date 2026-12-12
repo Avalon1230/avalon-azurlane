@@ -153,6 +153,7 @@ export function renderLoadoutAlternatives(model,slotIndex,{query='',limit=50,com
           (slot.kind==='augment'?' data-augment="'+E(slot.selected.id)+'"':' data-equip="'+E(slot.selected.id)+'"')+'>'+
           (slot.kind==='augment'?'Inspect sourced augment stats':'Inspect selected equipment stats and acquisition')+' ↗</button>':'')+
         '<h3 class="loadout-options-heading">Compatible equipment ('+slot.candidates.length+')</h3>'+
+        (!slot.provisional&&slot.typeCodes?.length?'<p class="loadout-picker-info">This ship’s slot accepts the listed equipment types. Hull restrictions and limit groups already used in other positions narrow the choices.</p>':'')+
         '<label class="loadout-choice-search-label" for="loadout-choice-search">Browse source-eligible items · not ranked by performance</label>'+
         '<input id="loadout-choice-search" class="loadout-choice-search" type="search" value="'+E(query)+
           '" placeholder="Search names, types, rarity or IDs" autocomplete="off" aria-label="Search compatible equipment for this slot">'+

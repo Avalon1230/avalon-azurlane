@@ -1199,7 +1199,9 @@ async function syncData() {
   try {
     const result=await loadLiveCatalogs();
     if (result.ships) {
-      SHIPS.splice(0,SHIPS.length,...mergeShipCatalog(SHIPS.filter(x=>!x.id.startsWith('lyc-')),result.ships));
+      // Reviewed local ships share the same saved ID scheme as the optional roster feed.
+      const retained=SHIPS.filter(ship=>ship.source==='avalon-verified'||!ship.id.startsWith('lyc-'));
+      SHIPS.splice(0,SHIPS.length,...mergeShipCatalog(retained,result.ships));
       refreshShipIndex(SHIPS);
     }
     if (result.equipment) {

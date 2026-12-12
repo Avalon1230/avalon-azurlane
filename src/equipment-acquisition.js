@@ -1,4 +1,6 @@
 import { fetchJson } from './remote.js';
+import {CLIENT_URL,recipesTo} from './forge.js';
+import {FORGE_GEAR} from './forge-data.js';
 
 /**
  * Optional acquisition lookup, loaded only after an equipment dossier opens.
@@ -44,6 +46,10 @@ export function equipmentAcquisitionFor(record,index) {
   return validId(id)?index.get(id)||null:null;
 }
 export function renderEquipmentAcquisition(record,{status='idle',index=null,error=''}={}) {
+  const recipes=['fernando','forge-client'].includes(record?.source)&&validId(record.sourceId)?recipesTo(record.sourceId):[];
+  const prerequisites=recipes.map(({from})=>'<a class="text-link" href="#/equipment/'+from+'">'+esc(FORGE_GEAR[from].name)+' T'+FORGE_GEAR[from].tech+'</a>');
+  const lab=recipes.length?'<p class="equipment-acquisition-craft"><strong>Gear Lab</strong> · Craft from '+prerequisites.join(' or ')+'. '+
+    '<a class="text-link" href="'+CLIENT_URL+'" target="_blank" rel="noopener noreferrer">EN client recipe</a></p>':'';
   const match=status==='ready'?equipmentAcquisitionFor(record,index):null;
   const hasSources=match&&(match.locations.length||match.craftable);
   let body='';
@@ -55,13 +61,15 @@ export function renderEquipmentAcquisition(record,{status='idle',index=null,erro
   else if(hasSources)
     body=(match.locations.length?'<ul class="equipment-acquisition-list">'+
       match.locations.map(source=>'<li>'+esc(source)+'</li>').join('')+'</ul>':'')+
-      (match.craftable?'<p class="equipment-acquisition-craft">Gear Lab: crafting recipe recorded in this snapshot.</p>':'');
+      (match.craftable&&!lab?'<p class="equipment-acquisition-craft">Gear Lab: crafting recipe recorded in this snapshot.</p>':'');
+  else if(lab)
+    body='<p class="equipment-acquisition-muted">The May 2 snapshot lists no additional drop location.</p>';
   else
     body='<p class="equipment-acquisition-muted">This snapshot has no confirmed location for this gear. It may still be obtainable; check current events, shops or the wiki.</p>';
 
   return '<section class="equipment-acquisition-panel" aria-label="Where to obtain equipment">'+
-    '<h3>Where to obtain</h3>'+body+
-    '<p class="equipment-acquisition-provenance">Source: <a class="text-link" href="'+EQUIPMENT_DROPS_SOURCE+
+    '<h3>Where to obtain</h3>'+lab+body+
+    '<p class="equipment-acquisition-provenance">Drop records from <a class="text-link" href="'+EQUIPMENT_DROPS_SOURCE+
       '" target="_blank" rel="noopener noreferrer">Community equipment-drop data</a> · '+esc(EQUIPMENT_DROPS_DATE)+
       ' snapshot. Event and shop availability can change by server. Confirm before farming.</p>'+
     '</section>';

@@ -113,18 +113,25 @@ function slotFromGame(slot,index,hullId){
     minEfficiency:Number.isFinite(slot?.minEfficiency)?slot.minEfficiency:null,
     maxEfficiency:Number.isFinite(slot?.maxEfficiency)?slot.maxEfficiency:null,
     maxMounts:Number.isSafeInteger(slot?.maxMounts)?slot.maxMounts:null,
-    parallel:slot?.parallel??null,capacity:slot?.capacity??null,
+    parallel:slot?.parallel??null,capacity:slot?.capacity??null,preload:slot?.preload??null,
     source:slot?.source||'AzurLaneData · May 2026',verified:categories.length>0};
 }
 function choosePrimary(index,base,wiki,game,hullId){
   // A complete client restriction list includes alternatives omitted by the wiki label.
   if(game?.verifiedClientSlots && game.slots[index])return slotFromGame(game.slots[index],index,hullId);
-  // Prefer a precise, GroupID-checked wiki type, then exact MLB arrays.
-  // Fall back per slot instead of blanking the entire ship.
+  // A shorter wiki label can omit a valid alternative. Keep the ship’s exact
+  // client types while retaining the wiki’s matching mount and efficiency facts.
   const wikiSlot=wiki?.slots?.[index];
   if(wikiSlot){
     const parsed=slotFromText(wikiSlot,index,'Koumakan Wiki',hullId);
-    if(parsed.verified)return parsed;
+    if(parsed.verified){
+      const source=game?.slots?.[index];
+      if(!source)return parsed;
+      const exact=slotFromGame(source,index,hullId);
+      if(exact.categories.some(category=>!parsed.categories.includes(category)) ||
+        parsed.categories.some(category=>!exact.categories.includes(category)))return exact;
+      return {...parsed,typeCodes:exact.typeCodes};
+    }
   }
   // The exact-ID, fully limit-broken arrays preserve mixed mounts that the
   // Lycoris display label reduces to one type (and correct misplaced labels).
@@ -274,7 +281,7 @@ export function candidateEvidence(slot,item,mode='general') {
     :'We haven’t confirmed this ship’s slot type, so it stays empty.';
   const pct=Number.isFinite(slot.maxEfficiency)?' · slot efficiency up to '+Math.round(slot.maxEfficiency*100)+'%':'';
   const parts=['Source category '+item.category+' matches '+slot.type+pct+'.',
-    'The listed hull restrictions allow this gear. Ship-specific exceptions still need checking.'];
+    !slot.provisional&&slot.typeCodes?.length?'This ship’s slot accepts the equipment type and its hull is allowed. Any shared limit group can occupy only one position.':'The listed hull restrictions allow this gear. The exact ship slot still needs confirmation.'];
   const field=MODE_STAT[mode],stat=field?numericStat(item,field):null;
   if(stat!==null)parts.push(MODE_STAT_NAMES[field]+' '+(stat>=0?'+':'')+stat+' is reported at the highest sourced enhancement; not a combat score.');
   else parts.push('We haven’t confirmed an advantage for this game mode.');

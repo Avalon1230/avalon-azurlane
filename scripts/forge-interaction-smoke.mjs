@@ -6,6 +6,7 @@ import {serveTestSite} from './serve-test-site.mjs';
 import {REMOTE_FEEDS,FULL_SHIP_FEED} from '../src/remote.js';
 import {augmentRecord} from '../src/augment-manifest.js';
 import {augmentIconUrl} from '../src/augment-assets.js';
+import {liveShip} from '../src/live-content.js';
 
 const out='.audit/codex-ships/forge';
 const sources=JSON.parse(await readFile(new URL('../docs/reconciliation/sources.json',import.meta.url)));
@@ -34,6 +35,10 @@ for(const [runtime,file] of feeds){
 }
 for(const [id,hash] of Object.entries(originals)){
   const url=augmentIconUrl(augmentRecord(id));
+  verified.set(url,{contentType:'image/png',body:await checkedBytes(url,hash)});
+}
+const ship=liveShip('970115');
+for(const [url,hash] of Object.entries(ship.provenance.assetSha256)){
   verified.set(url,{contentType:'image/png',body:await checkedBytes(url,hash)});
 }
 const {origin,close}=await serveTestSite();
@@ -65,8 +70,11 @@ try{
     const picker=page.locator('#forge-target'),result=page.locator('#forge-recipe-result');
     await picker.selectOption('11240');
     assert.match(await result.innerText(),/1,500 coins/);
-    await result.locator('summary').click();
+    await result.locator('.forge-route summary').click();
     assert.match(await result.innerText(),/2,450 coins/);
+    const materials=result.locator('.forge-material-sources');
+    await materials.locator('summary').click();
+    assert.match(await materials.innerText(),/Custom Gear Lab Material Pack/);
     await picker.selectOption('15240');
     assert.equal(await result.locator('.forge-route').count(),2);
     assert.match(await result.innerText(),/Option 2/);
@@ -100,6 +108,60 @@ try{
     await page.reload({waitUntil:'domcontentloaded'});
     await slot.locator('[data-action="loadout-inspect"][data-equip="fer-11240"]').waitFor();
 
+    await page.goto(origin+'/#/ships',{waitUntil:'domcontentloaded'});
+    await page.locator('#catalog-search').fill(ship.index.name);
+    const tile=page.locator('.ship-roster-tile[data-ship="lyc-970115"]');
+    await tile.locator('.research-frame-meta-super-rare').waitFor({state:'attached'});
+    await tile.click();
+    await page.locator('.ship-profile-overview .research-frame-meta-super-rare').waitFor({state:'attached'});
+    assert.equal(await page.locator('.ship-profile-identity h1').innerText(),ship.index.name);
+    assert.equal(await page.locator('[data-loadout-slot]').count(),6);
+    for(const [selector,url] of [['.ship-profile-cover img',ship.portrait],['.ship-art-preview-image',ship.artwork[0].images.wiki]]){
+      const img=page.locator(selector);
+      await img.scrollIntoViewIfNeeded();
+      await img.evaluate(el=>el.decode());
+      assert.equal(await img.evaluate(el=>el.currentSrc),url);
+    }
+    assert.match(await page.locator('#ship-profile-gear').innerText(),/Preloaded torpedoes: 1/);
+    await visibleWidth(page);
+    await page.locator('.ship-profile-overview').screenshot({path:out+'/le-terrible-meta-'+width+'.png'});
+
+    const openSlot=async i=>page.locator('[data-loadout-slot="'+i+'"] [data-action="loadout-slot-info"]').click();
+    const search=page.locator('#loadout-choice-search');
+    const pick=id=>page.locator('[data-action="loadout-select"][data-equip="fer-'+id+'"]');
+    await openSlot(3);
+    await search.fill('780');
+    await pick('780').waitFor();
+    await search.fill('760');
+    await pick('760').click();
+    await openSlot(4);
+    await search.fill('780');
+    assert.equal(await pick('780').count(),0,'A second item from limit group 760 was offered');
+    await page.keyboard.press('Escape');
+    await openSlot(0);
+    await search.fill('11240');
+    await pick('11240').waitFor();
+    await search.fill('11260');
+    assert.equal(await pick('11260').count(),0,'A hull-forbidden gun was offered');
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('[data-loadout-slot="3"] [data-equip="fer-760"]').first().waitFor();
+    const afterConflict=await page.evaluate(key=>JSON.parse(localStorage.getItem(key)),key);
+    assert.deepEqual(afterConflict['970115'].general,{'3':'fer-760'});
+    assert.deepEqual(afterConflict['30507'],saved['30507']);
+
+    const showdown=ship.index.eventId;
+    for(const run of ['cn-announced-20261204','en-20261210','jp-20261210']){
+      await page.goto(origin+'/#/events/'+showdown+'?occurrence='+showdown+'-'+run,{waitUntil:'domcontentloaded'});
+      await page.locator('.event-content-item a[href="#/ships/970115"]').click();
+      await page.locator('[data-loadout-slot="3"] [data-equip="fer-760"]').first().waitFor();
+      assert.equal(await page.locator('.ship-profile-identity h1').innerText(),ship.index.name);
+    }
+
+    await page.goto(origin+'/#/ships/30401',{waitUntil:'domcontentloaded'});
+    await openSlot(1);await search.fill('7040');
+    await pick('7040').click();
+    await page.reload({waitUntil:'domcontentloaded'});
+    await page.locator('[data-loadout-slot="1"] [data-equip="fer-7040"]').first().waitFor();
     for(const routeId of ['aug-15780','aug-announced-30507']){
       await page.goto(origin+'/#/augments/'+routeId,{waitUntil:'domcontentloaded'});
       const module=page.getByRole('dialog',{name:'Inspect augment Aratama Fox Mask'});
@@ -116,8 +178,9 @@ try{
     assert.deepEqual(stored['30507'],saved['30507']);
     assert.deepEqual(stored['99901'],saved['99901']);
     assert.equal(stored['10156'].general[0],'fer-11240');
+    assert.equal(stored['30401'].general[1],'fer-7040');
     assert.deepEqual(errors,[]);
-    checks.push({width,ship:'10156',savedPick:'fer-11240',legacyAugment:'aug-announced-30507',errors});
+    checks.push({width,clientShip:'970115',showdownLinks:['CN','EN','JP'],kongouSecondary:'fer-7040',rejected:['limit group 760','forbidden DD gun 11260'],ship:'10156',savedPick:'fer-11240',legacyAugment:'aug-announced-30507',errors});
     await page.close();
   }
   const offline=await browser.newPage();
@@ -127,9 +190,17 @@ try{
   await offlinePanel.locator('#forge-level').selectOption('10');
   assert.match(await offlinePanel.innerText(),/Damage per projectile\s+15/);
   assert.match(await offlinePanel.innerText(),/1,500 coins/);
+  await offline.goto(origin+'/#/equipment/31320');
+  const acquisition=offline.getByRole('region',{name:'Where to obtain equipment'});
+  await acquisition.getByText(/drop-data source could not load/).waitFor();
+  assert.match(await acquisition.innerText(),/Gear Lab.*Craft from/s);
+  await offline.goto(origin+'/#/ships/970115');
+  await offline.locator('.ship-profile-overview .research-frame-meta-super-rare').waitFor({state:'attached'});
+  assert.equal(await offline.locator('[data-loadout-slot]').count(),6);
   await offline.close();
+  console.log('PASS Le Terrible META, CN/EN/JP Showdown links, original images, Kongou exception, forbidden hull and shared-limit picker, historical augment and offline acquisition');
   console.log('PASS FORGE recipes, enhancement dossiers, 6-slot saves, both augment routes, and offline dossier at 390 and 1280 px');
 }finally{
-  await writeFile(out+'/report.json',JSON.stringify({browser:browser.version(),verifiedIconSha256:originals,checks},null,2)+'\n');
+  await writeFile(out+'/report.json',JSON.stringify({browser:browser.version(),verifiedIconSha256:originals,shipAssetSha256:ship.provenance.assetSha256,checks},null,2)+'\n');
   await browser.close();await close();
 }
