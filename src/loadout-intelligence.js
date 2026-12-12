@@ -11,7 +11,7 @@
  */
 import { possibleEquipmentHulls, EQUIPMENT_TYPE_HULL_SLOTS } from './catalog-filters.js';
 import { gameShipSlots } from './game-slot-manifest.js';
-import { candidateAugmentsForShip, announcedAugmentForShip } from './augment-manifest.js';
+import { candidateAugmentsForShip, announcedAugmentForShip, augmentHullIds } from './augment-manifest.js';
 
 export const LOADOUT_MODES = Object.freeze([
   {id:'general',name:'General',description:'Start with gear that fits, then check how it supports your ship’s role.'},
@@ -113,18 +113,25 @@ function slotFromGame(slot,index,hullId){
     minEfficiency:Number.isFinite(slot?.minEfficiency)?slot.minEfficiency:null,
     maxEfficiency:Number.isFinite(slot?.maxEfficiency)?slot.maxEfficiency:null,
     maxMounts:Number.isSafeInteger(slot?.maxMounts)?slot.maxMounts:null,
-    parallel:slot?.parallel??null,capacity:slot?.capacity??null,
+    parallel:slot?.parallel??null,capacity:slot?.capacity??null,preload:slot?.preload??null,
     source:slot?.source||'AzurLaneData · May 2026',verified:categories.length>0};
 }
 function choosePrimary(index,base,wiki,game,hullId){
   // A complete client restriction list includes alternatives omitted by the wiki label.
   if(game?.verifiedClientSlots && game.slots[index])return slotFromGame(game.slots[index],index,hullId);
-  // Prefer a precise, GroupID-checked wiki type, then exact MLB arrays.
-  // Fall back per slot instead of blanking the entire ship.
+  // A shorter wiki label can omit a valid alternative. Keep the ship’s exact
+  // client types while retaining the wiki’s matching mount and efficiency facts.
   const wikiSlot=wiki?.slots?.[index];
   if(wikiSlot){
     const parsed=slotFromText(wikiSlot,index,'Koumakan Wiki',hullId);
-    if(parsed.verified)return parsed;
+    if(parsed.verified){
+      const source=game?.slots?.[index];
+      if(!source)return parsed;
+      const exact=slotFromGame(source,index,hullId);
+      if(exact.categories.some(category=>!parsed.categories.includes(category)) ||
+        parsed.categories.some(category=>!exact.categories.includes(category)))return exact;
+      return {...parsed,typeCodes:exact.typeCodes};
+    }
   }
   // The exact-ID, fully limit-broken arrays preserve mixed mounts that the
   // Lycoris display label reduces to one type (and correct misplaced labels).
@@ -192,10 +199,11 @@ export function loadoutDisplaySlots(data,wikiFacts=null,gameFacts=undefined,ship
   });
   const hullId=wikiHull(wikiFacts,data)??game?.hullId??HULL_ID[ship?.hull]??null;
   const augmentCandidates=candidateAugmentsForShip({shipId:game?.shipId??null,hullId});
-  // Publisher-announced modules postdate the May extract.
-  // Surface the sourced NAME only; no guessed game ID or simulated stats.
+  // Keep the original per-ship saved ID when an announcement gains client evidence.
   const announcement=announcedAugmentForShip(data?.id);
-  if(announcement&&!augmentCandidates.some(a=>a.matchLevel==='ship-specific'))
+  if(announcement && !augmentCandidates.some(a=>a.id===announcement.id) &&
+    (announcement.source!=='forge-client' || ((hullId==null || augmentHullIds(announcement.typeCode).includes(hullId)) &&
+      (game?.shipId==null || game.shipId===announcement.limitGroup))))
     augmentCandidates.unshift(announcement);
   const wikiType=typeof wikiFacts?.augmentType==='string'&&sameShip(wikiFacts,data)
     ?wikiFacts.augmentType.trim():null;
@@ -206,7 +214,7 @@ export function loadoutDisplaySlots(data,wikiFacts=null,gameFacts=undefined,ship
   slots.push({
     index:slots.length,kind:'augment',type:selectedType?'Augment · '+selectedType:'Augment',
     augmentType:selectedType||null,
-    source:augmentCandidates.some(a=>a.source==='avalon-verified')?'AVALON · pinned EN client / exact ship ID':
+    source:augmentCandidates.some(a=>a.source==='avalon-verified'||a.source==='forge-client')?'AVALON · pinned EN client / exact ship ID':
       announcement?'Yostar EN announcement · '+announcement.sourceDate:
       game?'AzurLaneData · exact ship ID / augment type':'Augment class eligibility only',
     categories:[],typeCodes:[],hullId,
@@ -256,6 +264,7 @@ export function candidatesForSlot(ship,slot,equipment,mode='general') {
 export function candidateEvidence(slot,item,mode='general') {
   if(slot?.kind==='augment'){
     if(!item)return 'We haven’t found a matching augment. A listed augment type does not confirm a specific module.';
+    if(item.source==='forge-client')return 'The EN client assigns this module to this ship. At +10 it upgrades '+item.from+' to '+item.to+'.';
     if(item.matchLevel==='announced-specific')
       return 'The publisher announced this module for this exact ship on October 21, 2026 (released October 22). The item ID, gameplay stats, crafting details and icon have not been independently verified. No combat effectiveness is inferred.';
     const evidence=item.matchLevel==='ship-specific'
@@ -272,7 +281,7 @@ export function candidateEvidence(slot,item,mode='general') {
     :'We haven’t confirmed this ship’s slot type, so it stays empty.';
   const pct=Number.isFinite(slot.maxEfficiency)?' · slot efficiency up to '+Math.round(slot.maxEfficiency*100)+'%':'';
   const parts=['Source category '+item.category+' matches '+slot.type+pct+'.',
-    'The listed hull restrictions allow this gear. Ship-specific exceptions still need checking.'];
+    !slot.provisional&&slot.typeCodes?.length?'This ship’s slot accepts the equipment type and its hull is allowed. Any shared limit group can occupy only one position.':'The listed hull restrictions allow this gear. The exact ship slot still needs confirmation.'];
   const field=MODE_STAT[mode],stat=field?numericStat(item,field):null;
   if(stat!==null)parts.push(MODE_STAT_NAMES[field]+' '+(stat>=0?'+':'')+stat+' is reported at the highest sourced enhancement; not a combat score.');
   else parts.push('We haven’t confirmed an advantage for this game mode.');

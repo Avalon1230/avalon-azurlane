@@ -1,6 +1,12 @@
 # CODEX source ledger and review procedure
 
-The [report](REPORT.md) compares the released OVERWATCH application and the CODEX candidate against one inventory. [report.json](report.json) gives exact IDs for each discrepancy. A missing entry identifies a gap in the named catalog or mapping. It does not imply that a ship, outfit or acquisition route is absent from the game.
+The [report](REPORT.md) compares OVERWATCH and the current implementation against the same CODEX source inventory. The [FORGE evidence ledger](forge.md) documents the December equipment and loadout additions. [report.json](report.json) gives exact IDs for each discrepancy. A missing entry identifies a gap in the named catalog or mapping. It does not imply that a ship, outfit or acquisition route is absent from the game.
+
+## December 12 FORGE review
+
+The comparison columns retain the same 900 Lycoris GroupIDs. The reviewed roster adds Le Terrible META (970115) from [EN client 9.4.82](forge.md#le-terrible-meta). This gives 861 exact five-slot matches on the original list and 862 across 901 reviewed ships. The report measures these sources only. It cannot certify that the entire live game is represented.
+
+`--check-current` compares the live feed with the original IDs and accepts a later matching 970115 row once. A duplicate, conflicting identity or unexpected change fails the check. It also verifies that the merged catalog retains the client addition while the feed lags. `npm run test:forge-source` compares the exact slot arrays with the client and replays the [mount eligibility audit](forge.md#equipment-eligibility).
 
 ## Evidence reviewed on December 2, 2026
 

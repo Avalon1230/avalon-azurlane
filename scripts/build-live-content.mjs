@@ -2,7 +2,7 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const output=new URL('../src/live-content-data.js',import.meta.url);
 const data={schemaVersion:1,checkedAt:null,clientSources:[],ships:{},augments:{}};
-for(const batch of ['november-2026','december-2026']){
+for(const batch of ['november-2026','december-2026','forge-december-2026']){
   const input=new URL('../data/live-content/'+batch+'.json',import.meta.url);
   const records=JSON.parse(await readFile(input,'utf8'));
   data.checkedAt=records.checkedAt;

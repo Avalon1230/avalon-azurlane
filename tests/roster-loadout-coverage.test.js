@@ -32,17 +32,19 @@ test('verified game manifest uses exact source GroupIDs and five regular equipme
   assert.equal(Object.keys(artwork.ships).length,894);
   assert.equal(VERIFIED_SLOT_RECORDS,860);
   const overlap=Object.keys(artwork.ships).filter(id=>!!gameShipSlots(id));
-  assert.equal(overlap.length,852);
+  assert.equal(overlap.length,855);
+  for(const id of ['10156','10157','10158'])assert(overlap.includes(id));
   const knownTypes=new Set(Object.keys(EQUIPMENT_TYPE_HULL_SLOTS).map(Number));
   for(const id of overlap){
     const rec=gameShipSlots(id);
     assert.equal(rec.sourceId,id);
     assert.ok(Number.isSafeInteger(rec.shipId)&&Number.isInteger(rec.hullId));
     assert.equal(rec.slots.length,5);
-    for(const slot of rec.slots){
+    for(const [index,slot] of rec.slots.entries()){
       assert.ok(slot.types.length>0,id+' has no equipment type');
       assert.ok(slot.types.every(type=>knownTypes.has(type)),id+' uses unmapped equipment type');
-      assert.ok(Number.isFinite(slot.maxEfficiency));
+      if(rec.verifiedClientSlots && index>=3)assert.equal(slot.maxEfficiency,null);
+      else assert.ok(Number.isFinite(slot.maxEfficiency));
     }
     assert.equal(rec.slots.slice(3).every(s=>s.types.includes(10)),true,id+' expected sourced auxiliaries');
   }

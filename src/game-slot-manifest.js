@@ -1,3 +1,4 @@
+import {FORGE_SHIPS} from './forge-data.js';
 import {liveShip} from './live-content.js';
 /**
  * Source-verified group ID -> ship collection ID, exact game hull code and
@@ -874,6 +875,9 @@ const GAME_SLOTS={
 export const VERIFIED_SLOT_RECORDS=Object.keys(GAME_SLOTS).length;
 export function gameShipSlots(sourceId){
  const id=String(sourceId??'');
+ const reviewed=Object.hasOwn(FORGE_SHIPS,id)&&FORGE_SHIPS[id];
+ if(reviewed)return {sourceId:id,shipId:reviewed.collection,hullId:reviewed.hull,verifiedClientSlots:true,
+   slots:reviewed.slots.map(slot=>({...slot,types:slot.types.slice(),parallel:null,capacity:null,source:'EN client · maximum limit break'}))};
  const current=liveShip(id)?.slots;
  if(current)return {...current,slots:current.slots.map(slot=>({...slot,types:slot.types.slice()}))};
  if(!/^\d{4,8}$/.test(id)||!Object.hasOwn(GAME_SLOTS,id))return null;
