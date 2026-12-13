@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-04T15:41:00Z",
+  "updatedAt": "2026-12-11T03:50:52Z",
   "coverage": "partial",
   "sources": {
     "official-en-collab-20261112": {
@@ -932,6 +932,54 @@
       "url": "https://www.taptap.cn/moment/877873312166841237",
       "publishedAt": "2026-12-04",
       "checkedAt": "2026-12-04T15:41:00Z"
+    },
+    "en-update-20261210": {
+      "type": "official",
+      "title": "Azur Lane EN · December 10 maintenance notice",
+      "shortTitle": "December 10 update · EN",
+      "url": "https://azurlane.yo-star.com/news/2026/12/09/maintenance-notice-12-10-12-a-m-utc-7-2/",
+      "publishedAt": "2026-12-09",
+      "checkedAt": "2026-12-09T16:10:00Z"
+    },
+    "jp-update-20261210": {
+      "type": "official",
+      "title": "Azur Lane JP · December 10 maintenance notice",
+      "shortTitle": "December 10 update · JP",
+      "url": "https://azurlane.jp/news/776",
+      "publishedAt": "2026-12-08",
+      "checkedAt": "2026-12-09T16:10:00Z"
+    },
+    "cn-update-20261210": {
+      "type": "official",
+      "title": "Azur Lane CN · December 10 maintenance notice",
+      "shortTitle": "December 10 update · CN",
+      "url": "https://www.taptap.cn/moment/879424842892315148",
+      "publishedAt": "2026-12-08",
+      "checkedAt": "2026-12-09T16:10:00Z"
+    },
+    "en-completion-20261210": {
+      "type": "official",
+      "title": "Yostar EN · service restored after extended maintenance",
+      "shortTitle": "EN servers reopened",
+      "url": "https://x.com/AzurLane_EN/status/2131052848360366400",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-11T03:50:52Z"
+    },
+    "jp-completion-20261210": {
+      "type": "official",
+      "title": "Yostar JP · December 10 bulletin marked complete",
+      "shortTitle": "JP maintenance completed",
+      "url": "https://azurlane.jp/api/news/776",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-11T03:50:52Z"
+    },
+    "cn-hotfix-20261210": {
+      "type": "official",
+      "title": "Azur Lane CN · December 10 live hotfix and META Showdown entry",
+      "shortTitle": "CN live hotfix",
+      "url": "https://www.taptap.cn/moment/880219442259168270",
+      "publishedAt": "2026-12-10",
+      "checkedAt": "2026-12-11T03:50:52Z"
     }
   },
   "events": [
@@ -13600,37 +13648,97 @@
       "id": "admiral-nakhimov-blueprint-completion",
       "title": "Admiral Nakhimov blueprint campaign",
       "category": "research",
-      "description": "CN announced bonus Admiral Nakhimov blueprints from completed research projects. The bonus stacks with directed catch-up.",
+      "description": "Earn up to 30 bonus Admiral Nakhimov blueprints from completed research projects.",
       "sourceIds": [
-        "cn-nakhimov-announcement"
+        "cn-nakhimov-announcement",
+        "en-update-20261210",
+        "jp-update-20261210",
+        "cn-update-20261210"
       ],
-      "verifiedAt": "2026-12-04T15:41:00Z",
-      "missing": [
-        "Opening and closing dates have not been announced."
-      ],
+      "verifiedAt": "2026-12-09T16:10:00Z",
+      "missing": [],
       "occurrences": [
         {
           "id": "admiral-nakhimov-blueprint-completion-cn-announced-20261204",
           "region": "CN",
           "kind": "campaign",
-          "releaseState": "announced",
+          "releaseState": "released",
           "sourceIds": [
-            "cn-nakhimov-announcement"
+            "cn-nakhimov-announcement",
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
-            "kind": "tba",
+            "kind": "maintenance",
             "zone": "Asia/Shanghai",
+            "date": "2026-12-10",
             "sourceIds": [
-              "cn-nakhimov-announcement"
+              "cn-update-20261210"
             ]
           },
           "end": {
-            "kind": "tba",
+            "kind": "maintenance-close",
             "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
             "sourceIds": [
-              "cn-nakhimov-announcement"
+              "cn-update-20261210"
             ]
-          }
+          },
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
+        },
+        {
+          "id": "admiral-nakhimov-blueprint-completion-en-20261210",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261210",
+            "en-completion-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "en-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-10T15:46:06Z"
+        },
+        {
+          "id": "admiral-nakhimov-blueprint-completion-jp-20261210",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261210",
+            "jp-completion-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "jp-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Tokyo",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "jp-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-10T12:38:00Z"
         }
       ],
       "content": [
@@ -13638,7 +13746,7 @@
           "id": "cn-blueprints",
           "kind": "reward",
           "name": "Admiral Nakhimov blueprints",
-          "description": "Complete research projects during the announced campaign. The number of bonus blueprints has not been specified.",
+          "description": "Earn up to 30 bonus blueprints through research. The CN notice excludes them from the directed catch-up quota.",
           "shipId": "79902",
           "regions": [
             "CN"
@@ -13647,8 +13755,28 @@
             "admiral-nakhimov-blueprint-completion-cn-announced-20261204"
           ],
           "sourceIds": [
-            "cn-nakhimov-announcement"
+            "cn-nakhimov-announcement",
+            "cn-update-20261210"
           ]
+        },
+        {
+          "id": "research-blueprints",
+          "kind": "reward",
+          "name": "Admiral Nakhimov blueprints",
+          "description": "Research projects award up to 30 bonus blueprints during this campaign.",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "admiral-nakhimov-blueprint-completion-en-20261210",
+            "admiral-nakhimov-blueprint-completion-jp-20261210"
+          ],
+          "sourceIds": [
+            "en-update-20261210",
+            "jp-update-20261210"
+          ],
+          "shipId": "79902"
         }
       ],
       "stages": []
@@ -13657,45 +13785,106 @@
       "id": "le-terrible-meta-beacon-sync",
       "title": "Le Terrible META · beacon synchronization",
       "category": "recurring",
-      "description": "CN announced the META destroyer as a beacon synchronization reward.",
+      "description": "The regional updates add Le Terrible META to META Showdown and move Kawakaze META into Dossier Analysis.",
       "sourceIds": [
-        "cn-le-terrible-meta-announcement"
+        "cn-le-terrible-meta-announcement",
+        "en-update-20261210",
+        "jp-update-20261210",
+        "cn-update-20261210"
       ],
-      "verifiedAt": "2026-12-04T15:41:00Z",
-      "missing": [
-        "Opening and closing dates have not been announced."
-      ],
+      "verifiedAt": "2026-12-09T16:10:00Z",
+      "missing": [],
       "occurrences": [
         {
           "id": "le-terrible-meta-beacon-sync-cn-announced-20261204",
           "region": "CN",
           "kind": "campaign",
-          "releaseState": "announced",
+          "releaseState": "released",
           "sourceIds": [
-            "cn-le-terrible-meta-announcement"
+            "cn-le-terrible-meta-announcement",
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
           ],
           "start": {
-            "kind": "tba",
+            "kind": "maintenance",
             "zone": "Asia/Shanghai",
+            "date": "2026-12-10",
             "sourceIds": [
-              "cn-le-terrible-meta-announcement"
+              "cn-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-03-11",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
+        },
+        {
+          "id": "le-terrible-meta-beacon-sync-en-20261210",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261210",
+            "en-completion-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "en-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-03-10T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-10T15:46:06Z"
+        },
+        {
+          "id": "le-terrible-meta-beacon-sync-jp-20261210",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261210",
+            "jp-completion-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "jp-update-20261210"
             ]
           },
           "end": {
             "kind": "tba",
-            "zone": "Asia/Shanghai",
+            "zone": "Asia/Tokyo",
             "sourceIds": [
-              "cn-le-terrible-meta-announcement"
+              "jp-update-20261210"
             ]
-          }
+          },
+          "releaseState": "released",
+          "note": "The JP notice names the new showdown target. Its closing date is unconfirmed.",
+          "releaseConfirmedAt": "2026-12-10T12:38:00Z"
         }
       ],
       "content": [
         {
           "id": "cn-beacon-sync",
           "kind": "ship",
+          "shipId": "970115",
           "name": "Le Terrible META",
-          "description": "Reach the required synchronization through META beacon analysis. The publisher did not give a threshold, date or client GroupID.",
+          "description": "Build synchronization in the CN META beacon challenge to obtain Le Terrible META.",
           "regions": [
             "CN"
           ],
@@ -13703,11 +13892,659 @@
             "le-terrible-meta-beacon-sync-cn-announced-20261204"
           ],
           "sourceIds": [
-            "cn-le-terrible-meta-announcement"
+            "cn-le-terrible-meta-announcement",
+            "cn-update-20261210"
+          ]
+        },
+        {
+          "id": "showdown-target",
+          "kind": "ship",
+          "shipId": "970115",
+          "name": "Le Terrible META",
+          "description": "The December 10 update changes the META Showdown target.",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "le-terrible-meta-beacon-sync-en-20261210",
+            "le-terrible-meta-beacon-sync-jp-20261210"
+          ],
+          "sourceIds": [
+            "en-update-20261210",
+            "jp-update-20261210"
+          ]
+        },
+        {
+          "id": "kawakaze-dossier",
+          "kind": "mechanic",
+          "name": "Kawakaze META · Dossier Analysis",
+          "description": "Kawakaze META joins the permanent analysis archive after this update. This acquisition route continues beyond the showdown.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "le-terrible-meta-beacon-sync-cn-announced-20261204",
+            "le-terrible-meta-beacon-sync-en-20261210",
+            "le-terrible-meta-beacon-sync-jp-20261210"
+          ],
+          "sourceIds": [
+            "en-update-20261210",
+            "jp-update-20261210",
+            "cn-update-20261210"
           ]
         }
       ],
       "stages": []
+    },
+    {
+      "id": "call-to-arms-black-sun",
+      "title": "Call to Arms: Black Sun",
+      "category": "mini",
+      "description": "Prepare the five designated ships, then complete training missions for a limited portrait frame.",
+      "verifiedAt": "2026-12-09T16:10:00Z",
+      "sourceIds": [
+        "en-update-20261210",
+        "jp-update-20261210",
+        "cn-update-20261210"
+      ],
+      "occurrences": [
+        {
+          "id": "call-to-arms-black-sun-en-20261210",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261210",
+            "en-completion-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "en-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-13T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "label": "Scheduled maintenance begins",
+              "kind": "other",
+              "at": {
+                "kind": "exact",
+                "zone": "Etc/GMT+7",
+                "value": "2026-12-10T00:00:00-07:00",
+                "sourceIds": [
+                  "en-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261210"
+              ]
+            },
+            {
+              "id": "training-missions",
+              "label": "Training missions open",
+              "kind": "mission",
+              "at": {
+                "kind": "date",
+                "zone": "Etc/GMT+7",
+                "date": "2026-12-16",
+                "sourceIds": [
+                  "en-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261210"
+              ]
+            }
+          ],
+          "releaseConfirmedAt": "2026-12-10T15:46:06Z"
+        },
+        {
+          "id": "call-to-arms-black-sun-jp-20261210",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261210",
+            "jp-completion-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "jp-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2027-01-13T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "label": "Scheduled maintenance begins",
+              "kind": "other",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Tokyo",
+                "value": "2026-12-10T14:00:00+09:00",
+                "sourceIds": [
+                  "jp-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261210"
+              ]
+            },
+            {
+              "id": "training-missions",
+              "label": "Training missions open",
+              "kind": "mission",
+              "at": {
+                "kind": "maintenance",
+                "zone": "Asia/Tokyo",
+                "date": "2026-12-16",
+                "sourceIds": [
+                  "jp-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261210"
+              ]
+            }
+          ],
+          "releaseConfirmedAt": "2026-12-10T12:38:00Z"
+        },
+        {
+          "id": "call-to-arms-black-sun-cn-20261210",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "label": "Scheduled maintenance begins",
+              "kind": "other",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2026-12-10T10:00:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261210"
+              ]
+            },
+            {
+              "id": "training-missions",
+              "label": "Training missions open",
+              "kind": "mission",
+              "at": {
+                "kind": "maintenance",
+                "zone": "Asia/Shanghai",
+                "date": "2026-12-16",
+                "sourceIds": [
+                  "cn-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261210"
+              ]
+            },
+            {
+              "id": "claim-frame",
+              "label": "Last chance to claim the portrait frame",
+              "kind": "claim",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2027-01-13T23:59:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261210"
+              ]
+            }
+          ],
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
+        }
+      ],
+      "content": [
+        {
+          "id": "preparation",
+          "kind": "mechanic",
+          "name": "Bonus sortie EXP",
+          "description": "The preparation phase features Clemenceau, Lexington II, Yorktown META, Lion and Fritz Rumey.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "en-update-20261210",
+            "jp-update-20261210",
+            "cn-update-20261210"
+          ]
+        },
+        {
+          "id": "training-frame",
+          "kind": "cosmetic",
+          "name": "Limited portrait frame",
+          "description": "Earn Training Points from the second-phase missions to claim the frame.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "en-update-20261210",
+            "jp-update-20261210",
+            "cn-update-20261210"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "prelude-of-the-entombed",
+      "title": "Prelude of the Entombed",
+      "category": "mini",
+      "description": "A story and mission prelude with a limited appearance reward.",
+      "verifiedAt": "2026-12-09T16:10:00Z",
+      "sourceIds": [
+        "en-update-20261210",
+        "jp-update-20261210",
+        "cn-update-20261210"
+      ],
+      "occurrences": [
+        {
+          "id": "prelude-of-the-entombed-en-20261210",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261210",
+            "en-completion-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "en-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "note": "New mission groups unlock daily through December 16.",
+          "releaseConfirmedAt": "2026-12-10T15:46:06Z"
+        },
+        {
+          "id": "prelude-of-the-entombed-jp-20261210",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261210",
+            "jp-completion-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "jp-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Tokyo",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "jp-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "note": "New mission groups unlock daily through December 16.",
+          "releaseConfirmedAt": "2026-12-10T12:38:00Z"
+        },
+        {
+          "id": "prelude-of-the-entombed-cn-20261210",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "note": "Tasks open on day one. Reward claims unlock daily through December 16.",
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
+        }
+      ],
+      "content": [
+        {
+          "id": "orb-of-the-black-sun",
+          "kind": "gear-skin",
+          "name": "Orb of the Black Sun",
+          "description": "Story mission reward. The JP and CN notices identify the orb as an equipment appearance.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "prelude-of-the-entombed-en-20261210",
+            "prelude-of-the-entombed-jp-20261210",
+            "prelude-of-the-entombed-cn-20261210"
+          ],
+          "sourceIds": [
+            "en-update-20261210",
+            "jp-update-20261210",
+            "cn-update-20261210"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "cn-homecoming-gifts-december-2026",
+      "title": "Homecoming Gifts · 归航献礼",
+      "category": "mini",
+      "description": "CN mission rewards include a limited static outfit selection voucher.",
+      "verifiedAt": "2026-12-09T16:10:00Z",
+      "sourceIds": [
+        "cn-update-20261210"
+      ],
+      "occurrences": [
+        {
+          "id": "cn-homecoming-gifts-december-2026-cn-20261210",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-30T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "phases": [
+            {
+              "id": "voucher-expiry",
+              "label": "Static outfit voucher expires",
+              "kind": "claim",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2027-01-31T23:59:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261210"
+              ]
+            }
+          ],
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
+        }
+      ],
+      "content": [
+        {
+          "id": "outfit-voucher",
+          "kind": "reward",
+          "name": "Static outfit selection voucher",
+          "description": "Choose from the in-game list. The voucher expires without conversion on January 31.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "cn-homecoming-gifts-december-2026-cn-20261210"
+          ],
+          "sourceIds": [
+            "cn-update-20261210"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "cn-winter-gift-cruise-2026",
+      "title": "Winter Gift Cruise · 特别巡游 冬日赠礼",
+      "category": "recurring",
+      "description": "A CN special cruise with separate free and paid reward tracks.",
+      "verifiedAt": "2026-12-09T16:10:00Z",
+      "sourceIds": [
+        "cn-update-20261210"
+      ],
+      "occurrences": [
+        {
+          "id": "cn-winter-gift-cruise-2026-cn-20261210",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-30T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "phases": [
+            {
+              "id": "pass-sale",
+              "label": "Special pass sales close",
+              "kind": "shop",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2026-12-30T22:59:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261210"
+              ]
+            }
+          ],
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
+        }
+      ],
+      "content": [
+        {
+          "id": "winter-cruise-rewards",
+          "kind": "reward",
+          "name": "Free and special cruise tracks",
+          "description": "Earn cruise progress for the free rewards. The optional special pass unlocks an additional track.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "cn-winter-gift-cruise-2026-cn-20261210"
+          ],
+          "sourceIds": [
+            "cn-update-20261210"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "cn-winter-outfit-sale-2026",
+      "title": "Winter outfit sale · 冬日促销",
+      "category": "mini",
+      "description": "CN returns selected outfits, Secrets and Private Quarters furniture for a limited period.",
+      "verifiedAt": "2026-12-09T16:10:00Z",
+      "sourceIds": [
+        "cn-update-20261210"
+      ],
+      "occurrences": [
+        {
+          "id": "cn-winter-outfit-sale-2026-cn-20261210",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261210",
+            "cn-hotfix-20261210"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-10",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-17T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261210"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-10T14:30:00Z"
+        }
+      ],
+      "content": [
+        {
+          "id": "winter-discount",
+          "kind": "shop",
+          "name": "Winter outfit discount voucher",
+          "description": "Eligible full-price purchases earn a voucher worth 300 gems toward a returning winter outfit. Unused vouchers expire with the sale.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "cn-winter-outfit-sale-2026-cn-20261210"
+          ],
+          "sourceIds": [
+            "cn-update-20261210"
+          ]
+        },
+        {
+          "id": "winter-reruns",
+          "kind": "shop",
+          "name": "Secrets and furniture returns",
+          "description": "The CN notice covers Secrets released through June 1 and Private Quarters furniture released through February 28, 2026.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "cn-winter-outfit-sale-2026-cn-20261210"
+          ],
+          "sourceIds": [
+            "cn-update-20261210"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
     }
   ]
 }

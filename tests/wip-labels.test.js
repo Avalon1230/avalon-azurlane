@@ -19,7 +19,7 @@ test('WIP labels do not disable manual catalogs or hide original combat assessme
   assert.match(app,/renderCatalogIndex\(\{kind:'equipment'/);
   assert.match(app,/renderAugmentIndex\(\{records:AUGMENT_CATALOG/);
   assert.match(app,/renderSuggestedFleet\(\{mode,ships:SHIPS/);
-  assert.match(app,/Equipment browsing works/);
+  assert.match(app,/Browse equipment, trace crafting recipes and inspect enhancement levels/);
   const combat=renderAssessmentBoard({boardId:'ships',ships:[],equipment:[]});
   assert.match(combat,/page-wip-label">WIP/);
   assert.match(combat,/Game-mode recommendations/);

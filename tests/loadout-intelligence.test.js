@@ -86,8 +86,25 @@ test('mode-specific ordering uses only source-reported attributes; never invents
   assert.match(opsi.slots[0].explanation,/Anti-Siren \+2/);
   assert.equal(LOADOUT_MODES.length,4);
 });
+// The mixed CB/CA label is accurate for Azuma. Guam’s first slot only accepts type 11.
+const azuma={
+  ship:{id:'lyc-39904',sourceId:'39904',name:'Azuma',hull:'CB'},
+  data:{id:'39904'},wikiFacts:{...wiki,sourceId:'39904'},equipment
+};
+test('the same broad wiki label cannot add a type to Guam or remove a legal Azuma selection',()=>{
+  const overrides={0:'fer-1040'};
+  const guam=buildShipLoadout({ship,data,wikiFacts:wiki,equipment,overrides});
+  assert.deepEqual(guam.slots[0].typeCodes,[11]);
+  assert.equal(validateManualChoice(guam,0,'fer-1040'),false);
+  assert.equal(validateManualChoice(guam,0,'fer-1000'),true);
+  assert.equal(guam.slots[0].manual,false);
+  const mixed=buildShipLoadout({...azuma,overrides});
+  assert.deepEqual(mixed.slots[0].typeCodes,[3,11]);
+  assert.equal(mixed.slots[0].manual,true);
+  assert.deepEqual(overrides,{0:'fer-1040'});
+});
 test('saved manual picks must still match exact slot, type and hull',()=>{
-  const changed=buildShipLoadout({ship,data,wikiFacts:wiki,equipment,
+  const changed=buildShipLoadout({...azuma,
     overrides:{0:'fer-1040',1:'fer-1140',2:'fer-1120'}});
   assert.equal(changed.slots[0].selected.id,'fer-1040');
   assert.equal(changed.slots[0].manual,true);
@@ -125,7 +142,7 @@ test('ship profile embeds tactical planner beneath identity but outside artwork'
   assert.doesNotMatch(html,/Simulated DPS|Best in slot|guaranteed optimum/);
 });
 test('alternative chooser exposes authentic source icons and lets users select legal records',()=>{
-  const model=buildShipLoadout({ship,data,wikiFacts:wiki,equipment});
+  const model=buildShipLoadout(azuma);
   const html=renderLoadoutAlternatives(model,0);
   assert.match(html,/class="picker-panel detail-panel loadout-picker-panel"/);
   assert.match(html,/data-action="loadout-select" data-slot="0" data-equip="fer-1040"/);
@@ -174,7 +191,7 @@ test('manually chosen auxiliaries remain source-matched and the auto-default is 
   assert.equal(picked.slots[3].selected?.id,'fer-1180');
   assert.equal(picked.slots[3].manual,true);
   assert.equal(picked.slots[5].selected?.kind,'augment');
-  assert.match(picked.slots[3].explanation,/Ship-specific exceptions/);
+  assert.match(picked.slots[3].explanation,/slot accepts the equipment type and its hull is allowed/);
 });
 test('source-recorded extra equipment positions are preserved before inferred auxiliaries and augment',()=>{
   const documented={...data,slots:[...data.slots,

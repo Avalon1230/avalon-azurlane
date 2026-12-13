@@ -24,7 +24,7 @@ export function detailedShipRecord(dataset, sourceId) {
   const remote=record && String(record.id)===id && record.names?.en ? record : null;
   const reviewed=liveShip(id);
   if(!reviewed)return remote;
-  if(!reviewed.slots.verifiedClientSlots)return reviewed.detail;
+  if(!reviewed.slots.verifiedClientSlots || !reviewed.wiki)return reviewed.detail;
   return {...remote,...reviewed.detail,names:{...remote?.names,...reviewed.detail.names},
     stats:{...remote?.stats,...reviewed.wiki.stats},slots:reviewed.wiki.slots};
 }
@@ -141,7 +141,7 @@ function profileHead(ship, data, skinIndex, artworkSkins=[], wiki=null, loadout=
   const identity = ship ? shipBrowseDisplayNation(ship) : data?.nationality || 'Unclassified';
   const metadata = [identity,data?.class,data?.hullType].filter(Boolean);
   const knownFacts=[
-    wiki?.armor?['Armor',wiki.armor]:null,
+    (wiki?.armor||data?.armor)?['Armor',wiki?.armor||data.armor]:null,
     wiki?.constructionTime?['Build time',wiki.constructionTime]:null,
     wiki?.voiceActor?['Voice actor',wiki.voiceActor]:null,
     wiki?.artist?['Illustrator',wiki.artist]:null
@@ -175,7 +175,8 @@ function statPanel(data, level, wiki=null) {
   const vals=STAT_FIELDS.filter(([key])=>Number.isFinite(current?.[key]))
     .map(([key,title])=>'<div class="ship-stat"><span>'+E(title)+'</span><strong>'+num(current[key])+'</strong></div>').join('');
   const fromWiki=!!wikiStats[active];
-  const note=fromWiki
+  const clientBase=!fromWiki && active==='levelBase' && data.source==='avalon-verified' && liveShip(data.id)?.slots.verifiedClientSlots;
+  const note=clientBase?'EN client · starting form, before META enhancement.':fromWiki
     ?(active==='levelBase'?'Koumakan Wiki · base stats (no enhancements).':
       'Koumakan Wiki · level 100+ stats at 100 affinity with max enhancements.')
     :'Lycoris game-data snapshot · may use a different affinity/enhancement basis.';
@@ -198,7 +199,7 @@ function gearPanel(data,wiki=null,loadout=null) {
     return '<div class="ship-gear-slot"><span class="slot-number">'+(i+1)+'</span>'+
       '<strong>'+E(slot.type||'Equipment slot')+source+'</strong>'+
       (Number.isInteger(slot.maxMounts)?'<span class="ship-gear-mount">Max '+slot.maxMounts+'</span>':'')+
-      efficiency+'</div>';
+      efficiency+(slot.preload>0?'<span>Preloaded torpedoes: '+E(slot.preload)+'</span>':'')+'</div>';
   }).join('');
   const augmentSlot=loadout?.slots?.find(slot=>slot.kind==='augment');
   const augment=augmentSlot
@@ -279,6 +280,12 @@ function sourcePanel(data, ship, wiki=null) {
   const url=trustedWikiUrl(data.wikiUrl);
   const sourceId = data.id || ship?.sourceId;
   const reviewed=liveShip(sourceId);
+  if(reviewed && !reviewed.wiki && reviewed.provenance.artworkSource){
+    const client='https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/'+E(reviewed.provenance.clientCommit)+'/EN';
+    return profilePanel('Sources & more information','<p>The EN client supplies the starting stats, skills, equipment slots and META limit breaks. Level 100–125 stat totals are awaiting verification.</p>'+
+      '<a class="text-link" href="'+client+'" target="_blank" rel="noopener noreferrer">Pinned EN client ↗</a> · '+
+      '<a class="text-link" href="'+E(reviewed.provenance.artworkSource)+'" target="_blank" rel="noopener noreferrer">Original artwork record ↗</a>');
+  }
   if(reviewed)return profilePanel('Sources & more information','<p>AVALON maintains this source-verified record independently of optional fan catalogs. Statistics are from the GroupID-matched Koumakan template; equipment restrictions and skill mechanics are corroborated against the pinned EN client.</p><p>Level 100+ statistics use 100 affinity and maximum enhancements. Augment upgrades are described separately and are not applied to displayed base statistics or combat comparisons.</p><a class="text-link" href="'+E(reviewed.provenance.wikiUrl)+'" target="_blank" rel="noopener noreferrer">Koumakan entry ↗</a><p class="ship-data-source">Wiki revision '+E(reviewed.provenance.wikiRevision)+' · '+E(reviewed.provenance.wikiRevisionDate)+' · reviewed '+E(reviewed.provenance.checkedAt.slice(0,10))+' · CC BY-NC-SA 4.0. Skill descriptions are AVALON summaries, not simulated performance.</p><a class="text-link" href="https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/'+E(reviewed.provenance.clientCommit)+'/EN" target="_blank" rel="noopener noreferrer">Pinned EN client ↗</a>');
   const basis=researchShip(ship||data)
     ?'Research stats, mounts and skill changes use this ship’s pinned client records at 100 affinity. Other profile details come from the wiki and Lycoris where available. Open the calculation notes for the source revision.'

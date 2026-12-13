@@ -1,0 +1,241 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-11",
+  "clientSources": [
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "73f1cd5d60587359bf64c53460d425dce960c874",
+      "path": "EN/sharecfg/ship_data_group.lua",
+      "blob": "fa5b9f40a700fd54a0a991d08423680e10143e8b",
+      "sha256": "8fc80afab8bab37cedf13bf50ae50ff18ffeeaf70349b1d5f961d1ffc6ebdc9d"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "73f1cd5d60587359bf64c53460d425dce960c874",
+      "path": "EN/sharecfgdata/ship_data_statistics.lua",
+      "blob": "9b32023fd4e688fbf02a985fc2e778b2520867fd",
+      "sha256": "9232e4dffc9a9c83f33f5347d3c4484d431f07f03089625380ddb7926c74388b"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "73f1cd5d60587359bf64c53460d425dce960c874",
+      "path": "EN/sharecfgdata/ship_data_template.lua",
+      "blob": "fffa7d83b2dd07674cbc91350e9c372ed0115960",
+      "sha256": "5e03a454983fd1e46b690e5a20f86017be733050b989d97abe7cc0af8d47c82e"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "73f1cd5d60587359bf64c53460d425dce960c874",
+      "path": "EN/sharecfgdata/ship_skin_template.lua",
+      "blob": "aa2aac84db456a5d897be01c216b6d58f5abef13",
+      "sha256": "26d4cb3f39c92fe372d5913824a703aab4dc1e768d445e1eeee04e81d6d7dc06"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "73f1cd5d60587359bf64c53460d425dce960c874",
+      "path": "EN/sharecfg/ship_meta_breakout.lua",
+      "blob": "0e3c8b1664e512e984669948a832a03624a2b9df",
+      "sha256": "49948bb777bbb8268aadd25fcd0a9f890dfe2dfaf4e23a023b3ebcd0066e2b44"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "73f1cd5d60587359bf64c53460d425dce960c874",
+      "path": "EN/sharecfg/skill_data_template.lua",
+      "blob": "f7a24f248ab195a088bc3da119051b8ebed13977",
+      "sha256": "77c548191a9a1bb147ad23d5b3b01fbf3917ed9ad1a2757671ebbab77b82eed2"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "73f1cd5d60587359bf64c53460d425dce960c874",
+      "path": "EN/sharecfg/ship_strengthen_meta.lua",
+      "blob": "ff4df8b48161d040a245be9496b1ea44072afb0b",
+      "sha256": "de247b3b0d4d6414029dfe119c236c1daea9618ecb1b141b129c673a6d2c0264"
+    }
+  ],
+  "ships": {
+    "970115": {
+      "sourceId": "970115",
+      "collectionId": 30068,
+      "index": {
+        "id": "lyc-970115",
+        "sourceId": "970115",
+        "name": "Le Terrible META",
+        "hull": "DD",
+        "sourceHull": "Destroyer",
+        "rarity": "Super Rare",
+        "nation": "META",
+        "source": "avalon-verified",
+        "verified": "source-verified",
+        "tags": [],
+        "eventId": "le-terrible-meta-beacon-sync"
+      },
+      "detail": {
+        "id": "970115",
+        "names": {
+          "en": "Le Terrible META"
+        },
+        "hullType": "Destroyer",
+        "nationality": "META",
+        "rarity": "Super Rare",
+        "armor": "Light",
+        "stars": {
+          "value": 6,
+          "stars": "★★★★★★"
+        },
+        "source": "avalon-verified",
+        "eventId": "le-terrible-meta-beacon-sync",
+        "construction": null,
+        "obtainedFrom": {
+          "obtainedFrom": "Reach 5,000 synchronization points in EN META Showdown. The EN season runs from the December 10, 2026 update through March 10, 2027 at 23:59 UTC−7. See the event for JP and CN schedules."
+        },
+        "stats": {
+          "levelBase": {
+            "health": 380,
+            "firepower": 33,
+            "torpedo": 51,
+            "antiwar": 26,
+            "aviation": 0,
+            "reload": 73,
+            "accuracy": 52,
+            "evasion": 83,
+            "speed": 54,
+            "luck": 75,
+            "antisub": 48
+          }
+        },
+        "skills": [
+          {
+            "id": 802440,
+            "names": {
+              "en": "Rapid Invocation"
+            },
+            "color": "red",
+            "description": "Fires a barrage every 10 seconds. After 15 main gun hits on the same enemy, her next torpedo launch fires an extra wave and a barrage."
+          },
+          {
+            "id": 802450,
+            "names": {
+              "en": "Administrator of the Bibliothèque"
+            },
+            "color": "yellow",
+            "description": "Gains firepower at battle start and at 10-second intervals. After three stacks, her critical rate rises and she takes less damage."
+          },
+          {
+            "id": 802460,
+            "names": {
+              "en": "Tomorrow's Secret Tome"
+            },
+            "color": "yellow",
+            "description": "Increases speed. Main fleet ships grant accuracy and reload. Vanguard ships grant evasion and anti-air. A full vanguard also restores some HP."
+          },
+          {
+            "id": 802472,
+            "names": {
+              "en": "Cinders of Hope - Le Terrible II"
+            },
+            "color": "other",
+            "description": "At full limit break, every eighth main gun attack fires a barrage."
+          }
+        ],
+        "limitBreaks": [
+          [
+            "Unlock Cinders of Hope - Le Terrible",
+            "Main gun efficiency +5%"
+          ],
+          [
+            "Torpedo capacity +1",
+            "Torpedo preload +1",
+            "Main gun efficiency +10%"
+          ],
+          [
+            "Improve Cinders of Hope - Le Terrible",
+            "All weapon efficiencies +5%"
+          ]
+        ]
+      },
+      "slots": {
+        "sourceId": "970115",
+        "shipId": 30068,
+        "hullId": 1,
+        "verifiedClientSlots": true,
+        "slots": [
+          {
+            "types": [
+              1
+            ],
+            "minEfficiency": 1.4,
+            "maxEfficiency": 1.6,
+            "maxMounts": 1,
+            "preload": 0,
+            "source": "EN client 9.4.82 · final limit-break form"
+          },
+          {
+            "types": [
+              5
+            ],
+            "minEfficiency": 1.2,
+            "maxEfficiency": 1.25,
+            "maxMounts": 2,
+            "preload": 1,
+            "source": "EN client 9.4.82 · final limit-break form"
+          },
+          {
+            "types": [
+              6
+            ],
+            "minEfficiency": 1.15,
+            "maxEfficiency": 1.2,
+            "maxMounts": 1,
+            "preload": 0,
+            "source": "EN client 9.4.82 · final limit-break form"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "maxMounts": null,
+            "source": "EN client 9.4.82 · final limit-break form"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "maxMounts": null,
+            "source": "EN client 9.4.82 · final limit-break form"
+          }
+        ]
+      },
+      "artwork": [
+        {
+          "id": "9701150",
+          "shipId": "970115",
+          "name": "Default",
+          "paintingKey": "kebu_alter",
+          "source": "wiki-client",
+          "sourceUrl": "https://azurlane.koumakan.jp/wiki/File:Le_Terrible_META.png",
+          "images": {
+            "wiki": "https://azurlane.netojuu.com/images/2/2e/Le_Terrible_META.png"
+          }
+        }
+      ],
+      "portrait": "https://azurlane.netojuu.com/images/8/83/Le_Terrible_METAShipyardIcon.png",
+      "portraitFallback": "https://azurlane.netojuu.com/images/2/2e/Le_Terrible_META.png",
+      "provenance": {
+        "checkedAt": "2026-12-11",
+        "clientCommit": "73f1cd5d60587359bf64c53460d425dce960c874",
+        "availabilitySource": "https://azurlane.yo-star.com/news/2026/12/09/maintenance-notice-12-10-12-a-m-utc-7-2/",
+        "artworkSource": "https://azurlane.koumakan.jp/wiki/File:Le_Terrible_META.png",
+        "assetSha256": {
+          "https://azurlane.netojuu.com/images/8/83/Le_Terrible_METAShipyardIcon.png": "7148eccaa24e1fc2a12cb660e9670f0580da0f55ba450805751727723b1dda98",
+          "https://azurlane.netojuu.com/images/2/2e/Le_Terrible_META.png": "0aa63f557be983dc33ef9b5a533b158d961d29ec48ea7d8a81e66e81e4af7c6d"
+        }
+      }
+    }
+  }
+}

@@ -106,3 +106,6 @@ try{
   await browser.close();
   await close();
 }
+
+// FORGE exercises the same dossiers and saved six-position loadouts. Both reports share a CI artifact.
+await import('./forge-interaction-smoke.mjs');

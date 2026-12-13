@@ -26,7 +26,7 @@ for(const item of Object.values(COMBAT_DATA.equipment))equipment[item.id]={name:
 const saved={'99901':{general:{0:'fer-24140'}}};
 mkdirSync('.audit/research-screens',{recursive:true});
 const mixedTiles=new Map();
-const browser=await chromium.launch({headless:true,channel:'chrome'});
+const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'});
 try{
  for(const width of (baseline?[]:[360,390,768,1280])){
   const page=await browser.newPage({viewport:{width,height:800}}),errors=[];page.on('pageerror',e=>errors.push(e.message));
@@ -130,10 +130,14 @@ try{
   assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('avalon.azurlane.loadouts.v1'))),saved);
   await page.locator('[data-action="profile-back"]').click();
   await page.locator('#catalog-search').fill('META');
-  await page.locator('.ship-roster-tile.portrait-meta-elite').waitFor();
-  await page.locator('.ship-roster-tile.portrait-meta-super-rare').waitFor();
-  await assertFrameClearance(page,'.ship-roster-tile.portrait-meta-elite');
-  await assertFrameClearance(page,'.ship-roster-tile.portrait-meta-super-rare');
+  // The partial feed supplies Hunter and Hiryuu. Kersaint and Le Terrible
+  // must remain available from the reviewed local roster after the refresh.
+  for(const [id,rarity] of [['970101','elite'],['970114','elite'],['970701','super-rare'],['970115','super-rare']]){
+   const tile='.ship-roster-tile[data-ship="lyc-'+id+'"]';
+   await page.locator(tile+'.portrait-meta-'+rarity).waitFor();
+   assert.equal(await page.locator(tile).count(),1,'Duplicate META roster ID '+id);
+   await assertFrameClearance(page,tile);
+  }
   await page.screenshot({path:'.audit/research-screens/meta-roster-'+width+'.png',fullPage:true});
   await page.locator('#catalog-search').fill('Enterprise');
   await page.locator('.ship-roster-tile').filter({hasText:'Enterprise'}).waitFor();

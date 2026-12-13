@@ -1,5 +1,36 @@
 # December regional publisher checks
 
+## December 10 update notices
+
+The December 8 JP and CN notices and December 9 EN notice schedule a mandatory update. EN scheduled 00:00 UTC−7 for about six hours, JP 14:00–20:00 JST and CN 10:00–17:00 CST. Scheduled reopening times do not establish a release observation.
+
+| Activity | EN | JP | CN |
+| --- | --- | --- | --- |
+| Black Sun preparation and training | Phase II begins December 16. The frame event ends January 13 at 23:59. | Phase II begins after December 16 maintenance. The frame event ends January 13 at 23:59. | Training ends at January 7 maintenance. Frame claims close January 13 at 23:59. |
+| Prelude and Admiral Nakhimov research | Both end January 6 at 23:59. | Both end at January 7 maintenance. | Both end at January 7 maintenance. The CN task rewards unlock daily through December 16. |
+| META Showdown | Le Terrible META through March 10 at 23:59. | New target confirmed. The notice gives no end date. | Le Terrible META through March 11 maintenance. |
+| Permanent acquisition | Kawakaze META joins Dossier Analysis. | Kawakaze META joins the analysis archive. | The notice adds Kawakaze META to the analysis archive. |
+
+Black Sun names Clemenceau, Lexington II, Yorktown META, Lion and Fritz Rumey for preparation. The Prelude reward is an equipment appearance in JP and CN. EN calls the same Orb “limited gear.” Its record has no combat equipment ID. All three regions announce up to 30 bonus research blueprints. The existing CN occurrence IDs for research and Showdown still resolve. CN also publishes separate voucher, winter cruise and outfit-sale deadlines. Historical and current acquisition remain tied to the named regional run.
+
+[EN publisher notice](https://azurlane.yo-star.com/news/2026/12/09/maintenance-notice-12-10-12-a-m-utc-7-2/) · [JP publisher notice](https://azurlane.jp/news/776) · [CN operator notice](https://www.taptap.cn/moment/879424842892315148)
+
+### Le Terrible META
+
+The CN announcement and the EN and JP Showdown runs link to the same [client-verified GroupID 970115](forge.md#le-terrible-meta). The December 11 client revision supplies the identity and EN synchronization reward. The publisher evidence above determines regional availability. EN closes March 10, 2027 at 23:59 UTC−7, CN at March 11 maintenance and JP has no confirmed closing date in the reviewed notice. The separate Kawakaze META archive entry retains its own ID.
+
+### Service confirmations on December 10
+
+| Region | Confirmed service time (UTC) | Evidence |
+| --- | --- | --- |
+| EN | 15:46:06 | Yostar reported that all servers were available after the maintenance extension. [Publisher post](https://x.com/AzurLane_EN/status/2131052848360366400) |
+| JP | By 12:38 | Yostar marked bulletin 776 complete. The time records when the updated bulletin had been observed. [Publisher bulletin](https://azurlane.jp/api/news/776) |
+| CN | By 14:30 | The operator issued an in-service hotfix at 22:30 China time. It added the Le Terrible META entry to the activity overview. [Operator hotfix](https://www.taptap.cn/moment/880219442259168270) |
+
+The 15 affected records keep their published maintenance-based starts and separate December 16 mission dates. Their regional service confirmations determine when the Bridge can show them as available.
+
+## December 6 review
+
 Reviewed for QA-41-01 through December 6, 2026 at 00:38 Manila (December 5 at 16:38 UTC). A scheduled maintenance start, a deadline and a publisher's observation that content is live are recorded separately. Event schedules below use server time.
 
 | EN record | What the December 2 notice establishes |

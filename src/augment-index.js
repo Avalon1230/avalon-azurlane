@@ -47,7 +47,7 @@ export function renderAugmentIndex({records=[],query='',type='all',rarity='all',
   const cards=visible.map(item=>{
     const announced=item.source==='official-announcement';
     const scope=announced?'Announcement only':item.limitGroup>0?'Ship-exclusive':'General / class eligible';
-    const sub=announced?E(item.shipName)+' · '+E(item.sourceDate):'Source ID '+E(item.sourceId)+' · '+E(AUGMENT_TYPE_NAMES[typeKey(item)]||'Unknown type');
+    const sub=announced?E(item.shipName)+' · '+E(item.sourceDate):(item.shipName?E(item.shipName)+' · ':'')+'Source ID '+E(item.sourceId)+' · '+E(AUGMENT_TYPE_NAMES[typeKey(item)]||'Unknown type');
     return '<button type="button" class="augment-tile'+(announced?' augment-announced':'')+
       '" data-action="augment-details" data-augment="'+E(item.id)+'" aria-label="Inspect '+E(item.name)+' augment details">'+
       '<span class="augment-art">'+augmentImageMarkup(item,'asset-augment-tile')+'</span>'+
@@ -57,7 +57,7 @@ export function renderAugmentIndex({records=[],query='',type='all',rarity='all',
   }).join('');
   return '<section class="augment-index" id="augment-catalog-start">'+
     '<div class="augment-intro"><strong>Source-linked augment directory</strong>'+
-    '<p>'+AUGMENT_ICON_COUNT+' dated game records, '+records.filter(x=>x.source==='avalon-verified').length+' AVALON-verified additions and '+records.filter(x=>x.source==='official-announcement').length+' publisher announcements.</p></div>'+
+    '<p>'+AUGMENT_ICON_COUNT+' dated game records, '+records.filter(x=>x.source==='avalon-verified').length+' AVALON-verified additions, '+records.filter(x=>x.source==='forge-client').length+' EN client modules and '+records.filter(x=>x.source==='official-announcement').length+' publisher announcements.</p></div>'+
     '<div class="augment-toolbar"><label class="search-wrap"><span aria-hidden="true">⌕</span>'+
     '<input id="augment-search" type="search" value="'+E(query)+'" aria-label="Search augments" placeholder="Search augment name, ID, class…" autocomplete="off"></label>'+
     '<label class="augment-filter"><span>Hull class</span><select id="augment-type-filter" aria-label="Augment compatible class">'+

@@ -19,7 +19,8 @@ test('augment IDs have 239 source-matched icon keys and precisely 12 source alia
   assert.equal(AUGMENT_RECORDS,239);
   assert.equal(AUGMENT_ICON_COUNT,239);
   assert.equal(verified.length,239);
-  assert.equal(announced.length,10);
+  assert.equal(announced.length,5);
+  assert.equal(records.filter(row=>row.source==='forge-client').length,5);
   assert.equal(records.length,251);
   assert.equal(Object.keys(AUGMENT_ICON_ALIASES).length,12);
   assert.equal(new Set(records.map(x=>x.id)).size,records.length);
@@ -68,8 +69,10 @@ test('December modules point to their owner and source without aliasing Kaga or 
     assert.equal(module.name,name);
     assert.equal(module.id,'aug-announced-'+id);
     assert.equal(module.obtainable,null);
-    assert.equal(module.craftable,null);
-    assert.deepEqual(module.stats,[]);
+    assert.equal(module.craftable,true);
+    assert.equal(module.source,'forge-client');
+    assert.equal(module.stats.length,2);
+    assert.equal(augmentRecord(module.sourceId).id,module.id);
     assert(filterAugmentRecords(records,{query:module.shipName}).some(row=>row.id===module.id));
     const slot=loadoutDisplaySlots({id}).find(slot=>slot.kind==='augment');
     assert(slot.augmentCandidates.some(row=>row.id===module.id));

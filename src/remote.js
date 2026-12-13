@@ -1,3 +1,5 @@
+import {FORGE_GEAR} from './forge-data.js';
+import {reportedStats} from './forge.js';
 import { nationForShip, nationForEquipment } from './catalog-filters.js';
 
 /**
@@ -76,22 +78,19 @@ export function normalizeEquipment(input) {
       .filter(([level,details])=> /^\d+$/.test(level) && details && typeof details==='object')
       .sort((a,b)=>Number(a[0])-Number(b[0]));
     const last = stats.at(-1);
-    const numericStats={};
-    if (last) {
-      for (const field of ['air','antiaircraft','antisub','cannon','damage','dodge','durability','hit','luck','oxy_max','raid_distance','reload','speed','torpedo','anti_siren']) {
-        const value = last[1][field];
-        if ((typeof value === 'number' && Number.isFinite(value)) || (field==='damage' && typeof value==='string' && value.length<=45)) numericStats[field] = value;
-      }
-    }
+    const numericStats=reportedStats(last?.[1]);
+    const enhancementRows=stats.filter(([,r])=>/^\+\d{1,2}$/.test(r.enhance))
+      .map(([,r])=>({level:Number(r.enhance.slice(1)),stats:reportedStats(r)}));
+    const restriction=FORGE_GEAR[key]?.type===item.type?FORGE_GEAR[key]:null;
     entries.push({id:`fer-${key}`,name:item.name.trim(),category:GEAR_TYPES[item.type]||`Other (type ${item.type ?? '?'})`,
       rarity:RARITIES[item.rarity]||'Unknown',rarityCode:item.rarity ?? null,
       typeCode:Number.isInteger(item.type)?item.type:null,
-      equipLimit:Number.isSafeInteger(item.equip_limit)&&item.equip_limit>=0?item.equip_limit:null,
+      equipLimit:restriction?.limit ?? (Number.isSafeInteger(item.equip_limit)&&item.equip_limit>=0?item.equip_limit:null),
       nationalityCode:Number.isInteger(item.nationality)?item.nationality:null,
       nation:nationForEquipment({nationalityCode:item.nationality}),
-      forbiddenHullIds:Array.isArray(item.ship_type_forbidden)?item.ship_type_forbidden.filter(v=>Number.isInteger(v)&&v>=1&&v<=255):[],
+      forbiddenHullIds:restriction?.forbidden.slice() ?? (Array.isArray(item.ship_type_forbidden)?item.ship_type_forbidden.filter(v=>Number.isInteger(v)&&v>=1&&v<=255):[]),
       source:'fernando',sourceId:key,verified:'sourced',summary:'',acquisition:'Not established by this dataset',
-      stats:numericStats,enhancement:last?.[1]?.enhance || 'unknown',
+      stats:numericStats,enhancementRows,enhancement:last?.[1]?.enhance || 'unknown',
       sourceUrl:'https://github.com/Fernando2603/AzurLane/blob/main/equipment.json'});
   }
   if (entries.length < 100 || entries.length > 5000) throw new Error('Unexpected equipment dataset size');

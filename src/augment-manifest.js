@@ -1,3 +1,5 @@
+import {FORGE_AUGMENTS} from './forge-data.js';
+import {forgeAugment} from './forge-augments.js';
 import {liveAugment,liveAugments} from './live-content.js';
 /**
  * Dated source-verified game augment metadata, extracted from
@@ -288,6 +290,7 @@ export function announcedAugmentForShip(sourceId) {
   const id=String(sourceId??'');
   const announcement=announcementsByShip.get(id);
   if(!announcement)return null;
+  if(FORGE_AUGMENTS[id])return forgeAugment(announcement);
   return {
     id:'aug-announced-'+id,sourceId:id,kind:'augment',
     source:'official-announcement',...announcement,
@@ -299,6 +302,9 @@ export function announcedAugmentForShip(sourceId) {
 }
 export function augmentRecord(sourceId){
   const id=String(sourceId??'').replace(/^aug-/,'');
+  if(/^announced-\d{4,8}$/.test(id))return announcedAugmentForShip(id.slice('announced-'.length));
+  const owner=Object.keys(FORGE_AUGMENTS).find(ship=>String(FORGE_AUGMENTS[ship].id)===id);
+  if(owner)return announcedAugmentForShip(owner);
   if(liveAugment(id))return structuredClone(liveAugment(id));
   if(!/^\d{4,8}$/.test(id)||!Object.hasOwn(AUGMENTS,id))return null;
   const [name,type,group,rarity,obtainable,craftable,serverEN,stats]=AUGMENTS[id];
@@ -314,6 +320,9 @@ export function augmentRecord(sourceId){
 export function candidateAugmentsForShip({shipId=null,hullId=null}={}){
   if(!Number.isSafeInteger(hullId))return [];
   const candidates=liveAugments().filter(a=>a.limitGroup===shipId&&AUGMENT_HULLS[a.typeCode]?.includes(hullId)).map(a=>structuredClone(a));
+  for(const [owner,record] of Object.entries(FORGE_AUGMENTS)){
+    if(record.collection===shipId&&record.hulls.includes(hullId))candidates.push(announcedAugmentForShip(owner));
+  }
   for(const id of Object.keys(AUGMENTS)){
     const [name,type,group,rarity,obtainable,craftable,serverEN]=AUGMENTS[id];
     if(!obtainable||!serverEN)continue;
