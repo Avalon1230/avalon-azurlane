@@ -109,3 +109,6 @@ try{
 
 // FORGE exercises the same dossiers and saved six-position loadouts. Both reports share a CI artifact.
 await import('./forge-interaction-smoke.mjs');
+
+// Include encounter navigation and persistence evidence in the same QA artifact.
+await import('./cartographer-interaction-smoke.mjs');

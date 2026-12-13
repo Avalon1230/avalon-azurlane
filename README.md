@@ -6,7 +6,9 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** This branch’s designated live release is v0.8.17, released on 2026-12-13. This date records metadata finalization on PR #42. Production rollout follows independent release-state QA and separate Commander approval. [Finalization authorization](https://github.com/Avalon1230/avalon-azurlane/pull/42#issuecomment-7664972032).
+**Release status:** The live release is v0.8.17. v0.8.18 Operation CARTOGRAPHER is unreleased.
+
+In the preview, open **Fleet Lab**, select Campaign, Events or Operation Siren, then choose a named encounter. Each dossier separates entry rules and resources from reported battle behavior. Its links lead to the exact event run, ship profile or equipment design. Suggestions still match ship roles. [Encounter sources and coverage](docs/reconciliation/cartographer.md)
 
 See the [CODEX reconciliation report](docs/reconciliation/REPORT.md) for measured roster coverage, missing artwork and the next records to review.
 

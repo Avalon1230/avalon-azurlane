@@ -1,3 +1,4 @@
+import {forOccurrence} from './encounters.js';
 /** CHRONICLE domain contract. Pure functions accept a clock; no DOM or timers. */
 export const EVENT_REGIONS = Object.freeze({EN:'EN · UTC−7',JP:'JP · Japan',CN:'CN · China'});
 export const EVENT_CATEGORIES = Object.freeze({major:'Major event',collaboration:'Collaboration',mini:'Mini-event',raid:'Raid',research:'Research campaign',recurring:'Recurring activity'});
@@ -105,7 +106,17 @@ export function validateEventCatalog(catalog){
       if(item.kind==='gear-skin')check(!item.equipmentId&&!item.stats,path+'.'+item.id,'cosmetics cannot be combat equipment');
       for(const key of ['shipId','equipmentId'])if(item[key])check(/^\d{2,8}$/.test(item[key]),path+'.'+item.id,'numeric source ID required');
       if(item.dropRate!=null){check(Number.isFinite(item.dropRate)&&item.dropRate>=0&&item.dropRate<=1&&item.dropRateSourceIds?.length,path+'.'+item.id,'drop rate requires evidence');refs(item.dropRateSourceIds,path+'.'+item.id+'.dropRate');}
-      if(item.encounter){check(item.encounter.evidenceClass==='verified-client'&&item.encounter.sourceIds?.length&&item.encounter.id,path+'.'+item.id,'encounter requires evidence contract');refs(item.encounter.sourceIds,path+'.'+item.id+'.encounter');}
+      if(item.encounter){
+        const {id,evidenceClass,sourceIds}=item.encounter;
+        const run=e.occurrences?.find?.(o=>o?.id===item.occurrenceIds?.[0]);
+        const entry=forOccurrence(e.id,run).find(d=>d.id===id);
+        check(item.kind==='stage'&&item.occurrenceIds?.length===1&&item.regions?.length===1&&
+          entry&&!entry.historical&&item.id==='stage-'+entry.id&&item.regions[0]===entry.region&&
+          item.name===entry.stage.code+' · '+entry.stage.name&&evidenceClass==='verified-client'&&Array.isArray(sourceIds)&&
+          sourceIds.some(key=>sources[key]?.type==='client'&&key==='cartographer-'+entry.region.toLowerCase()),
+          path+'.'+item.id,'encounter requires evidence contract and exact regional stage');
+        refs(sourceIds,path+'.'+item.id+'.encounter');
+      }
     }
   }
   return errors;

@@ -1,0 +1,48 @@
+/* Encounter dossiers share Fleet Lab's theater controls and color tokens. */
+.encounter,.encounter-links-panel {
+  margin-top: 16px;
+  padding: 18px;
+  border: 1px solid #31536e;
+  border-radius: 12px;
+  background: #0a1929;
+  overflow-wrap: anywhere;
+}
+.encounter {border-top: 2px solid var(--aqua)}
+.encounter-head,.encounter-links {display:flex; flex-wrap:wrap; align-items:center; gap:10px 18px}
+.encounter-head {justify-content:space-between}
+.encounter-head h3 {font-size:clamp(1.15rem,2vw,1.45rem); margin:6px 0 0; scroll-margin-top:110px}
+.encounter-head .eyebrow {color:var(--aqua); line-height:1.5}
+.encounter-links {font-size:.86rem}
+.encounter-shortcuts {margin-top:12px;color:var(--aqua)}
+.encounter-links-panel .encounter-links {margin-top:10px}
+.encounter-links a,.encounter-drops a {line-height:1.55;white-space:normal}
+.encounter-links a:focus-visible,.encounter :focus-visible {outline:2px solid var(--gold);outline-offset:4px}
+.encounter-facts {display:grid;grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px;margin:16px 0}
+.encounter-facts div {padding:12px;background:var(--surface2);border-radius:8px}
+.encounter-facts dt {font-size:.73rem;color:#a7c4dc;font-weight:600;line-height:1.4}
+.encounter-facts dd {font-size:1.05rem;margin:5px 0 0;font-weight:700;font-variant-numeric:tabular-nums}
+.encounter p,.encounter-combat {color:#bbcee1;font-size:.88rem;line-height:1.58;margin:6px 0}
+.encounter-observation {border-left:2px solid #3689ae;padding-left:14px;margin:16px 0}
+.encounter-observation strong,.encounter h4 {font-size:.88rem;color:var(--aqua)}
+.encounter h4 {margin:14px 0 7px}
+.encounter-award strong {color:var(--gold)}
+.encounter-row {border-top:1px solid var(--stroke);margin-top:12px}
+.encounter-row summary {cursor:pointer;padding:12px 0 3px;color:var(--blue);font-size:.9rem;font-weight:600}
+.encounter-row .encounter-links {margin-top:14px}
+.encounter-drops {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:7px;padding:0;margin:8px 0 18px;list-style:none}
+.encounter-drops li {display:grid;align-content:start;gap:4px;padding:9px 12px;border-radius:6px;background:var(--surface2);font-size:.875rem}
+.encounter-drops small {color:#c9d6e4;font-size:.78rem}
+.encounter-combat {padding:10px;background:var(--surface2);border-radius:8px}
+.suggest-toolbar .select-wrap:has(#suggest-scenario) {min-width:0}
+#suggest-scenario {min-width:0;max-width:100%;text-overflow:ellipsis}
+@media(max-width:960px){.encounter-facts{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .encounter,.encounter-links-panel {padding:13px}
+  .encounter-links {gap:4px 14px}
+  .encounter-links a,.encounter-drops a {display:flex;align-items:center;min-height:36px}
+  .encounter-facts div {padding:9px}
+  .encounter-facts dd {font-size:.96rem}
+  .encounter-row summary {padding:14px 0 8px}
+  .encounter-drops {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .encounter-drops li {padding:6px 9px}
+}

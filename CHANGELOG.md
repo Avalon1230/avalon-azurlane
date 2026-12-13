@@ -2,6 +2,17 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.8.18] - 2026-12-14
+
+Unreleased; development preview for independent QA.
+
+### Operation CARTOGRAPHER — Encounter intelligence
+
+- Choose a stage or Operation Siren encounter in Fleet Lab. Share its link or open it from an event run or equipment dossier.
+- Compare normal and hard entry requirements, enemy levels, clearing costs and reported mechanics. Follow possible drops and design plans to their ship and equipment records.
+- Check Virtual Tower’s SP4 archive reward separately from historical shops and map drops. The client and archive index disagree on the map label.
+- Review Operation Siren sectors, adaptive tuning, supply and reset rules, strongholds, Abyssals and Arbiter variants. Combat comparisons keep their own assumptions.
+
 ## [0.8.17] - 2026-12-13
 
 Released on 2026-12-13; this is the Manila date of metadata finalization on PR #42. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/42#issuecomment-7664972032) · [Accepted implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/42#pullrequestreview-6317222854).

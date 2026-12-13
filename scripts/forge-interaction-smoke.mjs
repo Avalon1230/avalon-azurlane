@@ -100,7 +100,7 @@ try{
     await page.locator('[data-loadout-slot="0"]').waitFor();
     assert.equal(await page.locator('[data-loadout-slot]').count(),6);
     const slot=page.locator('[data-loadout-slot="0"]');
-    await slot.locator('[data-action="loadout-slot-info"]').click();
+    await slot.locator('.loadout-tile-more[data-action="loadout-slot-info"]').click();
     await page.locator('#loadout-choice-search').fill('11240');
     await page.locator('[data-action="loadout-select"][data-equip="fer-11240"]').click();
     await slot.locator('[data-action="loadout-inspect"][data-equip="fer-11240"]').click();
@@ -126,7 +126,7 @@ try{
     await visibleWidth(page);
     await page.locator('.ship-profile-overview').screenshot({path:out+'/le-terrible-meta-'+width+'.png'});
 
-    const openSlot=async i=>page.locator('[data-loadout-slot="'+i+'"] [data-action="loadout-slot-info"]').click();
+    const openSlot=async i=>page.locator('[data-loadout-slot="'+i+'"] .loadout-tile-more[data-action="loadout-slot-info"]').click();
     const search=page.locator('#loadout-choice-search');
     const pick=id=>page.locator('[data-action="loadout-select"][data-equip="fer-'+id+'"]');
     await openSlot(3);

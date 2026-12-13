@@ -5,6 +5,7 @@
  * This module does not calculate battle DPS, eHP, fleet skill proc rates or
  * gear-slot optimization. Future verified mechanics can replace the heuristic.
  */
+import {encounter,scenarioOptions} from './encounters.js';
 export const SUGGEST_SOURCES = Object.freeze({
   ch15: {label:'Chapter 15 strategy (Suchiguma)',url:'https://suchiguma.github.io/guides/chapter-15/'},
   ch16: {label:'Chapter 16 fleets (Suchiguma)',url:'https://suchiguma.github.io/guides/chapter-16-fleets/'},
@@ -60,11 +61,11 @@ export const CURATED_BY_NAME=new Map(CURATED_SHIPS.map(p=>[normalizeName(p.name)
 export function normalizeName(name){return String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s*\(retrofit\)/gi,'').replace(/[^a-z0-9]/gi,'').toLowerCase();}
 export function curatedProfile(ship){return CURATED_BY_NAME.get(normalizeName(ship?.name))||null;}
 export const SCENARIOS=Object.freeze({
-  campaign:[{id:'ch15',label:'Chapter 15 (AA / ASW / sustain)'},{id:'ch16',label:'Chapter 16 (late-campaign sustain)'},{id:'general',label:'General campaign (qualitative)'}],
-  opsi:[{id:'sectors',label:'Four-fleet sectors + boss coverage'},{id:'bosses',label:'Four fleets, boss-oriented emphasis'}],
+  campaign:[{id:'ch15',label:'Chapter 15 (AA / ASW / sustain)'},{id:'ch16',label:'Chapter 16 (late-campaign sustain)'},{id:'general',label:'General campaign (qualitative)'},...scenarioOptions('campaign')],
+  opsi:[{id:'sectors',label:'Four-fleet sectors + boss coverage'},{id:'bosses',label:'Four fleets, boss-oriented emphasis'},...scenarioOptions('opsi')],
   meta:[{id:'boss',label:'Single boss (mechanics unverified)'}],
   exercises:[{id:'pvp',label:'Exercises (provisional only)'}],
-  events:[{id:'event',label:'Event maps (encounter not specified)'}],
+  events:[{id:'event',label:'Event maps (encounter not specified)'},...scenarioOptions('events')],
   challenge:[{id:'challenge',label:'Challenge (mechanics not specified)'}],
   daily:[{id:'daily',label:'Daily raid (not encounter-calibrated)'}],
   guild:[{id:'guild',label:'Guild operations (boss not specified)'}]
@@ -98,7 +99,9 @@ const opsi={
   'opsi-d':surface('mBoss','mAir','mFlex','vTank','vAA','vDPS')
 };
 export function recipe(modeId,scenario='') {
-  if(!SCENARIOS[modeId])throw new Error('Unsupported mode');
+  if(!Object.hasOwn(SCENARIOS,modeId))throw new Error('Unsupported mode');
+  if(scenario&&!SCENARIOS[modeId].some(option=>option.id===scenario))throw new Error('Unknown scenario for this mode');
+  scenario=encounter(scenario,modeId)?.role??scenario;
   const result={};
   if(modeId==='opsi')Object.assign(result,opsi);
   else if(modeId==='campaign'||modeId==='events')Object.assign(result,{mob,boss});
@@ -165,7 +168,7 @@ function solveMax(weights) {
  * A pure matching heuristic is NOT a claim of optimal combat output.
  */
 export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false,ownedIds=[],excludedIds=[]}) {
-  if(!SCENARIOS[modeId])throw new Error('Unknown mode');
+  if(!Object.hasOwn(SCENARIOS,modeId))throw new Error('Unknown mode');
   if(!workspace||workspace.modeId!==modeId||!workspace.fleets)throw new Error('Workspace does not match mode');
   if(!Array.isArray(ships))throw new Error('Missing ship catalog');
   const indexed=new Map(ships.filter(s=>s&&typeof s.id==='string').map(s=>[s.id,s]));
@@ -205,8 +208,11 @@ export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false
   if(unqualified.length)notes.push(`${unqualified.length} position(s) filled with hull-compatible candidates whose requested role is unverified. Review before use.`);
   if(missing.length)notes.push(`${missing.length} unfilled position(s); expand the reviewed/owned candidate pool or fill manually.`);
   if(ownedOnly && allowed.size===0)notes.push('Owned-only filter is enabled but no candidates were selected.');
-  if(modeId==='campaign'&&scenario==='ch15')notes.push('Chapter 15-3/15-4 needs explicit AA, air-control and mob ASW checks; this builder cannot verify AA or ASW gear yet.');
-  if(modeId==='campaign'&&scenario==='ch16')notes.push('Chapter 16 mechanics and opening submarine phase require encounter-specific validation; this formation is a role suggestion only.');
+  const dossier=encounter(scenario,modeId);
+  const role=dossier?.role??scenario;
+  if(dossier)notes.push(dossier.label+' · Check the dossier before sortie. Ship roles alone cannot verify entry requirements or battle results.');
+  if(modeId==='campaign'&&role==='ch15')notes.push('Chapter 15-3/15-4 needs explicit AA, air-control and mob ASW checks; this builder cannot verify AA or ASW gear yet.');
+  if(modeId==='campaign'&&role==='ch16')notes.push('Chapter 16 mechanics and opening submarine phase require encounter-specific validation; this formation is a role suggestion only.');
   if(modeId==='opsi')notes.push('Four surface fleets are matched jointly without duplicate ships; Siren modifiers, adaptation, and anti-heal mechanics are not simulated.');
   if(!['campaign','opsi'].includes(modeId))notes.push('We haven’t modeled this mode’s enemies and skills yet. Treat these lineups as starting points, not guaranteed clears.');
   notes.push('These suggestions do not optimize equipment or simulate skill timing. They cannot tell you the fleet’s DPS or prove its synergy.');
@@ -214,6 +220,7 @@ export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false
 }
 
 export function gearAdvisories(modeId,scenario){
+  scenario=encounter(scenario,modeId)?.role??scenario;
   if(modeId==='campaign'&&scenario==='ch15')return [
     {label:'ASW coverage',text:'Equip an appropriate anti-submarine weapon (e.g., Hedgehog) on a compatible vanguard in 15-3/15-4.',source:'ch15'},
     {label:'Anti-air and air control',text:'Check fighter interception, support carriers, fleet AA weapons and air-control state against the stage.',source:'ch15'},

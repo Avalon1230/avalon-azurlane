@@ -1,5 +1,13 @@
 # December regional publisher checks
 
+## December 14 review for CARTOGRAPHER
+
+Checked the [EN notice](https://azurlane.yo-star.com/news/2026/12/09/maintenance-notice-12-10-12-a-m-utc-7-2/), [JP bulletin 776](https://azurlane.jp/news/776) and [CN operator notice](https://www.taptap.cn/moment/879424842892315148) against the regional occurrences below. December 16 is still ahead of this review. EN dates Phase II to December 16. JP and CN tie it to maintenance. CN training stops at January 7 maintenance, with a separate frame claim deadline of January 13 at 23:59 local time. The existing regional windows and maintenance precision remain intact.
+
+The [CN winter preview](https://www.taptap.cn/moment/880528636430518391) anticipates the update after December 16 maintenance. A separate [CN acquisition announcement](https://www.taptap.cn/moment/880845549786369921) describes a shop-only exchange for 空想, up to two copies for 200 and then 300 灵感. That window runs from the end of December 16 maintenance through January 13, 2027 at 23:59 CN time. This is advance information for CN. It supplies no map drop, client GroupID, EN or JP schedule, or link to the preparation missions. The announced appearance remains separate from combat gear.
+
+The [encounter pins](encounter-sources.json) predate maintenance. Keep the 97 event identities and 298 occurrences. Recheck each server’s full notice and post-maintenance client before adding a new identity, stage, ship or acquisition link. No confirmed opening time or December 16 encounter data is inferred here.
+
 ## December 10 update notices
 
 The December 8 JP and CN notices and December 9 EN notice schedule a mandatory update. EN scheduled 00:00 UTC−7 for about six hours, JP 14:00–20:00 JST and CN 10:00–17:00 CST. Scheduled reopening times do not establish a release observation.

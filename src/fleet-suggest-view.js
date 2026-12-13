@@ -1,3 +1,4 @@
+import {renderEncounter,encounterHighlights} from './encounter-view.js';
 import { CURATED_SHIPS, curatedProfile, SUGGEST_SOURCES, SCENARIOS, gearAdvisories } from './fleet-suggest.js';
 import { imageMarkup } from './media.js';
 const E=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -11,7 +12,7 @@ export function renderSuggestedFleet({mode,ships,workspace,options={},preview=nu
   const checkboxes=(options.poolOpen?`<div class="suggest-pool-grid">${candidates.map(ship=>`<label class="suggest-ship"><input type="checkbox" data-suggest-owned="${E(ship.id)}" ${owned.has(ship.id)?'checked':''}>${imageMarkup(ship,'ship','asset-owned')}<span>${E(ship.name)}<small>${E(ship.hull)}</small></span></label>`).join('')}</div>`:'');
   const availability = sourceStatus === 'failed' ? ' · Local candidates only' : '';
   let result='';
-  if(preview && preview.modeId===mode.id){
+  if(preview && preview.modeId===mode.id && (!preview.scenario||preview.scenario===current)){
     const count=preview.changes.length,missing=preview.missing.length,unverified=preview.changes.filter(x=>!x.qualified).length;
     const groups=Object.entries(preview.plan.fleets).map(([fleetId,slots])=>{
       const delta=preview.changes.filter(row=>row.fleetId===fleetId);
@@ -30,6 +31,7 @@ export function renderSuggestedFleet({mode,ships,workspace,options={},preview=nu
     <div class="suggest-toolbar"><label class="select-wrap">Scenario <select id="suggest-scenario">${scenarioOptions.map(s=>`<option value="${E(s.id)}" ${current===s.id?'selected':''}>${E(s.label)}</option>`).join('')}</select></label>
     <label class="suggest-owned-toggle"><input id="suggest-owned-only" type="checkbox" ${options.ownedOnly?'checked':''}> Use only my checked ships</label>
     <button type="button" class="outline-btn compact" data-action="suggest-generate">Suggest ships</button></div>
+    ${renderEncounter(current,mode.id)||encounterHighlights(mode.id)}
     <div class="suggest-pool-head"><span>${candidates.length} reviewed ships · ${candidates.filter(s=>owned.has(s.id)).length} checked as available${E(availability)}</span><button type="button" class="ghost-btn" data-action="suggest-toggle-pool">${options.poolOpen?'Hide':'Show'} ship availability</button></div>
     ${options.poolOpen?`<div class="suggest-pool-actions"><button class="ghost-btn" type="button" data-action="suggest-all-owned">Mark all reviewed ships available</button><button class="ghost-btn" type="button" data-action="suggest-none-owned">Clear available ships</button></div>${checkboxes}`:''}
     ${result}</section>`;

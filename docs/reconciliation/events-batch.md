@@ -1,5 +1,7 @@
 # CODEX event evidence, 2 December 2026
 
+**December 14 follow-up.** [CARTOGRAPHER](cartographer.md#virtual-tower-sp4) supersedes the earlier decision to withhold the SP4 archive routes. Three regional client records support the possible ship and design drops and a separate 60-clear award. The index discrepancy remains open. The historical assessment below records the evidence available on December 2.
+
 This batch reviewed five existing identities on the released OVERWATCH baseline. All 82 event IDs and 261 regional occurrence IDs are retained. Veritas and Cruise Missions now link four ships and five outfits. Virtual Tower gains a synopsis, a historical map overview, and separate information for the EN rerun. Catalog coverage remains partial.
 
 | Event record | Stable IDs | Basis for availability |

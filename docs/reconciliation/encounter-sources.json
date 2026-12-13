@@ -1,0 +1,390 @@
+{
+  "checkedAt": "2026-12-13T22:24:00Z",
+  "client": {
+    "EN": "9157783ef9c9ddb502f1defe398be84377f2d641",
+    "JP": "9fdca6cbeb06c44dfc9d2c11524c654bb765f26f",
+    "CN": "a9d8f51114c4d3f3e6646de505931e993d7ba558"
+  },
+  "files": {
+    "CN-chapter_template.lua": [
+      "CN/sharecfgdata/chapter_template.lua",
+      "b390a9afea72f17ed1ce9e6df0b433c10776af18d3e6a57bceb04961badd160b"
+    ],
+    "CN-chapter_template_loop.lua": [
+      "CN/sharecfgdata/chapter_template_loop.lua",
+      "2d8f5fe85c53499375f94dcc013c56d2c0e8e3d7f40c2e537f7506fd21c56998"
+    ],
+    "CN-expedition_data_template.lua": [
+      "CN/sharecfgdata/expedition_data_template.lua",
+      "706380ce21cd8e2c9f9a61cc22a46db7e4d41332c302db09319455760fe9a044"
+    ],
+    "CN-re_map_template.lua": [
+      "CN/sharecfg/re_map_template.lua",
+      "eab787259b13759c3bfd4683c61ad3bc0ac64103b174db7150068ffceab92e77"
+    ],
+    "EN-chapter.lua": [
+      "EN/model/vo/chapter.lua",
+      "4410edc125e6ff5786dd841123de56b33290e64c3002b37c4177d5cf4dcd6cac"
+    ],
+    "EN-chapter_template.lua": [
+      "EN/sharecfgdata/chapter_template.lua",
+      "a4c20bdc281abe2545f0ba510a74e03129ecb17d4310f4d7b54fffb5d7d84c95"
+    ],
+    "EN-chapter_template_loop.lua": [
+      "EN/sharecfgdata/chapter_template_loop.lua",
+      "db747572f8f63c424d4116d38450e77979c17d15cae181cb54c3db5ea5236504"
+    ],
+    "EN-chapterproxy.lua": [
+      "EN/model/proxy/chapterproxy.lua",
+      "6a88510a9977029f4ae196162f4145c8ed69f9571e2654867f00b95bdedc779f"
+    ],
+    "EN-compose_data_template.lua": [
+      "EN/sharecfg/compose_data_template.lua",
+      "cadafc983d3b7a09bf43c686cd5bd177bebdb61ff155220e770caa64e470d664"
+    ],
+    "EN-equip_data_statistics.lua": [
+      "EN/sharecfgdata/equip_data_statistics.lua",
+      "14df8bd48464ea7c65e0ef3a62b9f91bfd9315d60ded2a853d0c493d11b9382f"
+    ],
+    "EN-expedition_data_by_map.lua": [
+      "EN/sharecfg/expedition_data_by_map.lua",
+      "0e1c2a8c1d3fdc565a6a26c5ac5af1cf63f5f80eb8277e9d3732f0c313f5a225"
+    ],
+    "EN-expedition_data_template.lua": [
+      "EN/sharecfgdata/expedition_data_template.lua",
+      "220312507f870f2d5bc20b165a36c811854cb5c70ba17364794f8b29a097bd9f"
+    ],
+    "EN-gametip.lua": [
+      "EN/sharecfgdata/gametip.lua",
+      "b2ffcf23a590c98b9047815d2e06ef9479e32526d65b5322f0045fa3dc5a03e8"
+    ],
+    "EN-item_data_statistics.lua": [
+      "EN/sharecfgdata/item_data_statistics.lua",
+      "af1d32b708e8cf52eab8f9a98a253562906205cb24890313192877341067d48d"
+    ],
+    "EN-map.lua": [
+      "EN/model/vo/map.lua",
+      "fed536b44b370b10f55eeaa85737c82b7ec868acaf0dbc20cdaded818bea7bfe"
+    ],
+    "EN-re_map_template.lua": [
+      "EN/sharecfg/re_map_template.lua",
+      "c879c6070acf4c8988ff777f5de084d28fab3c34d85ab3fae4ce5b1e22fc5ba2"
+    ],
+    "EN-ship_data_template.lua": [
+      "EN/sharecfg/ship_data_template.lua",
+      "8c2587f248e5042e73888fec892f35d2b074592c851e55624eb2e0a74377ca5d"
+    ],
+    "EN-world_chapter_colormask.lua": [
+      "EN/sharecfg/world_chapter_colormask.lua",
+      "ec1720b0682d2f8c964612cebb2f2cdb91e0dc10c3d04215c41e38004baecf8d"
+    ],
+    "EN-world_chapter_random.lua": [
+      "EN/sharecfg/world_chapter_random.lua",
+      "966974b87f6e24c5a4a70b4369c7e171a00ca4e2b4e87c91af99c17d32e412e5"
+    ],
+    "EN-world_chapter_template.lua": [
+      "EN/sharecfgdata/world_chapter_template.lua",
+      "d2a1ffeebb5210cc29d86dad31da6dac3321445fbf60b61cbfc67173a8ba19c6"
+    ],
+    "EN-world_goods_data.lua": [
+      "EN/sharecfg/world_goods_data.lua",
+      "b2968e8f111e7bc35d0dcf4a14ccda88344f6044d5dd59b1ee5d3d934e4428f8"
+    ],
+    "EN-world_item_data_template.lua": [
+      "EN/sharecfg/world_item_data_template.lua",
+      "e585f64db69db2cb5f1c78c9b4b4cfc4a2dea8c989d4dd9d43ad32b0d1ec089b"
+    ],
+    "EN-world_port_data.lua": [
+      "EN/sharecfg/world_port_data.lua",
+      "606c4e98225cc1e84e09b1c2f7899c91794ae417c41d31891432c62eeb786ac4"
+    ],
+    "JP-chapter_template.lua": [
+      "JP/sharecfgdata/chapter_template.lua",
+      "6403045445671dc95a1caca965772cac882b5d4c86f602f17356e24ca1a0858e"
+    ],
+    "JP-chapter_template_loop.lua": [
+      "JP/sharecfgdata/chapter_template_loop.lua",
+      "2d8f5fe85c53499375f94dcc013c56d2c0e8e3d7f40c2e537f7506fd21c56998"
+    ],
+    "JP-expedition_data_template.lua": [
+      "JP/sharecfgdata/expedition_data_template.lua",
+      "c647d8ad93484c51df75e3b4f785fcf0a7e9c0187a5c737ebaf3dfc7c73fbb97"
+    ],
+    "JP-re_map_template.lua": [
+      "JP/sharecfg/re_map_template.lua",
+      "08efd0cbc21ae396ae8821b51ca05e08022132399b4ee53d4ac73e839d211c5d"
+    ],
+    "EN-shiptype.lua": [
+      "EN/model/const/shiptype.lua",
+      "f9d6da1ae03e1a9f2d5e56f0a77802168cced68c421e9a75a72d2971d597f15b"
+    ],
+    "EN-attributetype.lua": [
+      "EN/model/const/attributetype.lua",
+      "f7beea52f0cc14ce81c644748075456bd383709f2fcd1953695ec7d4b30ca7a9"
+    ]
+  },
+  "wiki": {
+    "Chapter 15": {
+      "page": 68000,
+      "revision": 306717,
+      "timestamp": "2026-10-08T10:11:31Z",
+      "sha256": "d6cd1bc84a8ad2ce508e1ca6ffade889bfaf96cf91bb50328a6292fd294a8410"
+    },
+    "Chapter 16": {
+      "page": 90839,
+      "revision": 307633,
+      "timestamp": "2026-11-08T00:18:51Z",
+      "sha256": "f28238c381727f0e591d2b38916bba5da3079fe5a4db814b7e17563830f08a59"
+    },
+    "Operation Siren": {
+      "page": 38901,
+      "revision": 309099,
+      "timestamp": "2026-12-05T22:15:43Z",
+      "sha256": "4456ebc9122a233fb8a004c31fe886cb7c996525105d013e6e61968056d975db"
+    },
+    "Virtual Tower": {
+      "page": 54300,
+      "revision": 271217,
+      "timestamp": "2025-03-19T12:31:29Z",
+      "sha256": "4bd11a31366b9c4ce4730067a27c37c8d26893834fe0e4a183c382a5b111ae10"
+    },
+    "Visitors Dyed in Red Rerun": {
+      "page": 7899,
+      "revision": 253835,
+      "timestamp": "2023-10-05T16:50:32Z",
+      "sha256": "8708785901e2bbe20c03f5223420fbea4616a9ff43f258ee0ec3f36a3e8f2411"
+    },
+    "War Archives": {
+      "page": 20231,
+      "revision": 309010,
+      "timestamp": "2026-12-03T10:41:06Z",
+      "sha256": "12106af7aea30606c5333c3546f14364b0de3e45e8a8d176713d508359ce2aa9"
+    },
+    "Combat": {
+      "page": 2099,
+      "revision": 309100,
+      "timestamp": "2026-12-05T22:19:10Z",
+      "sha256": "ac3bd09d4bc6a456110d83f3ccb8fae0e51ad2b0a3de47b58a3864a4777fe445"
+    },
+    "12-4": {
+      "page": 9376,
+      "revision": 273052,
+      "timestamp": "2025-05-21T21:47:28Z",
+      "sha256": "c3edc158a3b8044ca8aea48ce8154eef4a5ba87a8654ad1fd116c0dfb7dc4d13"
+    },
+    "15-4": {
+      "page": 68016,
+      "revision": 303422,
+      "timestamp": "2026-07-31T09:33:21Z",
+      "sha256": "b8708f533585184c062221affb38f4f450bbf831175d305b66b15083efb9789e"
+    },
+    "16-1": {
+      "page": 90835,
+      "revision": 303564,
+      "timestamp": "2026-08-05T02:22:32Z",
+      "sha256": "bf765ef250e11ca46e8f1b382f5869e73fb5daaafe9c64697a46ff9b3009618f"
+    },
+    "3-4": {
+      "page": 1693,
+      "revision": 296857,
+      "timestamp": "2026-04-23T06:45:27Z",
+      "sha256": "9666ad3df7ff2cb01087b5aeb3e5c8e4b6e2071a0b5e796848450c1110a0f42e"
+    }
+  },
+  "reportedShips": {
+    "3-4": [
+      "30701",
+      "30702",
+      "10117",
+      "20121",
+      "40123",
+      "10705",
+      "10305",
+      "10306",
+      "20122",
+      "10109",
+      "10112",
+      "30117",
+      "10103",
+      "10104",
+      "10113",
+      "10114",
+      "10115",
+      "10501",
+      "10502",
+      "10701",
+      "10704",
+      "20106",
+      "20107",
+      "20111",
+      "40201",
+      "40202",
+      "40203"
+    ],
+    "3-4 Hard": [
+      "30701",
+      "30702",
+      "10117",
+      "20121",
+      "40123",
+      "10705",
+      "10305",
+      "10306",
+      "20122",
+      "10109",
+      "10112",
+      "30117",
+      "10103",
+      "10104",
+      "10113",
+      "10114",
+      "10115",
+      "10501",
+      "10502",
+      "10701",
+      "10704",
+      "20106",
+      "20107",
+      "20111",
+      "40201",
+      "40202",
+      "40203"
+    ],
+    "12-4": [
+      "30314",
+      "10307",
+      "20301",
+      "10117",
+      "20121",
+      "40123",
+      "10306",
+      "20302",
+      "20303",
+      "20304",
+      "20305",
+      "10103",
+      "10104",
+      "10501",
+      "10502",
+      "10602",
+      "10701",
+      "10704",
+      "20106",
+      "20107",
+      "20111",
+      "20201",
+      "20601",
+      "40201",
+      "40202",
+      "40203"
+    ],
+    "12-4 Hard": [
+      "30314",
+      "10307",
+      "20301",
+      "10117",
+      "20121",
+      "40123",
+      "10306",
+      "20302",
+      "20303",
+      "20304",
+      "20305",
+      "10103",
+      "10104",
+      "10501",
+      "10502",
+      "10602",
+      "10701",
+      "10704",
+      "20106",
+      "20107",
+      "20111",
+      "20201",
+      "20601",
+      "40201",
+      "40202",
+      "40203"
+    ],
+    "15-4": [
+      "10231",
+      "10305",
+      "10707",
+      "10117",
+      "20121",
+      "40123",
+      "10503",
+      "30113",
+      "30117",
+      "10303",
+      "10124",
+      "30118",
+      "10103",
+      "10104",
+      "10113",
+      "10114",
+      "10107",
+      "30209",
+      "10301",
+      "10302",
+      "10201",
+      "10602",
+      "10701",
+      "10704",
+      "10501",
+      "10502"
+    ],
+    "16-1": [
+      "30402",
+      "10702",
+      "10117",
+      "20121",
+      "40123",
+      "10112",
+      "10206",
+      "10203",
+      "10304",
+      "30113",
+      "10115",
+      "10202",
+      "30141",
+      "30137",
+      "10104",
+      "10107",
+      "30301",
+      "30302",
+      "10302",
+      "10201",
+      "10602",
+      "10701",
+      "10704",
+      "10501",
+      "10502"
+    ],
+    "Virtual Tower": [
+      "60107",
+      "10205",
+      "10209",
+      "20302",
+      "20214",
+      "10112",
+      "20112",
+      "10601",
+      "20110",
+      "20108",
+      "10301",
+      "20111",
+      "20201",
+      "10107",
+      "10104",
+      "10106",
+      "20109",
+      "10201",
+      "10103",
+      "10602",
+      "10501",
+      "20601",
+      "10701"
+    ]
+  }
+}

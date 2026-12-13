@@ -1,3 +1,4 @@
+import {combatEncounterLink} from './encounter-view.js';
 import {compareSlot,COMBAT_PRESET} from './combat-evaluate.js';
 const E=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const n=v=>Number.isFinite(v)?v.toFixed(2):'Unknown';
@@ -29,5 +30,5 @@ export function renderCombatComparison(model,index,context={}){
         '<p>'+E(r.kind==='gun'?'Parallel: '+r.parallel+'; capacity: '+(r.capacity??'not supplied / not required for this gun family')+'; absolute cooldown: '+r.absoluteCooldown+'s.':'Evaluated wing: '+r.wing.map(x=>x.name+' x '+x.mounts).join(' / '))+'</p>'+'<p>'+E(r.skill.note||r.skill.reason||'Skill damage and effective healing not included.')+'</p><small>'+E(r.limitations.join(' '))+'</small></li>').join('')+'</ul>'+
       '<a href="https://github.com/Linuxxy0/AzurLaneData-2026-5-2-16-08-11/blob/'+E(result.source.commit)+'/docs/equips/fomulas.md" target="_blank" rel="noopener noreferrer">Formulas and data for this snapshot</a></details>';
   }
-  return '<section class="combat-comparison" aria-label="Combat mechanics comparison"><h3>Combat comparison (WIP)</h3><p>Compare damage and timing under your chosen conditions. Your saved gear stays unchanged. Settings reset when you compare another ship, slot or mode, and are not saved between visits.</p>'+controls+body+'</section>';
+  return '<section class="combat-comparison" aria-label="Combat mechanics comparison"><h3>Combat comparison (WIP)</h3><p>Compare damage and timing under your chosen conditions. Your saved gear stays unchanged. Settings reset when you compare another ship, slot, mode or encounter, and are not saved between visits.</p>'+combatEncounterLink(context.encounterId,model?.mode)+controls+body+'</section>';
 }
