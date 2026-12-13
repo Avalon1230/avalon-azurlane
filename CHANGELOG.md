@@ -2,9 +2,9 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
-## [0.8.17] - 2026-12-10
+## [0.8.17] - 2026-12-13
 
-Unreleased; development for independent review.
+Released on 2026-12-13; this is the Manila date of metadata finalization on PR #42. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/42#issuecomment-7664972032) · [Accepted implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/42#pullrequestreview-6317222854).
 
 ### Operation FORGE — Equipment intelligence
 

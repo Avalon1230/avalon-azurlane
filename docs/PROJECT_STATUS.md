@@ -1,8 +1,18 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 12, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 13, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Active development — v0.8.17 Operation FORGE (unreleased)
+## Current release — v0.8.17 Operation FORGE (released 2026-12-13)
+
+Released on 2026-12-13; this is the Manila date of metadata finalization on the existing `feat/forge-v0817` branch of [PR #42](https://github.com/Avalon1230/avalon-azurlane/pull/42). Independent implementation QA accepted `a7b9d5ab6175e164bc494e4ffda98f9290b63b8c` after all 419 tests and both CI jobs passed. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/42#issuecomment-7664972032) · [Accepted implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/42#pullrequestreview-6317222854) · [Implementation CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/48912195799).
+
+**Equipment Intelligence.** The approved implementation retains 289 Gear Lab recipes for 278 targets, 27 materials, 176 firing profiles and five exclusive augments. Le Terrible META (970115) brings the reviewed roster to 901 ships with 862 exact slot manifests. Eligibility still uses the ship’s slot types, forbidden hulls and shared limits. All 1,545 verified display exceptions across 53 ships remain eligible under those rules. The regional catalog contains 97 event identities, 298 occurrences and 104 sources. [Reconciliation report](reconciliation/REPORT.md) · [Source evidence and remaining gaps](reconciliation/forge.md).
+
+**Release verification.** All 419 local tests passed with no skips or failures. Strict release consistency, event reconciliation, current roster checks and the pinned EN source audit passed. The 88-file manifest and generated BUILD module share fingerprint `44b0d880b9149216f1ff4207e66cbaf18697c9dcea9bff4cbc76a0c156ddc231`. All hashes were recomputed. Only `CHANGELOG.md` and `data/release-status.json` changed within the manifest. Chromium displayed exactly `v0.8.17` and preserved the seeded loadout. FORGE checks at 390 and 1280 px passed for the three regional Showdown links, original images, ship-specific equipment choices, shared limits, legacy augment aliases and offline acquisition.
+
+**Production handoff.** Regular ChatGPT handles independent release-state QA and production release management. The last verified production release is v0.8.16 Operation CODEX at `16aca4debcb0916a716e411c2593adbf1b5234c5`. The Commander’s authorization covers metadata finalization only. Merge and deployment require a separate decision. After release, verify the public hashes, footer and saved loadouts and record the actual merge SHA and Pages run. Operation CARTOGRAPHER follows verified FORGE production release. [Finalized branch checks](https://github.com/Avalon1230/avalon-azurlane/pull/42/checks).
+
+## Historical development — v0.8.17 Operation FORGE (unreleased)
 
 The Commander authorized FORGE on the released CODEX base `16aca4debcb0916a716e411c2593adbf1b5234c5`. The feature branch is `feat/forge-v0817`. Independent implementation QA reviews the current head of [PR #42](https://github.com/Avalon1230/avalon-azurlane/pull/42). [Development authorization](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7539723988).
 
@@ -22,7 +32,7 @@ The public-origin evidence above covers the verified production steps. That earl
 
 **Next step.** Review the corrected head and its [PR #42 checks](https://github.com/Avalon1230/avalon-azurlane/pull/42/checks) independently. The remaining backlog includes 39 exact slot manifests, 74 acquisition gaps, five announcement-only modules, 31 external artwork links and one missing equipment icon mapping. Production remains v0.8.16. Finalization, merge and deployment require Commander authorization.
 
-## Current release — v0.8.16 Operation CODEX (released 2026-12-06)
+## Previous release — v0.8.16 Operation CODEX (released 2026-12-06)
 
 Released on 2026-12-06; this is the Manila date of metadata finalization on the existing PR #41 branch. Independent implementation QA accepted `24d86dae4770bdcd7b3746ad462efb83595b97ad` after all 409 tests and both CI jobs passed. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/41#issuecomment-7460190278) · [Accepted implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/41#pullrequestreview-6211622584) · [Implementation CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/47543551796).
 

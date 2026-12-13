@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.8.17",
-  "status": "unreleased",
-  "fingerprint": "ddbe67ba4eae95cf0457ed991fa992ae93af8ce71251063d8d0f9598af1c1134",
+  "status": "released",
+  "fingerprint": "44b0d880b9149216f1ff4207e66cbaf18697c9dcea9bff4cbc76a0c156ddc231",
   "files": {
-    "CHANGELOG.md": "3b616713419672a171d65778ddd5243a561c81d7915185b62049ad5834c2ab76",
+    "CHANGELOG.md": "b5674af7f827a1b1862f380a8a50045c12bae2d5f95f76b420dce179e686f0f0",
     "assets/bridge.css": "012f52aa153334829bb4d26e24cd69afe1303dd06e2090a2ccaf07dc44f6a9e5",
     "assets/events.css": "80f6b13c00720724e9ff106be4fb4737493d0e58badd95b8e2de2b660750c2e0",
     "assets/forge.css": "e1399cec66aef227fc45e3f304a68e7001ec5fbdca88ef1df742e8762beedb3f",
@@ -17,7 +17,7 @@
     "data/live-content/december-2026.json": "c16e351a2c572fa77699945d51f1c7a62a8ff75ac63291b1100fa9104bf93928",
     "data/live-content/forge-december-2026.json": "f323184e717173576aad6a50255ba90d8c954cf4f50a867e2ffdbf968aff4e08",
     "data/live-content/november-2026.json": "a068703cb74c9d38272ceb3fd5cd6b8fe8ff054f1d14aae4b12b73b489b50d24",
-    "data/release-status.json": "86a79df778dac332bf036cc46c3d9bdb5d20de49efdcd58efb00d15a7562f146",
+    "data/release-status.json": "c4fa9f6368f0bfbe1c1f0e363c08314cd506d8ae4e957adbf0f2a570b11df760",
     "data/ship-artwork.json": "dde1df0b7993f0019f2fd2fe9e91c44cdd286d658def77447b3f6bb697cc33b1",
     "index.html": "e4d06df9e80ecccc43b463799a8bab18efbadf9d25ef4f34ba8cf6a748bc0a81",
     "src/app.js": "81905eae6089b4ba589fadbe44179181740e852438c9741f7f43dc2443f127ea",
