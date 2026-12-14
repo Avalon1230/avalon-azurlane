@@ -33,8 +33,12 @@ A portrait match means the application declares an image. Gallery coverage requi
 - 24 material IDs have an exact selectable pack, and 11 plan or report IDs have a port supply route. The individual random container contents for 16 components are unverified. Eight T2 reports combine into one T3.
 - The Gear Lab confirms craft paths for 31320, 48060, 85840, 85860, 85880, 90640, 90660. 74 of the older gaps still lack either documented route. [FORGE sources and scope](forge.md).
 - 246 identified augments (222 exclusive), plus 5 publisher announcements without verified item IDs.
-- 97 event identities and 298 regional occurrences. Confirmed War Archives: 55 EN, 53 JP, 53 CN. 58 without content, 93 without stages, 85 without artwork, 96 without synopsis. 41 of 159 content entries carry their own thumbnail.
-- Virtual Tower map-drop references conflict: the War Archives index lists B3/D3 despite this event using SP maps. Drops and guaranteed-clear rewards are withheld pending corroboration.
+- 97 event identities and 298 regional occurrences. Confirmed War Archives: 55 EN, 53 JP, 53 CN. 58 without content, 92 without stages, 85 without artwork, 96 without synopsis. 41 of 159 content entries carry their own thumbnail.
+- Virtual Tower source conflict. The archive index names B3/D3 for Pompeo Magno. The EN, JP and CN clients specify SP4. B3/D3 links, rates and exact archive drop nodes remain unverified.
+
+## CARTOGRAPHER encounter coverage
+
+FORGE had no exact Fleet Lab dossiers. The preview has 22 across Campaign (6), Events and War Archives (7) and Operation Siren (9). 70 ship IDs and 26 design targets match the existing catalogs. The number of events without any stage records fell from 93 to 92 of 97. [Source reconciliation and limits](cartographer.md).
 
 ## Review queue
 
@@ -43,7 +47,7 @@ A portrait match means the application declares an image. Gallery coverage requi
 | Loadout slots | 10236, 10720, 20115, 20119, 20140 | Match all five positions and mounts to the client GroupID. |
 | Conditional shared outfits | 10151/101175, 10151/101177 | Check per-player ownership or display conditions before describing equip access. |
 | External image checks | 10312/103122/wiki, 10312/103122/wikiNoBackground, 69902/699022/wiki, 69902/699022/wikiNoBackground, 70213/702130/wiki | Review the actual host response or an independent file record. |
-| Event stages | divergent-chessboard, visitors-dyed-in-red, the-fools-scales | Verify maps for one region and run before recording drops. |
+| Event stages | divergent-chessboard, the-fools-scales, bayard-blueprint-completion | Verify maps for one region and run before recording drops. |
 | Equipment | 151320 | Match the icon by equipment ID and confirm current regional acquisition. |
 
 These queues identify evidence to collect. They do not publish changes to game data.

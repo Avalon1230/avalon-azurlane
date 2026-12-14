@@ -11,6 +11,14 @@ Fleet Lab suggests ships by their reviewed roles while respecting fleet restrict
 5. Press **Apply additions** to fill vacant slots. This revalidates hull class and duplicate constraints using the normal Fleet Lab assignment logic, and rejects a stale preview if the underlying plan changed.
 6. **Manually equip and validate** these formations in-game. The gear advisory list is an investigation checklist, **not** an equipment-slot optimization.
 
+## Named encounters in the v0.8.18 preview
+
+Choose a named stage or zone from **Scenario**, or follow a link from an event run or equipment acquisition record. **Permalink** preserves the encounter ID only. It never includes a fleet, owned ships or selected equipment. The selector remembers an explicit selection in the existing suggestion preferences. Following a shared link leaves the stored choice alone. A new selection cancels any pending formation preview.
+
+For example, `#/fleet?scenario=en-campaign-11204` opens 12-4 Hard. Read the entry conditions, then expand the possible drops or sources. Normal 12-4 has a separate record. The ship selector still uses its existing qualitative role templates, so manually check entry stats and equipment. In compatible loadout comparisons the link back to Fleet Lab identifies the encounter. Changing the encounter resets session assumptions. Only the comparison controls provide calculation inputs.
+
+See the [encounter coverage and limits](reconciliation/cartographer.md) for the complete first batch.
+
 ## Candidate data, confidence and limitations
 
 AVALON ships are drawn from a small, human-reviewed, **39-ship capability index**, informed by linked Chapter 15/16, REGAL, Research Focus and OpSi sources. It is intentionally smaller than the much larger remote ship identity catalog. A ship having an ID, hull, rarity or tier-grade entry in the remote list **does not establish validated skill interactions**, so AVALON does not silently invent a role for all ~894 ships. The 17 additional curated fallback ship identities and manually written role tags support useful initial fleet examples even when GitHub raw-source loading fails.

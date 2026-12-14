@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-11T03:50:52Z",
+  "updatedAt": "2026-12-13T22:23:00Z",
   "coverage": "partial",
   "sources": {
     "official-en-collab-20261112": {
@@ -980,6 +980,39 @@
       "url": "https://www.taptap.cn/moment/880219442259168270",
       "publishedAt": "2026-12-10",
       "checkedAt": "2026-12-11T03:50:52Z"
+    },
+    "cartographer-en": {
+      "title": "EN archive and stage tables",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/9157783ef9c9ddb502f1defe398be84377f2d641/EN",
+      "type": "client",
+      "revision": "9157783ef9c9ddb502f1defe398be84377f2d641",
+      "checkedAt": "2026-12-13T22:23:00Z"
+    },
+    "cartographer-jp": {
+      "title": "JP archive and stage tables",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/9fdca6cbeb06c44dfc9d2c11524c654bb765f26f/JP",
+      "type": "client",
+      "revision": "9fdca6cbeb06c44dfc9d2c11524c654bb765f26f",
+      "checkedAt": "2026-12-13T22:23:00Z"
+    },
+    "cartographer-cn": {
+      "title": "CN archive and stage tables",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/a9d8f51114c4d3f3e6646de505931e993d7ba558/CN",
+      "type": "client",
+      "revision": "a9d8f51114c4d3f3e6646de505931e993d7ba558",
+      "checkedAt": "2026-12-13T22:23:00Z"
+    },
+    "archive-wiki-309010": {
+      "title": "Koumakan: War Archives",
+      "url": "https://azurlane.koumakan.jp/w/index.php?oldid=309010",
+      "type": "wiki",
+      "checkedAt": "2026-12-13T22:23:00Z",
+      "revision": "309010",
+      "revisedAt": "2026-12-03T10:41:06Z",
+      "pageId": 20231,
+      "shortTitle": "Koumakan",
+      "license": "CC BY-NC-SA 4.0; game artwork retains original rights",
+      "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
     }
   },
   "events": [
@@ -3680,11 +3713,10 @@
         "wiki-v0812-8",
         "wiki-v0812-20231"
       ],
-      "verifiedAt": "2026-11-17T13:11:32Z",
+      "verifiedAt": "2026-12-13T22:23:00Z",
       "missing": [
-        "Exact launch and closure times are not verified.",
-        "Current regional acquisition routes and permanent rewards still need individual verification.",
-        "Full stage, enemy and reward tables are not yet transcribed."
+        "Exact launch and closure times are unverified.",
+        "B3 and D3 cover selected EN archive rewards. Other maps, regional variants and full drop tables remain outside this review."
       ],
       "occurrences": [
         {
@@ -3954,7 +3986,54 @@
           ]
         }
       ],
-      "stages": [],
+      "stages": [
+        {
+          "id": "stage-en-archive-2100006",
+          "name": "B3 · Crimson Protectors",
+          "kind": "stage",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "visitors-dyed-in-red-en-war-archives-20190926"
+          ],
+          "description": "Zuikaku can drop here.",
+          "sourceIds": [
+            "cartographer-en",
+            "archive-wiki-309010"
+          ],
+          "encounter": {
+            "id": "en-archive-2100006",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "cartographer-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-archive-2100016",
+          "name": "D3 · Crimson Protectors",
+          "kind": "stage",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "visitors-dyed-in-red-en-war-archives-20190926"
+          ],
+          "description": "Zuikaku can drop here. A separate copy is guaranteed after 60 clears. The Aichi B7A Ryusei design is a possible drop.",
+          "sourceIds": [
+            "cartographer-en",
+            "archive-wiki-309010"
+          ],
+          "encounter": {
+            "id": "en-archive-2100016",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "cartographer-en"
+            ]
+          }
+        }
+      ],
       "artwork": {
         "url": "https://azurlane.netojuu.com/images/e/ec/Visitors_Dyed_In_Red_EN.png",
         "alt": "Visitors Dyed In Red EN.png",
@@ -4841,11 +4920,10 @@
         "wiki-v0812-54300",
         "en-virtual-tower-rerun-20240314"
       ],
-      "verifiedAt": "2026-12-02T05:13:24Z",
+      "verifiedAt": "2026-12-13T22:23:00Z",
       "missing": [
-        "Full original and rerun history remains incomplete.",
-        "Current regional rewards, ship and equipment drops and maps still need individual verification.",
-        "Virtual Tower map-drop references conflict: the War Archives index lists B3/D3 despite this event using SP maps. Drops and guaranteed-clear rewards are withheld pending corroboration."
+        "The remaining stages and full regional drop pools still need review.",
+        "Virtual Tower source conflict. The archive index names B3/D3 for Pompeo Magno. The EN, JP and CN clients specify SP4. B3/D3 links, rates and exact archive drop nodes remain unverified."
       ],
       "occurrences": [
         {
@@ -5092,7 +5170,7 @@
           "kind": "ship",
           "name": "Pompeo Magno",
           "shipId": "60107",
-          "description": "Added permanently to the EN Light Construction Pool with the Virtual Tower archive update. This is a construction route; no archive map drop or drop rate is asserted.",
+          "description": "Added permanently to the EN Light Construction Pool with the Virtual Tower archive update. The separate SP4 archive routes appear under Stages.",
           "regions": [
             "EN"
           ],
@@ -5191,6 +5269,75 @@
             "en-virtual-tower-rerun-20240314",
             "wiki-v0812-54300"
           ]
+        },
+        {
+          "id": "stage-en-archive-2200134",
+          "name": "SP4 · A Strange Place",
+          "kind": "stage",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "virtual-tower-en-war-archives-20250320"
+          ],
+          "description": "Pompeo Magno can drop here. A separate copy is guaranteed after 60 clears. The Triple 152mm Model 1934 design is a possible drop.",
+          "sourceIds": [
+            "cartographer-en",
+            "archive-wiki-309010"
+          ],
+          "encounter": {
+            "id": "en-archive-2200134",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "cartographer-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-archive-2200134",
+          "name": "SP4 · 脱出！鏡面海域",
+          "kind": "stage",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "virtual-tower-jp-war-archives-20250320"
+          ],
+          "description": "Pompeo Magno can drop here. A separate copy is guaranteed after 60 clears. The Triple 152mm Model 1934 design is a possible drop.",
+          "sourceIds": [
+            "cartographer-jp",
+            "archive-wiki-309010"
+          ],
+          "encounter": {
+            "id": "jp-archive-2200134",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "cartographer-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-archive-2200134",
+          "name": "SP4 · 异常之地",
+          "kind": "stage",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "virtual-tower-cn-war-archives-20250320"
+          ],
+          "description": "Pompeo Magno can drop here. A separate copy is guaranteed after 60 clears. The Triple 152mm Model 1934 design is a possible drop.",
+          "sourceIds": [
+            "cartographer-cn",
+            "archive-wiki-309010"
+          ],
+          "encounter": {
+            "id": "cn-archive-2200134",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "cartographer-cn"
+            ]
+          }
         }
       ],
       "artwork": {

@@ -1,3 +1,4 @@
+import {equipmentEncounterLinks} from './encounter-view.js';
 import { fetchJson } from './remote.js';
 import {CLIENT_URL,recipesTo} from './forge.js';
 import {FORGE_GEAR} from './forge-data.js';
@@ -68,7 +69,8 @@ export function renderEquipmentAcquisition(record,{status='idle',index=null,erro
     body='<p class="equipment-acquisition-muted">This snapshot has no confirmed location for this gear. It may still be obtainable; check current events, shops or the wiki.</p>';
 
   return '<section class="equipment-acquisition-panel" aria-label="Where to obtain equipment">'+
-    '<h3>Where to obtain</h3>'+lab+body+
+    '<h3>Where to obtain</h3>'+lab+
+    (['fernando','forge-client'].includes(record?.source)?equipmentEncounterLinks(record.sourceId):'')+body+
     '<p class="equipment-acquisition-provenance">Drop records from <a class="text-link" href="'+EQUIPMENT_DROPS_SOURCE+
       '" target="_blank" rel="noopener noreferrer">Community equipment-drop data</a> · '+esc(EQUIPMENT_DROPS_DATE)+
       ' snapshot. Event and shop availability can change by server. Confirm before farming.</p>'+

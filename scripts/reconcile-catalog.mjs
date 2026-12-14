@@ -5,6 +5,7 @@ import {existsSync} from 'node:fs';
 import {resolve} from 'node:path';
 import {fileURLToPath,pathToFileURL} from 'node:url';
 import {ordered,formatJson,sources} from './reconciliation-inputs.mjs';
+import {ENCOUNTERS,acquisitionLinks} from '../src/encounters.js';
 import {occurrenceStatus} from '../src/events.js';
 
 const root=fileURLToPath(new URL('..',import.meta.url)),dir=resolve(root,'docs/reconciliation');
@@ -186,10 +187,20 @@ export async function reconcile(input,runtime=root){
     firingProfiles:Object.keys(api.FORGE_WEAPONS||{}).length,
     verifiedCraftsInPreviousGaps:previousGaps.filter(id=>targets.has(id)),withoutEitherRoute:previousGaps.filter(id=>!targets.has(id))};
   const occurrences=events.events.flatMap(e=>e.occurrences);
+  const links=ENCOUNTERS.flatMap(acquisitionLinks);
+  const encounterShips=unique(links.filter(l=>l.kind==='ship').map(l=>l.id));
+  const designs=unique(links.filter(l=>l.kind==='design').map(l=>String(l.id)));
+  const encounters={baseline:0,scenarios:ENCOUNTERS.map(e=>e.id),byMode:Object.fromEntries(
+    ['campaign','events','opsi'].map(mode=>[mode,ENCOUNTERS.filter(e=>e.mode===mode).length])),
+    ships:encounterShips,designTargets:designs,unmatchedShips:missing(encounterShips,idSet),
+    unmatchedEquipment:missing(designs,new Set(equipment.ids)),guaranteed:links.filter(l=>l.kind==='guaranteed').length,
+    newlyLocated:designs.filter(id=>gearLab.withoutEitherRoute.includes(id))};
+  assert.deepEqual(encounters.unmatchedShips,[]);
+  assert.deepEqual(encounters.unmatchedEquipment,[]);
   const content=events.events.flatMap(e=>e.content??[]);
   const eventFields={content:e=>!!e.content?.length,stages:e=>!!e.stages?.length,artwork:e=>!!e.artwork?.url,synopsis:e=>!!e.synopsis};
   return {
-    reviewedAt:api.FORGE_REVISION?'2026-12-12':sources.reviewDate,
+    reviewedAt:'2026-12-14',
     baseInventoryReviewedAt:sources.reviewDate,
     roster:{total:ids.length,pinnedFeed:feedIds.size,clientAdditions,feedMatches:makeTotals(rows.filter(row=>feedIds.has(row.id))),duplicates:duplicates(input.roster.ids),matches:makeTotals(rows),
       unmatched:Object.fromEntries(Object.keys(makeTotals(rows)).map(k=>[k,rows.filter(r=>!r[k]).map(r=>r.id)])),
@@ -204,6 +215,7 @@ export async function reconcile(input,runtime=root){
     augments:{identified:identified.length,exclusive:identified.filter(a=>a.limitGroup>0).length,
       missingEligibility:identified.filter(a=>!api.augmentHullIds(a.typeCode).length).map(a=>a.sourceId),
       duplicateIds:duplicates(identified.map(a=>a.sourceId)),announcedOnly:augments.filter(a=>a.source==='official-announcement').map(a=>a.id)},
+    encounters,
     events:{total:events.events.length,occurrences:occurrences.length,coverage:events.coverage,
       contentItems:content.length,contentWithThumbnails:content.filter(i=>i.artwork?.url).length,
       duplicateIds:duplicates(events.events.map(e=>e.id)),duplicateOccurrences:duplicates(occurrences.map(o=>o.id)),
@@ -261,6 +273,8 @@ function markdown(report,before){
     '- '+a.identified+' identified augments ('+a.exclusive+' exclusive), plus '+a.announcedOnly.length+' publisher announcements without verified item IDs.',
     '- '+v.total+' event identities and '+v.occurrences+' regional occurrences. Confirmed War Archives: '+v.warArchives.EN+' EN, '+v.warArchives.JP+' JP, '+v.warArchives.CN+' CN. '+Object.entries(v.missing).map(([key,items])=>items.length+' without '+key).join(', ')+'. '+v.contentWithThumbnails+' of '+v.contentItems+' content entries carry their own thumbnail.',
     '- '+v.withheld.join(' '),'',
+    '## CARTOGRAPHER encounter coverage','',
+    'FORGE had no exact Fleet Lab dossiers. The preview has '+report.encounters.scenarios.length+' across Campaign ('+report.encounters.byMode.campaign+'), Events and War Archives ('+report.encounters.byMode.events+') and Operation Siren ('+report.encounters.byMode.opsi+'). '+report.encounters.ships.length+' ship IDs and '+report.encounters.designTargets.length+' design targets match the existing catalogs. The number of events without any stage records fell from 93 to '+v.missing.stages.length+' of '+v.total+'. [Source reconciliation and limits](cartographer.md).','',
     '## Review queue','',
     '| Proposed batch | Stable IDs | Evidence needed |','| --- | --- | --- |',
     '| Loadout slots | '+r.unmatched.slots.slice(0,5).join(', ')+' | Match all five positions and mounts to the client GroupID. |',

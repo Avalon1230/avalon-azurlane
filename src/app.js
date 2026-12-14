@@ -25,6 +25,7 @@ import { loadEquipmentDrops, renderEquipmentAcquisition } from './equipment-acqu
 import { renderShipProfile, detailedShipRecord } from './ship-profiles.js';
 import { LOADOUT_MODES, buildShipLoadout, validateManualChoice } from './loadout-intelligence.js';
 import { renderLoadoutAlternatives } from './loadout-view.js';
+import {encounter,encounterRoute,parseEncounterRoute} from './encounters.js';
 import {createCombatScenario} from './combat-scenario.js';
 const combatScenario=createCombatScenario();
 let combatContext = {};
@@ -240,6 +241,16 @@ function notify(message) {
   clearTimeout(state.toastTimer);
   state.toastTimer = setTimeout(() => toast.classList.remove('visible'), 3500);
 }
+function selectTheater(mode,scenario=''){
+  state.modeId=mode;
+  state.suggestOptions.scenario=scenario;
+  state.picker=null;
+  state.suggestPreview=null;
+}
+function fleetHash(){
+  const selected=encounter(state.suggestOptions.scenario,state.modeId);
+  return selected?encounterRoute(selected.id):'#/fleet';
+}
 function go(page) {
   sidebar.closeMobile();
   if (!pages.some(p => p.id === page)) page = 'overview';
@@ -255,7 +266,7 @@ function go(page) {
   state.picker = null;
   state.detail = null;
   state.artViewerOpen=false;state.profileGearId=null;state.profileAugmentId=null;state.profileLoadoutPicker=null;
-  const hash = `#/${page}`;
+  const hash = page==='fleet'?fleetHash():'#/'+page;
   if (location.hash !== hash) history.replaceState(null, '', hash);
   render();
   if (page === 'updates') void loadChangelog();
@@ -578,6 +589,10 @@ function resetEquipmentBatch() {
   state.gearVisibleCount=EQUIPMENT_ROSTER_BATCH_SIZE;
 }
 function render() {
+  // Feed refreshes should leave the current disclosure and keyboard position intact.
+  const dossier=state.page==='fleet'?document.querySelector('[data-encounter]'):null;
+  const focused=dossier?.contains(document.activeElement)?document.activeElement:null;
+  const control=state.page==='fleet'&&document.activeElement?.matches('#suggest-scenario,#mode-select')?document.activeElement.id:null;
   const researchDialogState=captureResearchDialog(document);
   if(state.page!=='ships'||state.detail?.kind!=='ship')researchOpen=false;
   nav();
@@ -601,7 +616,7 @@ function render() {
       wikiFacts:wikiFactsCache.get(recordId)||null,loadoutModel,researchState:researchSaved[recordId]||{},researchView:researchViews[recordId]||{}
     })+(researchOpen?renderResearchModal(recordId,researchSaved[recordId],Date.now(),researchSaveError):'')+(state.profileGearId?renderDetails(state.profileGearId):'')+
       (loadoutModel&&state.profileLoadoutPicker!==null
-        ?renderLoadoutAlternatives(loadoutModel,state.profileLoadoutPicker,{query:state.profileLoadoutPickerQuery,limit:state.profileLoadoutVisibleCount,combatContext:(combatContext=combatScenario.select(loadoutModel.sourceId,state.profileLoadoutPicker,loadoutModel.mode))}):'')+
+        ?renderLoadoutAlternatives(loadoutModel,state.profileLoadoutPicker,{query:state.profileLoadoutPickerQuery,limit:state.profileLoadoutVisibleCount,combatContext:(combatContext=combatScenario.select(loadoutModel.sourceId,state.profileLoadoutPicker,loadoutModel.mode,encounter(state.suggestOptions.scenario,state.modeId)?.id))}):'')+
       (loadoutModel&&state.profileAugmentId
         ?renderAugmentDetails(loadoutModel.slots.flatMap(slot=>slot.candidates)
           .find(item=>item.id===state.profileAugmentId&&item.kind==='augment')):'');
@@ -614,6 +629,11 @@ function render() {
   const dialog=document.getElementById('research-dialog');
   document.body.classList.toggle('research-viewing',Boolean(dialog));
   if(dialog)restoreResearchDialog(document,researchDialogState);
+  if(dossier&&dossier.dataset.encounter===encounter(state.suggestOptions.scenario,state.modeId)?.id){
+    document.querySelector('[data-encounter]')?.replaceWith(dossier);
+    focused?.focus({preventScroll:true});
+  }
+  if(control)document.getElementById(control)?.focus({preventScroll:true});
   observeShipRosterScroll();
   observeEquipmentRosterScroll();
   if(state.page==='events'&&eventState.eventId){const title=eventState.catalog?.events.find(e=>e.id===eventState.eventId)?.title;if(title)document.title=title+' · AVALON Events';}
@@ -629,7 +649,7 @@ function handleAction(target) {
   if(action==='events-view'){updateEventFilters({view:target.dataset.view});return;}
   if(action==='events-clear'){eventState.filters=normalizeEventFilters();updateEventFilters({});return;}
   if(action==='event-jump'){const section=document.getElementById(target.dataset.section);section?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;}
-  if(action==='event-fleet'){state.modeId='events';go('fleet');return;}
+  if(action==='event-fleet'){selectTheater('events');go('fleet');return;}
   if(action==='ship-research-toggle'){state.shipResearch=!state.shipResearch;state.shipResearchSeries='all';state.shipVisibleCount=SHIP_ROSTER_BATCH_SIZE;render();return;}
   if(action==='research-open'){if(activeResearch()){researchOpen=true;render();}return;}
   if(action==='research-close'){closeResearch();return;}
@@ -666,7 +686,8 @@ function handleAction(target) {
   }
   if (action === 'suggest-apply') {
     const preview=state.suggestPreview;
-    if(!preview||preview.modeId!==state.modeId||JSON.stringify(currentPlan())!==preview.baseSignature)
+    const selected=SCENARIOS[state.modeId].find(option=>option.id===state.suggestOptions.scenario)??SCENARIOS[state.modeId][0];
+    if(!preview||preview.modeId!==state.modeId||preview.scenario!==selected.id||JSON.stringify(currentPlan())!==preview.baseSignature)
       return notify('Suggestion is stale. Generate it again.');
     state.workspaces[state.modeId]=normalizeWorkspace(preview.plan,state.modeId);
     state.suggestPreview=null;savePlans();render();notify('Suggested additions applied.');return;
@@ -919,7 +940,7 @@ function handleAction(target) {
     state.detail=null;if(/^#\/(augments|equipment)\//.test(location.hash))history.replaceState(null,'','#/'+state.page);return render();
   }
   if (action === 'navigate'){go(page);$('#app-content').focus({preventScroll:true});return;}
-  if (action === 'open-mode') { state.modeId = mode; return go('fleet'); }
+  if (action === 'open-mode') { selectTheater(mode); return go('fleet'); }
   if (action === 'add-ship') { state.suggestPreview=null;
     const item = SHIP_MAP.get(ship), location = findFirstVacancy(currentPlan(), item);
     if (!location) return notify('No compatible free slot, or ship already assigned. Open Fleet Lab to adjust.');
@@ -1052,7 +1073,17 @@ document.addEventListener('change', event => {
   if(id==='equipment-subtype-select') {
     state.category=value||'all';resetEquipmentBatch();render();return;
   }
-  if(event.target.id==='suggest-scenario') { state.suggestOptions.scenario=event.target.value;state.suggestPreview=null;saveSuggestOptions();render();return; }
+  if(event.target.id==='suggest-scenario'||event.target.id==='mode-select'){
+    const isMode=event.target.id==='mode-select';
+    const mode=isMode?event.target.value:state.modeId;
+    const id=isMode?'':event.target.value;
+    if(!Object.hasOwn(SCENARIOS,mode)||(!isMode&&!SCENARIOS[mode].some(s=>s.id===id)))return;
+    selectTheater(mode,id);
+    saveSuggestOptions();
+    history.replaceState(null,'',fleetHash());
+    render();
+    return;
+  }
   if(event.target.id==='suggest-owned-only') { state.suggestOptions.ownedOnly=event.target.checked;state.suggestPreview=null;saveSuggestOptions();render();return; }
   if(event.target.matches('[data-suggest-owned]')) {
     const id=event.target.dataset.suggestOwned;
@@ -1066,7 +1097,6 @@ document.addEventListener('change', event => {
     if (TIER_BOARDS[state.tierBoard].readOnly) return;
     movePersonalTier(event.target.dataset.tierAssign,event.target.value);return;
   }
-  if (event.target.id === 'mode-select') { state.modeId=event.target.value;state.picker=null;state.suggestOptions.scenario='';state.suggestPreview=null;render(); }
   if (event.target.id === 'hull-filter') { state.hull=event.target.value;state.shipVisibleCount=SHIP_ROSTER_BATCH_SIZE;render(); }
 });
 document.addEventListener('input', event => {
@@ -1168,6 +1198,15 @@ document.addEventListener('keydown', event => {
   else if (event.key==='Escape' && (state.picker||state.detail)) {state.picker=null;state.detail=null;render();}
 });
 function openLinkedContentRoute(hash){
+  if(hash.startsWith('#/fleet?')){
+    const selected=parseEncounterRoute(hash);
+    // Following a shared link does not overwrite stored personal preferences.
+    selectTheater(selected?.mode??state.modeId,selected?.id??'');
+    go('fleet');
+    if(!selected)notify('Unknown encounter. Choose a scenario in Fleet Lab.');
+    (document.getElementById('encounter-title')||$('#app-content')).focus();
+    return true;
+  }
   const eventRoute=parseEventRoute(hash);
   if(eventRoute){go('events');eventState.eventId=eventRoute.eventId;eventState.occurrenceId=eventRoute.occurrenceId||null;history.replaceState(null,'',hash);render();$('#app-content').focus({preventScroll:true});return true;}
   const augment=hash.match(/^#\/augments\/(aug-(?:announced-)?\d{4,8})$/);
@@ -1185,6 +1224,12 @@ window.addEventListener('hashchange', () => {
     state.page='ships';state.detail={kind:'ship',id:'lyc-'+match[1],sourceId:match[1]};state.artViewerOpen=false;
     state.profileSkin=0;state.profileSkinId=match[2]||null;state.artVariant='default';state.profileLevel='level120';state.profileLoadoutMode='general';state.profileGearId=null;state.profileLoadoutPicker=null;
     state.artViewerOpen=false;state.profileAugmentId=null;render();window.scrollTo({top:0,behavior:'instant'});$('#app-content').focus({preventScroll:true});void loadShipProfileData();
+    return;
+  }
+  if(route==='fleet'&&state.page==='fleet'&&encounter(state.suggestOptions.scenario)){
+    selectTheater(state.modeId);
+    go('fleet');
+    $('#suggest-scenario')?.focus();
     return;
   }
   if(route==='ships' && state.page==='ships' && state.detail?.kind==='ship'){
@@ -1225,6 +1270,8 @@ const sidebar=setupSidebar(document,window);
 loadPlans();
 loadTierBoards();
 loadSuggestOptions();
+const savedEncounter=encounter(state.suggestOptions.scenario);
+if(savedEncounter)state.modeId=savedEncounter.mode;
 loadSavedLoadouts();
 const initial = location.hash.replace(/^#\//,'');
 const initialShip = initial.match(/^ships\/(\d{2,8})(?:\?skin=(\d{5,10}))?$/);
