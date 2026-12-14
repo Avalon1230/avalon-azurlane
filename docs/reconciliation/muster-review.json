@@ -1,0 +1,516 @@
+{
+  "main": "f2506bab4c2aa8385e6da0a481c6578ff7e372fd",
+  "checkedOn": "2026-12-14",
+  "timeZone": "Asia/Manila",
+  "phase": "proposal only",
+  "productionEvidence": "cartographer-public.json",
+  "localExperiment": {
+    "isolation": "Local site, disposable Chrome contexts, synthetic saved selections, SHA-256-checked inputs from sources.json. No user profile or live account data.",
+    "feedDefinitions": {
+      "full": "All 900 pinned ship-list rows",
+      "outage": "Aborted ship-list request",
+      "minusOne": "All pinned rows except 40303",
+      "first100": "First 100 rows excluding 40303"
+    },
+    "main": "f2506bab4c2aa8385e6da0a481c6578ff7e372fd",
+    "browser": "159.0.8154.58",
+    "checked": "2026-12-14T05:25:06.042Z",
+    "info": {
+      "ships": 901,
+      "groups": 901,
+      "gearRows": 943,
+      "gearWithSource": 937,
+      "gearWithoutSource": [
+        [
+          "flapjack",
+          null,
+          "Vought XF5U Flying Flapjack"
+        ],
+        [
+          "wyvern",
+          null,
+          "Westland Wyvern"
+        ],
+        [
+          "twin410kai",
+          null,
+          "Twin 410mm (3rd Year Type) Kai"
+        ],
+        [
+          "triple457",
+          null,
+          "Prototype Triple 457mm Main Gun Mount"
+        ],
+        [
+          "rudder",
+          null,
+          "Improved Hydraulic Rudder"
+        ],
+        [
+          "sextuplebofors",
+          null,
+          "Sextuple 40mm Bofors"
+        ]
+      ],
+      "aliases": [
+        [
+          "fw190g3",
+          "47200",
+          "Prototype Carrier-Based FW-190 G-3/R1"
+        ],
+        [
+          "gannet",
+          "4260",
+          "Fairey Gannet"
+        ],
+        [
+          "hedgehog",
+          "25800",
+          "\"Hedgehog\" Anti-Submarine Mortar"
+        ],
+        [
+          "snorkel",
+          "3120",
+          "Improved Snorkel"
+        ],
+        [
+          "bidder",
+          "25300",
+          "Mark 20 \"Bidder\" Submarine Torpedo"
+        ]
+      ],
+      "roles": 39,
+      "candidates": 40,
+      "noshiro": [
+        [
+          "noshiro",
+          "30221",
+          "Noshiro"
+        ],
+        [
+          "lyc-30224",
+          "30224",
+          "Noshiro μ"
+        ]
+      ],
+      "examples": [
+        [
+          "lyc-970115",
+          "970115",
+          "Le Terrible META"
+        ],
+        [
+          "musashi",
+          "30510",
+          "Musashi"
+        ],
+        [
+          "noshiro",
+          "30221",
+          "Noshiro"
+        ],
+        [
+          "lyc-10706",
+          "10706",
+          "Enterprise"
+        ],
+        [
+          "lyc-20232",
+          "20232",
+          "Enterprise"
+        ],
+        [
+          "lyc-30224",
+          "30224",
+          "Noshiro μ"
+        ],
+        [
+          "lyc-40303",
+          "40303",
+          "Prinz Eugen"
+        ]
+      ]
+    },
+    "checks": [
+      {
+        "steps": [
+          {
+            "phase": "full",
+            "vanguard": "lyc-40303",
+            "main": "musashi",
+            "unchangedGear": true
+          },
+          {
+            "phase": "outage",
+            "vanguard": "lyc-40303",
+            "main": "musashi",
+            "unchangedGear": true
+          },
+          {
+            "phase": "full",
+            "vanguard": "lyc-40303",
+            "main": "musashi",
+            "unchangedGear": true
+          }
+        ],
+        "errors": []
+      },
+      {
+        "steps": [
+          {
+            "phase": "full",
+            "vanguard": "lyc-40303",
+            "main": "musashi",
+            "unchangedGear": true
+          },
+          {
+            "phase": "minusOne",
+            "vanguard": null,
+            "main": "musashi",
+            "unchangedGear": true
+          },
+          {
+            "phase": "full",
+            "vanguard": null,
+            "main": "musashi",
+            "unchangedGear": true
+          }
+        ],
+        "errors": []
+      },
+      {
+        "steps": [
+          {
+            "phase": "full",
+            "vanguard": "lyc-40303",
+            "main": "musashi",
+            "unchangedGear": true
+          },
+          {
+            "phase": "first100",
+            "vanguard": null,
+            "main": "musashi",
+            "unchangedGear": true
+          },
+          {
+            "phase": "full",
+            "vanguard": null,
+            "main": "musashi",
+            "unchangedGear": true
+          }
+        ],
+        "errors": []
+      }
+    ]
+  },
+  "client": {
+    "repository": "https://github.com/AzurLaneTools/AzurLaneLuaScripts",
+    "originalProgressionCommit": "3fb6befa2f969bd879de2341cdf41a571852a95f",
+    "sourceHashes": "SHA-256",
+    "en": {
+      "client": "9157783ef9c9ddb502f1defe398be84377f2d641",
+      "files": {
+        "EN/sharecfg/ship_data_blueprint.lua": "ffc8de5b173a02a3be13b4aa1f7d791e47e23597112847a71012e4f303085a2a",
+        "EN/sharecfg/ship_strengthen_blueprint.lua": "47fc5df64cd4c368aaf04a62cf9661a4ac4681e2c8628a140359a08f35f6547a",
+        "EN/sharecfgdata/ship_data_template.lua": "5e03a454983fd1e46b690e5a20f86017be733050b989d97abe7cc0af8d47c82e",
+        "EN/model/vo/ship.lua": "c1168a01a82e9607149283547aacad79716d2cbb78167b1a7a0568aacbbe0010",
+        "EN/model/vo/shipblueprint.lua": "28a11e3901e9236f70eafeffd8a8dc2de04cdb3ad773ae720c169d65cb6b8976",
+        "EN/model/const/shipmodattr.lua": "1ca6fd8949ff62f3fe55772f0483265c480556c3afdd078f68739700ad378ecf",
+        "EN/sharecfg/intimacy_template.lua": "1d632cd4af51e6782b2fec236122cbe01345149a0fdb096f94e1992bfd69f0cd",
+        "EN/sharecfgdata/ship_data_statistics.lua": "9232e4dffc9a9c83f33f5347d3c4484d431f07f03089625380ddb7926c74388b",
+        "EN/sharecfg/gameset.lua": "195df30287e37a338650d81b95caba8f1f3156045fcd4a6d8decba66780fe907",
+        "EN/sharecfg/skill_data_template.lua": "77c548191a9a1bb147ad23d5b3b01fbf3917ed9ad1a2757671ebbab77b82eed2",
+        "EN/sharecfg/ship_data_group.lua": "8fc80afab8bab37cedf13bf50ae50ff18ffeeaf70349b1d5f961d1ffc6ebdc9d",
+        "EN/sharecfg/ship_strengthen_meta.lua": "de247b3b0d4d6414029dfe119c236c1daea9618ecb1b141b129c673a6d2c0264",
+        "EN/sharecfgdata/equip_data_statistics.lua": "14df8bd48464ea7c65e0ef3a62b9f91bfd9315d60ded2a853d0c493d11b9382f",
+        "EN/sharecfgdata/equip_data_template.lua": "da84b2c3875e3f1faad87002ceed4ab2761e8926c7330dd0614e2dabd3fb3f8a"
+      },
+      "ships": {
+        "total": 901,
+        "matched": 901,
+        "missing": []
+      },
+      "equipment": {
+        "total": 937,
+        "matched": 937,
+        "missing": []
+      },
+      "templates": {
+        "total": 937,
+        "matched": 937,
+        "missing": []
+      },
+      "meta": 5000,
+      "changedSourceFiles": [
+        "EN/sharecfgdata/ship_data_statistics.lua",
+        "EN/sharecfgdata/ship_data_template.lua",
+        "EN/sharecfg/ship_strengthen_blueprint.lua",
+        "EN/sharecfg/skill_data_template.lua",
+        "EN/model/vo/ship.lua",
+        "EN/sharecfg/gameset.lua"
+      ],
+      "records": {
+        "examined": 47,
+        "changed": [
+          {
+            "id": "119901",
+            "different": [
+              "development"
+            ]
+          }
+        ]
+      },
+      "skills": {
+        "examined": 194,
+        "changed": []
+      },
+      "diff": [
+        {
+          "stage": 20,
+          "fields": {
+            "effect_base": [
+              "",
+              [
+                2,
+                1,
+                2
+              ]
+            ]
+          }
+        }
+      ],
+      "verified": "2026-12-14T05:26:34.845Z"
+    },
+    "regional": {
+      "EN": {
+        "revision": "9157783ef9c9ddb502f1defe398be84377f2d641",
+        "files": {
+          "EN/sharecfg/ship_data_blueprint.lua": "ffc8de5b173a02a3be13b4aa1f7d791e47e23597112847a71012e4f303085a2a",
+          "EN/sharecfg/ship_strengthen_blueprint.lua": "47fc5df64cd4c368aaf04a62cf9661a4ac4681e2c8628a140359a08f35f6547a"
+        },
+        "dev20": {
+          "group": "119901",
+          "id": 4220,
+          "line": 41154,
+          "lv": 20,
+          "effect_base": [
+            2,
+            1,
+            2
+          ],
+          "effect_breakout": 1199013
+        }
+      },
+      "JP": {
+        "revision": "9fdca6cbeb06c44dfc9d2c11524c654bb765f26f",
+        "files": {
+          "JP/sharecfg/ship_data_blueprint.lua": "83846005f8cdcc7993dac7861a5856d29456884b462d9aba7c428f05c468b1db",
+          "JP/sharecfg/ship_strengthen_blueprint.lua": "a2275e2a2e472b376e514fc6f4dd8edac4c053358a9b7381420f0ad2099e66fe"
+        },
+        "dev20": {
+          "group": "119901",
+          "id": 4220,
+          "line": 41156,
+          "lv": 20,
+          "effect_base": [
+            2,
+            1,
+            2
+          ],
+          "effect_breakout": 1199013
+        }
+      },
+      "CN": {
+        "revision": "a9d8f51114c4d3f3e6646de505931e993d7ba558",
+        "files": {
+          "CN/sharecfg/ship_data_blueprint.lua": "ff4b4db65b65b20725dc61b61efc23eae4de1a56783457a11da21916a55efaf0",
+          "CN/sharecfg/ship_strengthen_blueprint.lua": "ac64b6d6ae508e457d6aa272d11e854c922db9c1a27b78ade919e6a39b9586ff"
+        },
+        "dev20": {
+          "group": "119901",
+          "id": 4220,
+          "line": 41154,
+          "lv": 20,
+          "effect_base": [
+            2,
+            1,
+            2
+          ],
+          "effect_breakout": 1199013
+        }
+      }
+    },
+    "modelCheck": {
+      "groupId": "119901",
+      "level": 120,
+      "onlyOverride": "development[19].effect_base from current EN record 4220 in memory",
+      "comparison": [
+        {
+          "dev": 19,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            1
+          ]
+        },
+        {
+          "dev": 20,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 21,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 22,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 23,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 24,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 25,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 26,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 27,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 28,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 29,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        },
+        {
+          "dev": 30,
+          "shipped": [
+            2,
+            1,
+            1
+          ],
+          "withUpdatedStage": [
+            2,
+            1,
+            2
+          ]
+        }
+      ]
+    }
+  },
+  "wiki": {
+    "checkedAt": "2026-12-14T05:29:04Z",
+    "source": "https://azurlane.koumakan.jp/w/api.php",
+    "revisions": {
+      "30221": 291074,
+      "30224": 260468,
+      "119901": 308545
+    }
+  }
+}
