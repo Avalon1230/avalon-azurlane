@@ -4,7 +4,7 @@ All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates a
 
 ## [0.8.18] - 2026-12-14
 
-Unreleased; development preview for independent QA.
+Released on 2026-12-14; this is the Manila date of metadata finalization on PR #43. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/43#issuecomment-7687932535) · [Accepted implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/43#pullrequestreview-6324658701).
 
 ### Operation CARTOGRAPHER — Encounter intelligence
 

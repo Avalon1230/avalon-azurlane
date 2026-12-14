@@ -2,7 +2,17 @@
 
 _Last updated December 14, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Active development — v0.8.18 Operation CARTOGRAPHER (unreleased)
+## Current release — v0.8.18 Operation CARTOGRAPHER (released 2026-12-14)
+
+Released on 2026-12-14; this is the Manila date of metadata finalization on `feat/cartographer-v0818` for [PR #43](https://github.com/Avalon1230/avalon-azurlane/pull/43). The [independent implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/43#pullrequestreview-6324658701) accepted [`4cbeb1026dc55a640521b41dabbf2863f9246429`](https://github.com/Avalon1230/avalon-azurlane/commit/4cbeb1026dc55a640521b41dabbf2863f9246429) after both [implementation CI jobs](https://github.com/Avalon1230/avalon-azurlane/actions/runs/49173611549) passed. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/43#issuecomment-7687932535) covers release preparation only.
+
+**Encounter Intelligence.** Fleet Lab covers 22 encounters across Campaign (6), Events (7) and Operation Siren (9), with links to 70 ships and 26 equipment targets. The catalog retains 97 events and 298 regional occurrences. For Virtual Tower, EN, JP and CN clients each distinguish a possible SP4 drop from a one-time claim after 60 clears. The archive index still lists B3/D3. Drop nodes and rates remain unknown. The [coverage report](reconciliation/cartographer.md) tracks 92 events without stages and other open gaps. [December 16 content](reconciliation/december-publishers.md) remains provisional pending separate verification of regional notices and post-maintenance client data.
+
+**Local verification.** All 435 tests passed with zero failures or skips. Strict release consistency, catalog reconciliation, the current roster and pinned encounter checks passed. All 92 file hashes matched the regenerated manifest. Only `CHANGELOG.md` and `data/release-status.json` changed among those inputs. The manifest and BUILD module share fingerprint `04c9158e433a33450856e14d74f5a51f54dea9f15267001960bfd5f7a7b2493f`. Chrome displayed exactly `v0.8.18` and preserved the seeded loadout. CARTOGRAPHER and FORGE checks at 390 and 1280 px covered all 22 encounters, keyboard navigation, linked records, saved Campaign and Operation Siren plans, and six-slot loadouts. The storage formats and application logic are unchanged.
+
+**Production handoff.** Production remains on [v0.8.17 FORGE](https://github.com/Avalon1230/avalon-azurlane/commit/cb4f68323c1be09628dd386c1fcca43c4887389d). Confirm [both CI jobs](https://github.com/Avalon1230/avalon-azurlane/pull/43/checks) on the finalized head and return that SHA to regular ChatGPT for independent release-state QA. Regular ChatGPT retains production release responsibility. Merge and deployment require separate Commander approval. Keep [#39](https://github.com/Avalon1230/avalon-azurlane/issues/39) open. Progression and account intelligence follow verified CARTOGRAPHER production release.
+
+## Historical development — v0.8.18 Operation CARTOGRAPHER (unreleased)
 
 [Authorized scope](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7669464820). Branch `feat/cartographer-v0818` started at `cb4f68323c1be09628dd386c1fcca43c4887389d` after the public checks below. Independent implementation QA comes next. Release finalization, merge and deployment require separate Commander approval.
 
@@ -14,7 +24,7 @@ _Last updated December 14, 2026 (Asia/Manila). This is the permanent cross-conve
 
 **Verification and next step.** 435 local tests passed, including 16 new encounter tests. The 92-file preview build, event audit, current roster and pinned client inputs passed. The bounded wiki audit checked 11 revisions. Chromium at 390 and 1280 px exercised the 22 scenarios, keyboard navigation, event and catalog links, preview invalidation, saved campaign and Operation Siren plans and six-slot loadouts. The FORGE browser check now targets the explicit compatible-options button even when a slot has two buttons for the same action. See the implementation PR for its exact head, both CI jobs and the `cartographer` folder in the `codex-ship-profiles` artifact. Review that SHA independently before any release-state change.
 
-## Current release — v0.8.17 Operation FORGE (released 2026-12-13)
+## Previous release — v0.8.17 Operation FORGE (released 2026-12-13)
 
 Released on 2026-12-13; this is the Manila date of metadata finalization on the existing `feat/forge-v0817` branch of [PR #42](https://github.com/Avalon1230/avalon-azurlane/pull/42). Independent implementation QA accepted `a7b9d5ab6175e164bc494e4ffda98f9290b63b8c` after all 419 tests and both CI jobs passed. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/42#issuecomment-7664972032) · [Accepted implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/42#pullrequestreview-6317222854) · [Implementation CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/48912195799).
 
