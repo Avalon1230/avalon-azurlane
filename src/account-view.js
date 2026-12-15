@@ -103,7 +103,7 @@ export function accountEditor(kind,id,row,entry){
   const ship=kind==='ships';
   return '<form novalidate><div class="eyebrow">'+label(kind,id)+'</div><h2 id="inventory-title">'+E(displayName(row))+'</h2>'+
     '<p>Saved here · '+summary(kind,entry)+'</p>'+
-    (ship?'<p>Each copy has its own level. Leave unknown fields blank. Reference forms and R&amp;D plans do not change your record.</p>'+
+    (ship?'<p>Leave unknown levels blank. We check the overall range of 1–'+ACCOUNT_LEVEL_CAP+' only. Form limits are unverified. Reference forms and R&amp;D plans do not change your record.</p>'+
       '<div id="account-copies">'+(entry?.copies||[]).map((copy,i)=>copyFields(copy,i,supportsRetrofit(id))).join('')+'</div>'+
       '<button type="button" class="outline-btn compact" data-edit="add">+ Add copy</button>':
       '<label>Reported quantity<input autofocus name="quantity" inputmode="numeric" autocomplete="off" placeholder="Whole number" value="'+(entry?.quantity??'')+'"></label>'+

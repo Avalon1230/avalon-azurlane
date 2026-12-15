@@ -535,6 +535,7 @@
   gap:10px;margin:0 0 14px;
 }
 .ship-profile-toolbar .primary-btn{margin-left:auto}
+.ship-profile-toolbar [data-action="add-ship"]:disabled{opacity:1;background:#2c2224;border-color:#bc8468;color:#f5c4a1}
 .ship-profile-toolbar button{min-height:35px}
 @media(max-width:450px){
   .ship-profile-toolbar{justify-content:flex-start}

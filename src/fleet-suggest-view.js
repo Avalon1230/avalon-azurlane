@@ -50,7 +50,7 @@ export function renderSuggestedFleet({mode,ships,workspace,options={},confirmed=
           const warning=confirmed?.warnings.find(w=>w.id===x.shipId);
           return `<div class="suggest-item suggest-locked">${portrait(x)}
             <span class="suggest-pos">${E(x.slotId)}</span><strong>${E(x.name)} (retained)</strong>
-            <span class="suggest-basis">Your existing pick stays here${warning?' · '+E(warning.reason):''}</span>
+            <span class="suggest-basis">${x.identityConflict?'Slot reserved. This ship was not assessed.':'Your existing pick stays here'+(warning?' · '+E(warning.reason):'')}</span>
             ${formNote(x,confirmed,warning)}</div>`;
         }),
         ...absent.map(x=>`<div class="suggest-item suggest-gap"><span class="suggest-pos">${E(x.slotId)}</span>
@@ -60,6 +60,7 @@ export function renderSuggestedFleet({mode,ships,workspace,options={},confirmed=
     }).join('');
     const advisories=gearAdvisories(mode.id,current).map(x=>`<li><strong>${E(x.label)}:</strong> ${E(x.text)} ${profileLink(x.source)}</li>`).join('');
     result=`<div class="suggest-results"><div class="suggest-result-head" tabindex="-1" role="group" aria-label="Review suggested fleet"><div><strong>Review suggested fleet</strong><small>${count} new · ${preview.locked.length} preserved · ${missing} unfilled · ${unverified} roles to check</small></div><button type="button" class="small-btn" data-action="suggest-apply" ${!count?'disabled':''}>Apply ${count} additions</button></div>
+    ${preview.locked.some(row=>row.identityConflict)?'<div class="suggest-note" role="status"><strong>Identity conflict.</strong> Conflicting IDs keep their slots. Suggestions skip them and assess only other ships.</div>':''}
     <div class="suggest-note"><strong>Matched by ship roles.</strong> We haven’t simulated this fleet’s damage, skill timing or gear. Check the lineup before taking it into battle.</div>
     ${groups}<div class="suggest-advice"><strong>Gear and timing to check</strong><ul>${advisories}</ul></div>
     <div class="suggest-cautions"><strong>Limitations and next checks</strong><ul>${preview.notes.map(x=>`<li>${E(x)}</li>`).join('')}</ul></div></div>`;

@@ -1,6 +1,6 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 15, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 16, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
 ## Active development — v0.8.19 Operation MUSTER (unreleased)
 
@@ -8,11 +8,17 @@ _Last updated December 15, 2026 (Asia/Manila). This is the permanent cross-conve
 
 The local review branch `codex/muster-v0819` was clean at `cc486af4f830734acc172518d35402ac1a8c41dc`, directly above the verified production merge `f2506bab4c2aa8385e6da0a481c6578ff7e372fd`. The historical release record and public evidence below are retained. The proposal and its reproductions describe that earlier snapshot.
 
-Saved plans now retain unresolved assignments in all eight modes. The rebuilt Dev 20 record and all 39 reviewed role bindings address the other two QA findings. Inventory uses one new local key. Counts, levels and retrofit status come only from manual records. Confirmed suggestions are optional and recheck their inputs before applying. The seven existing formats remain independent. December 16 additions remain prospective.
+Saved plans now retain unresolved assignments in all eight modes. The rebuilt Dev 20 record and all 39 reviewed role bindings address the other two QA findings. Inventory uses one new local key. Counts, levels and retrofit status come only from manual records. Confirmed suggestions are optional and recheck their inputs before applying. The seven existing formats remain independent. December 16 content remains outside this correction pending separate regional verification.
 
-**Developer checks.** All 462 tests passed with no failures or skips. The pinned catalog and source checks, preview consistency and isolated release rehearsal passed. Chrome verified both partial-roster reproductions, recovery, all eight modes, two simultaneous account writers, storage failures and keyboard interaction at 390 and 1280 px. Account and suggestion coverage also includes 320 px. The 98-file preview fingerprint is `1f48bdd71f8f1b59a11988abcc054f21c4e3941df4d4b2e243f4459292c8b456`. The local logo audit recorded three HTTP 429 responses. See the implementation evidence above for fallbacks, Web Locks limitations and deferred import.
+**Initial implementation.** [Independent QA](https://github.com/Avalon1230/avalon-azurlane/pull/44#pullrequestreview-6344152123) reviewed `de3a1f12ea3099885c031ddae60479e762e8b0b5` after [both CI jobs](https://github.com/Avalon1230/avalon-azurlane/actions/runs/49441720495) passed with 462 tests. The first three findings passed the reviewed cases. QA-MUSTER-04 required a correction to Fleet Lab’s treatment of ambiguous catalog IDs.
 
-Review the exact implementation SHA, CI jobs and artifacts linked from the feature PR. Regular ChatGPT retains independent QA and production release management. Leave Issue #39 open. No release finalization, merge, deployment or TACTICIAN work is authorized.
+**QA-MUSTER-04 corrective pass.** [Draft PR #44](https://github.com/Avalon1230/avalon-azurlane/pull/44) remains on `codex/muster-v0819`. Both orderings of conflicting GroupID 40303 now show **Identity conflict** and reserve the original slot. The picker and profile reject new assignments. Fleet export retains the saved ID in the existing format. Theoretical, checked and confirmed suggestions leave the slot unassessed while filling other vacancies. **Retry catalog** restores a unique row and clears the previous preview without rewriting plans or ownership. See the [reproduction and acceptance checks](reconciliation/muster.md#qa-muster-04--fleet-lab-identity-conflicts).
+
+**Developer checks.** All 468 tests passed without failures, skips or cancellations. Catalog reconciliation, pinned sources, preview consistency and isolated release rehearsal passed. Chrome covered both conflict orders, edits, export, all three suggestion pools, reload and retry at 320, 390 and 1280 px. The local host rate-limited SSSS and NieR:Automata logos. Portrait fallbacks remain available. The corrected 98-file preview fingerprint is `985b9ce4a0c561786eaa092f6aafa138d0f23563003744a023758367247d7306`.
+
+**For Commander acceptance.** Optional levels are self-reported integers from 1 to 125. The overall ceiling is the only cap checked. The proposal’s form-specific validation is deferred, so a saved level does not establish legal progression for that copy. The [storage limitations](reconciliation/muster.md#local-storage-and-safety) and deferred import still apply.
+
+**Next step.** Independent corrective QA should verify the exact head, CI jobs and artifacts on [PR #44](https://github.com/Avalon1230/avalon-azurlane/pull/44). Regular ChatGPT retains independent QA and production release management. Leave Issue #39 open. No release finalization, merge, deployment or TACTICIAN work is authorized.
 
 ## Current release — v0.8.18 Operation CARTOGRAPHER (released 2026-12-14)
 

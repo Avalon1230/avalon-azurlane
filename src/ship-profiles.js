@@ -324,7 +324,7 @@ export function renderShipProfile({ inventory='', ship = null, data = null, stat
   const researchModel=research?researchProgression(research.id,{...researchState,level:RESEARCH_LEVELS[level]}):null;
   const progression=research?'':progressionPanel(data,wiki);
   const actions='<div class="ship-profile-toolbar" role="group" aria-label="Ship profile actions">' + back +
-    (ship ? '<button type="button" class="primary-btn compact" data-action="add-ship" data-ship="' + E(ship.id) + '">+ Assign to fleet</button>' : '') +
+    (ship ? `<button type="button" class="primary-btn compact" data-action="add-ship" data-ship="${E(ship.id)}" ${ship.ambiguous?'disabled':''}>${ship.ambiguous?'Identity conflict · Cannot assign':'+ Assign to fleet'}</button>` : '') +
     '</div>';
   return '<div class="ship-profile-page">'+actions+inventory+profileHead(ship,data,skinIndex,artworkSkins,wiki,loadoutModel,artVariant)+
     '<nav class="ship-profile-nav" aria-label="Ship information sections">' +

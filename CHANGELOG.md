@@ -9,6 +9,7 @@ Unreleased; independent implementation QA pending.
 ### Operation MUSTER — Account Intelligence
 
 - Keep saved fleet slots occupied when a catalog row disappears. Inspect unresolved IDs, export them and recover the assignments when data returns.
+- See an identity conflict when catalog records share a ship ID. Fleet Lab reserves saved picks, skips them in suggestions and prevents new assignments until the ID is unique.
 - See Gouden Leeuw’s second AA mount from Dev 20. Fleet Lab now distinguishes Noshiro from Noshiro μ across all reviewed roles.
 - Record individual ship copies, personal levels and retrofit completion. Track totals for exact equipment variants, including equipped copies.
 - Review known, absent and unresolved records in Account Intelligence. Export a standalone JSON backup. Import and restore are deferred.

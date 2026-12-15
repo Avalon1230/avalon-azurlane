@@ -1,5 +1,5 @@
 import {MODES} from './catalog.js';
-import {SHIP_MAP, compatible, createWorkspace, slotsForFleet} from './domain.js';
+import {SHIP_MAP, compatible, createWorkspace, fleetIdentity, slotsForFleet} from './domain.js';
 
 // A v1 slot is either null or an application ID. Catalog availability never
 // decides what the player has saved, even if no feed has loaded yet.
@@ -72,12 +72,14 @@ export function assignmentIssues(plan, ships = SHIP_MAP) {
     for (const {id:slot, kind} of slotsForFleet(fleet)) {
       const id = assignments[slot];
       if (id === null) continue;
-      const ship = ships.get(id);
+      const {ship, label, identityConflict} = fleetIdentity(ships.get(id));
       const duplicate = ids.indexOf(id) !== ids.lastIndexOf(id);
-      const incompatible = ship && !compatible(ship, kind);
-      if (duplicate || !ship || incompatible) {
-        const labels = [duplicate && 'Duplicate', !ship && 'Unresolved', incompatible && 'Wrong hull'];
-        issues.push({fleet, slot, id, label:labels.filter(Boolean).join(' · '), conflict:duplicate || Boolean(incompatible)});
+      const incompatible = Boolean(ship && !compatible(ship, kind));
+      if (duplicate || label || incompatible) {
+        const labels = [duplicate && 'Duplicate', label, incompatible && 'Wrong hull'];
+        const blocksSuggestions = duplicate || incompatible;
+        issues.push({fleet, slot, id, label:labels.filter(Boolean).join(' · '),
+          identityConflict, blocksSuggestions, conflict:blocksSuggestions || Boolean(identityConflict)});
       }
     }
   }

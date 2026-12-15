@@ -10,7 +10,11 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **Account Intelligence** keeps one manual collection in this browser. Open a ship profile or equipment dossier, choose **Edit inventory**, then save individual ships, optional levels and retrofit status, or an exact equipment quantity. A zero confirms none. Forgetting a record makes ownership unknown again. Open **Account Intelligence** to review totals, unresolved IDs and export a private JSON backup. Restore and import are unavailable. Clearing site data removes your records.
 
-In **Fleet Lab**, switch to confirmed ships for this session to restrict new suggestions. Reviewed retrofit roles require a reported completed retrofit. Your original candidate checkmarks and locked assignments stay separate. Gear totals include equipped copies and never limit loadout choices. [Scope, evidence and limitations](docs/reconciliation/muster.md)
+Personal levels are self-reported integers from 1 to 125. This preview checks the overall ceiling only. It does not validate a ship’s current form, limit breaks or awakening.
+
+In **Fleet Lab**, switch to confirmed ships for this session to restrict new suggestions. Reviewed retrofit roles require a reported completed retrofit. Your original candidate checkmarks and locked assignments stay separate. Gear totals include equipped copies and never limit loadout choices.
+
+**Identity conflict** means multiple catalog records share an ID. Fleet Lab keeps the saved ID in its slot and in the JSON export. You can fill other slots while the conflict lasts. Suggestions skip the conflicting ship, and you can assign it again once a single record returns. [Scope, evidence and limitations](docs/reconciliation/muster.md)
 
 Open **Fleet Lab**, select Campaign, Events or Operation Siren, then choose a named encounter. Each dossier separates entry rules and resources from reported battle behavior. Its links lead to the exact event run, ship profile or equipment design. Suggestions still match ship roles. [Encounter sources and coverage](docs/reconciliation/cartographer.md)
 

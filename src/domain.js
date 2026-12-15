@@ -5,15 +5,38 @@ export const VANGUARD_HULLS = new Set(['DD', 'CL', 'CA', 'CB']);
 export const SUB_HULLS = new Set(['SS', 'SSV']);
 export const CARRIER_HULLS = new Set(['CV', 'CVL']);
 export const MODE_IDS = new Set(MODES.map(m => m.id));
-export const SHIP_MAP = new Map(SHIPS.map(ship => [ship.id, ship]));
 
+// An ambiguous catalog row is still useful for browsing. Its name, hull and
+// source identity must never resolve a saved slot or authorize a new pick.
+export function fleetIdentity(row) {
+  if (row?.ambiguous) return {identityConflict:true, label:'Identity conflict'};
+  return row ? {ship:row} : {label:'Unresolved'};
+}
+
+// Normalized feeds flag duplicate GroupIDs. Also reject collisions in a
+// supplied catalog before indexing by application ID can hide one of them.
+export function indexFleetShips(ships) {
+  const index = new Map();
+  const groups = new Map();
+  for (const ship of ships) {
+    if (!ship || typeof ship.id !== 'string') continue;
+    const previousId = ship.sourceId && groups.get(ship.sourceId);
+    if (previousId) index.set(previousId, {...index.get(previousId), ambiguous:true});
+    if (ship.sourceId) groups.set(ship.sourceId, ship.id);
+    const collision = previousId || index.has(ship.id);
+    index.set(ship.id, collision ? {...ship, ambiguous:true} : ship);
+  }
+  return index;
+}
+
+export const SHIP_MAP = indexFleetShips(SHIPS);
 export function refreshShipIndex(ships) {
   SHIP_MAP.clear();
-  for (const ship of ships) SHIP_MAP.set(ship.id, ship);
+  for (const [id, ship] of indexFleetShips(ships)) SHIP_MAP.set(id, ship);
 }
 
 export function compatible(ship, kind) {
-  if (!ship) return false;
+  if (!ship || ship.ambiguous) return false;
   if (kind === 'main') return MAIN_HULLS.has(ship.hull);
   if (kind === 'vanguard') return VANGUARD_HULLS.has(ship.hull);
   if (kind === 'carrier') return CARRIER_HULLS.has(ship.hull);
@@ -42,16 +65,18 @@ export function assignShip(workspace, fleetId, slotId, shipId) {
   if (!mode.fleetTypes.includes(fleetId)) throw new Error('Fleet does not belong to this mode');
   const slot = slotsForFleet(fleetId).find(x => x.id === slotId);
   if (!slot) throw new Error('Unknown slot');
-  if (shipId !== null && !SHIP_MAP.has(shipId)) throw new Error('Unknown ship');
-  if (shipId !== null && !compatible(SHIP_MAP.get(shipId), slot.kind)) throw new Error('Ship hull is incompatible with this slot');
-  const next = structuredClone(workspace);
   if (shipId !== null) {
+    const {ship, identityConflict} = fleetIdentity(SHIP_MAP.get(shipId));
+    if (identityConflict) throw new Error('Identity conflict. This ship cannot be assigned until its catalog ID is unique.');
+    if (!ship) throw new Error('Unknown ship');
+    if (!compatible(ship, slot.kind)) throw new Error('Ship hull is incompatible with this slot');
     for (const id of mode.fleetTypes) {
-      for (const [position, assigned] of Object.entries(next.fleets[id])) {
+      for (const [position, assigned] of Object.entries(workspace.fleets[id])) {
         if (assigned === shipId && !(id === fleetId && position === slotId)) throw new Error('This ship is already assigned in this plan');
       }
     }
   }
+  const next = structuredClone(workspace);
   next.fleets[fleetId][slotId] = shipId;
   return next;
 }
@@ -63,6 +88,10 @@ export function normalizeWorkspace(data, modeId) {
     for (const slotId of Object.keys(slots)) {
       const shipId = data.fleets?.[fleetId]?.[slotId];
       if (!SHIP_MAP.has(shipId)) continue;
+      if (SHIP_MAP.get(shipId).ambiguous) {
+        clean.fleets[fleetId][slotId] = shipId;
+        continue;
+      }
       try { Object.assign(clean, assignShip(clean, fleetId, slotId, shipId)); } catch { /* ignore invalid/stale assignments */ }
     }
   }
@@ -74,6 +103,7 @@ export function countAssigned(workspace) {
 }
 
 export function findFirstVacancy(workspace, ship) {
+  if (!ship || ship.ambiguous || SHIP_MAP.get(ship.id)?.ambiguous) return null;
   const mode = MODES.find(x => x.id === workspace.modeId);
   const alreadyPresent = Object.values(workspace.fleets).some(fleet => Object.values(fleet).includes(ship.id));
   if (alreadyPresent) return null;

@@ -6,6 +6,7 @@
  * gear-slot optimization. Future verified mechanics can replace the heuristic.
  */
 import {SHIPS} from './catalog.js';
+import {compatible, fleetIdentity, indexFleetShips} from './domain.js';
 import {encounter,scenarioOptions} from './encounters.js';
 export const SUGGEST_SOURCES = Object.freeze({
   ch15: {label:'Chapter 15 strategy (Suchiguma)',url:'https://suchiguma.github.io/guides/chapter-15/'},
@@ -69,14 +70,7 @@ export function curatedProfile(ship){
   return profiles.get(ship.sourceId)??null;
 }
 export function reviewedShips(ships){
-  const ids=new Set(),groups=new Set(),conflicts=new Set();
-  for(const ship of ships){
-    if(ids.has(ship.id))conflicts.add(ship.id);
-    if(groups.has(ship.sourceId))conflicts.add(aliases.get(ship.sourceId));
-    ids.add(ship.id);
-    groups.add(ship.sourceId);
-  }
-  return ships.filter(ship=>curatedProfile(ship)&&!conflicts.has(ship.id));
+  return [...indexFleetShips(ships).values()].filter(curatedProfile);
 }
 /** Project reported copies onto the reviewed pool. Keep saved locks visible
  * even when the account or catalog cannot confirm them. */
@@ -95,16 +89,18 @@ export function confirmedRoster(ships,workspace,snapshot,identify){
     }
     return '';
   }
-  for(const ship of reviewedShips(ships)){
+  const byId=indexFleetShips(ships);
+  for(const ship of byId.values()){
+    if(!curatedProfile(ship))continue;
     const reason=check(ship);
     if(!reason)ids.push(ship.id);
     else if(reason==='retrofit unconfirmed')pending.push(ship.name);
   }
-  const byId=new Map(ships.map(ship=>[ship.id,ship]));
   for(const [fleet,slots] of Object.entries(workspace.fleets)){
     for(const [slot,id] of Object.entries(slots)){
       if(!id)continue;
-      const ship=byId.get(id),reason=check(ship);
+      const {ship,identityConflict}=fleetIdentity(byId.get(id));
+      const reason=identityConflict?'identity conflict':check(ship);
       if(reason)warnings.push({fleet,slot,id,name:ship?.name??id,reason});
     }
   }
@@ -177,14 +173,6 @@ const weightOf=(ship,slot,requirement)=>{
   return 5 + ideal*28 + fallback*8 - (requirement.ideal.length>0&&ideal===0?18:0);
 };
 const roleFor=(fleetId,slotId,roleMap)=>R[roleMap[fleetId]?.[slotId]||'vFlex'];
-const isCompatible=(ship,kind)=>{
-  const hull=ship?.hull;
-  if(kind==='main')return ['BB','BC','BBV','BM','CV','CVL','AR','AE'].includes(hull);
-  if(kind==='vanguard')return ['DD','CL','CA','CB'].includes(hull);
-  if(kind==='carrier')return ['CV','CVL'].includes(hull);
-  if(kind==='sub')return ['SS','SSV'].includes(hull);
-  return false;
-};
 
 /** Maximum-weight, unique ship assignment. Hungarian rectangular solver. */
 function solveMax(weights) {
@@ -222,7 +210,7 @@ export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false
   if(!Object.hasOwn(SCENARIOS,modeId))throw new Error('Unknown mode');
   if(!workspace||workspace.modeId!==modeId||!workspace.fleets)throw new Error('Workspace does not match mode');
   if(!Array.isArray(ships))throw new Error('Missing ship catalog');
-  const indexed=new Map(ships.filter(s=>s&&typeof s.id==='string').map(s=>[s.id,s]));
+  const indexed=indexFleetShips(ships);
   const used=new Set();const locked=[];
   const slots=[];const roleMap=recipe(modeId,scenario);
   for(const [fleetId,fleet] of Object.entries(workspace.fleets)){
@@ -230,25 +218,25 @@ export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false
       const kind=slotId.startsWith('main-')?'main':slotId.startsWith('vanguard-')?'vanguard':slotId.startsWith('support-')?'carrier':'sub';
       const requirement=roleFor(fleetId,slotId,roleMap);
       if(shipId){
-        const ship=indexed.get(shipId);
-        if(typeof shipId!=='string'||(ship&&!isCompatible(ship,kind))||used.has(shipId))throw new Error('Existing assignments invalid. Resolve duplicate ships or incompatible hulls first.');
+        const {ship,label,identityConflict}=fleetIdentity(indexed.get(shipId));
+        if(typeof shipId!=='string'||(ship&&!compatible(ship,kind))||used.has(shipId))throw new Error('Existing assignments invalid. Resolve duplicate ships or incompatible hulls first.');
         used.add(shipId);
-        locked.push({fleetId,slotId,shipId,sourceId:ship?.sourceId,hull:ship?.hull,name:ship?.name??'Unresolved · '+shipId,unresolved:!ship,kind,requirement:requirement.name});
+        locked.push({fleetId,slotId,shipId,sourceId:ship?.sourceId,hull:ship?.hull,
+          name:ship?.name??label+' · '+shipId,unresolved:!ship,identityConflict,kind,requirement:requirement.name});
       } else slots.push({fleetId,slotId,kind,requirement});
     }
   }
   if(confirmed?.unavailable)throw new Error('Account records are unavailable.');
   const allowed=new Set(confirmed?confirmed.ids:ownedIds),excluded=new Set(excludedIds);
-  const pool=reviewedShips(ships).filter(ship=>!used.has(ship.id)&&!excluded.has(ship.id)&&(!(ownedOnly||confirmed)||allowed.has(ship.id)));
-  const shipsByIndex=[...pool];
+  const shipsByIndex=[...indexed.values()].filter(ship=>curatedProfile(ship)&&!used.has(ship.id)&&!excluded.has(ship.id)&&(!(ownedOnly||confirmed)||allowed.has(ship.id)));
   // Every slot also has its own empty option. -10000 excludes incompatible hulls.
-  const matrix=slots.map((slot,index)=>[...shipsByIndex.map(ship=>isCompatible(ship,slot.kind)?weightOf(ship,slot,slot.requirement):-10000),...slots.map((_,j)=>j===index?0:-10000)]);
+  const matrix=slots.map((slot,index)=>[...shipsByIndex.map(ship=>compatible(ship,slot.kind)?weightOf(ship,slot,slot.requirement):-10000),...slots.map((_,j)=>j===index?0:-10000)]);
   const assignment=solveMax(matrix);
   const plan=structuredClone(workspace),changes=[],missing=[],notes=[],sources=new Set();
   for(let i=0;i<slots.length;i++){
     const slot=slots[i],j=assignment[i];
     const ship=j>=0&&j<shipsByIndex.length?shipsByIndex[j]:null;
-    if(!ship||!isCompatible(ship,slot.kind)){missing.push({fleetId:slot.fleetId,slotId:slot.slotId,role:slot.requirement.name});continue;}
+    if(!compatible(ship,slot.kind)){missing.push({fleetId:slot.fleetId,slotId:slot.slotId,role:slot.requirement.name});continue;}
     plan.fleets[slot.fleetId][slot.slotId]=ship.id;
     const profile=curatedProfile(ship);
     const matched=slot.requirement.ideal.filter(r=>profile.roles.includes(r));

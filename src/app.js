@@ -182,10 +182,13 @@ async function withPlanLock(commit){
     notify('Unable to check the saved plan. Nothing was applied. Please retry.');
   }
 }
-function savePlan(plan,message){
-  const base=state.plans;
+function savePlan(edit,message){
+  const base=state.plans, modeId=state.modeId;
   return withPlanLock(()=>{
-    if(base!==state.plans||plan.modeId!==state.modeId)return notify('Plan changed. Review it and try again.');
+    if(base!==state.plans||modeId!==state.modeId)return notify('Plan changed. Review it and try again.');
+    // A catalog refresh can invalidate a manual pick while waiting for the lock.
+    let plan;
+    try { plan=edit(currentPlan()); } catch(error) { return notify(error.message); }
     commitPlan(plan,message);
   });
 }
@@ -493,13 +496,17 @@ async function applySuggestion(){
 function renderFleet() {
   const mode = selectedMode(), plan = currentPlan();
   const issues = assignmentIssues(plan);
-  const conflicts = issues.some(row=>row.conflict);
+  const blocked = issues.some(row=>row.blocksSuggestions);
+  const identityConflict = issues.some(row=>row.identityConflict);
+  const checking = state.sync.status==='loading';
   return `${sectionHeading('Fleet Lab', 'TACTICAL PLANNING', 'Build fleets manually or preview formations. Full ship-and-equipment synergy is still WIP.',true)}
   <div class="fleet-toolbar">${modeSelect()}<div class="fleet-controls"><span class="assignment-count">${countAssigned(plan)} / ${countSlots(plan)} assigned</span><button type="button" class="outline-btn compact" data-action="export-plan">Export JSON ↓</button><button type="button" class="ghost-btn danger" data-action="reset-plan">Clear plan</button></div></div>
   ${state.plans.warning ? `<div class="source-alert" role="alert">${E(state.plans.warning)}</div>` : ''}
   ${issues.length ? `<div class="source-alert plan-issues" role="status">
     <strong>${issues.length} reserved ${issues.length===1?'slot needs':'slots need'} review</strong>
-    <p>Unresolved ships will reappear when their catalog records return. ${conflicts?'Fix duplicate or incompatible assignments before suggesting ships. ':''}Select a slot to replace or remove its assignment.</p>
+    ${identityConflict?`<p>Multiple catalog records share a ship ID. Export keeps the saved ID. Suggestions skip that ship and reserve its slot until a single record returns.
+      <button type="button" class="inline-action" id="retry-fleet-catalog" data-action="sync-data" aria-disabled="${checking}">${checking?'Checking catalog…':'Retry catalog'}</button></p>`:''}
+    <p>${issues.some(row=>!row.conflict)?'Unresolved ships will reappear when their catalog records return. ':''}${blocked?'Fix duplicate or incompatible assignments before suggesting ships. ':''}Select a slot to replace or remove its assignment.</p>
     ${issues.map(row=>`<p>${E(FLEET_BLUEPRINTS[row.fleet].name)} · ${E(row.slot)} · ${E(row.label)} · ${E(row.id)}</p>`).join('')}
   </div>` : ''}
   <div class="mode-description"><span class="mode-icon">${mode.icon}</span><div><strong>${E(mode.name)}</strong><p>${E(mode.summary)}</p></div></div>
@@ -523,7 +530,7 @@ function renderPicker() {
   const assigned = currentPlan().fleets[fleetId][slotId];
   const issue = assignmentIssues(currentPlan()).find(row=>row.fleet===fleetId && row.slot===slotId);
   const assignedElsewhere = new Set(Object.values(currentPlan().fleets).flatMap(fleet => Object.values(fleet).filter(Boolean)));
-  const filtered = searchCatalog(SHIPS, state.pickerQuery, ['name', 'hull','tags','rarity']).filter(ship => compatible(ship, slot.kind)).slice(0,100);
+  const filtered = searchCatalog([...SHIP_MAP.values()], state.pickerQuery, ['name', 'hull','tags','rarity']).filter(ship => compatible(ship, slot.kind)).slice(0,100);
   return `<div class="picker-backdrop" data-action="close-picker"><aside class="picker-panel" role="dialog" aria-modal="true" aria-label="Choose ship"><div class="picker-head"><div>${eyebrow(FLEET_BLUEPRINTS[fleetId].name)}<h2>${E(slot.label)}</h2></div><button class="icon-btn" data-action="close-picker" aria-label="Close selection">✕</button></div>
   ${issue?`<div class="plan-issues" role="status">${E(issue.label)} · ${E(issue.id)}. Select a replacement or remove the assignment.</div>`:''}
   <label class="search-wrap"><span>⌕</span><input id="picker-search" type="search" placeholder="Find a compatible ship" value="${E(state.pickerQuery)}" aria-label="Search compatible ships" /></label>
@@ -687,7 +694,7 @@ function render() {
   // Feed refreshes should leave the current disclosure and keyboard position intact.
   const dossier=state.page==='fleet'?document.querySelector('[data-encounter]'):null;
   const focused=dossier?.contains(document.activeElement)?document.activeElement:null;
-  const control=state.page==='fleet'&&document.activeElement?.matches('#suggest-scenario,#mode-select,#suggest-confirmed,#suggest-owned-only')?document.activeElement.id:null;
+  const control=state.page==='fleet'&&document.activeElement?.matches('#suggest-scenario,#mode-select,#suggest-confirmed,#suggest-owned-only,#retry-fleet-catalog')?document.activeElement.id:null;
   const researchDialogState=captureResearchDialog(document);
   if(state.page!=='ships'||state.detail?.kind!=='ship')researchOpen=false;
   nav();
@@ -730,7 +737,7 @@ function render() {
     document.querySelector('[data-encounter]')?.replaceWith(dossier);
     focused?.focus({preventScroll:true});
   }
-  if(control)document.getElementById(control)?.focus({preventScroll:true});
+  if(control)(document.getElementById(control)??$('#mode-select'))?.focus({preventScroll:true});
   observeShipRosterScroll();
   observeEquipmentRosterScroll();
   if(state.page==='events'&&eventState.eventId){const title=eventState.catalog?.events.find(e=>e.id===eventState.eventId)?.title;if(title)document.title=title+' · AVALON Events';}
@@ -1050,7 +1057,7 @@ function handleAction(target) {
     if (!window.confirm('Clear your personal ' + TIER_BOARDS[state.tierBoard].title + ' board? Other boards and Fleet Lab are unaffected.')) return;
     state.tierBoards[state.tierBoard]={};saveTierBoards();render();notify('Tier board cleared.');return;
   }
-  if (action === 'sync-data') { void syncData(); return; }
+  if (action === 'sync-data') { if(state.sync.status!=='loading')void syncData(); return; }
   if (action === 'ship-details') { openShipProfile(ship);return; }
   if (action === 'equip-details') { state.detail={kind:'equipment',id:equip};render();document.querySelector('.detail-panel .icon-btn')?.focus();void ensureEquipmentAcquisition();return; }
   if (action === 'close-detail') {
@@ -1060,9 +1067,11 @@ function handleAction(target) {
   if (action === 'navigate'){go(page);$('#app-content').focus({preventScroll:true});return;}
   if (action === 'open-mode') { selectTheater(mode); return go('fleet'); }
   if (action === 'add-ship') { state.suggestPreview=null;
-    const item = SHIP_MAP.get(ship), location = findFirstVacancy(currentPlan(), item);
+    const item = SHIP_MAP.get(ship);
+    if (item?.ambiguous) return notify('Identity conflict. This ship cannot be assigned until its catalog ID is unique.');
+    const location = findFirstVacancy(currentPlan(), item);
     if (!location) return notify('No compatible free slot, or ship already assigned. Open Fleet Lab to adjust.');
-    return savePlan(assignShip(currentPlan(),location.fleetId,location.slotId,item.id),`${item.name} assigned in ${selectedMode().name}.`);
+    return savePlan(plan=>assignShip(plan,location.fleetId,location.slotId,item.id),`${item.name} assigned in ${selectedMode().name}.`);
   }
   if (action === 'choose-slot') {
     state.picker = {fleetId:fleet,slotId:slot};
@@ -1074,24 +1083,23 @@ function handleAction(target) {
   if (action === 'place-ship' || action === 'clear-slot') {
     state.suggestPreview=null;
     const {fleetId,slotId} = state.picker;
-    try {
-      const nextId=action==='place-ship'?ship:null;
-      const issue=assignmentIssues(currentPlan()).find(row=>row.fleet===fleetId && row.slot===slotId);
-      if (issue && !window.confirm(`${nextId?'Replace':'Remove'} ${issue.id} in ${FLEET_BLUEPRINTS[fleetId].name}? This changes the reserved slot.`)) return;
-      savePlan(assignShip(currentPlan(),fleetId,slotId,nextId),nextId?'Ship assigned.':'Assignment removed.');
-    } catch(err) { notify(err.message); }
-    return;
+    const nextId=action==='place-ship'?ship:null;
+    const issue=assignmentIssues(currentPlan()).find(row=>row.fleet===fleetId && row.slot===slotId);
+    if (issue && !window.confirm(`${nextId?'Replace':'Remove'} ${issue.id} in ${FLEET_BLUEPRINTS[fleetId].name}? This changes the reserved slot.`)) return;
+    return savePlan(plan=>assignShip(plan,fleetId,slotId,nextId),nextId?'Ship assigned.':'Assignment removed.');
   }
   if (action === 'reset-plan') { state.suggestPreview=null;
     if (!window.confirm(`Clear all ${selectedMode().name} assignments? This only affects this browser.`)) return;
-    return savePlan(createWorkspace(state.modeId),'Plan cleared.');
+    return savePlan(()=>createWorkspace(state.modeId),'Plan cleared.');
   }
   if (action === 'export-plan') {
     const content = JSON.stringify({ app:'avalon-azurlane',format:1,mode:state.modeId,exportedAt:new Date().toISOString(),plan:currentPlan() },null,2);
     const blob = new Blob([content],{type:'application/json'});
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a'); a.href=url;a.download=`avalon-${state.modeId}-fleet.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
-    notify('Fleet plan exported as JSON.');
+    notify(assignmentIssues(currentPlan()).some(row=>row.identityConflict)
+      ? 'Fleet exported with an identity conflict. Saved IDs are unchanged.'
+      : 'Fleet plan exported as JSON.');
   }
 }
 
