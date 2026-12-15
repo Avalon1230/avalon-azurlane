@@ -2,9 +2,9 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
-## [0.8.19] - 2026-12-15
+## [0.8.19] - 2026-12-16
 
-Unreleased; independent implementation QA pending.
+Released on 2026-12-16; this is the Manila date of metadata finalization on PR #44. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/44#issuecomment-7745862490) · [Accepted corrective review](https://github.com/Avalon1230/avalon-azurlane/pull/44#pullrequestreview-6357180892).
 
 ### Operation MUSTER — Account Intelligence
 

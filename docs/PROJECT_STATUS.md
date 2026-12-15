@@ -2,7 +2,19 @@
 
 _Last updated December 16, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Active development — v0.8.19 Operation MUSTER (unreleased)
+## Current release — v0.8.19 Operation MUSTER (released 2026-12-16)
+
+Released on 2026-12-16; this is the Manila date of release finalization on [PR #44](https://github.com/Avalon1230/avalon-azurlane/pull/44). [Independent corrective QA](https://github.com/Avalon1230/avalon-azurlane/pull/44#pullrequestreview-6357180892) accepted [`7d122fed66636bf757a19216adedde143713e421`](https://github.com/Avalon1230/avalon-azurlane/commit/7d122fed66636bf757a19216adedde143713e421) after [both implementation CI jobs](https://github.com/Avalon1230/avalon-azurlane/actions/runs/49599697824) passed. [Commander AVALON’s authorization](https://github.com/Avalon1230/avalon-azurlane/pull/44#issuecomment-7745862490) covers release preparation only. The last verified production release is v0.8.18 at [`f2506bab4c2aa8385e6da0a481c6578ff7e372fd`](https://github.com/Avalon1230/avalon-azurlane/commit/f2506bab4c2aa8385e6da0a481c6578ff7e372fd).
+
+**Account Intelligence.** The [accepted corrections and amendments](reconciliation/muster.md) cover QA-MUSTER-01 through QA-MUSTER-04 and A01–A07. Across all eight modes, Fleet Lab reserves missing or conflicting identities, preserves saved IDs on export and rejects new conflicting picks. Gouden Leeuw gains the second AA mount at Dev 20. All 39 reviewed roles match their intended identities, including distinct records for Noshiro and Noshiro μ. Confirmed suggestions use manual ownership records and require explicit retrofit completion where applicable.
+
+**Limits accepted for this release.** Commander accepted optional, self-reported integer levels from 1 to 125. This overall ceiling does not establish legal progression for a particular form. Form-specific checks are deferred. The browser stores manual copies and equipment totals in `avalon.azurlane.account.v1`, separately from the seven existing storage formats. Totals include equipped copies. Six editorial equipment records lack verified numeric identities. The [storage limitations](reconciliation/muster.md#local-storage-and-safety) still apply. Data is local to one origin, backups are unencrypted, import and restore are deferred, and atomic writes depend on cooperating writers with Web Locks. Previously erased assignments cannot be reconstructed.
+
+**Local verification.** All 468 tests passed with no failures, skips or cancellations. Strict release consistency, catalog reconciliation and the pinned source checks passed. All 98 locally served files matched the regenerated manifest. Only `CHANGELOG.md` and `data/release-status.json` changed among its inputs. The manifest and BUILD module share fingerprint `3bce9472e1bf84e76ad071d839113e8b55abe1d7b1ca21ea5aa59659c2516b81`. Chrome showed exactly `v0.8.19` at 320, 390 and 1280 px after reload, with the saved loadout intact, no reload notice and no page errors.
+
+**Release handoff.** Check final-commit CI on `codex/muster-v0819` before independent release-state QA. Regular ChatGPT retains independent QA and production release management. Merge and deployment require separate Commander approval for the finalized SHA. Keep [Issue #39](https://github.com/Avalon1230/avalon-azurlane/issues/39) open. December 16 regional content reconciliation remains separate. The development and production entries below record decisions at the time they were written.
+
+## Historical development — v0.8.19 Operation MUSTER (unreleased)
 
 [Commander-authorized intake and amendments](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7688910025) · [Recovered proposal](MUSTER_SCOPE.md) · [Implementation evidence and limitations](reconciliation/muster.md) · [Regional and progression checks](reconciliation/muster-progression.md).
 
@@ -20,7 +32,7 @@ Saved plans now retain unresolved assignments in all eight modes. The rebuilt De
 
 **Next step.** Independent corrective QA should verify the exact head, CI jobs and artifacts on [PR #44](https://github.com/Avalon1230/avalon-azurlane/pull/44). Regular ChatGPT retains independent QA and production release management. Leave Issue #39 open. No release finalization, merge, deployment or TACTICIAN work is authorized.
 
-## Current release — v0.8.18 Operation CARTOGRAPHER (released 2026-12-14)
+## Previous release — v0.8.18 Operation CARTOGRAPHER (released 2026-12-14)
 
 Released on 2026-12-14; this is the Manila date of metadata finalization on `feat/cartographer-v0818` for [PR #43](https://github.com/Avalon1230/avalon-azurlane/pull/43). The [independent implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/43#pullrequestreview-6324658701) accepted [`4cbeb1026dc55a640521b41dabbf2863f9246429`](https://github.com/Avalon1230/avalon-azurlane/commit/4cbeb1026dc55a640521b41dabbf2863f9246429) after both [implementation CI jobs](https://github.com/Avalon1230/avalon-azurlane/actions/runs/49173611549) passed. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/43#issuecomment-7687932535) covers release preparation only.
 
