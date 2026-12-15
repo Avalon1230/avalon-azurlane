@@ -52,17 +52,17 @@ export async function fetchJson(fetcher, url, {timeoutMs=15000}={}) {
 export function normalizeShips(input) {
   if (!Array.isArray(input)) throw new Error('Ship source did not return an array');
   if (input.length < 100 || input.length > 3000) throw new Error('Unexpected ship dataset size');
-  const entries = [], seen = new Set();
+  const entries = [], seen = new Map();
   for (const item of input) {
     if (!item || typeof item.id !== 'string' || !/^\d+$/.test(item.id) ||
         typeof item.name !== 'string' || item.name.trim().length < 1 || item.name.length > 110) continue;
     const id = `lyc-${item.id}`;
-    if (seen.has(id)) continue;
-    seen.add(id);
+    if (seen.has(id)) { seen.get(id).ambiguous = true; continue; }
     const hullName = String(item.hullType || '').trim();
     entries.push({ id, name:item.name.trim(), hull:HULLS[hullName] || 'OTHER',
       sourceHull:hullName, rarity:String(item.rarity || 'Unknown'),nation:nationForShip({sourceId:item.id}),tags:[],
       source:'lycoris', sourceId:item.id, verified:'sourced' });
+    seen.set(id, entries.at(-1));
   }
   if (entries.length < 100) throw new Error('No valid ship records');
   return entries;
@@ -97,54 +97,34 @@ export function normalizeEquipment(input) {
   return entries;
 }
 
-const normalKey=name=>String(name).toLocaleLowerCase().replace(/\s*\(retrofit\)/g,'').replace(/[^\p{L}\p{N}]/gu,'');
+// Both aliases and remote IDs survive reordering, renames and partial feeds.
+// In particular, a new rarity of the same item must never inherit a saved ID.
 export function mergeShipCatalog(editorial,remote) {
   const original=editorial.map(s=>({...s,source:s.source||'editorial',rarity:s.rarity||'Unverified'}));
-  const named=new Map(original.map((row,i)=>[normalKey(row.name),i]));
-  const sourceIds=new Map(original.filter(row=>row.sourceId)
-    .map(row=>[String(row.sourceId),original.indexOf(row)]));
-  const claimed=new Set();
-  const seenRemoteIds=new Set();
+  const sources=new Map(original.map((s,i)=>[s.sourceId,i]).filter(([id])=>id));
+  const seen=new Set();
   for(const ship of remote){
-    const sourceId=String(ship.sourceId||'');
-    if(sourceId && seenRemoteIds.has(sourceId))continue;
-    if(sourceId)seenRemoteIds.add(sourceId);
-    // Source IDs are the ship identity. Two ships may legitimately have
-    // identical names (Enterprise, Neptune, Fubuki, Kasumi, etc.).
-    // A name match is only an editorial-to-source merge opportunity ONCE,
-    // never permission to silently coalesce two distinct source records.
-    const known=sourceId?sourceIds.get(sourceId):undefined;
-    const namedIndex=named.get(normalKey(ship.name));
-    const mergeByName=namedIndex!==undefined && !claimed.has(namedIndex) &&
-      (!original[namedIndex].sourceId || String(original[namedIndex].sourceId)===sourceId);
-    const index=known!==undefined?known:mergeByName?namedIndex:undefined;
-    if(index!==undefined){
-      claimed.add(index);
-      // Preserve AVALON's reviewed identity when the optional feed catches up.
-      if(original[index].source==='avalon-verified')continue;
+    const id=ship.sourceId;
+    if(seen.has(id)) continue;
+    seen.add(id);
+    const index=sources.get(id);
+    if(index===undefined)original.push(ship);
+    else if(original[index].source==='avalon-verified'){
+      if(ship.ambiguous)original[index]={...original[index],ambiguous:true};
+    }else{
       original[index]={...original[index],rarity:ship.rarity,sourceHull:ship.sourceHull,
-        nation:ship.nation,source:'lycoris',sourceId:ship.sourceId,verified:'sourced'};
-    }else {
-      const indexNew=original.length;
-      original.push(ship);
-      if(sourceId)sourceIds.set(sourceId,indexNew);
+        nation:ship.nation,source:'lycoris',verified:'sourced',ambiguous:Boolean(ship.ambiguous)};
     }
   }
   return original;
 }
 export function mergeEquipmentCatalog(editorial,remote) {
-  // Keep the hand-curated equipment entries for old bookmarks, but replace
-  // descriptions with source records when names truly match.
   const original=editorial.map(e=>({...e,source:e.source||'editorial'}));
-  const keys=new Map(original.map((x,i)=>[normalKey(x.name),i]));
-  const claimed=new Set();
-  for(const gear of remote) {
-    const k=normalKey(gear.name);
-    const i=keys.get(k);
-    if(i!==undefined && !claimed.has(i)) {
-      claimed.add(i);
-      original[i]={...original[i],...gear,id:original[i].id,acquisition:original[i].acquisition||gear.acquisition};
-    } else original.push(gear); // Preserve different rarity/upgrade variants.
+  const sources=new Map(original.map((e,i)=>[e.sourceId,i]).filter(([id])=>id));
+  for(const gear of remote){
+    const i=sources.get(gear.sourceId);
+    if(i===undefined)original.push(gear);
+    else original[i]={...original[i],...gear,id:original[i].id,acquisition:original[i].acquisition||gear.acquisition};
   }
   return original;
 }

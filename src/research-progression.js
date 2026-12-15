@@ -77,5 +77,5 @@ export function researchProgression(id,{dev=30,fate=0,level=120}={},data=RESEARC
  let skillIds=[...template.buff_list];
  for(const [from,to] of replacements){if(!skillIds.includes(from)||skillIds.includes(to))return unknown('A Fate skill replacement conflicts with the selected ship form.');skillIds=skillIds.map(id=>id===from?to:id);}
  delete stats.armor; // The client attribute is not the ship's armor classification.
- return {status:'calculated',id:String(id),dev,fate,level,affinity:100,minimumLevel,formId,stats,slots,skills:skillIds.map(id=>researchSkill(id,Math.min(10,data.skills?.[id]?.maxLevel??10),data)),sourceCommit:data.commit};
+ return {status:'calculated',id:String(id),dev,fate,level,affinity:100,minimumLevel,formId,stats,slots,skills:skillIds.map(id=>researchSkill(id,Math.min(10,data.skills?.[id]?.maxLevel??10),data)),sourceCommit:data.commit,sourceChecked:data.checked};
 }

@@ -21,14 +21,14 @@ export function sortEquipmentRows(rows,sort='rarity',descending=true) {
       String(a.sourceId||a.id).localeCompare(String(b.sourceId||b.id));
   });
 }
-export function renderEquipmentRosterTile(item) {
+export function renderEquipmentRosterTile(item,{badge='',local=false}={}) {
   const rarity=RARITY_CLASS[item.rarity]||'unknown';
   const name=item.name||'Unknown equipment';
   const category=item.category||'Unclassified';
   return '<button type="button" class="equipment-roster-tile rarity-'+rarity+
-    '" data-action="equip-details" data-equip="'+E(item.id)+'" aria-label="Inspect '+E(name)+' equipment">'+
+    '" data-action="equip-details" data-equip="'+E(item.id)+'" aria-label="Inspect '+E(name)+' equipment'+(badge?' · '+E(badge):'')+'">'+
     '<span class="equipment-roster-name">'+E(name)+'</span>'+
-    '<span class="equipment-roster-art">'+imageMarkup(item,'equipment','asset-roster-equipment')+'</span>'+
+    '<span class="equipment-roster-art">'+(local?'<strong class="inventory-glyph">#'+E(item.sourceId)+'</strong>':imageMarkup(item,'equipment','asset-roster-equipment'))+(badge?'<span class="inventory-badge">'+E(badge)+'</span>':'')+'</span>'+
     '<span class="equipment-roster-footer"><span>'+E(category)+'</span><span aria-hidden="true">↗</span></span>'+
     '</button>';
 }
@@ -38,7 +38,7 @@ export function renderEquipmentRosterTile(item) {
  * records with identical normalized names, type and nation. This is not an
  * upgrade-tree declaration, skill match, or performance assessment.
  */
-export function renderEquipmentFamilyTile(unit) {
+export function renderEquipmentFamilyTile(unit,local=false) {
   const {item,members}=unit;
   if(!members||members.length<2)return renderEquipmentRosterTile(item);
   const rarity=RARITY_CLASS[item.rarity]||'unknown';
@@ -47,11 +47,11 @@ export function renderEquipmentFamilyTile(unit) {
     '" data-action="equipment-family-open" data-family-id="'+E(item.id)+'"'+
     ' aria-label="View '+members.length+' sourced variants of '+E(name)+'">'+
     '<span class="equipment-roster-name">'+E(name)+'</span>'+
-    '<span class="equipment-roster-art">'+imageMarkup(item,'equipment','asset-roster-equipment')+'</span>'+
+    '<span class="equipment-roster-art">'+(local?'<strong class="inventory-glyph">Variants</strong>':imageMarkup(item,'equipment','asset-roster-equipment'))+'</span>'+
     '<span class="equipment-roster-footer"><span>'+E(item.category||'Equipment')+'</span><strong>'+
        members.length+' variants</strong></span></button>';
 }
-export function renderEquipmentFamilyDetails(members) {
+export function renderEquipmentFamilyDetails(members,local=false) {
   if(!Array.isArray(members)||members.length<2)return '';
   const name=members[0].name||'Equipment';
   return '<div class="picker-backdrop detail-backdrop" data-action="close-detail">'+
@@ -61,7 +61,7 @@ export function renderEquipmentFamilyDetails(members) {
     '<div class="detail-scroll"><p class="equipment-family-notice">These records share the exact original name, equipment type and nation. Their stats and rarities may differ. This does <strong>not</strong> establish an upgrade path or equal performance.</p>'+
     '<div class="equipment-family-variants">'+members.map(item=>
       '<button type="button" class="equipment-family-variant" data-action="equip-details" data-equip="'+E(item.id)+'">'+
-      imageMarkup(item,'equipment','asset-picker')+
+      (local?'<span></span>':imageMarkup(item,'equipment','asset-picker'))+
       '<span><strong>'+E(item.name)+'</strong><small>'+E(item.rarity||'Unverified')+' · Source ID '+E(item.sourceId||'Unknown')+'</small></span>'+
       '<span aria-hidden="true">↗</span></button>').join('')+'</div></div>'+
     '<div class="picker-footer"><button type="button" class="ghost-btn" data-action="close-detail">Close</button></div>'+

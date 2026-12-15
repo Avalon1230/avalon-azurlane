@@ -1,6 +1,18 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 14, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 15, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+
+## Active development — v0.8.19 Operation MUSTER (unreleased)
+
+[Commander-authorized intake and amendments](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7688910025) · [Recovered proposal](MUSTER_SCOPE.md) · [Implementation evidence and limitations](reconciliation/muster.md) · [Regional and progression checks](reconciliation/muster-progression.md).
+
+The local review branch `codex/muster-v0819` was clean at `cc486af4f830734acc172518d35402ac1a8c41dc`, directly above the verified production merge `f2506bab4c2aa8385e6da0a481c6578ff7e372fd`. The historical release record and public evidence below are retained. The proposal and its reproductions describe that earlier snapshot.
+
+Saved plans now retain unresolved assignments in all eight modes. The rebuilt Dev 20 record and all 39 reviewed role bindings address the other two QA findings. Inventory uses one new local key. Counts, levels and retrofit status come only from manual records. Confirmed suggestions are optional and recheck their inputs before applying. The seven existing formats remain independent. December 16 additions remain prospective.
+
+**Developer checks.** All 462 tests passed with no failures or skips. The pinned catalog and source checks, preview consistency and isolated release rehearsal passed. Chrome verified both partial-roster reproductions, recovery, all eight modes, two simultaneous account writers, storage failures and keyboard interaction at 390 and 1280 px. Account and suggestion coverage also includes 320 px. The 98-file preview fingerprint is `1f48bdd71f8f1b59a11988abcc054f21c4e3941df4d4b2e243f4459292c8b456`. The local logo audit recorded three HTTP 429 responses. See the implementation evidence above for fallbacks, Web Locks limitations and deferred import.
+
+Review the exact implementation SHA, CI jobs and artifacts linked from the feature PR. Regular ChatGPT retains independent QA and production release management. Leave Issue #39 open. No release finalization, merge, deployment or TACTICIAN work is authorized.
 
 ## Current release — v0.8.18 Operation CARTOGRAPHER (released 2026-12-14)
 

@@ -2,6 +2,18 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.8.19] - 2026-12-15
+
+Unreleased; independent implementation QA pending.
+
+### Operation MUSTER — Account Intelligence
+
+- Keep saved fleet slots occupied when a catalog row disappears. Inspect unresolved IDs, export them and recover the assignments when data returns.
+- See Gouden Leeuw’s second AA mount from Dev 20. Fleet Lab now distinguishes Noshiro from Noshiro μ across all reviewed roles.
+- Record individual ship copies, personal levels and retrofit completion. Track totals for exact equipment variants, including equipped copies.
+- Review known, absent and unresolved records in Account Intelligence. Export a standalone JSON backup. Import and restore are deferred.
+- Restrict new suggestions to confirmed ships for this session. Saved plans, research selections and previous candidate checkmarks never create ownership records.
+
 ## [0.8.18] - 2026-12-14
 
 Released on 2026-12-14; this is the Manila date of metadata finalization on PR #43. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/43#issuecomment-7687932535) · [Accepted implementation review](https://github.com/Avalon1230/avalon-azurlane/pull/43#pullrequestreview-6324658701).

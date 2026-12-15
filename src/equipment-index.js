@@ -16,9 +16,9 @@ function activeChip(label,field,value) {
     E(field)+'" aria-label="Remove '+E(label)+' filter">'+E(label)+': '+E(value)+' <span aria-hidden="true">×</span></button>';
 }
 
-export function renderEquipmentIndex({records,query='',nation='all',hull='all',
+export function renderEquipmentIndex({records,facetRows=records,query='',nation='all',hull='all',
   category='all',rarity='all',broadType='all',group='type',sort='rarity',descending=true,
-  advancedOpen=false,equipmentLimit=60,renderCard}) {
+  advancedOpen=false,equipmentLimit=60,inventoryActive=false,renderCard}) {
   if(!Array.isArray(records)||typeof renderCard!=='function')throw new Error('Invalid catalog data');
   const safeBroad=EQUIPMENT_BROAD_TYPES.some(x=>x.id===broadType)?broadType:'all';
   const safeGroup=EQUIPMENT_GROUP_MODES.some(x=>x.value===group)?group:'type';
@@ -34,16 +34,16 @@ export function renderEquipmentIndex({records,query='',nation='all',hull='all',
     if(!selected.length)return '';
     shown+=selected.length;
     const cards=selected.map(unit=>
-      unit.kind==='family'?renderEquipmentFamilyTile(unit):renderCard(unit.item)).join('');
+      unit.kind==='family'?renderEquipmentFamilyTile(unit,inventoryActive):renderCard(unit.item)).join('');
     const heading=safeGroup==='none'?'':(
       '<div class="nation-section-title"><h2>'+E(bucket.label)+'</h2><span>'+
       selected.length+' shown · '+bucket.items.length+' matches</span></div>');
     return '<section class="nation-result-group equipment-result-group" aria-label="'+E(bucket.label)+'">'+heading+
       '<div class="equipment-gallery">'+cards+'</div></section>';
   }).join('');
-  const nations=nationCounts(records,'equipment').map(({nation})=>[nation,nation]);
-  const hulls=[...new Set(records.flatMap(possibleEquipmentHulls))].sort().map(x=>[x,x]);
-  const categories=[...new Set(records.filter(x=>matchesEquipmentBroadType(x,safeBroad))
+  const nations=nationCounts(facetRows,'equipment').map(({nation})=>[nation,nation]);
+  const hulls=[...new Set(facetRows.flatMap(possibleEquipmentHulls))].sort().map(x=>[x,x]);
+  const categories=[...new Set(facetRows.filter(x=>matchesEquipmentBroadType(x,safeBroad))
     .map(x=>x.category).filter(Boolean))].sort().map(x=>[x,x]);
   const count=[nation!=='all',hull!=='all',rarity!=='all',category!=='all'].filter(Boolean).length;
   const chips=[

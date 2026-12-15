@@ -10,7 +10,8 @@ function refreshResearchPanel(){const el=document.activeElement,id=el?.id,level=
 function updateResearch(patch){const r=activeResearch();if(!r)return;researchSaved[r.id]=researchSelection(r,{...researchSaved[r.id],...patch});researchSaveError=!saveResearchState({setItem:(key,value)=>localStorage.setItem(key,value)},researchSaved);refreshResearchPanel();}
 function closeResearch(){researchOpen=false;render();document.querySelector('[data-action="research-open"]')?.focus();}
 import { MODES, FLEET_BLUEPRINTS, SHIPS, EQUIPMENT, SOURCES } from './catalog.js';
-import { SHIP_MAP, compatible, createWorkspace, assignShip, normalizeWorkspace, countAssigned, findFirstVacancy, slotsForFleet, wikiLookupUrl, searchCatalog, escapeHtml, refreshShipIndex } from './domain.js';
+import { SHIP_MAP, compatible, createWorkspace, assignShip, countAssigned, findFirstVacancy, slotsForFleet, wikiLookupUrl, searchCatalog, escapeHtml, refreshShipIndex } from './domain.js';
+import { readPlans, updatePlan, assignmentIssues, planConflict } from './fleet-plans.js';
 import { loadLiveCatalogs, loadDetailedShips, mergeShipCatalog, mergeEquipmentCatalog } from './remote.js';
 import { contextCriteria, evaluationState } from './criteria.js';
 import { changelogToHtml } from './changelog.js';
@@ -38,7 +39,7 @@ import { loadWikiDefaultArtwork } from './wiki-artwork.js';
 import { loadWikiShipFacts } from './wiki-ship-facts.js';
 import { nationForEquipment, possibleEquipmentHulls } from './catalog-filters.js';
 import { shipBrowseDisplayNation } from './ship-factions.js';
-import { curatedProfile, SCENARIOS, suggestFleet } from './fleet-suggest.js';
+import { reviewedShips, confirmedRoster, SCENARIOS, suggestFleet } from './fleet-suggest.js';
 import { renderSuggestedFleet } from './fleet-suggest-view.js';
 import {LIVE_SHIPS,liveShip} from './live-content.js';
 import {reviewedEventArtwork} from './event-artwork.js';
@@ -86,6 +87,17 @@ function updateEventFilters(patch){
 
 const $ = selector => document.querySelector(selector);
 const E = escapeHtml;
+import {editAccount,downloadAccount} from './account-editor.js';
+import {accountPanel,renderAccount,inventoryFilter,inventoryRows,inventoryBadge,gearReport} from './account-view.js';
+import {ACCOUNT_KEY,readAccount,catalogIdentities,resolvedId} from './account.js';
+const accountStorage={
+  getItem:key=>localStorage.getItem(key),
+  setItem:(key,value)=>localStorage.setItem(key,value)
+};
+const accountSnapshot=()=>readAccount(accountStorage);
+const builtins={ships:SHIPS.slice(),equipment:EQUIPMENT.slice()};
+let identities=catalogIdentities(SHIPS,EQUIPMENT);
+function accountShipId(ship){return resolvedId(identities.ships,ship);}
 const storageKey = 'avalon.azurlane.plans.v1';
 const tierStorageKey = 'avalon.azurlane.tiers.v1';
 const suggestStorageKey = 'avalon.azurlane.suggest.v1';
@@ -95,6 +107,7 @@ const AUGMENT_BY_ID=new Map(AUGMENT_CATALOG.map(item=>[item.id,item]));
 for(const item of AUGMENT_CATALOG)if(item.source==='forge-client')AUGMENT_BY_ID.set('aug-'+item.sourceId,item);
 const pages = [
   { id: 'overview', label: 'The Bridge', icon: '⌂' },
+  { id: 'account', label: 'Account Intelligence', icon: '◎' },
   { id: 'modes', label: 'Game Modes', icon: '◈' },
   { id: 'events', label: 'Events', icon: '◇' },
   { id: 'ships', label: 'Ship Index', icon: '♙' },
@@ -106,18 +119,18 @@ const pages = [
   { id: 'updates', label: 'Updates', icon: '↻' }
 ];
 const state = {
-  page: 'overview', modeId: 'opsi', query: '', hull: 'all', category: 'all',
+  page: 'overview', inventoryFilter:'all', modeId: 'opsi', query: '', hull: 'all', category: 'all',
   shipNation:'all', shipCollabSeries:'all', gearNation:'all', gearHull:'all', shipVisibleCount:SHIP_ROSTER_BATCH_SIZE, shipRosterScrollY:0, gearVisibleCount:EQUIPMENT_ROSTER_BATCH_SIZE,
   augmentQuery:'',augmentType:'all',augmentRarity:'all',augmentVisibleCount:AUGMENT_BATCH_SIZE,
   shipResearch:false,shipResearchSeries:'all',shipSort:'rarity', shipDescending:true, shipRarity:'all', shipAdvancedOpen:false,
   profileLoadoutMode:'general',profileGearId:null,profileAugmentId:null,profileLoadoutPicker:null,profileLoadoutPickerQuery:'',profileLoadoutVisibleCount:50,savedLoadouts:{}, gearSort:'rarity', gearDescending:true, gearRarity:'all', gearBroadType:'all', gearGroup:'type', gearAdvancedOpen:false, profileLevel:'level120',profileSkin:0,profileSkinId:null,artVariant:'default',artViewerOpen:false,
   shipDetails:{status:'idle',data:null,error:''},
   equipmentAcquisition:{status:'idle',index:null,error:''},
-  picker: null, pickerQuery: '', detail: null, workspaces: {}, pendingPlans: null, toastTimer: null,
+  picker: null, pickerQuery: '', detail: null, plans: null, toastTimer: null,
   sync: { status:'loading', ships:0, equipment:0, shipVersion:null, checkedAt:null, errors:[] },
   changelog: null, changelogStatus: 'idle',
   tierBoard: 'ships', tierQuery: '', tierFilter: 'all', tierBoards: freshTierBoards(), activeDragItem: null,
-  suggestOptions: {scenario:'',ownedOnly:false,ownedIds:[],poolOpen:false}, suggestPreview:null
+  suggestConfirmed:false, suggestOptions: {scenario:'',ownedOnly:false,ownedIds:[],poolOpen:false}, suggestPreview:null
 };
 
 function loadSavedLoadouts() {
@@ -151,39 +164,45 @@ function currentShipLoadoutModel(ship,data,sourceId) {
   }
   return model;
 }
-function loadPlans() {
+const readPlanStorage = () => localStorage.getItem(storageKey);
+function closePicker() {
+  const picker = state.picker;
+  state.picker=null;
+  state.pickerQuery='';
+  render();
+  if (picker) $(`[data-action="choose-slot"][data-fleet="${picker.fleetId}"][data-slot="${picker.slotId}"]`)?.focus();
+}
+// Serialize writes from cooperating tabs. Compare the original bytes again
+// inside the lock, including resets that arrive before their storage event.
+async function withPlanLock(commit){
   try {
-    const saved = JSON.parse(localStorage.getItem(storageKey) || '{}');
-    // Preserve unresolved remote IDs until the external ship index is loaded.
-    state.pendingPlans = saved;
-    for (const mode of MODES) state.workspaces[mode.id] = normalizeWorkspace(saved[mode.id], mode.id);
-  } catch {
-    for (const mode of MODES) state.workspaces[mode.id] = createWorkspace(mode.id);
+    if(navigator.locks?.request)return await navigator.locks.request(storageKey,commit);
+    return commit();
+  }catch{
+    notify('Unable to check the saved plan. Nothing was applied. Please retry.');
   }
 }
-function savePlans() {
-  try {
-    if (state.pendingPlans) {
-      // Do not erase ship IDs from previous sessions just because their
-      // external catalog has not loaded yet.
-      for (const mode of MODES) {
-        const raw=state.pendingPlans[mode.id];
-        const prior=raw && typeof raw==='object' ? raw : createWorkspace(mode.id);
-        const current=state.workspaces[mode.id];
-        for(const fleetId of mode.fleetTypes) for(const [slotId,id] of Object.entries(current.fleets[fleetId])) {
-          prior.fleets ??= {};
-          prior.fleets[fleetId] ??= {};
-          // Keep a previously assigned unknown external ID, unless the
-          // user changed a known slot (including clearing it).
-          if(id || SHIP_MAP.has(prior.fleets[fleetId][slotId])) prior.fleets[fleetId][slotId]=id;
-        }
-        state.pendingPlans[mode.id]=prior;
-      }
-      localStorage.setItem(storageKey,JSON.stringify(state.pendingPlans));
-    } else localStorage.setItem(storageKey,JSON.stringify(state.workspaces));
-  } catch { notify('Browser storage unavailable; export your plan to keep it.'); }
+function savePlan(plan,message){
+  const base=state.plans;
+  return withPlanLock(()=>{
+    if(base!==state.plans||plan.modeId!==state.modeId)return notify('Plan changed. Review it and try again.');
+    commitPlan(plan,message);
+  });
 }
+function commitPlan(plan, message) {
+  state.plans=updatePlan(state.plans,plan,readPlanStorage,value=>localStorage.setItem(storageKey,value));
+  state.suggestPreview=null;
+  closePicker();
+  notify(state.plans.warning || message);
+}
+window.addEventListener('storage', event => {
+  if (event.key !== storageKey && event.key !== null) return;
+  state.plans.warning = planConflict;
+  state.suggestPreview = null;
+  if (state.page === 'fleet') closePicker();
+});
 
+const checkedShipLimit=1000;
 function loadSuggestOptions() {
   try {
     const x=JSON.parse(localStorage.getItem(suggestStorageKey)||'{}');
@@ -191,7 +210,7 @@ function loadSuggestOptions() {
     state.suggestOptions={
       scenario: typeof x.scenario==='string'?x.scenario:'',
       ownedOnly: x.ownedOnly===true,
-      ownedIds: Array.isArray(x.ownedIds)?[...new Set(x.ownedIds.filter(id=>typeof id==='string'&&/^[\w-]{1,96}$/.test(id)))].slice(0,1000):[],
+      ownedIds: Array.isArray(x.ownedIds)?[...new Set(x.ownedIds.filter(id=>typeof id==='string'&&/^[\w-]{1,96}$/.test(id)))].slice(0,checkedShipLimit):[],
       poolOpen:false
     };
   } catch { /* unavailable */ }
@@ -255,6 +274,7 @@ function go(page) {
   sidebar.closeMobile();
   if (!pages.some(p => p.id === page)) page = 'overview';
   state.page = page;
+  state.inventoryFilter='all';
   eventState.eventId=null;eventState.occurrenceId=null;eventState.scheduleExpanded=false;
   state.query = '';
   state.hull = 'all';
@@ -274,7 +294,7 @@ function go(page) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 function selectedMode() { return MODES.find(mode => mode.id === state.modeId); }
-function currentPlan() { return state.workspaces[state.modeId]; }
+function currentPlan() { return state.plans.workspaces[state.modeId]; }
 function countSlots(plan) { return Object.values(plan.fleets).reduce((sum, slots) => sum + Object.keys(slots).length, 0); }
 function tag(label) { return `<span class="chip">${E(label)}</span>`; }
 function link(url, label, cls = 'text-link') { return `<a href="${E(url)}" target="_blank" rel="noopener noreferrer" class="${cls}">${E(label)} ↗</a>`; }
@@ -338,9 +358,19 @@ function renderModes() {
 function searchBar(placeholder, extra = '') {
   return `<div class="filter-bar"><label class="search-wrap"><span aria-hidden="true">⌕</span><input id="catalog-search" type="search" value="${E(state.query)}" placeholder="${E(placeholder)}" autocomplete="off" aria-label="Search catalog" /></label>${extra}</div>`;
 }
+function inventoryCatalog(kind,records,renderCard){
+  const snapshot=accountSnapshot(), filter=state.inventoryFilter;
+  return {
+    records:inventoryRows(kind,records,filter,identities,snapshot),
+    facetRows:records,
+    inventoryActive:filter!=='all'&&!snapshot.error,
+    renderCard:item=>renderCard(item,{badge:inventoryBadge(kind,item,identities,snapshot),local:filter!=='all'})
+  };
+}
 function renderShips() {
   return `${sectionHeading('Ship Index', 'SHIP REGISTRY', 'Browse ships by faction, or search the entire roster.')}${warning()}
-  ${renderCatalogIndex({kind:'ships',records:SHIPS,query:state.query,nation:state.shipNation,collabSeries:state.shipCollabSeries,hull:state.hull,shipLimit:state.shipVisibleCount,renderCard:renderShipRosterTile,sourceStatus:state.sync.status,sort:state.shipSort,descending:state.shipDescending,rarity:state.shipRarity,shipAdvancedOpen:state.shipAdvancedOpen,research:state.shipResearch,researchSeries:state.shipResearchSeries})}`;
+  ${inventoryFilter(state.inventoryFilter,accountSnapshot().error)}
+  ${renderCatalogIndex({kind:'ships',...inventoryCatalog('ships',SHIPS,renderShipRosterTile),query:state.query,nation:state.shipNation,collabSeries:state.shipCollabSeries,hull:state.hull,shipLimit:state.shipVisibleCount,sourceStatus:state.sync.status,sort:state.shipSort,descending:state.shipDescending,rarity:state.shipRarity,shipAdvancedOpen:state.shipAdvancedOpen,research:state.shipResearch,researchSeries:state.shipResearchSeries})}`;
 }
 function renderAugments() {
   return sectionHeading('Augment Modules','SPECIAL EQUIPMENT','Browse augment modules and their sources. We are still checking how their skills affect the best choice.',true)+
@@ -350,7 +380,8 @@ let forgeTarget='', forgeOpen=false;
 function renderEquipment() {
   return `${sectionHeading('Equipment', 'EQUIPMENT INDEX', 'Browse equipment, trace crafting recipes and inspect enhancement levels.',true)}${warning()}
   ${renderGearLabPicker(forgeTarget,forgeOpen)}
-  ${renderCatalogIndex({kind:'equipment',records:EQUIPMENT,query:state.query,nation:state.gearNation,hull:state.gearHull,category:state.category,equipmentLimit:state.gearVisibleCount,rarity:state.gearRarity,sort:state.gearSort,descending:state.gearDescending,broadType:state.gearBroadType,equipmentGroup:state.gearGroup,equipmentAdvancedOpen:state.gearAdvancedOpen,renderCard:renderEquipmentRosterTile,sourceStatus:state.sync.status})}`;
+  ${inventoryFilter(state.inventoryFilter,accountSnapshot().error)}
+  ${renderCatalogIndex({kind:'equipment',...inventoryCatalog('equipment',EQUIPMENT,renderEquipmentRosterTile),query:state.query,nation:state.gearNation,hull:state.gearHull,category:state.category,equipmentLimit:state.gearVisibleCount,rarity:state.gearRarity,sort:state.gearSort,descending:state.gearDescending,broadType:state.gearBroadType,equipmentGroup:state.gearGroup,equipmentAdvancedOpen:state.gearAdvancedOpen,sourceStatus:state.sync.status})}`;
 }
 function evidenceLine(record) {
   if(record?.source === 'lycoris') return `<p><strong>Source:</strong> Lycoris-AzurAPI ship-list.json (independent community snapshot).</p>${link('https://github.com/iujab/Lycoris-AzurAPI/blob/main/data/ship-list.json','Inspect source data')}`;
@@ -381,14 +412,14 @@ async function ensureEquipmentAcquisition() {
 function renderDetails(gearId=null) {
   const d=gearId?{kind:'equipment',id:gearId}:state.detail;
   if(d?.kind==='equipment-family')
-    return renderEquipmentFamilyDetails(equipmentFamilyMembers(EQUIPMENT,d.id));
+    return renderEquipmentFamilyDetails(equipmentFamilyMembers(inventoryRows('equipment',EQUIPMENT,state.inventoryFilter,identities,accountSnapshot()),d.id),state.inventoryFilter!=='all');
   const item=d.kind==='ship'?SHIP_MAP.get(d.id):EQUIPMENT.find(x=>x.id===d.id||d.sourceId&&String(x.sourceId)===d.sourceId);
   const pinnedId=d.sourceId || String(d.id||'').replace(/^fer-/,'');
   if(d.kind==='equipment' && !item && /^\d+$/.test(pinnedId) && FORGE_GEAR[pinnedId]){
     const record={source:'forge-client',sourceId:pinnedId};
-    return '<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Inspect equipment"><div class="picker-head"><h2>'+E(FORGE_GEAR[pinnedId].name)+'</h2><button type="button" class="icon-btn" data-action="close-detail" aria-label="Close detail">×</button></div><div class="detail-scroll">'+renderForgeDossier(record)+renderEquipmentAcquisition(record,state.equipmentAcquisition)+'</div></aside></div>';
+    return '<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Inspect equipment"><div class="picker-head"><h2>'+E(FORGE_GEAR[pinnedId].name)+'</h2><button type="button" class="icon-btn" data-action="close-detail" aria-label="Close detail">×</button></div><div class="detail-scroll">'+accountPanel('equipment',record,identities,accountSnapshot())+renderForgeDossier(record)+renderEquipmentAcquisition(record,state.equipmentAcquisition)+'</div></aside></div>';
   }
-  if (!item) return `<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Equipment record"><div class="picker-head"><h2>Equipment record unavailable</h2><button class="icon-btn" data-action="close-detail" aria-label="Close detail">✕</button></div><p>${state.sync.status==='loading'?'Loading the equipment catalog…':'This equipment is not available in the current catalog. Its event reference remains in Events.'}</p></aside></div>`;
+  if (!item) return `<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Equipment record"><div class="picker-head"><h2>Equipment record unavailable · ${E(pinnedId)}</h2><button class="icon-btn" data-action="close-detail" aria-label="Close detail">✕</button></div><p>${state.sync.status==='loading'?'Loading the equipment catalog…':'This equipment is not available in the current catalog. Check Account Intelligence for any saved record.'}</p></aside></div>`;
   const ship=d.kind==='ship';
   const rows=ship?[
     ['Nation / browse group',shipBrowseDisplayNation(item)],['Hull',item.sourceHull||item.hull],['Hull code',item.hull],['Rarity',item.rarity||'Unverified'],['Role hints',(item.tags||[]).join(', ')||'Not yet evaluated'],['Record ID',item.sourceId||'Editorial']
@@ -398,7 +429,7 @@ function renderDetails(gearId=null) {
   const statRows=!ship?Object.entries(item.stats||{}).map(([k,v])=>[k.replaceAll('_',' ').toUpperCase(),String(v)]):[];
   return `<div class="picker-backdrop detail-backdrop" data-action="close-detail"><aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Inspect ${ship?'ship':'equipment'}"><div class="picker-head"><div>${eyebrow(ship?'SHIP INTELLIGENCE':'EQUIPMENT INTELLIGENCE')}<h2>${E(item.name)}</h2></div><button class="icon-btn" data-action="close-detail" aria-label="Close detail">✕</button></div>
   <div class="detail-scroll"><div class="profile-art">${imageMarkup(item,ship?'ship':'equipment','asset-profile')}</div>
-  ${ship?'':renderForgeDossier(item)+renderEquipmentAcquisition(item,state.equipmentAcquisition)}
+  ${ship?'':accountPanel('equipment',item,identities,accountSnapshot())+renderForgeDossier(item)+renderEquipmentAcquisition(item,state.equipmentAcquisition)}
   <div class="profile-table">${[...rows,...statRows].map(([k,v])=>`<div><span>${E(k)}</span><strong>${E(v)}</strong></div>`).join('')}</div>
   <details class="method-disclosure"><summary>Research criteria</summary><section class="context-panel">${eyebrow('MODE-SPECIFIC RESEARCH')}<h3>${E(selectedMode().name)} · assessment pending</h3><p>Additional data needed to analyze performance in this game mode:</p><div class="tag-row">${contextCriteria(state.modeId).map(tag).join('')}</div></section></details>
   <section class="evidence-box"><h3>Evidence trail</h3>${evidenceLine(item)}<p>${link(wikiLookupUrl(item.name),'Search Azur Lane fan wiki')}</p></section></div>
@@ -407,19 +438,81 @@ function renderDetails(gearId=null) {
 function modeSelect() {
   return `<label class="mode-selector">THEATER <select id="mode-select">${MODES.map(mode => `<option value="${mode.id}" ${mode.id===state.modeId?'selected':''}>${E(mode.name)}</option>`).join('')}</select></label>`;
 }
+function setCheckedShips(ids){
+  if(ids.size>checkedShipLimit){
+    notify('The checked list is limited to 1,000 ships. Clear some checks before adding more.');
+  }else{
+    state.suggestOptions.ownedIds=[...ids];
+    state.suggestPreview=null;
+    saveSuggestOptions();
+  }
+  render();
+}
+function invalidateAccountPreview(){
+  if(!state.suggestConfirmed||!state.suggestPreview)return;
+  state.suggestPreview=null;
+  if(state.page==='fleet')notify('Account records changed. Generate a new preview.');
+}
+function suggestionInputs(){
+  const {modeId,suggestOptions:options}=state;
+  const workspace=currentPlan();
+  const scenario=(SCENARIOS[modeId].find(item=>item.id===options.scenario)??SCENARIOS[modeId][0]).id;
+  const snapshot=state.suggestConfirmed?accountSnapshot():null;
+  const confirmed=snapshot?confirmedRoster(SHIPS,workspace,snapshot,accountShipId):null;
+  const {ownedOnly,ownedIds}=options;
+  // Re-read on Apply even before a storage event arrives. The raw value also
+  // catches resets and simultaneous writes that re-used a revision number.
+  const signature=JSON.stringify([modeId,scenario,workspace,SHIPS.map(s=>[s.id,s.sourceId,s.hull,s.ambiguous]),
+    confirmed?[snapshot.data?.revision,snapshot.raw,confirmed.ids]:[ownedOnly,ownedIds]]);
+  return {input:{modeId,scenario,workspace,ships:SHIPS,ownedOnly,ownedIds,confirmed},signature};
+}
+async function applySuggestion(){
+  const preview=state.suggestPreview;
+  function commit(){
+    // While a writer held the account lock, this preview may have been
+    // invalidated or replaced. Never apply a different preview by accident.
+    if(!preview||state.page!=='fleet'||preview!==state.suggestPreview)return;
+    const {input,signature}=suggestionInputs();
+    if(input.confirmed?.unavailable||signature!==preview.baseSignature){
+      state.suggestPreview=null;
+      render();
+      $('[data-action="suggest-generate"]')?.focus();
+      return notify('Suggestion is stale. Generate it again.');
+    }
+    commitPlan(preview.plan,'Suggested additions applied.');
+    $('[data-action="suggest-generate"]')?.focus({preventScroll:true});
+  }
+  try {
+    if(state.suggestConfirmed&&navigator.locks?.request){
+      await navigator.locks.request(ACCOUNT_KEY,{mode:'shared'},()=>withPlanLock(commit));
+    }else await withPlanLock(commit);
+  }catch{
+    notify('Could not verify this suggestion. Please try again.');
+  }
+}
 function renderFleet() {
   const mode = selectedMode(), plan = currentPlan();
+  const issues = assignmentIssues(plan);
+  const conflicts = issues.some(row=>row.conflict);
   return `${sectionHeading('Fleet Lab', 'TACTICAL PLANNING', 'Build fleets manually or preview formations. Full ship-and-equipment synergy is still WIP.',true)}
   <div class="fleet-toolbar">${modeSelect()}<div class="fleet-controls"><span class="assignment-count">${countAssigned(plan)} / ${countSlots(plan)} assigned</span><button type="button" class="outline-btn compact" data-action="export-plan">Export JSON ↓</button><button type="button" class="ghost-btn danger" data-action="reset-plan">Clear plan</button></div></div>
+  ${state.plans.warning ? `<div class="source-alert" role="alert">${E(state.plans.warning)}</div>` : ''}
+  ${issues.length ? `<div class="source-alert plan-issues" role="status">
+    <strong>${issues.length} reserved ${issues.length===1?'slot needs':'slots need'} review</strong>
+    <p>Unresolved ships will reappear when their catalog records return. ${conflicts?'Fix duplicate or incompatible assignments before suggesting ships. ':''}Select a slot to replace or remove its assignment.</p>
+    ${issues.map(row=>`<p>${E(FLEET_BLUEPRINTS[row.fleet].name)} · ${E(row.slot)} · ${E(row.label)} · ${E(row.id)}</p>`).join('')}
+  </div>` : ''}
   <div class="mode-description"><span class="mode-icon">${mode.icon}</span><div><strong>${E(mode.name)}</strong><p>${E(mode.summary)}</p></div></div>
-  <details class="method-disclosure"><summary>View scenario criteria</summary>${contextPanel()}</details>${renderSuggestedFleet({mode,ships:SHIPS,workspace:plan,options:state.suggestOptions,preview:state.suggestPreview,sourceStatus:state.sync.status})}<div class="fleet-grid">${mode.fleetTypes.map(id => fleetCard(id, plan)).join('')}</div>
+  <details class="method-disclosure"><summary>View scenario criteria</summary>${contextPanel()}</details>${renderSuggestedFleet({mode,ships:SHIPS,workspace:plan,options:state.suggestOptions,preview:state.suggestPreview,confirmed:state.suggestConfirmed?confirmedRoster(SHIPS,plan,accountSnapshot(),accountShipId):null,sourceStatus:state.sync.status})}<div class="fleet-grid">${mode.fleetTypes.map(id => fleetCard(id, plan, issues)).join('')}</div>
   ${state.picker ? renderPicker() : ''}`;
 }
-function fleetCard(id, plan) {
+function fleetCard(id, plan, issues) {
   const fleet = FLEET_BLUEPRINTS[id];
   const slots = slotsForFleet(id);
   const used = Object.values(plan.fleets[id]).filter(Boolean).length;
   return `<section class="fleet-card"><div class="fleet-card-head"><div>${eyebrow(fleet.type.toUpperCase() + ' FORMATION')}<h3>${E(fleet.name)}</h3><p>${E(fleet.detail)}</p></div><span class="fleet-count">${used}/${slots.length}</span></div><div class="slot-grid ${fleet.type === 'surface'?'surface-slots':''}">${slots.map(slot => {
+    const issue = issues.find(row=>row.fleet===id && row.slot===slot.id);
+    if (issue) return `<button type="button" class="fleet-slot filled reserved" data-action="choose-slot" data-fleet="${id}" data-slot="${slot.id}"><small>${E(slot.label)}</small><strong>${E(issue.id)}</strong><span>${E(issue.label)}</span></button>`;
     const assigned = SHIP_MAP.get(plan.fleets[id][slot.id]);
     return `<button type="button" class="fleet-slot ${assigned?'filled':''}" data-action="choose-slot" data-fleet="${id}" data-slot="${slot.id}"><small>${E(slot.label)}</small>${assigned?imageMarkup(assigned,'ship','asset-fleet'):''}<strong>${assigned?E(assigned.name):'+ Assign ship'}</strong><span>${assigned?E(assigned.hull):E(slot.kind)}</span></button>`;
   }).join('')}</div></section>`;
@@ -428,9 +521,11 @@ function renderPicker() {
   const {fleetId,slotId} = state.picker;
   const slot = slotsForFleet(fleetId).find(s => s.id === slotId);
   const assigned = currentPlan().fleets[fleetId][slotId];
+  const issue = assignmentIssues(currentPlan()).find(row=>row.fleet===fleetId && row.slot===slotId);
   const assignedElsewhere = new Set(Object.values(currentPlan().fleets).flatMap(fleet => Object.values(fleet).filter(Boolean)));
   const filtered = searchCatalog(SHIPS, state.pickerQuery, ['name', 'hull','tags','rarity']).filter(ship => compatible(ship, slot.kind)).slice(0,100);
   return `<div class="picker-backdrop" data-action="close-picker"><aside class="picker-panel" role="dialog" aria-modal="true" aria-label="Choose ship"><div class="picker-head"><div>${eyebrow(FLEET_BLUEPRINTS[fleetId].name)}<h2>${E(slot.label)}</h2></div><button class="icon-btn" data-action="close-picker" aria-label="Close selection">✕</button></div>
+  ${issue?`<div class="plan-issues" role="status">${E(issue.label)} · ${E(issue.id)}. Select a replacement or remove the assignment.</div>`:''}
   <label class="search-wrap"><span>⌕</span><input id="picker-search" type="search" placeholder="Find a compatible ship" value="${E(state.pickerQuery)}" aria-label="Search compatible ships" /></label>
   <div class="picker-list">${filtered.map(ship => {
     const taken = assignedElsewhere.has(ship.id) && ship.id !== assigned;
@@ -592,12 +687,12 @@ function render() {
   // Feed refreshes should leave the current disclosure and keyboard position intact.
   const dossier=state.page==='fleet'?document.querySelector('[data-encounter]'):null;
   const focused=dossier?.contains(document.activeElement)?document.activeElement:null;
-  const control=state.page==='fleet'&&document.activeElement?.matches('#suggest-scenario,#mode-select')?document.activeElement.id:null;
+  const control=state.page==='fleet'&&document.activeElement?.matches('#suggest-scenario,#mode-select,#suggest-confirmed,#suggest-owned-only')?document.activeElement.id:null;
   const researchDialogState=captureResearchDialog(document);
   if(state.page!=='ships'||state.detail?.kind!=='ship')researchOpen=false;
   nav();
   document.body.classList.toggle('ship-art-viewing', state.artViewerOpen && state.page==='ships' && state.detail?.kind==='ship');
-  const views = { overview:()=>renderBridge(eventState,researchSaved), modes:renderModes, events:()=>eventState.eventId?renderEventDetail(eventState):renderEvents(eventState), ships:renderShips, equipment:renderEquipment, augments:renderAugments, fleet:renderFleet, sources:renderSources, updates:renderUpdates,
+  const views = { account:()=>renderAccount(accountSnapshot(),identities), overview:()=>renderBridge(eventState,researchSaved), modes:renderModes, events:()=>eventState.eventId?renderEventDetail(eventState):renderEvents(eventState), ships:renderShips, equipment:renderEquipment, augments:renderAugments, fleet:renderFleet, sources:renderSources, updates:renderUpdates,
     tiers: () => renderTierView({ boardId: state.tierBoard, boards: state.tierBoards, ships: SHIPS, equipment: EQUIPMENT, query: state.tierQuery, filter: state.tierFilter, sourceStatus: state.sync.status }) };
   if (state.page === 'ships' && state.detail?.kind === 'ship') {
     const ship=SHIP_MAP.get(state.detail.id) || SHIPS.find(x=>String(x.sourceId||'')===state.detail.sourceId);
@@ -610,13 +705,15 @@ function render() {
     const selectedSkin=artworkSkins.findIndex(s=>s.id===state.profileSkinId);
     if(selectedSkin>=0)state.profileSkin=selectedSkin;
     const loadoutModel=data?currentShipLoadoutModel(ship,data,recordId):null;
+    const snapshot=accountSnapshot();
     $('#app-content').innerHTML=renderShipProfile({
+      inventory:accountPanel('ships',ship||{sourceId:recordId},identities,snapshot),
       ship, data, status:state.shipDetails.status, error:state.shipDetails.error,
       level:state.profileLevel,skinIndex:state.profileSkin,artVariant:state.artVariant,viewerOpen:state.artViewerOpen,artworkSkins,
       wikiFacts:wikiFactsCache.get(recordId)||null,loadoutModel,researchState:researchSaved[recordId]||{},researchView:researchViews[recordId]||{}
     })+(researchOpen?renderResearchModal(recordId,researchSaved[recordId],Date.now(),researchSaveError):'')+(state.profileGearId?renderDetails(state.profileGearId):'')+
       (loadoutModel&&state.profileLoadoutPicker!==null
-        ?renderLoadoutAlternatives(loadoutModel,state.profileLoadoutPicker,{query:state.profileLoadoutPickerQuery,limit:state.profileLoadoutVisibleCount,combatContext:(combatContext=combatScenario.select(loadoutModel.sourceId,state.profileLoadoutPicker,loadoutModel.mode,encounter(state.suggestOptions.scenario,state.modeId)?.id))}):'')+
+        ?renderLoadoutAlternatives(loadoutModel,state.profileLoadoutPicker,{report:item=>gearReport(item,identities,snapshot),query:state.profileLoadoutPickerQuery,limit:state.profileLoadoutVisibleCount,combatContext:(combatContext=combatScenario.select(loadoutModel.sourceId,state.profileLoadoutPicker,loadoutModel.mode,encounter(state.suggestOptions.scenario,state.modeId)?.id))}):'')+
       (loadoutModel&&state.profileAugmentId
         ?renderAugmentDetails(loadoutModel.slots.flatMap(slot=>slot.candidates)
           .find(item=>item.id===state.profileAugmentId&&item.kind==='augment')):'');
@@ -641,6 +738,26 @@ function render() {
 }
 function handleAction(target) {
   const {action,page,mode,ship,equip,fleet,slot,board} = target.dataset;
+  if(action==='account-edit'){
+    const {kind,id}=target.dataset;
+    const base=accountSnapshot();
+    const resolve=()=>identities[kind]?.get(id);
+    if(base.error||!resolve()){render();notify(base.error||'Catalog entry unavailable.');return;}
+    editAccount({trigger:target,kind,id,base,storage:accountStorage,resolve,changed:message=>{
+      invalidateAccountPreview();
+      const scroll=document.querySelector('.detail-scroll')?.scrollTop;
+      render();
+      const pane=document.querySelector('.detail-scroll');
+      if(pane&&scroll!=null)pane.scrollTop=scroll;
+      notify(message);
+    }});
+    return;
+  }
+  if(action==='account-export'){
+    try{downloadAccount(accountSnapshot());notify('Account backup prepared.');}
+    catch(error){notify(error.message);}
+    return;
+  }
   if(action==='bridge-region'){updateEventFilters({region:target.dataset.region});return;}
   if(action==='events-retry'){void ensureEvents();return;}
   if(action==='reload-build'){location.reload();return;}
@@ -668,30 +785,29 @@ function handleAction(target) {
     state.augmentQuery='';state.augmentType='all';state.augmentRarity='all';
     state.augmentVisibleCount=AUGMENT_BATCH_SIZE;render();return;
   }
-  if (action === 'suggest-toggle-pool') { state.suggestOptions.poolOpen=!state.suggestOptions.poolOpen;render();return; }
+  if (action === 'suggest-toggle-pool') { state.suggestOptions.poolOpen=!state.suggestOptions.poolOpen;render();$('[data-action="suggest-toggle-pool"]')?.focus();return; }
   if (action === 'suggest-all-owned' || action === 'suggest-none-owned') {
-    state.suggestOptions.ownedIds=action==='suggest-all-owned'?SHIPS.filter(s=>curatedProfile(s)).map(s=>s.id):[];
-    state.suggestPreview=null;saveSuggestOptions();render();return;
-  }
-  if (action === 'suggest-generate') {
-    const options=state.suggestOptions;
-    const valid=SCENARIOS[state.modeId]||[];
-    const scenario=valid.some(x=>x.id===options.scenario)?options.scenario:valid[0]?.id;
-    try {
-      const suggestion=suggestFleet({modeId:state.modeId,scenario,ships:SHIPS,workspace:currentPlan(),ownedOnly:options.ownedOnly,ownedIds:options.ownedIds});
-      state.suggestPreview={...suggestion,baseSignature:JSON.stringify(currentPlan())};
-      render();notify('Suggested formations are ready for review.');
-    } catch(error) {notify('Suggestion unavailable: '+error.message);}
+    // Marking the reviewed pool must preserve old checks on other identities.
+    const ids=new Set();
+    if(action==='suggest-all-owned'){
+      for(const id of state.suggestOptions.ownedIds)ids.add(id);
+      for(const ship of reviewedShips(SHIPS))ids.add(ship.id);
+    }
+    setCheckedShips(ids);
+    document.querySelector('[data-action="'+action+'"]')?.focus();
     return;
   }
-  if (action === 'suggest-apply') {
-    const preview=state.suggestPreview;
-    const selected=SCENARIOS[state.modeId].find(option=>option.id===state.suggestOptions.scenario)??SCENARIOS[state.modeId][0];
-    if(!preview||preview.modeId!==state.modeId||preview.scenario!==selected.id||JSON.stringify(currentPlan())!==preview.baseSignature)
-      return notify('Suggestion is stale. Generate it again.');
-    state.workspaces[state.modeId]=normalizeWorkspace(preview.plan,state.modeId);
-    state.suggestPreview=null;savePlans();render();notify('Suggested additions applied.');return;
+  if (action === 'suggest-generate') {
+    try {
+      const {input,signature}=suggestionInputs();
+      state.suggestPreview={...suggestFleet(input),baseSignature:signature};
+      render();
+      $('.suggest-result-head')?.focus();
+      notify('Suggested formations are ready for review.');
+    } catch(error) {state.suggestPreview=null;render();notify('Suggestion unavailable: '+error.message);}
+    return;
   }
+  if (action === 'suggest-apply') {void applySuggestion();return;}
   if (action === 'ship-toggle-filters') {
     state.shipAdvancedOpen=!state.shipAdvancedOpen;render();
     document.querySelector('[data-action="ship-toggle-filters"]')?.focus();return;
@@ -737,6 +853,7 @@ function handleAction(target) {
     return;
   }
   if (action === 'equipment-reset-filters') {
+    state.inventoryFilter='all';
     state.gearNation='all';state.gearHull='all';state.gearRarity='all';
     state.category='all';state.gearBroadType='all';resetEquipmentBatch();render();return;
   }
@@ -900,6 +1017,7 @@ function handleAction(target) {
   }
   if (action === 'profile-retry') { state.shipDetails={status:'idle',data:null,error:''};void loadShipProfileData();return; }
   if (action === 'catalog-home') {
+    state.inventoryFilter='all';
     state.shipResearch=false;state.shipResearchSeries='all';state.shipNation='all';state.shipCollabSeries='all';state.hull='all';state.query='';state.shipRarity='all';state.shipVisibleCount=SHIP_ROSTER_BATCH_SIZE;state.shipAdvancedOpen=false;
     render();document.querySelector('#catalog-start')?.scrollIntoView({block:'start'});return;
   }
@@ -934,7 +1052,7 @@ function handleAction(target) {
   }
   if (action === 'sync-data') { void syncData(); return; }
   if (action === 'ship-details') { openShipProfile(ship);return; }
-  if (action === 'equip-details') { state.detail={kind:'equipment',id:equip};render();void ensureEquipmentAcquisition();return; }
+  if (action === 'equip-details') { state.detail={kind:'equipment',id:equip};render();document.querySelector('.detail-panel .icon-btn')?.focus();void ensureEquipmentAcquisition();return; }
   if (action === 'close-detail') {
     if(state.profileGearId){state.profileGearId=null;render();return;}
     state.detail=null;if(/^#\/(augments|equipment)\//.test(location.hash))history.replaceState(null,'','#/'+state.page);return render();
@@ -944,25 +1062,29 @@ function handleAction(target) {
   if (action === 'add-ship') { state.suggestPreview=null;
     const item = SHIP_MAP.get(ship), location = findFirstVacancy(currentPlan(), item);
     if (!location) return notify('No compatible free slot, or ship already assigned. Open Fleet Lab to adjust.');
-    state.workspaces[state.modeId] = assignShip(currentPlan(), location.fleetId, location.slotId, item.id);
-    savePlans(); notify(`${item.name} assigned in ${selectedMode().name}.`); return render();
+    return savePlan(assignShip(currentPlan(),location.fleetId,location.slotId,item.id),`${item.name} assigned in ${selectedMode().name}.`);
   }
-  if (action === 'choose-slot') { state.picker = {fleetId:fleet,slotId:slot}; state.pickerQuery=''; return render(); }
-  if (action === 'close-picker') { state.picker=null; return render(); }
+  if (action === 'choose-slot') {
+    state.picker = {fleetId:fleet,slotId:slot};
+    state.pickerQuery='';
+    render();
+    return $('#picker-search')?.focus();
+  }
+  if (action === 'close-picker') return closePicker();
   if (action === 'place-ship' || action === 'clear-slot') {
     state.suggestPreview=null;
     const {fleetId,slotId} = state.picker;
     try {
-      state.workspaces[state.modeId] = assignShip(currentPlan(),fleetId,slotId,action==='place-ship'?ship:null);
-      state.picker=null; state.pickerQuery=''; savePlans(); render();
+      const nextId=action==='place-ship'?ship:null;
+      const issue=assignmentIssues(currentPlan()).find(row=>row.fleet===fleetId && row.slot===slotId);
+      if (issue && !window.confirm(`${nextId?'Replace':'Remove'} ${issue.id} in ${FLEET_BLUEPRINTS[fleetId].name}? This changes the reserved slot.`)) return;
+      savePlan(assignShip(currentPlan(),fleetId,slotId,nextId),nextId?'Ship assigned.':'Assignment removed.');
     } catch(err) { notify(err.message); }
     return;
   }
   if (action === 'reset-plan') { state.suggestPreview=null;
     if (!window.confirm(`Clear all ${selectedMode().name} assignments? This only affects this browser.`)) return;
-    state.workspaces[state.modeId]=createWorkspace(state.modeId);
-    if(state.pendingPlans) state.pendingPlans[state.modeId]=createWorkspace(state.modeId);
-    savePlans();render();notify('Plan cleared.');return;
+    return savePlan(createWorkspace(state.modeId),'Plan cleared.');
   }
   if (action === 'export-plan') {
     const content = JSON.stringify({ app:'avalon-azurlane',format:1,mode:state.modeId,exportedAt:new Date().toISOString(),plan:currentPlan() },null,2);
@@ -1009,6 +1131,14 @@ document.addEventListener('toggle', event=>{
   if(event.target.id==='forge-directory'&&event.target.isConnected)forgeOpen=event.target.open;
 },true);
 document.addEventListener('change', event => {
+    if(event.target.id==='inventory-filter'){
+      state.inventoryFilter=event.target.value;
+      state.shipVisibleCount=SHIP_ROSTER_BATCH_SIZE;
+      resetEquipmentBatch();
+      render();
+      $('#inventory-filter')?.focus({preventScroll:true});
+      return;
+    }
     if(event.target.id==='forge-target'){
       forgeTarget=event.target.value;
       document.getElementById('forge-recipe-result').innerHTML=renderRecipeResult(forgeTarget);
@@ -1084,12 +1214,19 @@ document.addEventListener('change', event => {
     render();
     return;
   }
+  if(event.target.id==='suggest-confirmed') {
+    state.suggestConfirmed=event.target.checked;
+    state.suggestPreview=null;
+    render();
+    return;
+  }
   if(event.target.id==='suggest-owned-only') { state.suggestOptions.ownedOnly=event.target.checked;state.suggestPreview=null;saveSuggestOptions();render();return; }
   if(event.target.matches('[data-suggest-owned]')) {
     const id=event.target.dataset.suggestOwned;
     const set=new Set(state.suggestOptions.ownedIds);
     if(event.target.checked)set.add(id); else set.delete(id);
-    state.suggestOptions.ownedIds=[...set];state.suggestPreview=null;saveSuggestOptions();
+    setCheckedShips(set);
+    document.querySelector('[data-suggest-owned="'+CSS.escape(id)+'"]')?.focus();
     return;
   }
   if (event.target.id === 'tier-filter') { state.tierFilter=event.target.value;render();return; }
@@ -1177,7 +1314,7 @@ document.addEventListener('keydown', event => {
   const dialog=document.getElementById('research-dialog');
   if(dialog&&event.key==='Escape'){event.preventDefault();closeResearch();return;}
   if(dialog&&event.key==='Tab'){const items=[...dialog.querySelectorAll('button,input,select,summary,a[href]')].filter(x=>!x.disabled&&x.getClientRects().length);const first=items[0],last=items.at(-1);if(event.shiftKey&&(document.activeElement===first||document.activeElement===dialog)){event.preventDefault();last?.focus();}else if(!event.shiftKey&&(document.activeElement===last||document.activeElement===dialog)){event.preventDefault();first?.focus();}}
-  const detailDialog=!dialog&&document.querySelector('.detail-panel[role="dialog"]');
+  const detailDialog=!dialog&&document.querySelector('.detail-panel[role="dialog"], .picker-panel[aria-label="Choose ship"]');
   if(detailDialog&&event.key==='Tab'){const items=[...detailDialog.querySelectorAll('button,input,select,summary,a[href]')].filter(x=>!x.disabled&&x.getClientRects().length);const first=items[0],last=items.at(-1);if(event.shiftKey&&document.activeElement===first){event.preventDefault();last?.focus();}else if(!event.shiftKey&&document.activeElement===last){event.preventDefault();first?.focus();}}
   const artDialog=document.getElementById('ship-art-lightbox');
   if(artDialog&&event.key==='Tab'){
@@ -1195,7 +1332,8 @@ document.addEventListener('keydown', event => {
   else if(event.key==='Escape' && state.profileGearId){state.profileGearId=null;render();}
   else if(event.key==='Escape' && state.profileLoadoutPicker!==null){state.profileLoadoutPicker=null;render();}
   else if (event.key==='Escape' && state.detail?.kind==='ship') closeShipProfile();
-  else if (event.key==='Escape' && (state.picker||state.detail)) {state.picker=null;state.detail=null;render();}
+  else if (event.key==='Escape' && state.picker) closePicker();
+  else if (event.key==='Escape' && state.detail) {state.detail=null;render();}
 });
 function openLinkedContentRoute(hash){
   if(hash.startsWith('#/fleet?')){
@@ -1245,29 +1383,29 @@ async function syncData() {
     const result=await loadLiveCatalogs();
     if (result.ships) {
       // Reviewed local ships share the same saved ID scheme as the optional roster feed.
-      const retained=SHIPS.filter(ship=>ship.source==='avalon-verified'||!ship.id.startsWith('lyc-'));
-      SHIPS.splice(0,SHIPS.length,...mergeShipCatalog(retained,result.ships));
+      SHIPS.splice(0,SHIPS.length,...mergeShipCatalog(builtins.ships,result.ships));
       refreshShipIndex(SHIPS);
     }
     if (result.equipment) {
-      EQUIPMENT.splice(0,EQUIPMENT.length,...mergeEquipmentCatalog(EQUIPMENT.filter(x=>!x.id.startsWith('fer-')),result.equipment));
+      EQUIPMENT.splice(0,EQUIPMENT.length,...mergeEquipmentCatalog(builtins.equipment,result.equipment));
     }
+    identities=catalogIdentities(SHIPS,EQUIPMENT);
     state.sync={status:result.ships&&result.equipment?'ready':result.ships||result.equipment?'partial':'failed',
       ships:result.ships?.length||0,equipment:result.equipment?.length||0,
       shipVersion:result.shipVersion,checkedAt:result.checkedAt,errors:result.errors};
-    if (result.ships) {
-      state.suggestPreview=null;
-      for (const mode of MODES) state.workspaces[mode.id]=normalizeWorkspace(state.pendingPlans?.[mode.id]||state.workspaces[mode.id],mode.id);
-      state.pendingPlans=null;
-      savePlans();
-    }
+    if (result.ships) state.suggestPreview=null;
     schedulePage()?refreshEventView():render();
   } catch(error) {
     state.sync={...state.sync,status:'failed',errors:[error.message]}; schedulePage()?refreshEventView():render();
   }
 }
+window.addEventListener('storage',event=>{
+  if(event.key!==ACCOUNT_KEY&&event.key!==null)return;
+  invalidateAccountPreview();
+  if(['account','fleet','ships','equipment'].includes(state.page))render();
+});
 const sidebar=setupSidebar(document,window);
-loadPlans();
+state.plans=readPlans(readPlanStorage);
 loadTierBoards();
 loadSuggestOptions();
 const savedEncounter=encounter(state.suggestOptions.scenario);

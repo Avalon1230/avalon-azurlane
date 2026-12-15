@@ -108,7 +108,7 @@ function renderResearchNotes(slot,mode){
     '<p>These guides discuss particular gear and matchups. They are not a ranked build for this ship.</p>'+
     '<ul>'+entries+'</ul></details>';
 }
-export function renderLoadoutAlternatives(model,slotIndex,{query='',limit=50,combatContext={}}={}) {
+export function renderLoadoutAlternatives(model,slotIndex,{query='',limit=50,combatContext={},report=null}={}) {
   const slot=model?.slots?.find(s=>s.index===slotIndex);
   if(!slot)return '';
   const filtered=filteredLoadoutCandidates(slot,query);
@@ -122,9 +122,9 @@ export function renderLoadoutAlternatives(model,slotIndex,{query='',limit=50,com
     return '<div class="loadout-choice">'+
       '<button type="button" class="loadout-choice-inspect" data-action="'+(aug?'loadout-augment-inspect':'loadout-inspect')+'"'+
         (aug?' data-augment="'+E(item.id)+'"':' data-equip="'+E(item.id)+'"')+
-        ' aria-label="Inspect '+E(item.name)+'">'+icon+
+        ' aria-label="Inspect '+E(item.name)+(!aug&&report?' · '+E(report(item)):'')+'">'+icon+
         '<span><strong>'+E(item.name)+'</strong><small>'+E(item.rarity||'Unverified')+
-        ' · '+E(scope)+'</small></span></button>'+
+        ' · '+E(scope)+'</small>'+(!aug&&report?'<small class="account-report">'+E(report(item))+'</small>':'')+'</span></button>'+
       '<button type="button" class="outline-btn compact" data-action="loadout-select"'+
         ' data-slot="'+slot.index+'" data-equip="'+E(item.id)+'"'+
         (slot.selected?.id===item.id?' disabled':'')+'>'+

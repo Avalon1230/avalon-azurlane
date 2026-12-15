@@ -180,7 +180,7 @@ function statPanel(data, level, wiki=null) {
     ?(active==='levelBase'?'Koumakan Wiki · base stats (no enhancements).':
       'Koumakan Wiki · level 100+ stats at 100 affinity with max enhancements.')
     :'Lycoris game-data snapshot · may use a different affinity/enhancement basis.';
-  return profilePanel('Statistics','<div class="ship-profile-choices" role="group" aria-label="Stat level">'+choices+
+  return profilePanel('Statistics','<p class="ship-data-source">Reference levels and forms · Your personal level is recorded separately.</p><div class="ship-profile-choices" role="group" aria-label="Stat level">'+choices+
     '</div><div class="ship-stat-grid">'+vals+'</div><p class="ship-data-source">'+E(note)+'</p>','ship-profile-stats');
 }
 
@@ -302,7 +302,7 @@ function sourcePanel(data, ship, wiki=null) {
     (sourceId?'<small>Ship ID '+E(sourceId)+'</small>':''));
 }
 
-export function renderShipProfile({ ship = null, data = null, status = 'idle', level='level120', skinIndex=0, artVariant='default', viewerOpen=false, artworkSkins=[], wikiFacts=null, loadoutModel=null, researchState={}, researchView={}, error='' } = {}) {
+export function renderShipProfile({ inventory='', ship = null, data = null, status = 'idle', level='level120', skinIndex=0, artVariant='default', viewerOpen=false, artworkSkins=[], wikiFacts=null, loadoutModel=null, researchState={}, researchView={}, error='' } = {}) {
   const reviewedSkin=artworkSkins.find(skin=>skin.shipName && skin.eventId);
   const name = data?.names?.en || ship?.name || reviewedSkin?.shipName || 'Ship profile';
   const back='<button type="button" class="outline-btn compact" data-action="profile-back">← Back to roster</button>';
@@ -313,7 +313,7 @@ export function renderShipProfile({ ship = null, data = null, status = 'idle', l
         ? 'We could not find this ship’s details in our current records.'
         : 'Loading ship statistics, skills and equipment information…';
     return '<div class="ship-profile-page"><div class="ship-profile-loading">'+
-      '<h1>'+E(name)+'</h1><p>'+message+'</p>'+back+
+      '<h1>'+E(name)+'</h1><p>'+message+'</p>'+back+inventory+
       (status==='failed'?'<button type="button" class="outline-btn compact" data-action="profile-retry">Retry loading</button>':'')+
       (error&&status==='failed'?'<small>'+E(error)+'</small>':'')+
       '</div>' + (reviewedSkin ? artworkPanel({names:{en:name},eventId:reviewedSkin.eventId},skinIndex,artworkSkins,artVariant) +
@@ -326,7 +326,7 @@ export function renderShipProfile({ ship = null, data = null, status = 'idle', l
   const actions='<div class="ship-profile-toolbar" role="group" aria-label="Ship profile actions">' + back +
     (ship ? '<button type="button" class="primary-btn compact" data-action="add-ship" data-ship="' + E(ship.id) + '">+ Assign to fleet</button>' : '') +
     '</div>';
-  return '<div class="ship-profile-page">'+actions+profileHead(ship,data,skinIndex,artworkSkins,wiki,loadoutModel,artVariant)+
+  return '<div class="ship-profile-page">'+actions+inventory+profileHead(ship,data,skinIndex,artworkSkins,wiki,loadoutModel,artVariant)+
     '<nav class="ship-profile-nav" aria-label="Ship information sections">' +
     [...(loadoutModel?[['Loadout','#ship-profile-loadout']]:[]),
       [research?'Research & Statistics':'Statistics','#ship-profile-stats'],['Gear','#ship-profile-gear'],['Skills','#ship-profile-skills'],...(progression?[['Progression','#ship-profile-progress']]:[]),['Acquisition','#ship-profile-acquire']]

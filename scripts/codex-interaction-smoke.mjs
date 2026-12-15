@@ -112,3 +112,8 @@ await import('./forge-interaction-smoke.mjs');
 
 // Include encounter navigation and persistence evidence in the same QA artifact.
 await import('./cartographer-interaction-smoke.mjs');
+
+// Include MUSTER's isolated browser reports in the same CI artifact.
+await import('./muster-plans-smoke.mjs');
+await import('./muster-suggestions-smoke.mjs');
+await import('./muster-account-smoke.mjs');

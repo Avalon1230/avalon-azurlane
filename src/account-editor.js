@@ -1,0 +1,99 @@
+import {ACCOUNT_KEY,conflict,personalCopy,parseQuantity,saveAccount,supportsRetrofit,accountBackup} from './account.js';
+import {accountEditor,copyFields} from './account-view.js';
+
+export function downloadAccount(snapshot){
+  const blob=new Blob([accountBackup(snapshot)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='avalon-account-v1.json';
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+}
+
+// Keep the native modal outside the re-rendered page. Async feed updates,
+// quota errors and cross-tab events must never discard an in-progress draft.
+export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
+  const row=resolve();
+  if(!row||base.error)return;
+  const previous=base.data[kind][id], ship=kind==='ships';
+  const dialog=document.createElement('dialog');
+  dialog.id='inventory-dialog';
+  dialog.setAttribute('aria-labelledby','inventory-title');
+  dialog.innerHTML=accountEditor(kind,id,row,previous);
+  const form=dialog.querySelector('form'), copies=form.querySelector('#account-copies');
+  let stale=false,saving=false,serial=previous?.copies?.length??0;
+  const error=message=>{
+    const el=form.querySelector('#inventory-error');
+    el.textContent=message;
+    el.focus();
+  };
+  const onStorage=event=>{
+    if(event.key===ACCOUNT_KEY||event.key===null){
+      stale=true;
+      error(conflict);
+    }
+  };
+  const finish=()=>{
+    window.removeEventListener('storage',onStorage);
+    dialog.close();
+    dialog.remove();
+    const opener=document.getElementById(trigger.id);
+    (opener||document.querySelector('.detail-panel .icon-btn')||document.querySelector('#app-content'))?.focus({preventScroll:true});
+  };
+  function draft(){
+    if(!ship)return {quantity:parseQuantity(form.elements.quantity.value)};
+    const list=Array.from(copies.children,group=>personalCopy(group.dataset.copy,
+      group.querySelector('input').value,group.querySelector('select')?.value));
+    if(!list.length&&!(previous?.copies.length))throw Error('Add a copy or choose Set to none.');
+    return {copies:list};
+  }
+  async function save(action){
+    if(saving)return;
+    try{
+      if(stale)throw Error(conflict);
+      const entry=action==='forget'?null:action==='none'?(ship?{copies:[]}:{quantity:0}):draft();
+      const lowerQuantity=!ship&&previous&&entry&&entry.quantity<previous.quantity;
+      if(action==='forget'&&!confirm('Forget all saved information for '+row.name+' ('+id+')? Ownership will be unknown.'))return;
+      if(action==='none'&&ship&&previous?.copies.length&&
+        !confirm('Remove all '+previous.copies.length+' saved copies of '+row.name+' and their levels?'))return;
+      if(lowerQuantity&&!confirm('Reduce '+row.name+' from '+previous.quantity+' to '+entry.quantity+' copies?'))return;
+      saving=true;
+      form.inert=true;
+      await saveAccount({storage,locks:navigator.locks,base,kind,id,entry,
+        isCurrent:()=>!stale&&resolve()?.id===row.id});
+      changed(entry===null?'Record forgotten. Ownership is unknown.':'Inventory saved on this device.');
+      finish();
+    }catch(e){
+      saving=false;
+      form.inert=false;
+      error(e.message);
+    }
+  }
+  form.addEventListener('input',()=>{
+    if(!stale)form.querySelector('#inventory-error').textContent='';
+  });
+  form.addEventListener('submit',event=>{event.preventDefault();void save('edit');});
+  form.addEventListener('click',event=>{
+    const action=event.target.dataset.edit;
+    if(!action||saving)return;
+    if(action==='cancel')return finish();
+    if(action==='add'){
+      const bytes=crypto.getRandomValues(new Uint8Array(16));
+      const copy={id:Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')};
+      copies.insertAdjacentHTML('beforeend',copyFields(copy,serial++,supportsRetrofit(id)));
+      copies.lastElementChild.querySelector('input').focus();
+    }else if(action==='remove'){
+      const group=event.target.closest('fieldset');
+      if(!confirm('Remove '+group.querySelector('legend').textContent+' of '+row.name+' when you save?'))return;
+      group.remove();
+      form.querySelector('[data-edit="add"]').focus();
+    }else if(action==='none'||action==='forget')void save(action);
+  });
+  dialog.addEventListener('cancel',event=>{event.preventDefault();if(!saving)finish();});
+  dialog.addEventListener('keydown',event=>event.stopPropagation());
+  document.body.append(dialog);
+  window.addEventListener('storage',onStorage);
+  dialog.showModal();
+}

@@ -6,7 +6,11 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** This branch’s designated live release is v0.8.18, released on 2026-12-14. This date records metadata finalization on PR #43. Production rollout requires independent release-state QA and separate Commander approval. [Finalization authorization](https://github.com/Avalon1230/avalon-azurlane/pull/43#issuecomment-7687932535).
+**Release status:** The live release is v0.8.18. This branch’s v0.8.19 preview is unreleased and awaits independent implementation QA.
+
+**Account Intelligence** keeps one manual collection in this browser. Open a ship profile or equipment dossier, choose **Edit inventory**, then save individual ships, optional levels and retrofit status, or an exact equipment quantity. A zero confirms none. Forgetting a record makes ownership unknown again. Open **Account Intelligence** to review totals, unresolved IDs and export a private JSON backup. Restore and import are unavailable. Clearing site data removes your records.
+
+In **Fleet Lab**, switch to confirmed ships for this session to restrict new suggestions. Reviewed retrofit roles require a reported completed retrofit. Your original candidate checkmarks and locked assignments stay separate. Gear totals include equipped copies and never limit loadout choices. [Scope, evidence and limitations](docs/reconciliation/muster.md)
 
 Open **Fleet Lab**, select Campaign, Events or Operation Siren, then choose a named encounter. Each dossier separates entry rules and resources from reported battle behavior. Its links lead to the exact event run, ship profile or equipment design. Suggestions still match ship roles. [Encounter sources and coverage](docs/reconciliation/cartographer.md)
 

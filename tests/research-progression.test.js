@@ -3,7 +3,27 @@ import assert from 'node:assert/strict';
 import {RESEARCH_PROGRESSION_DATA as data} from '../src/research-progression-data.js';
 import {researchProgression as calculate,researchSkill} from '../src/research-progression.js';
 import {renderResearchStats,renderResearchGear,renderResearchSkills} from '../src/research-stats-view.js';
+import {compareResearch} from '../src/research-comparison.js';
 import {luaTable,luaRecord} from '../scripts/lua-data.mjs';
+test('QA-MUSTER-02: Gouden Leeuw gains one AA mount at Dev 20 and retains it through Dev 30',()=>{
+ const stage=data.records['119901'].development[19];
+ assert.deepEqual([stage.id,stage.lv,stage.effect_breakout,stage.effect_base],[4220,20,1199013,[2,1,2]]);
+ for(const level of [100,120,125])for(let dev=19;dev<=30;dev++){
+  const model=calculate('119901',{dev,level});
+  assert.equal(model.status,'calculated');
+  assert.deepEqual(model.slots.map(s=>s.mounts),[2,1,dev<20?1:2]);
+  assert.deepEqual(model.slots[2].types,[6]);
+  assert.equal(compareResearch(model,'previous').slots[2].mounts,dev===20?1:0);
+ }
+ const selected=calculate('119901',{dev:20});
+ assert.equal(selected.formId,1199013);
+ const stats=renderResearchStats(selected,'level120',selected.id,selected,{compare:'previous'});
+ assert.match(stats,/Change from Dev 19/);
+ assert.match(stats,/Slot 3: \+1 mount\b/);
+ assert.match(stats,/Planning reference/);
+ assert.match(stats,/checked 2026-12-14/);
+ assert.match(renderResearchGear(selected),/Anti-air gun[^]*?2 mounts/);
+});
 test('Neptune exact client reference arithmetic at Dev 0/5/10/20/30',()=>{
  // HP base 815 + 119*19.890; milestone HP 0/199/199/597/1193; affinity 1.06.
  const expected=[[0,3372,122,116,94],[5,3583,124,118,94],[10,3583,129,122,104],[20,4005,146,139,123],[30,4637,172,164,152]];
