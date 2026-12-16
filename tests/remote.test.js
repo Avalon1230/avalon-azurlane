@@ -34,8 +34,9 @@ test('equipment parser reads highest reported enhancement without inventing acqu
 test('merge preserves old fleet IDs, ship map lookup, and alternate gear variants',()=>{
   const remote=normalizeShips(ships);
   remote[0].name='Musashi';remote[0].hull='BB';
+  // A different GroupID with the same name must not replace the original.
   const merged=mergeShipCatalog(SHIPS,remote);
-  assert.equal(merged.filter(x=>x.name==='Musashi').length,1);
+  assert.deepEqual(merged.filter(x=>x.name==='Musashi').map(x=>x.sourceId),['30510','10000']);
   assert.ok(merged.some(x=>x.id==='musashi'));
   const oldMap=new Map(SHIP_MAP);
   refreshShipIndex(merged);
@@ -47,7 +48,8 @@ test('merge preserves old fleet IDs, ship map lookup, and alternate gear variant
   external[0].name='Improved Hydraulic Rudder';
   external[1].name='Improved Hydraulic Rudder';
   const gearMerge=mergeEquipmentCatalog(EQUIPMENT,external);
-  assert.ok(gearMerge.find(x=>x.id==='rudder'));
+  assert.equal(gearMerge.find(x=>x.id==='rudder').sourceId,undefined);
+  assert.ok(gearMerge.some(x=>x.id===external[0].id));
   assert.ok(gearMerge.some(x=>x.id===external[1].id));
 });
 
@@ -82,7 +84,7 @@ test('source identity keeps different ships sharing the same name as separate re
   assert.equal(merged.length,source.length);
   assert.deepEqual(merged.filter(x=>x.name==='Enterprise').map(x=>x.sourceId),['10706','20232']);
   assert.deepEqual(merged.filter(x=>x.name==='Neptune').map(x=>x.sourceId),['29901','1010001']);
-  const editorial=[{id:'enterprise',name:'Enterprise',hull:'CV'}];
+  const editorial=[{id:'enterprise',sourceId:'10706',name:'Enterprise',hull:'CV'}];
   const withEditorial=mergeShipCatalog(editorial,source);
   assert.equal(withEditorial.filter(x=>x.name==='Enterprise').length,2);
   assert.equal(new Set(withEditorial.filter(x=>x.name==='Enterprise').map(x=>x.sourceId)).size,2);

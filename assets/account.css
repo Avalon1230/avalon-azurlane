@@ -1,0 +1,80 @@
+/* Personal inventory. Private totals use text and never remote image URLs. */
+.account-page, .inventory-panel, .inventory-filter, #inventory-dialog {
+  color: var(--text);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+.account-page {display:grid; gap:18px; grid-template-columns:minmax(0,1fr); max-width:1120px}
+.account-page p, .inventory-panel p, #inventory-dialog p, .inventory-note {
+  color:#b9cddd; line-height:1.55; margin:.4em 0; font-size:14px
+}
+.account-metrics {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0;
+  border:1px solid #28516a; border-radius:14px; background:linear-gradient(110deg,#12334a,#0e1c30);
+}
+.account-metrics div {padding:20px; border-inline-start:1px solid #29506a}
+.account-metrics div:first-child {border:0}
+.account-metrics dt {color:#e3eefb; font-weight:600}
+.account-metrics dd {margin:0; color:#b9cddd; font-size:13px}
+.account-metrics dd:first-of-type {font-size:clamp(24px,3vw,36px); font-weight:700; font-variant-numeric:tabular-nums; color:var(--aqua)}
+.account-backup, .account-list, .inventory-panel, #inventory-dialog {
+  border:1px solid #294960; background:#0f2034; padding:20px; border-radius:12px
+}
+.account-list header, .account-backup, .inventory-panel, .inventory-filter, .editor-actions {
+  display:flex; align-items:center; gap:12px; justify-content:space-between; flex-wrap:wrap
+}
+.account-backup>div, .inventory-panel>div {flex:1 1 270px; min-width:0}
+.account-backup p, .inventory-panel p {max-width:72ch; margin-bottom:0}
+.account-list h2 {font-size:20px; margin:0}
+.account-list ul {margin:12px 0 0; padding:0; list-style:none}
+.account-record {
+  display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto; gap:14px;
+  padding:14px 0; border-top:1px solid #294960; align-items:center
+}
+.account-record:last-child {padding-bottom:0}
+.account-record b, .account-report, .inventory-panel strong {color:var(--aqua)}
+.account-record small {display:block; font-size:13px; color:#b9cddd; margin-top:.25em}
+.account-unresolved {border-color:#957445}
+.account-unresolved h2 {color:var(--gold)}
+.inventory-panel {padding:13px 18px; margin:0 0 16px}
+.inventory-panel .eyebrow {display:block; margin-bottom:2px}
+.inventory-panel strong {font-size:16px}
+.inventory-panel ul {margin:.4em 0; padding-left:1.4em}
+.inventory-panel p {font-size:13px}
+.inventory-filter {margin:12px 0 18px}
+.inventory-filter label {display:flex; gap:10px; align-items:center}
+.inventory-filter select, #inventory-dialog select, #inventory-dialog input {
+  padding:10px; background:#081729; color:var(--text); border:1px solid #4c718f; border-radius:7px; min-height:42px
+}
+#inventory-dialog {width:min(520px,94vw); max-height:88dvh; padding:24px; box-shadow:0 22px 80px #030813ba}
+#inventory-dialog::backdrop {background:rgba(2,9,19,.8)}
+#inventory-dialog h2 {margin:.3em 0; font-size:22px; line-height:1.2}
+#inventory-dialog fieldset {border:1px solid #345771; padding:12px; border-radius:8px; margin:14px 0; min-width:0}
+#inventory-dialog legend {font-size:12px; color:var(--aqua); padding:0 4px; max-width:100%}
+#inventory-dialog label {display:grid; gap:4px; min-width:0; margin:.6em 0; font-weight:600}
+#inventory-dialog input, #inventory-dialog select {width:100%; min-width:0; font-weight:400; font-size:16px}
+#inventory-dialog .editor-actions {margin-top:14px}
+#inventory-dialog .editor-actions:last-child {justify-content:flex-end; padding-top:14px; border-top:1px solid #345771}
+#inventory-dialog button, .inventory-panel button, .account-page button {min-height:42px}
+.inventory-error, #inventory-dialog .inventory-error {color:#ffb5b9}
+.inventory-error:empty {display:none}
+.inventory-badge {
+  display:block; position:absolute; inset:auto 4px 5px; padding:3px 4px;
+  background:#081729ee; color:#89fbff; font-size:12px; line-height:1.2; font-weight:700;
+  z-index:3; text-align:center; border-radius:5px; overflow-wrap:anywhere
+}
+.ship-roster-portrait:has(.inventory-badge), .equipment-roster-art:has(.inventory-badge) {position:relative}
+.inventory-glyph {display:grid; height:100%; place-items:center; color:#d2e8f7; font-size:16px}
+@media(max-width:1000px) {
+  .account-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .account-metrics div {padding:14px}
+  .account-metrics div:nth-child(odd) {border-inline-start:0}
+  .account-metrics div:nth-child(n+3) {border-top:1px solid #29506a}
+}
+@media(max-width:600px) {
+  .account-backup, .account-list, .inventory-panel, #inventory-dialog {padding:14px}
+  .account-record {grid-template-columns:minmax(0,1fr); justify-items:start; gap:8px}
+  .account-list h2 {font-size:18px}
+  #inventory-dialog .editor-actions {gap:6px}
+  .inventory-filter {gap:8px}
+}

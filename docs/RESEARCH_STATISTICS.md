@@ -1,6 +1,10 @@
+## MUSTER progression correction • v0.8.19 preview
+
+Gouden Leeuw’s AA mount count increases at Dev 20. The calculation now uses the reviewed December projection. It does not change equipment quantities, personal records, assigned gear, Shipyard missions or combat formulas. See [QA-MUSTER-02 verification](reconciliation/muster-progression.md).
+
 ## v0.8.9 comparisons
 
-The calculation and data below are unchanged. The combined panel now compares completed stages at the same ship level and 100 affinity, including exact signed stat differences, mount/preload changes, efficiency percentage points and skill replacements. See [Ship profile UX](SHIP_PROFILE_UX.md) for baseline choices and unavailable-state behavior.
+The combined panel compares completed stages at the same ship level and 100 affinity, including exact signed stat differences, mount/preload changes, efficiency percentage points and skill replacements. See [Ship profile UX](SHIP_PROFILE_UX.md) for baseline choices and unavailable-state behavior.
 
 # Research statistics: calculation and QA references
 
@@ -14,7 +18,7 @@ The displayed setup uses **100 affinity**, no equipment, Fleet Technology, Meowf
 
 ## Source identity
 
-Pinned repository: [AzurLaneTools/AzurLaneLuaScripts](https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/3fb6befa2f969bd879de2341cdf41a571852a95f), commit `3fb6befa2f969bd879de2341cdf41a571852a95f` (EN 9.3.390), checked 2026-11-13. Exact Git blob and SHA-256 hashes for all ten inputs are embedded in `RESEARCH_PROGRESSION_DATA.sources`.
+The [pinned EN extraction](https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/9157783ef9c9ddb502f1defe398be84377f2d641) uses commit `9157783ef9c9ddb502f1defe398be84377f2d641` (EN 9.4.82), checked 2026-12-14. Exact Git blob and SHA-256 hashes for all ten inputs are embedded in `RESEARCH_PROGRESSION_DATA.sources`.
 
 | Client path | Purpose |
 | --- | --- |
@@ -55,6 +59,7 @@ All cases use 100 affinity and no external bonuses. These are source-based arith
 
 | Ship/setup | Expected and tested result |
 | --- | --- |
+| Gouden Leeuw, Lv100 / 120 / 125 | Third slot AA mounts 1 at Dev19, 2 at Dev20 through Dev30. Compared with the previous stage the change is +1 at Dev20 only. |
 | Neptune, Lv120 Dev0 / 5 / 10 / 20 / 30 | HP 3372 / 3583 / 3583 / 4005 / 4637; FP 122 / 124 / 129 / 146 / 172 |
 | Neptune, Lv100 Dev2 | FP `floor((32 + 99*0.700 + floor(94/100))*1.06) = 107`; omitting the intermediate floor incorrectly gives 108 |
 | Neptune, Lv125 Dev5 | HP 3689 |
@@ -66,7 +71,7 @@ All cases use 100 affinity and no external bonuses. These are source-based arith
 
 `tests/research-progression.test.js` checks these cases, all 1,457 Dev configurations at level 125, all 170 Fate configurations, missing/contradictory/overflow data, skill parameters and immutable inputs. Application tests exercise Neptune's stats and level tabs, Drake's Fate skills, saved state and combat rejection on four viewport widths.
 
-`node scripts/verify-research-progression.mjs` downloads all ten pinned sources, verifies both hashes, rebuilds the selected records and compares them exactly. It also checks the relevant original formula statements. This runs in GitHub Actions alongside the existing mission and combat source checks. The local build helper uses ignored source caches; the network verifier independently reproduces its output without those caches.
+`node scripts/verify-research-progression.mjs` downloads all ten pinned sources, verifies both hashes, rebuilds the selected records and compares them exactly. It also checks the relevant original formula statements. This runs in GitHub Actions alongside the existing mission and combat source checks. The verifier also checks both JP and CN blueprint and stage files against the [reviewed pins](reconciliation/muster-review.json). Run `node scripts/build-research-progression.mjs` to regenerate from those ten EN sources. Both commands fetch pinned sources by default. For offline checks, pass `--local` after placing those files under `.audit/muster-progression/` with their regional paths intact. Both modes verify the same SHA-256 values.
 
 ## Still outside this feature
 

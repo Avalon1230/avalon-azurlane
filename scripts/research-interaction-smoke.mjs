@@ -15,7 +15,7 @@ const server=createServer((req,res)=>{
  try{res.setHeader('Content-Type',({'.js':'text/javascript','.css':'text/css','.html':'text/html','.json':'application/json'})[extname(file)]||'text/plain');res.end(readFileSync(file));}catch{res.writeHead(404).end();}
 });
 await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port;
-const ships=Object.values(RESEARCH_MANIFEST.records).map(r=>({id:r.id,name:r.name,hullType:r.id==='99901'?'Battleship':'Light Cruiser',nationality:'Royal Navy',rarity:r.classification==='DR'?'Decisive':'Priority'}));
+const ships=Object.values(RESEARCH_MANIFEST.records).map(r=>({id:r.id,name:r.name,hullType:r.id==='99901'?'Battleship':r.id==='119901'?'Heavy Cruiser':'Light Cruiser',nationality:'Royal Navy',rarity:r.classification==='DR'?'Decisive':'Priority'}));
 ships.push({id:'970101',name:'Hunter META',hullType:'Destroyer',nationality:'META',rarity:'Elite'});
 ships.push({id:'10706',name:'Enterprise',hullType:'Aircraft Carrier',nationality:'Eagle Union',rarity:'Super Rare'});
 ships.push({id:'970701',name:'Hiryuu META',hullType:'Aircraft Carrier',nationality:'META',rarity:'Super Rare'});
@@ -23,7 +23,7 @@ ships.push(...Array.from({length:100},(_,i)=>({id:String(10000+i),name:'Fixture 
 const details=Object.fromEntries(ships.map(s=>[s.id,{id:s.id,names:{en:s.name},nationality:s.nationality,hullType:s.hullType,rarity:s.rarity,slots:[],skills:[],stats:{level120:{health:100}},obtainedFrom:{obtainedFrom:'Research and Development'}}]));
 const equipment=Object.fromEntries(Array.from({length:110},(_,i)=>[String(99000+i),{name:'Fixture auxiliary '+i,type:10,rarity:3,stats:{},ship_type_forbidden:[]}]));
 for(const item of Object.values(COMBAT_DATA.equipment))equipment[item.id]={name:item.name,type:item.type,rarity:item.rarity,stats:{},ship_type_forbidden:item.hull_restriction};
-const saved={'99901':{general:{0:'fer-24140'}}};
+const saved={'99901':{general:{0:'fer-24140'}},'119901':{general:{0:'fer-33040'}}};
 mkdirSync('.audit/research-screens',{recursive:true});
 const mixedTiles=new Map();
 const browser=await chromium.launch(process.env.CHROME_PATH?{executablePath:process.env.CHROME_PATH}:{channel:'chrome'});
@@ -109,6 +109,33 @@ try{
   assert.equal(await page.locator('[data-research-delta="luck"]').innerText(),'+7');
   assert.equal(await page.locator('[data-research-skill="18290"]').count(),1);
   await page.screenshot({path:'.audit/research-screens/profile-'+width+'.png',fullPage:true});
+  await page.evaluate(()=>location.hash='#/ships/119901');
+  await page.locator('.ship-profile-identity h1').filter({hasText:'Gouden Leeuw'}).waitFor();
+  await page.locator('#research-detailed').check();
+  await page.locator('#research-compare').selectOption('previous');
+  for(const dev of [19,20,21,30]){
+   await page.locator('#research-dev').selectOption(String(dev));
+   const aa=await page.locator('[data-research-slot="2"]').innerText();
+   assert.match(aa,/Anti-air gun/i);
+   assert.match(aa,dev===19?/1 mount\b/:/2 mounts\b/);
+   assert.equal(await page.locator('[data-loadout-slot="0"] [data-equip="fer-33040"]').count(),1);
+   assert.match(await page.locator('[data-loadout-slot="0"] .loadout-choice-status').innerText(),/Your pick/i);
+   if(dev===20){
+    await page.locator('.research-upgrade-changes summary').click();
+    assert.match(await page.locator('.research-comparison-basis').innerText(),/Dev 19/);
+    assert.match(await page.locator('.research-upgrade-changes').innerText(),/Slot 3: \+1 mount\b/);
+    await page.locator('#ship-profile-stats').screenshot({path:'.audit/research-screens/dev20-'+width+'.png'});
+    await page.locator('[data-loadout-slot="0"] .loadout-tile-more').click();
+    assert.match(await page.locator('.combat-comparison').innerText(),/Dev\/Fate setup is not supported/);
+    await page.keyboard.press('Escape');
+   }
+  }
+  await page.reload();
+  assert.equal(await page.locator('#research-dev').inputValue(),'30');
+  assert.match(await page.locator('[data-research-slot="2"]').innerText(),/2 mounts\b/);
+  assert.deepEqual(await page.evaluate(()=>JSON.parse(localStorage.getItem('avalon.azurlane.loadouts.v1'))),saved);
+  assert.equal(await page.evaluate(()=>localStorage.getItem('avalon.azurlane.account.v1')),null);
+  console.log('PASS '+width+'px Gouden Leeuw Dev 19/20/21/30, comparison, combat guard, retained manual pick, no account write');
   await page.evaluate(()=>location.hash='#/ships/970701');
   await page.locator('.ship-profile-overview.portrait-meta').waitFor();
   assert.equal(await page.locator('#research-dev').count(),0);

@@ -1,5 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import { SHIPS } from '../src/catalog.js';
 import { CURATED_SHIPS, SCENARIOS, curatedProfile, recipe, suggestFleet, gearAdvisories } from '../src/fleet-suggest.js';
 
 const hullMap={
@@ -8,7 +9,7 @@ const hullMap={
   'Guam':'CB','Brest':'CB','Ägir':'CB','Anchorage':'CA','Cheshire':'CA','Plymouth':'CL','Shimanto':'CL','San Diego (Retrofit)':'CL','Helena (Retrofit)':'CL','Unzen':'CA','Laffey II':'DD','Shimakaze':'DD','Harbin':'CL','Noshiro':'CL',
   'U-81':'SS','U-96':'SS','U-47':'SS'
 };
-const ships=CURATED_SHIPS.map((s,i)=>({id:`p-${i}`,name:s.name,hull:hullMap[s.name]}));
+const ships=CURATED_SHIPS.map(s=>({id:SHIPS.find(x=>x.sourceId===s.sourceId).id,sourceId:s.sourceId,name:s.name,hull:hullMap[s.name]}));
 assert.ok(ships.every(s=>s.hull));
 const slotNames={surface:['main-1','main-2','main-3','vanguard-1','vanguard-2','vanguard-3'],sub:['sub-1','sub-2','sub-3'],support:['support-1','support-2','support-3']};
 const fleetIds={opsi:['opsi-a','opsi-b','opsi-c','opsi-d','sub'],campaign:['mob','boss','support','sub'],meta:['meta','sub'],exercises:['attack','defense']};

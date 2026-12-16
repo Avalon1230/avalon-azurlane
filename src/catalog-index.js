@@ -87,26 +87,26 @@ function groupedCards(rows,kind,card,totals,sort='rarity',descending=true,collab
   ).join('');
 }
 
-export function renderCatalogIndex({kind,records,query='',nation='all',collabSeries='all',hull='all',category='all',page=1,renderCard,sourceStatus='ready',sort='rarity',descending=true,rarity='all',shipLimit=SHIP_ROSTER_BATCH_SIZE,equipmentLimit=EQUIPMENT_ROSTER_BATCH_SIZE,broadType='all',equipmentGroup='type',equipmentAdvancedOpen=false,shipAdvancedOpen=false,research=false,researchSeries='all'}){
+export function renderCatalogIndex({inventoryActive=false,kind,records,facetRows=records,query='',nation='all',collabSeries='all',hull='all',category='all',page=1,renderCard,sourceStatus='ready',sort='rarity',descending=true,rarity='all',shipLimit=SHIP_ROSTER_BATCH_SIZE,equipmentLimit=EQUIPMENT_ROSTER_BATCH_SIZE,broadType='all',equipmentGroup='type',equipmentAdvancedOpen=false,shipAdvancedOpen=false,research=false,researchSeries='all'}){
   if(kind!=='ships'&&kind!=='equipment')throw new Error('Unknown catalog');
   if(!Array.isArray(records)||typeof renderCard!=='function')throw new Error('Invalid catalog data');
   if(kind==='equipment')return renderEquipmentIndex({
-    records,query,nation,hull,category,rarity,broadType,group:equipmentGroup,
+    records,query,nation,hull,category,rarity,broadType,group:equipmentGroup,inventoryActive,facetRows,
     sort,descending,advancedOpen:equipmentAdvancedOpen,
     equipmentLimit,renderCard
   });
   const ship=kind==='ships';
-  if (ship && nation === 'all' && !String(query).trim() && hull === 'all' && rarity === 'all' && page === 1 && !research && researchSeries==='all')
+  if (ship && !inventoryActive && nation === 'all' && !String(query).trim() && hull === 'all' && rarity === 'all' && page === 1 && !research && researchSeries==='all')
     return shipNationLanding(records);
-  if(ship && nation === COLLAB_BROWSE_NATION && collabSeries === 'all' && !String(query).trim() && hull === 'all' && rarity === 'all' && page === 1 && !research && researchSeries==='all')
+  if(ship && !inventoryActive && nation === COLLAB_BROWSE_NATION && collabSeries === 'all' && !String(query).trim() && hull === 'all' && rarity === 'all' && page === 1 && !research && researchSeries==='all')
     return shipCollabLanding(records);
   const facetRecords=ship
     ?filterShipBrowseRows(records,{query,hull,rarity,research,researchSeries})
     :filterEquipmentRecords(records,{query,hull,category,rarity});
   const facets=ship ? shipBrowseCounts(facetRecords) : nationCounts(facetRecords,kind);
   const knownNations = new Set((ship ? shipBrowseCounts(records) : nationCounts(records,kind)).map(x => x.nation));
-  const currentNation=nation==='all'||knownNations.has(nation)?nation:'all';
-  const activeSeries=currentNation===COLLAB_BROWSE_NATION&&shipCollabSeriesCounts(records).some(x=>x.series===collabSeries)?collabSeries:'all';
+  const currentNation=inventoryActive||nation==='all'||knownNations.has(nation)?nation:'all';
+  const activeSeries=currentNation===COLLAB_BROWSE_NATION&&(inventoryActive||shipCollabSeriesCounts(records).some(x=>x.series===collabSeries))?collabSeries:'all';
   const filtered=ship
     ?filterShipBrowseRows(facetRecords,{nation:currentNation,collabSeries:activeSeries})
     :filterEquipmentRecords(facetRecords,{nation:currentNation});
@@ -118,7 +118,7 @@ export function renderCatalogIndex({kind,records,query='',nation='all',collabSer
   const batchSize=ship?SHIP_ROSTER_BATCH_SIZE:EQUIPMENT_ROSTER_BATCH_SIZE;
   const visible=ordered.slice(0,Math.max(batchSize,Math.trunc(Number(requestedLimit)||batchSize)));
   const totals=new Map((ship ? shipBrowseCounts(filtered) : nationCounts(filtered,kind)).map(x=>[x.nation,x.count]));
-  const filters=renderShipFilterToolbar({rows:records,query,hull,rarity,sort,descending,open:shipAdvancedOpen,research,researchSeries});
+  const filters=renderShipFilterToolbar({rows:facetRows,query,hull,rarity,sort,descending,open:shipAdvancedOpen,research,researchSeries});
   const text='Showing '+visible.length.toLocaleString()+' of '+ordered.length.toLocaleString()+
     ' matching '+(ship?'ships':'equipment')+' · '+records.length.toLocaleString()+' total';
   const heading = ship

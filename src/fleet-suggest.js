@@ -5,6 +5,8 @@
  * This module does not calculate battle DPS, eHP, fleet skill proc rates or
  * gear-slot optimization. Future verified mechanics can replace the heuristic.
  */
+import {SHIPS} from './catalog.js';
+import {compatible, fleetIdentity, indexFleetShips} from './domain.js';
 import {encounter,scenarioOptions} from './encounters.js';
 export const SUGGEST_SOURCES = Object.freeze({
   ch15: {label:'Chapter 15 strategy (Suchiguma)',url:'https://suchiguma.github.io/guides/chapter-15/'},
@@ -14,52 +16,97 @@ export const SUGGEST_SOURCES = Object.freeze({
   opsi: {label:'OpSi fleet-planning discussion',url:'https://note.com/enrico_pucci/n/ncf3c85aa24dc?hl=en-US'}
 });
 
-const row=(name,roles,sources=['regal'],note='Provisional role classification; inspect skills and gear before deploying.')=>({name,roles,sources,note});
+// GroupIDs checked against the pinned roster in docs/reconciliation/sources.json.
+// Names are for display. A retrofit is a separate role prerequisite.
+const row=(sourceId,name,roles,sources=['regal'],note='Provisional role classification; inspect skills and gear before deploying.')=>Object.freeze({sourceId,name,roles,sources,note});
+const retrofit=(...args)=>Object.freeze({...row(...args),requiresRetrofit:true});
 export const CURATED_SHIPS=Object.freeze([
-  row('Musashi',['bb','barrage','boss','wave'],['ch15','regal']),
-  row('Bismarck Zwei',['bb','boss','control'],['regal','ch16']),
-  row('New Jersey',['bb','boss'],['regal']),
-  row('Alsace',['bb','boss','wave'],['ch16','regal']),
-  row('Vanguard',['bb','boss','support'],['regal']),
-  row('Mecklenburg',['bb','boss'],['research','regal']),
-  row('Lion',['bb','boss'],['regal']),
-  row('Sovetsky Soyuz',['bb','boss'],['regal']),
-  row('Raffaello',['bb','wave','boss'],['ch15','regal']),
-  row('Unicorn (Retrofit)',['carrier','healer','wave','aa'],['ch15','ch16']),
-  row('Aquila',['carrier','healer','wave','damage'],['ch15'], 'Healing role requires the correct aircraft-slot configuration.'),
-  row('Volga',['carrier','healer','damage','wave'],['ch15']),
-  row('Independence (Retrofit)',['carrier','air_support','wave','damage'],['ch15']),
-  row('Essex',['carrier','damage','air_support'],['ch15','regal']),
-  row('Implacable',['carrier','boss','control','damage'],['ch15','regal']),
-  row('Max Immelmann',['carrier','boss','damage'],['research']),
-  row('Fritz Rumey',['carrier','damage','boss'],['research']),
-  row('Yorktown II',['carrier','boss','damage'],['ch15','regal']),
-  row('Hakuryuu',['carrier','boss','damage'],['ch15','regal']),
-  row('Admiral Nakhimov',['carrier','boss','damage'],['research'], 'Full potential depends on verified supporting synergies; not assumed here.'),
-  row('Cowpens',['carrier','healer','wave'],['ch16']),
-  row('Perseus',['carrier','healer','wave'],['regal','opsi']),
-  row('Guam',['tank','aa','wave'],['ch15','ch16']),
-  row('Brest',['tank','boss','wave'],['ch15','regal']),
-  row('Ägir',['tank','boss'],['ch16','regal']),
-  row('Anchorage',['tank','defense'],['ch15','regal']),
-  row('Cheshire',['tank','aa'],['ch15']),
-  row('Plymouth',['support','boss','damage'],['regal','research']),
-  row('Shimanto',['aa','wave','damage','asw'],['ch15','ch16']),
-  row('San Diego (Retrofit)',['aa','damage'],['ch15','regal']),
-  row('Helena (Retrofit)',['debuff','support','boss'],['regal'], 'Debuff timing is not simulated; confirm weapon and attack synchronization.'),
-  row('Unzen',['damage','boss'],['ch15','regal']),
-  row('Laffey II',['aa','asw','defense','damage'],['ch15','ch16']),
-  row('Shimakaze',['damage','asw'],['ch15','regal']),
-  row('Harbin',['aa','damage'],['regal']),
-  row('Noshiro',['tank','damage'],['regal']),
-  row('U-81',['sub'],['ch15']),
-  row('U-96',['sub'],['ch15']),
-  row('U-47',['sub'],['ch15'])
+  row('30510','Musashi',['bb','barrage','boss','wave'],['ch15','regal']),
+  row('40505','Bismarck Zwei',['bb','boss','control'],['regal','ch16']),
+  row('10517','New Jersey',['bb','boss'],['regal']),
+  row('80503','Alsace',['bb','boss','wave'],['ch16','regal']),
+  row('20513','Vanguard',['bb','boss','support'],['regal']),
+  row('49910','Mecklenburg',['bb','boss'],['research','regal']),
+  row('20516','Lion',['bb','boss'],['regal']),
+  row('70502','Sovetsky Soyuz',['bb','boss'],['regal']),
+  row('60508','Raffaello',['bb','wave','boss'],['ch15','regal']),
+  retrofit('20603','Unicorn (Retrofit)',['carrier','healer','wave','aa'],['ch15','ch16']),
+  row('60701','Aquila',['carrier','healer','wave','damage'],['ch15'], 'Healing role requires the correct aircraft-slot configuration.'),
+  row('70701','Volga',['carrier','healer','damage','wave'],['ch15']),
+  retrofit('10722','Independence (Retrofit)',['carrier','air_support','wave','damage'],['ch15']),
+  row('10709','Essex',['carrier','damage','air_support'],['ch15','regal']),
+  row('20707','Implacable',['carrier','boss','control','damage'],['ch15','regal']),
+  row('49911','Max Immelmann',['carrier','boss','damage'],['research']),
+  row('40704','Fritz Rumey',['carrier','damage','boss'],['research']),
+  row('10710','Yorktown II',['carrier','boss','damage'],['ch15','regal']),
+  row('39905','Hakuryuu',['carrier','boss','damage'],['ch15','regal']),
+  row('79902','Admiral Nakhimov',['carrier','boss','damage'],['research'], 'Full potential depends on verified supporting synergies; not assumed here.'),
+  row('10725','Cowpens',['carrier','healer','wave'],['ch16']),
+  row('20606','Perseus',['carrier','healer','wave'],['regal','opsi']),
+  row('11802','Guam',['tank','aa','wave'],['ch15','ch16']),
+  row('89903','Brest',['tank','boss','wave'],['ch15','regal']),
+  row('49905','Ägir',['tank','boss'],['ch16','regal']),
+  row('19903','Anchorage',['tank','defense'],['ch15','regal']),
+  row('29903','Cheshire',['tank','aa'],['ch15']),
+  row('29905','Plymouth',['support','boss','damage'],['regal','research']),
+  row('39906','Shimanto',['aa','wave','damage','asw'],['ch15','ch16']),
+  retrofit('10208','San Diego (Retrofit)',['aa','damage'],['ch15','regal']),
+  retrofit('10205','Helena (Retrofit)',['debuff','support','boss'],['regal'], 'Debuff timing is not simulated; confirm weapon and attack synchronization.'),
+  row('30319','Unzen',['damage','boss'],['ch15','regal']),
+  row('10151','Laffey II',['aa','asw','defense','damage'],['ch15','ch16']),
+  row('30129','Shimakaze',['damage','asw'],['ch15','regal']),
+  row('59901','Harbin',['aa','damage'],['regal']),
+  row('30221','Noshiro',['tank','damage'],['regal']),
+  row('40801','U-81',['sub'],['ch15']),
+  row('40809','U-96',['sub'],['ch15']),
+  row('40802','U-47',['sub'],['ch15'])
 ]);
 
-export const CURATED_BY_NAME=new Map(CURATED_SHIPS.map(p=>[normalizeName(p.name),p]));
-export function normalizeName(name){return String(name||'').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/\s*\(retrofit\)/gi,'').replace(/[^a-z0-9]/gi,'').toLowerCase();}
-export function curatedProfile(ship){return CURATED_BY_NAME.get(normalizeName(ship?.name))||null;}
+// Snapshot the reviewed aliases before any optional feed is merged.
+const aliases=new Map(SHIPS.map(ship=>[ship.sourceId,ship.id]));
+const profiles=new Map(CURATED_SHIPS.map(profile=>[profile.sourceId,profile]));
+export function curatedProfile(ship){
+  if(!ship?.sourceId||ship.ambiguous||aliases.get(ship.sourceId)!==ship.id)return null;
+  return profiles.get(ship.sourceId)??null;
+}
+export function reviewedShips(ships){
+  return [...indexFleetShips(ships).values()].filter(curatedProfile);
+}
+/** Project reported copies onto the reviewed pool. Keep saved locks visible
+ * even when the account or catalog cannot confirm them. */
+export function confirmedRoster(ships,workspace,snapshot,identify){
+  const unavailable=Boolean(snapshot.error)||!snapshot.data;
+  const ids=[],pending=[],warnings=[];
+  if(unavailable)return {ids,pending,warnings,unavailable};
+  function check(ship){
+    const group=ship&&identify(ship);
+    if(!group||group!==ship.sourceId)return 'identity unresolved';
+    const record=snapshot.data.ships[group];
+    if(!record)return 'ownership unrecorded';
+    if(!record.copies.length)return 'reported none';
+    if(curatedProfile(ship)?.requiresRetrofit&&!record.copies.some(copy=>copy.retrofit===true)){
+      return 'retrofit unconfirmed';
+    }
+    return '';
+  }
+  const byId=indexFleetShips(ships);
+  for(const ship of byId.values()){
+    if(!curatedProfile(ship))continue;
+    const reason=check(ship);
+    if(!reason)ids.push(ship.id);
+    else if(reason==='retrofit unconfirmed')pending.push(ship.name);
+  }
+  for(const [fleet,slots] of Object.entries(workspace.fleets)){
+    for(const [slot,id] of Object.entries(slots)){
+      if(!id)continue;
+      const {ship,identityConflict}=fleetIdentity(byId.get(id));
+      const reason=identityConflict?'identity conflict':check(ship);
+      if(reason)warnings.push({fleet,slot,id,name:ship?.name??id,reason});
+    }
+  }
+  return {ids,pending,warnings,unavailable};
+}
+
 export const SCENARIOS=Object.freeze({
   campaign:[{id:'ch15',label:'Chapter 15 (AA / ASW / sustain)'},{id:'ch16',label:'Chapter 16 (late-campaign sustain)'},{id:'general',label:'General campaign (qualitative)'},...scenarioOptions('campaign')],
   opsi:[{id:'sectors',label:'Four-fleet sectors + boss coverage'},{id:'bosses',label:'Four fleets, boss-oriented emphasis'},...scenarioOptions('opsi')],
@@ -126,14 +173,6 @@ const weightOf=(ship,slot,requirement)=>{
   return 5 + ideal*28 + fallback*8 - (requirement.ideal.length>0&&ideal===0?18:0);
 };
 const roleFor=(fleetId,slotId,roleMap)=>R[roleMap[fleetId]?.[slotId]||'vFlex'];
-const isCompatible=(ship,kind)=>{
-  const hull=ship?.hull;
-  if(kind==='main')return ['BB','BC','BBV','BM','CV','CVL','AR','AE'].includes(hull);
-  if(kind==='vanguard')return ['DD','CL','CA','CB'].includes(hull);
-  if(kind==='carrier')return ['CV','CVL'].includes(hull);
-  if(kind==='sub')return ['SS','SSV'].includes(hull);
-  return false;
-};
 
 /** Maximum-weight, unique ship assignment. Hungarian rectangular solver. */
 function solveMax(weights) {
@@ -167,11 +206,11 @@ function solveMax(weights) {
  * The existing workspace is untouched; its assignments are treated as locked.
  * A pure matching heuristic is NOT a claim of optimal combat output.
  */
-export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false,ownedIds=[],excludedIds=[]}) {
+export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false,ownedIds=[],excludedIds=[],confirmed=null}) {
   if(!Object.hasOwn(SCENARIOS,modeId))throw new Error('Unknown mode');
   if(!workspace||workspace.modeId!==modeId||!workspace.fleets)throw new Error('Workspace does not match mode');
   if(!Array.isArray(ships))throw new Error('Missing ship catalog');
-  const indexed=new Map(ships.filter(s=>s&&typeof s.id==='string').map(s=>[s.id,s]));
+  const indexed=indexFleetShips(ships);
   const used=new Set();const locked=[];
   const slots=[];const roleMap=recipe(modeId,scenario);
   for(const [fleetId,fleet] of Object.entries(workspace.fleets)){
@@ -179,35 +218,48 @@ export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false
       const kind=slotId.startsWith('main-')?'main':slotId.startsWith('vanguard-')?'vanguard':slotId.startsWith('support-')?'carrier':'sub';
       const requirement=roleFor(fleetId,slotId,roleMap);
       if(shipId){
-        const ship=indexed.get(shipId);
-        if(!ship||!isCompatible(ship,kind)||used.has(shipId))throw new Error('Existing assignments invalid; correct them first');
-        used.add(shipId);locked.push({fleetId,slotId,shipId,name:ship.name,kind,requirement:requirement.name});
+        const {ship,label,identityConflict}=fleetIdentity(indexed.get(shipId));
+        if(typeof shipId!=='string'||(ship&&!compatible(ship,kind))||used.has(shipId))throw new Error('Existing assignments invalid. Resolve duplicate ships or incompatible hulls first.');
+        used.add(shipId);
+        locked.push({fleetId,slotId,shipId,sourceId:ship?.sourceId,hull:ship?.hull,
+          name:ship?.name??label+' · '+shipId,unresolved:!ship,identityConflict,kind,requirement:requirement.name});
       } else slots.push({fleetId,slotId,kind,requirement});
     }
   }
-  const allowed=new Set(ownedIds),excluded=new Set(excludedIds);
-  const pool=ships.filter(ship=>curatedProfile(ship)&&!used.has(ship.id)&&!excluded.has(ship.id)&&(!ownedOnly||allowed.has(ship.id)));
-  const shipsByIndex=[...pool];
+  if(confirmed?.unavailable)throw new Error('Account records are unavailable.');
+  const allowed=new Set(confirmed?confirmed.ids:ownedIds),excluded=new Set(excludedIds);
+  const shipsByIndex=[...indexed.values()].filter(ship=>curatedProfile(ship)&&!used.has(ship.id)&&!excluded.has(ship.id)&&(!(ownedOnly||confirmed)||allowed.has(ship.id)));
   // Every slot also has its own empty option. -10000 excludes incompatible hulls.
-  const matrix=slots.map((slot,index)=>[...shipsByIndex.map(ship=>isCompatible(ship,slot.kind)?weightOf(ship,slot,slot.requirement):-10000),...slots.map((_,j)=>j===index?0:-10000)]);
+  const matrix=slots.map((slot,index)=>[...shipsByIndex.map(ship=>compatible(ship,slot.kind)?weightOf(ship,slot,slot.requirement):-10000),...slots.map((_,j)=>j===index?0:-10000)]);
   const assignment=solveMax(matrix);
   const plan=structuredClone(workspace),changes=[],missing=[],notes=[],sources=new Set();
   for(let i=0;i<slots.length;i++){
     const slot=slots[i],j=assignment[i];
     const ship=j>=0&&j<shipsByIndex.length?shipsByIndex[j]:null;
-    if(!ship||!isCompatible(ship,slot.kind)){missing.push({fleetId:slot.fleetId,slotId:slot.slotId,role:slot.requirement.name});continue;}
+    if(!compatible(ship,slot.kind)){missing.push({fleetId:slot.fleetId,slotId:slot.slotId,role:slot.requirement.name});continue;}
     plan.fleets[slot.fleetId][slot.slotId]=ship.id;
     const profile=curatedProfile(ship);
     const matched=slot.requirement.ideal.filter(r=>profile.roles.includes(r));
     const rationale=matched.length?`Reviewed role match: ${matched.join(' + ')}`:'Compatible hull; requested role NOT verified for this ship';
-    changes.push({fleetId:slot.fleetId,slotId:slot.slotId,shipId:ship.id,name:ship.name,hull:ship.hull,role:slot.requirement.name,rationale,qualified:matched.length>0,note:profile.note,sources:profile.sources});
+    changes.push({fleetId:slot.fleetId,slotId:slot.slotId,shipId:ship.id,sourceId:ship.sourceId,name:ship.name,hull:ship.hull,role:slot.requirement.name,rationale,qualified:matched.length>0,requiresRetrofit:profile.requiresRetrofit,note:profile.note,sources:profile.sources});
     for(const id of profile.sources)sources.add(id);
   }
-  for(const row of locked){const profile=curatedProfile(indexed.get(row.shipId));if(!profile){notes.push(`Locked ${row.name} has no reviewed capability profile. Its contribution is not assessed.`)}else{for(const id of profile.sources)sources.add(id);}}
+  for(const row of locked){
+    if(row.unresolved)continue;
+    const profile=curatedProfile(indexed.get(row.shipId));
+    if(!profile){
+      notes.push(`Locked ${row.name} has no reviewed capability profile. Its contribution is not assessed.`);
+      continue;
+    }
+    row.requiresRetrofit=profile.requiresRetrofit;
+    if(confirmed?.warnings.some(warning=>warning.id===row.shipId))continue;
+    for(const id of profile.sources)sources.add(id);
+  }
   const unqualified=changes.filter(x=>!x.qualified);
   if(unqualified.length)notes.push(`${unqualified.length} position(s) filled with hull-compatible candidates whose requested role is unverified. Review before use.`);
   if(missing.length)notes.push(`${missing.length} unfilled position(s); expand the reviewed/owned candidate pool or fill manually.`);
-  if(ownedOnly && allowed.size===0)notes.push('Owned-only filter is enabled but no candidates were selected.');
+  if(confirmed&&!allowed.size)notes.push('No reviewed ships meet the confirmed ownership and form requirements.');
+  else if(ownedOnly&&!allowed.size)notes.push('Owned-only filter is enabled but no candidates were selected.');
   const dossier=encounter(scenario,modeId);
   const role=dossier?.role??scenario;
   if(dossier)notes.push(dossier.label+' · Check the dossier before sortie. Ship roles alone cannot verify entry requirements or battle results.');

@@ -62,8 +62,8 @@ try{
           .every(el=>el.scrollWidth<=el.clientWidth+1)),'Overflow at '+width+' in '+page.url());
     };
     await go('fleet');
-    await page.waitForFunction(key=>JSON.parse(localStorage.getItem(key)).events,storage.plans);
     await locator('#mode-select').selectOption('campaign');
+    await locator('.fleet-slot.filled').filter({hasText:'Prinz Eugen'}).waitFor();
     const shortcut=locator('.encounter-shortcuts a[href="#/fleet?scenario=en-campaign-1504"]');
     await shortcut.focus();await page.keyboard.press('Enter');await at('en-campaign-1504').waitFor();
     await page.goBack();await shortcut.waitFor();

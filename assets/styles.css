@@ -148,6 +148,7 @@
 .suggest-items{border-top:1px solid #294a61;padding:11px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:10px}
 .suggest-item{background:#122f44;border:1px solid #30546c;border-radius:7px;padding:11px 13px;min-width:0}
 .suggest-pos{color:#90b5ce;font-size:10px;display:block;text-transform:uppercase;margin-bottom:6px}
+.suggest-account,.suggest-item,.suggest-cautions{overflow-wrap:anywhere}
 .suggest-item>strong{font-size:13px;color:#e7f7ff}
 .suggest-basis{display:block;font-size:11px;color:#b8d3e4;line-height:1.5;margin-top:6px}
 .suggest-links{display:flex;flex-wrap:wrap;gap:5px 9px;margin-top:10px}
@@ -534,6 +535,7 @@
   gap:10px;margin:0 0 14px;
 }
 .ship-profile-toolbar .primary-btn{margin-left:auto}
+.ship-profile-toolbar [data-action="add-ship"]:disabled{opacity:1;background:#2c2224;border-color:#bc8468;color:#f5c4a1}
 .ship-profile-toolbar button{min-height:35px}
 @media(max-width:450px){
   .ship-profile-toolbar{justify-content:flex-start}
@@ -1161,3 +1163,5 @@
 .deployment-notice{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 20px;background:#293121;border-bottom:1px solid #b8a564;font-size:13px;line-height:1.5}.deployment-notice span{flex:1;min-width:180px}.build-version{white-space:nowrap}
 
 .forge-material-sources{margin:.6rem 0}.forge-material-sources dt{font-weight:650;margin-top:.55rem}.forge-material-sources dd{margin:.12rem 0 .45rem;line-height:1.45}
+.plan-issues,.fleet-slot.reserved span{overflow-wrap:anywhere;color:#f5c4a1}
+.fleet-slot.filled.reserved{background:#2c2224;border-color:#bc8468}
