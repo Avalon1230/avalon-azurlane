@@ -1,0 +1,2330 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-12-17",
+  "clientSources": [
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfg/ship_data_group.lua",
+      "blob": "3b1fda45a2d72772b23165a13d0c20ca5e9dc707",
+      "sha256": "1277f98def87293deabbd4bc1e36f5553f8a7d1086090657c26b304610a90a12"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfg/ship_data_trans.lua",
+      "blob": "5cc272de079493fc711f06be3cb08922d42e5445",
+      "sha256": "34dc7cba97f70f9747e58daeb577d6a722b449578770e9792e4f01282550eba7"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfg/transform_data_template.lua",
+      "blob": "2a52229177a524f89a032eead75750c5654f229e",
+      "sha256": "e81f1209595684c4304224f7f6190cef3af9f22e104a0a29396855e03fe3eb79"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfg/ship_meta_breakout.lua",
+      "blob": "38e62e6c6ffdae8cb9650aa42197a770f2ab3cbc",
+      "sha256": "ed0c3b10d2d406aeb0dd2e8535d6f3b3eb1adfea87aa68f952253f6f6e68caeb"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfg/skill_data_template.lua",
+      "blob": "e246821ae509c84b314fb24b28fd3fbc5f0175a4",
+      "sha256": "48547ccf2cf0abd2a44a18014f214a08ed1d1d9eadbe410ffaa4b5f4ebb74c78"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfgdata/ship_data_template.lua",
+      "blob": "901e95f4a7bb3da36cc882e3f19ed801cd94f22e",
+      "sha256": "82908e2e823f98e9da4202a4724d6ba41bcddc7110c3b28a7f0985a30e732213"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfgdata/ship_data_statistics.lua",
+      "blob": "9a10c62176b3aa0a2577d7a39a87cee811feb0c9",
+      "sha256": "fa80418210edc2f3db5cc6ac1db9d89aa13a0158587dd4c117f3c5f3aa0ccc45"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfgdata/ship_skin_template.lua",
+      "blob": "223a20fdeddcd1cc5ff58a19d8394f2de549d1a8",
+      "sha256": "0ca1efb41040f28c415ec1c4ca966a89be1e3c97e3461fe2169545ff6231dcdb"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "410061ec19cede65943ee5dc46422de6521c8830",
+      "path": "EN/sharecfgdata/ship_data_breakout.lua",
+      "blob": "5d98f67a9df97d492e2414f3bf0d006fa4aaba27",
+      "sha256": "65fdac62a737f6f348b950d7885055122cb9525d122495244eea8c03eef14696"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfg/ship_data_group.lua",
+      "blob": "e2112f62602700f338a8273f30149fc95ee3957f",
+      "sha256": "6a2312384108a9c58b34f2507b2a135e67b01271784972967eceaacbdd03dbad"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfg/ship_data_trans.lua",
+      "blob": "5cc272de079493fc711f06be3cb08922d42e5445",
+      "sha256": "34dc7cba97f70f9747e58daeb577d6a722b449578770e9792e4f01282550eba7"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfg/transform_data_template.lua",
+      "blob": "1023c427d4ecebfb7479243c290f9b6a68661513",
+      "sha256": "d7d79a8d6af1a781b958b4541b3e9740be46fdad2afba20efd50e72c461155fe"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfg/ship_meta_breakout.lua",
+      "blob": "e1b8da8888c1490c2060107775e1ad4fafe6d843",
+      "sha256": "0240a512a8e7ea611af7f5e159ac49733ab655e81e8a23c374115180abd9624f"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfg/skill_data_template.lua",
+      "blob": "512a1af919fe1f24d9e3fe148587b7779a573538",
+      "sha256": "c61d932f0c2a84cf72fbeed2e72e0b02a7870b9dc15c4cd2a2032055212b166e"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfgdata/ship_data_template.lua",
+      "blob": "6c4d70d327c236abfe81ca80cfd2a76337d17f74",
+      "sha256": "2ce59196c170fb22998d2d0771fc7d6b445bd5ac34332c6c4ecfce8804a3beb5"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfgdata/ship_data_statistics.lua",
+      "blob": "0e11f7034dae3673976521ec50123fd56fe92c65",
+      "sha256": "62d3e6c8bc41e34454365d9c066ace1e293f5f00881ec268b491e5b0a227d3af"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfgdata/ship_skin_template.lua",
+      "blob": "54df5a66744f9df2c46cefee52b86a85b83f7b2d",
+      "sha256": "317a6a1b41c2bd85465413043bb2504679eddc3852a5e7ec82a5bbb5f78da56f"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "path": "JP/sharecfgdata/ship_data_breakout.lua",
+      "blob": "0b77b2fd74c8ce371207415430d89b4bb788565d",
+      "sha256": "1ab5331f74191b65b0da56bc77e0ad187142982cd0750a0dc656583cc343b2e3"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfg/ship_data_group.lua",
+      "blob": "40e95528a63a2fa2a1790cdb9757d5e7822101fe",
+      "sha256": "b66f7ac63bdf6ea6ed6a589e9590b25174bc2db650fa25b18eda28a7ae915808"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfg/ship_data_trans.lua",
+      "blob": "5cc272de079493fc711f06be3cb08922d42e5445",
+      "sha256": "34dc7cba97f70f9747e58daeb577d6a722b449578770e9792e4f01282550eba7"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfg/transform_data_template.lua",
+      "blob": "940a7e9d64512b9785d7446b7669a50f0a015932",
+      "sha256": "fd4b4458cedc5dc77f2a263ab80df48387c39a9648099c6c82cc57fa7638d9a3"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfg/ship_meta_breakout.lua",
+      "blob": "f19ead9811a5953b6be8ba8ccba23e8fa01da85d",
+      "sha256": "123387601577a1bde25904e14bc064daefc6dc8b89e39162f1c9352b57921f5a"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfg/skill_data_template.lua",
+      "blob": "0fcef29eeddbe3f213223733ee7fc84c401a8afa",
+      "sha256": "49667dd561cdf60227b0f427a0eeb5fee88f0df4cf166b93280ecc0b89f260ab"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfgdata/ship_data_template.lua",
+      "blob": "4745c44a7ea323d1af0569f014a7fcb1cd6430dc",
+      "sha256": "0f313414025dce08d04aad4bf184c44cf80a2c2d07f829fca0f6c5589eef2874"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfgdata/ship_data_statistics.lua",
+      "blob": "89d062e37bbf8ffdcb7d66522782e9954588de55",
+      "sha256": "9270fd641031ba9c87b4991b72057a6f12da7f1162c6dcaf05f1245066fc0e64"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfgdata/ship_skin_template.lua",
+      "blob": "e3d0a2c811be90a904c5e7b0b6acb9fb43d4bc49",
+      "sha256": "1e7dc43a10cb0721b8e652bc99136de79df153fea974c4e41e742cdf19b8695a"
+    },
+    {
+      "repository": "AzurLaneTools/AzurLaneLuaScripts",
+      "commit": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "path": "CN/sharecfgdata/ship_data_breakout.lua",
+      "blob": "9641cef52487109885a5cc83efe5ddd58a8d5c49",
+      "sha256": "5a91c4ddbe9d0a30a290f57dcf594451c8def65ffc547d502a314e895489a86a"
+    }
+  ],
+  "ships": {
+    "10213": {
+      "sourceId": "10213",
+      "collectionId": 305,
+      "index": {
+        "id": "lyc-10213",
+        "sourceId": "10213",
+        "name": "St. Louis",
+        "hull": "CL",
+        "sourceHull": "Light Cruiser",
+        "rarity": "Elite",
+        "nation": "Eagle Union",
+        "source": "avalon-verified",
+        "verified": "source-verified",
+        "tags": []
+      },
+      "detail": {
+        "id": "10213",
+        "names": {
+          "en": "St. Louis",
+          "jp": "セントルイス",
+          "cn": "圣路易斯"
+        },
+        "class": "Brooklyn",
+        "hullType": "Light Cruiser",
+        "nationality": "Eagle Union",
+        "rarity": "Elite",
+        "stars": {
+          "value": 5,
+          "stars": "★★★★★"
+        },
+        "source": "avalon-verified",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/St._Louis",
+        "skills": [
+          {
+            "id": 10880,
+            "names": {
+              "en": "Lucky Lou"
+            },
+            "color": "red",
+            "description": "Every 20 seconds at skill level 10, Lucky Lou has a 60% chance to raise FP, reload and EVA by 30% for eight seconds."
+          },
+          {
+            "id": 4091,
+            "names": {
+              "en": "Anti-Air Mode"
+            },
+            "color": "blue",
+            "description": "Firing AA guns has a 25% chance to activate Anti-Air Mode for three seconds. At skill level 10, AA rises by 40% and FP falls by 20%."
+          },
+          {
+            "id": 153130,
+            "names": {
+              "en": "Lucky and Luxurious"
+            },
+            "color": "red",
+            "description": "Raises FP by 1–10%. Every 25 seconds, fires a barrage that marks targets for ten seconds with Radar Designated. Marked enemies take 1.5–6% more damage.",
+            "retrofitOnly": true,
+            "wikiIconLabel": "(Retrofit) Lucky and Luxurious"
+          },
+          {
+            "id": 20122,
+            "names": {
+              "en": "All Out Assault II"
+            },
+            "color": "red",
+            "description": "At maximum limit break, fires the Brooklyn-class barrage every ten main gun attacks.",
+            "wikiIconLabel": "All Out Assault"
+          }
+        ],
+        "retrofit": true,
+        "retrofitInfo": {
+          "skinId": 102139,
+          "nodes": [
+            {
+              "id": 30501,
+              "name": "Hull Improvement Ⅰ",
+              "minLevel": 1,
+              "stars": 2,
+              "requires": [],
+              "effects": [
+                {
+                  "durability": 70
+                }
+              ]
+            },
+            {
+              "id": 30502,
+              "name": "Reload Enhancement Ⅰ",
+              "minLevel": 5,
+              "stars": 2,
+              "requires": [
+                30501
+              ],
+              "effects": [
+                {
+                  "reload": 5
+                }
+              ]
+            },
+            {
+              "id": 30503,
+              "name": "Anti-Air Gun Improvement Ⅰ",
+              "minLevel": 20,
+              "stars": 3,
+              "requires": [
+                30501
+              ],
+              "effects": [
+                {
+                  "equipment_proficiency_3": 0.05
+                }
+              ]
+            },
+            {
+              "id": 30504,
+              "name": "Anti-Air Enhancement Ⅰ",
+              "minLevel": 25,
+              "stars": 3,
+              "requires": [
+                30503
+              ],
+              "effects": [
+                {
+                  "antiaircraft": 15
+                }
+              ]
+            },
+            {
+              "id": 30505,
+              "name": "Main Gun Improvement Ⅰ",
+              "minLevel": 35,
+              "stars": 4,
+              "requires": [
+                30503
+              ],
+              "effects": [
+                {
+                  "equipment_proficiency_1": 0.05
+                }
+              ]
+            },
+            {
+              "id": 30506,
+              "name": "Firepower Enhancement Ⅰ",
+              "minLevel": 40,
+              "stars": 4,
+              "requires": [
+                30502,
+                30505
+              ],
+              "effects": [
+                {
+                  "cannon": 10
+                }
+              ]
+            },
+            {
+              "id": 30507,
+              "name": "Hull Improvement Ⅱ",
+              "minLevel": 50,
+              "stars": 4,
+              "requires": [
+                30505
+              ],
+              "effects": [
+                {
+                  "durability": 70
+                },
+                {
+                  "durability": 100
+                }
+              ]
+            },
+            {
+              "id": 30508,
+              "name": "Hit Enhancement Ⅰ",
+              "minLevel": 55,
+              "stars": 4,
+              "requires": [
+                30507
+              ],
+              "effects": [
+                {
+                  "hit": 5
+                }
+              ]
+            },
+            {
+              "id": 30509,
+              "name": "Anti-Air Gun Improvement Ⅱ",
+              "minLevel": 70,
+              "stars": 5,
+              "requires": [
+                30507
+              ],
+              "effects": [
+                {
+                  "equipment_proficiency_3": 0.05
+                },
+                {
+                  "equipment_proficiency_3": 0.05
+                }
+              ]
+            },
+            {
+              "id": 30510,
+              "name": "Anti-Air Enhancement Ⅱ",
+              "minLevel": 75,
+              "stars": 5,
+              "requires": [
+                30504,
+                30509
+              ],
+              "effects": [
+                {
+                  "antiaircraft": 15
+                },
+                {
+                  "antiaircraft": 25
+                }
+              ]
+            },
+            {
+              "id": 30511,
+              "name": "Modernization",
+              "minLevel": 85,
+              "stars": 5,
+              "requires": [
+                30509,
+                30510
+              ],
+              "effects": [
+                {
+                  "antiaircraft": 35,
+                  "hit": 10
+                }
+              ]
+            },
+            {
+              "id": 30512,
+              "name": "Tactical Learning",
+              "minLevel": 90,
+              "stars": 5,
+              "requires": [
+                30508,
+                30511
+              ],
+              "effects": [
+                {
+                  "skill_id": 153130
+                }
+              ]
+            }
+          ],
+          "efficiency": [
+            1.4,
+            0.65,
+            1.15
+          ]
+        },
+        "obtainedFrom": {
+          "obtainedFrom": "Light construction",
+          "fromMaps": [
+            "Chapter 10-3"
+          ]
+        },
+        "construction": {
+          "availableIn": {
+            "light": true
+          }
+        }
+      },
+      "wiki": {
+        "source": "Koumakan Wiki",
+        "sourceId": "10213",
+        "pageTitle": "St. Louis",
+        "revision": 309450,
+        "rarity": "Elite",
+        "hullId": null,
+        "armor": "Light",
+        "artist": "云桑",
+        "voiceActor": "Yoko Hikasa",
+        "constructionTime": "01:15:00",
+        "stats": {
+          "levelBase": {
+            "health": 620,
+            "firepower": 32,
+            "antiwar": 60,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 68,
+            "evasion": 28,
+            "accuracy": 57,
+            "antisub": 24,
+            "speed": 32,
+            "luck": 65,
+            "oil": 3
+          },
+          "level100": {
+            "health": 3270,
+            "firepower": 162,
+            "antiwar": 290,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 175,
+            "evasion": 91,
+            "accuracy": 148,
+            "antisub": 94,
+            "speed": 32,
+            "luck": 65,
+            "oil": 10
+          },
+          "level120": {
+            "health": 3604,
+            "firepower": 171,
+            "antiwar": 316,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 186,
+            "evasion": 103,
+            "accuracy": 166,
+            "antisub": 101,
+            "speed": 32,
+            "luck": 65,
+            "oil": 10
+          },
+          "level125": {
+            "health": 3688,
+            "firepower": 174,
+            "antiwar": 323,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 188,
+            "evasion": 106,
+            "accuracy": 170,
+            "antisub": 102,
+            "speed": 32,
+            "luck": 65,
+            "oil": 10
+          },
+          "level100Retrofit": {
+            "health": 3510,
+            "firepower": 172,
+            "antiwar": 380,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 180,
+            "evasion": 91,
+            "accuracy": 163,
+            "antisub": 94,
+            "speed": 32,
+            "luck": 65,
+            "oil": 10
+          },
+          "level120Retrofit": {
+            "health": 3844,
+            "firepower": 181,
+            "antiwar": 406,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 191,
+            "evasion": 103,
+            "accuracy": 181,
+            "antisub": 101,
+            "speed": 32,
+            "luck": 65,
+            "oil": 10
+          },
+          "level125Retrofit": {
+            "health": 3928,
+            "firepower": 184,
+            "antiwar": 413,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 193,
+            "evasion": 106,
+            "accuracy": 185,
+            "antisub": 102,
+            "speed": 32,
+            "luck": 65,
+            "oil": 10
+          }
+        },
+        "slots": [
+          {
+            "type": "CL Main Guns",
+            "maxMounts": 2,
+            "minEfficiency": 1.05,
+            "maxEfficiency": 1.35
+          },
+          {
+            "type": "DD Main Guns",
+            "maxMounts": 1,
+            "minEfficiency": 0.65,
+            "maxEfficiency": 0.65
+          },
+          {
+            "type": "Anti-Air Guns",
+            "maxMounts": 1,
+            "minEfficiency": 1,
+            "maxEfficiency": 1
+          }
+        ],
+        "limitBreaks": [
+          [
+            "Gains All Out Assault I",
+            "Main Gun Efficiency +5%"
+          ],
+          [
+            "Main Gun Mount +1",
+            "Main Gun Efficiency +10%"
+          ],
+          [
+            "Upgrades All Out Assault I→II",
+            "Main Gun Efficiency +15%"
+          ]
+        ],
+        "skillIcons": {
+          "Lucky Lou": 10880,
+          "(Augment Module) Lucky Lou+": 10880,
+          "Anti-Air Mode": 4090,
+          "(Retrofit) Lucky and Luxurious": 153130,
+          "All Out Assault": 20100
+        },
+        "fleetTech": {
+          "collection": 9,
+          "maxLimitBreak": 18,
+          "maxLevel": 13,
+          "total": 40
+        },
+        "dropNote": null,
+        "augmentType": null
+      },
+      "artwork": [],
+      "provenance": {
+        "checkedAt": "2026-12-17",
+        "clientCommit": "410061ec19cede65943ee5dc46422de6521c8830",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/St._Louis",
+        "wikiRevision": 309450,
+        "wikiRevisionDate": "2026-12-16T13:00:36Z",
+        "availabilitySource": "https://azurlane.yo-star.com/news/2026/12/15/maintenance-notice-12-16-12-a-m-utc-7-2/",
+        "license": "CC BY-NC-SA 4.0 for wiki-derived facts. Original game artwork belongs to its rights holders.",
+        "skillIconCommit": "a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e"
+      }
+    },
+    "80110": {
+      "sourceId": "80110",
+      "collectionId": 770,
+      "index": {
+        "id": "lyc-80110",
+        "sourceId": "80110",
+        "name": "Le Fantasque",
+        "hull": "DD",
+        "sourceHull": "Destroyer",
+        "rarity": "Ultra Rare",
+        "nation": "Iris Libre",
+        "source": "avalon-verified",
+        "verified": "source-verified",
+        "tags": [],
+        "eventId": "to-you-my-hero"
+      },
+      "detail": {
+        "id": "80110",
+        "names": {
+          "en": "Le Fantasque",
+          "jp": "ル・ファンタスク",
+          "cn": "空想"
+        },
+        "class": "Le Fantasque",
+        "hullType": "Destroyer",
+        "nationality": "Iris Libre",
+        "rarity": "Ultra Rare",
+        "stars": {
+          "value": 6,
+          "stars": "★★★★★★"
+        },
+        "source": "avalon-verified",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Le_Fantasque",
+        "eventId": "to-you-my-hero",
+        "skills": [
+          {
+            "id": 153200,
+            "names": {
+              "en": "A Story With a Dash of Romance"
+            },
+            "color": "yellow",
+            "description": "Unlocks Dash of Romance (+40% vanguard EVA, −8% vanguard FP). While afloat, supports other fleets five seconds into battle and on their flagship’s first salvo or airstrike. Le Fantasque-class ships deal more damage to enemies with lower EVA than Le Fantasque."
+          },
+          {
+            "id": 153220,
+            "names": {
+              "en": "I'll Decide How This Story Ends!"
+            },
+            "color": "red",
+            "description": "Raises FP and TRP. Main gun barrages reduce enemy EVA. An allied main fleet salvo or airstrike can start Romantic Advent, marking a target for increased damage and triggering a matching attack. Dash of Romance adds a slash or sonar scan."
+          },
+          {
+            "id": 153230,
+            "names": {
+              "en": "Guardian of Love and Happiness"
+            },
+            "color": "blue",
+            "description": "Raises EVA and can reduce damage after a hit. Firing torpedoes restores 2% HP and, in Dash of Romance, also heals the ally with the lowest HP percentage. Dropping below 40% HP from damage triggers an evasion boost once per battle and extra healing in that formation."
+          },
+          {
+            "id": 30772,
+            "names": {
+              "en": "All Out Assault II"
+            },
+            "color": "red",
+            "description": "The skill lists a barrage every ten main gun attacks before the final limit break’s shot-count reduction.",
+            "wikiIconLabel": "All Out Assault"
+          }
+        ],
+        "obtainedFrom": {
+          "obtainedFrom": "Exchange 200 vouchers to recruit Le Fantasque permanently, then 300 for a second copy. A temporary guest does not count as a permanent recruit."
+        },
+        "construction": null
+      },
+      "wiki": {
+        "source": "Koumakan Wiki",
+        "sourceId": "80110",
+        "pageTitle": "Le Fantasque",
+        "revision": 309479,
+        "rarity": "Ultra Rare",
+        "hullId": null,
+        "armor": "Light",
+        "artist": null,
+        "voiceActor": "Aoi Koga",
+        "constructionTime": null,
+        "stats": {
+          "levelBase": {
+            "health": 338,
+            "firepower": 25,
+            "antiwar": 32,
+            "torpedo": 69,
+            "aviation": 0,
+            "reload": 83,
+            "evasion": 80,
+            "accuracy": 77,
+            "antisub": 51,
+            "speed": 49,
+            "luck": 74,
+            "oil": 7
+          },
+          "level100": {
+            "health": 1893,
+            "firepower": 128,
+            "antiwar": 156,
+            "torpedo": 348,
+            "aviation": 0,
+            "reload": 214,
+            "evasion": 245,
+            "accuracy": 206,
+            "antisub": 195,
+            "speed": 49,
+            "luck": 74,
+            "oil": 12
+          },
+          "level120": {
+            "health": 2097,
+            "firepower": 135,
+            "antiwar": 171,
+            "torpedo": 367,
+            "aviation": 0,
+            "reload": 226,
+            "evasion": 278,
+            "accuracy": 231,
+            "antisub": 208,
+            "speed": 49,
+            "luck": 74,
+            "oil": 12
+          },
+          "level125": {
+            "health": 2148,
+            "firepower": 137,
+            "antiwar": 174,
+            "torpedo": 372,
+            "aviation": 0,
+            "reload": 229,
+            "evasion": 286,
+            "accuracy": 237,
+            "antisub": 211,
+            "speed": 49,
+            "luck": 74,
+            "oil": 12
+          }
+        },
+        "slots": [
+          {
+            "type": "DD Main Guns",
+            "maxMounts": 1,
+            "minEfficiency": 1.3,
+            "maxEfficiency": 1.5
+          },
+          {
+            "type": "Torpedoes",
+            "maxMounts": 2,
+            "minEfficiency": 1.15,
+            "maxEfficiency": 1.2
+          },
+          {
+            "type": "Anti-Air Guns",
+            "maxMounts": 1,
+            "minEfficiency": 1.15,
+            "maxEfficiency": 1.2
+          }
+        ],
+        "limitBreaks": [
+          [
+            "Unlock All Out Assault",
+            "Main Gun Efficiency +5%"
+          ],
+          [
+            "Max Torpedo Capacity +1",
+            "Pre-Loaded Torpedo +1",
+            "Main Gun Efficiency +10%"
+          ],
+          [
+            "Upgrades All Out Assault I→II",
+            "All Weapon Efficiency +5%",
+            "Main gun shots required to trigger All-Out Assault halved"
+          ]
+        ],
+        "skillIcons": {
+          "A Story With a Dash of Romance": 153200,
+          "I'll Decide How This Story Ends!": 153220,
+          "Guardian of Love and Happiness": 153230,
+          "All Out Assault": 30770
+        },
+        "fleetTech": {
+          "collection": 32,
+          "maxLimitBreak": 66,
+          "maxLevel": 50,
+          "total": 148
+        },
+        "dropNote": null,
+        "augmentType": null
+      },
+      "slots": {
+        "sourceId": "80110",
+        "shipId": 770,
+        "hullId": 1,
+        "verifiedClientSlots": true,
+        "slots": [
+          {
+            "types": [
+              1
+            ],
+            "minEfficiency": 1.3,
+            "maxEfficiency": 1.5,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              5
+            ],
+            "minEfficiency": 1.15,
+            "maxEfficiency": 1.2,
+            "clientBaseMounts": 2,
+            "maxMounts": 2,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 1,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              6
+            ],
+            "minEfficiency": 1.15,
+            "maxEfficiency": 1.2,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          }
+        ]
+      },
+      "artwork": [],
+      "provenance": {
+        "checkedAt": "2026-12-17",
+        "clientCommit": "410061ec19cede65943ee5dc46422de6521c8830",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Le_Fantasque",
+        "wikiRevision": 309479,
+        "wikiRevisionDate": "2026-12-16T23:15:23Z",
+        "availabilitySource": "https://azurlane.yo-star.com/news/2026/12/15/maintenance-notice-12-16-12-a-m-utc-7-2/",
+        "license": "CC BY-NC-SA 4.0 for wiki-derived facts. Original game artwork belongs to its rights holders.",
+        "skillIconCommit": "a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e"
+      }
+    },
+    "80205": {
+      "sourceId": "80205",
+      "collectionId": 771,
+      "index": {
+        "id": "lyc-80205",
+        "sourceId": "80205",
+        "name": "Georges Leygues",
+        "hull": "CL",
+        "sourceHull": "Light Cruiser",
+        "rarity": "Super Rare",
+        "nation": "Iris Libre",
+        "source": "avalon-verified",
+        "verified": "source-verified",
+        "tags": [],
+        "eventId": "to-you-my-hero"
+      },
+      "detail": {
+        "id": "80205",
+        "names": {
+          "en": "Georges Leygues",
+          "jp": "ジョルジュ・レイグ",
+          "cn": "乔治·莱格"
+        },
+        "class": "La Galissonnière",
+        "hullType": "Light Cruiser",
+        "nationality": "Iris Libre",
+        "rarity": "Super Rare",
+        "stars": {
+          "value": 6,
+          "stars": "★★★★★★"
+        },
+        "source": "avalon-verified",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Georges_Leygues",
+        "eventId": "to-you-my-hero",
+        "skills": [
+          {
+            "id": 153110,
+            "names": {
+              "en": "Prune Away"
+            },
+            "color": "red",
+            "description": "Raises FP and reload. Every 15 seconds, a barrage slows enemies hit by 20% and increases their damage taken by 5% for eight seconds. Sinking a marked enemy with a subsequent attack triggers another barrage."
+          },
+          {
+            "id": 153120,
+            "names": {
+              "en": "The Meticulous Targeteer"
+            },
+            "color": "blue",
+            "description": "Increases AA, EVA and speed. After the vanguard takes ten hits, trades the speed increase for reduced vanguard damage taken until the battle ends."
+          },
+          {
+            "id": 30762,
+            "names": {
+              "en": "All Out Assault II"
+            },
+            "color": "red",
+            "description": "At maximum limit break, fires a special barrage every eight main gun attacks.",
+            "wikiIconLabel": "All Out Assault"
+          }
+        ],
+        "obtainedFrom": {
+          "obtainedFrom": "Limited event construction with rate-up. JP and CN list 2%. The EN notice does not specify a percentage."
+        },
+        "construction": {
+          "availableIn": {
+            "limited": true
+          }
+        }
+      },
+      "wiki": {
+        "source": "Koumakan Wiki",
+        "sourceId": "80205",
+        "pageTitle": "Georges Leygues",
+        "revision": 309478,
+        "rarity": "Super Rare",
+        "hullId": null,
+        "armor": "Light",
+        "artist": null,
+        "voiceActor": "Saki Miyashita",
+        "constructionTime": "01:26:00",
+        "stats": {
+          "levelBase": {
+            "health": 601,
+            "firepower": 34,
+            "antiwar": 70,
+            "torpedo": 55,
+            "aviation": 0,
+            "reload": 71,
+            "evasion": 38,
+            "accuracy": 60,
+            "antisub": 38,
+            "speed": 31,
+            "luck": 60,
+            "oil": 3
+          },
+          "level100": {
+            "health": 3366,
+            "firepower": 174,
+            "antiwar": 334,
+            "torpedo": 278,
+            "aviation": 0,
+            "reload": 183,
+            "evasion": 117,
+            "accuracy": 156,
+            "antisub": 146,
+            "speed": 31,
+            "luck": 60,
+            "oil": 11
+          },
+          "level120": {
+            "health": 3729,
+            "firepower": 184,
+            "antiwar": 365,
+            "torpedo": 293,
+            "aviation": 0,
+            "reload": 194,
+            "evasion": 133,
+            "accuracy": 174,
+            "antisub": 156,
+            "speed": 31,
+            "luck": 60,
+            "oil": 11
+          },
+          "level125": {
+            "health": 3820,
+            "firepower": 186,
+            "antiwar": 373,
+            "torpedo": 297,
+            "aviation": 0,
+            "reload": 196,
+            "evasion": 137,
+            "accuracy": 179,
+            "antisub": 158,
+            "speed": 31,
+            "luck": 60,
+            "oil": 11
+          }
+        },
+        "slots": [
+          {
+            "type": "CL Main Guns",
+            "maxMounts": 1,
+            "minEfficiency": 1.45,
+            "maxEfficiency": 1.55
+          },
+          {
+            "type": "Torpedoes",
+            "maxMounts": 2,
+            "minEfficiency": 1.4,
+            "maxEfficiency": 1.5
+          },
+          {
+            "type": "Anti-Air Guns",
+            "maxMounts": 1,
+            "minEfficiency": 0.9,
+            "maxEfficiency": 1
+          }
+        ],
+        "limitBreaks": [
+          [
+            "Unlock All Out Assault",
+            "All Weapon Efficiency +2%"
+          ],
+          [
+            "Max Torpedo Capacity +1",
+            "Pre-Loaded Torpedo +1",
+            "All Weapon Efficiency +3%"
+          ],
+          [
+            "Upgrades All Out Assault I→II",
+            "All Weapon Efficiency +5%"
+          ]
+        ],
+        "skillIcons": {
+          "Prune Away": 153110,
+          "The Meticulous Targeteer": 153120,
+          "All Out Assault": 30760
+        },
+        "fleetTech": {
+          "collection": 18,
+          "maxLimitBreak": 38,
+          "maxLevel": 28,
+          "total": 84
+        },
+        "dropNote": null,
+        "augmentType": null
+      },
+      "slots": {
+        "sourceId": "80205",
+        "shipId": 771,
+        "hullId": 2,
+        "verifiedClientSlots": true,
+        "slots": [
+          {
+            "types": [
+              2
+            ],
+            "minEfficiency": 1.45,
+            "maxEfficiency": 1.55,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              5
+            ],
+            "minEfficiency": 1.4,
+            "maxEfficiency": 1.5,
+            "clientBaseMounts": 2,
+            "maxMounts": 2,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 1,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              6
+            ],
+            "minEfficiency": 0.9,
+            "maxEfficiency": 1,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          }
+        ]
+      },
+      "artwork": [],
+      "provenance": {
+        "checkedAt": "2026-12-17",
+        "clientCommit": "410061ec19cede65943ee5dc46422de6521c8830",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Georges_Leygues",
+        "wikiRevision": 309478,
+        "wikiRevisionDate": "2026-12-16T23:12:14Z",
+        "availabilitySource": "https://azurlane.yo-star.com/news/2026/12/15/maintenance-notice-12-16-12-a-m-utc-7-2/",
+        "license": "CC BY-NC-SA 4.0 for wiki-derived facts. Original game artwork belongs to its rights holders.",
+        "skillIconCommit": "a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e"
+      }
+    },
+    "80504": {
+      "sourceId": "80504",
+      "collectionId": 769,
+      "index": {
+        "id": "lyc-80504",
+        "sourceId": "80504",
+        "name": "Normandie",
+        "hull": "BB",
+        "sourceHull": "Battleship",
+        "rarity": "Ultra Rare",
+        "nation": "Iris Libre",
+        "source": "avalon-verified",
+        "verified": "source-verified",
+        "tags": [],
+        "eventId": "to-you-my-hero"
+      },
+      "detail": {
+        "id": "80504",
+        "names": {
+          "en": "Normandie",
+          "jp": "ノルマンディー",
+          "cn": "诺曼底"
+        },
+        "class": "Alsace",
+        "hullType": "Battleship",
+        "nationality": "Iris Libre",
+        "rarity": "Ultra Rare",
+        "stars": {
+          "value": 6,
+          "stars": "★★★★★★"
+        },
+        "source": "avalon-verified",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Normandie",
+        "eventId": "to-you-my-hero",
+        "skills": [
+          {
+            "id": 153160,
+            "names": {
+              "en": "Doomsday Burst: Judgment Cannon"
+            },
+            "color": "red",
+            "description": "Adds one salvo of storage and raises FP and reload. Three seconds after the second salvo, loads another within capacity and increases AA and EVA."
+          },
+          {
+            "id": 153170,
+            "names": {
+              "en": "Spear Module: Ordershaper"
+            },
+            "color": "blue",
+            "description": "Main gun attacks create a three-second spear impact zone. Affected enemies lose AA and speed, take damage over time and briefly stop when the effect ends. The vanguard takes less damage while enemies are marked. Once per battle, the next spear attack heals an ally damaged below 25% HP."
+          },
+          {
+            "id": 153180,
+            "names": {
+              "en": "Conquérante Unit: Invincible March"
+            },
+            "color": "yellow",
+            "description": "Raises fleet accuracy, with a larger boost for Iris Libre and Vichya Dominion ships. While afloat, supports other fleets by boosting BB, BC and BBV firepower and firing a barrage 18 seconds into battle."
+          }
+        ],
+        "obtainedFrom": {
+          "obtainedFrom": "Limited event construction at 1.2%. Claim one additional copy per 200 builds, up to four claims. The count does not carry over."
+        },
+        "construction": {
+          "availableIn": {
+            "limited": true
+          }
+        }
+      },
+      "wiki": {
+        "source": "Koumakan Wiki",
+        "sourceId": "80504",
+        "pageTitle": "Normandie",
+        "revision": 309475,
+        "rarity": "Ultra Rare",
+        "hullId": null,
+        "armor": "Heavy",
+        "artist": null,
+        "voiceActor": "Yuuka Aisaka",
+        "constructionTime": "06:12:20",
+        "stats": {
+          "levelBase": {
+            "health": 1510,
+            "firepower": 86,
+            "antiwar": 55,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 66,
+            "evasion": 9,
+            "accuracy": 26,
+            "antisub": 0,
+            "speed": 32,
+            "luck": 66,
+            "oil": 9
+          },
+          "level100": {
+            "health": 8228,
+            "firepower": 426,
+            "antiwar": 268,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 169,
+            "evasion": 37,
+            "accuracy": 67,
+            "antisub": 0,
+            "speed": 32,
+            "luck": 66,
+            "oil": 17
+          },
+          "level120": {
+            "health": 9094,
+            "firepower": 448,
+            "antiwar": 293,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 179,
+            "evasion": 42,
+            "accuracy": 75,
+            "antisub": 0,
+            "speed": 32,
+            "luck": 66,
+            "oil": 17
+          },
+          "level125": {
+            "health": 9310,
+            "firepower": 454,
+            "antiwar": 299,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 181,
+            "evasion": 44,
+            "accuracy": 77,
+            "antisub": 0,
+            "speed": 32,
+            "luck": 66,
+            "oil": 17
+          }
+        },
+        "slots": [
+          {
+            "type": "BB Main Guns",
+            "maxMounts": 3,
+            "minEfficiency": 1.2,
+            "maxEfficiency": 1.5
+          },
+          {
+            "type": "CL/DD Main Guns",
+            "maxMounts": 3,
+            "minEfficiency": 2,
+            "maxEfficiency": 2
+          },
+          {
+            "type": "Anti-Air Guns",
+            "maxMounts": 1,
+            "minEfficiency": 1,
+            "maxEfficiency": 1
+          }
+        ],
+        "limitBreaks": [
+          [
+            "Main gun preload +1",
+            "Main Gun Mount +1",
+            "Main Gun Efficiency +5%"
+          ],
+          [
+            "Secondary Gun Mount +2",
+            "Main Gun Efficiency +10%"
+          ],
+          [
+            "Main Gun Mount +1",
+            "Main Gun Efficiency +15%"
+          ]
+        ],
+        "skillIcons": {
+          "Doomsday Burst: Judgment Cannon": 153160,
+          "Spear Module: Ordershaper": 153170,
+          "Conquérante Unit: Invincible March": 153180
+        },
+        "fleetTech": {
+          "collection": 56,
+          "maxLimitBreak": 114,
+          "maxLevel": 86,
+          "total": 256
+        },
+        "dropNote": null,
+        "augmentType": null
+      },
+      "slots": {
+        "sourceId": "80504",
+        "shipId": 769,
+        "hullId": 5,
+        "verifiedClientSlots": true,
+        "slots": [
+          {
+            "types": [
+              4
+            ],
+            "minEfficiency": 1.2,
+            "maxEfficiency": 1.5,
+            "clientBaseMounts": 2,
+            "maxMounts": 3,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 1,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              1,
+              2
+            ],
+            "minEfficiency": 2,
+            "maxEfficiency": 2,
+            "clientBaseMounts": 3,
+            "maxMounts": 3,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              6,
+              21
+            ],
+            "minEfficiency": 1,
+            "maxEfficiency": 1,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          }
+        ]
+      },
+      "artwork": [],
+      "provenance": {
+        "checkedAt": "2026-12-17",
+        "clientCommit": "410061ec19cede65943ee5dc46422de6521c8830",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Normandie",
+        "wikiRevision": 309475,
+        "wikiRevisionDate": "2026-12-16T23:09:34Z",
+        "availabilitySource": "https://azurlane.yo-star.com/news/2026/12/15/maintenance-notice-12-16-12-a-m-utc-7-2/",
+        "license": "CC BY-NC-SA 4.0 for wiki-derived facts. Original game artwork belongs to its rights holders.",
+        "skillIconCommit": "a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e"
+      }
+    },
+    "90115": {
+      "sourceId": "90115",
+      "collectionId": 772,
+      "index": {
+        "id": "lyc-90115",
+        "sourceId": "90115",
+        "name": "Cassard",
+        "hull": "DD",
+        "sourceHull": "Destroyer",
+        "rarity": "Elite",
+        "nation": "Vichya Dominion",
+        "source": "avalon-verified",
+        "verified": "source-verified",
+        "tags": [],
+        "eventId": "to-you-my-hero"
+      },
+      "detail": {
+        "id": "90115",
+        "names": {
+          "en": "Cassard",
+          "jp": "カサール",
+          "cn": "卡萨尔"
+        },
+        "class": "Vauquelin",
+        "hullType": "Destroyer",
+        "nationality": "Vichya Dominion",
+        "rarity": "Elite",
+        "stars": {
+          "value": 5,
+          "stars": "★★★★★"
+        },
+        "source": "avalon-verified",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Cassard",
+        "eventId": "to-you-my-hero",
+        "skills": [
+          {
+            "id": 153140,
+            "names": {
+              "en": "Greedy Gunslinger"
+            },
+            "color": "red",
+            "description": "Fires a barrage three seconds into battle and at 15-second intervals. Every five seconds and on each kill, gains FP and reload, up to four stacks."
+          },
+          {
+            "id": 153150,
+            "names": {
+              "en": "Steadfast Pursuit"
+            },
+            "color": "blue",
+            "description": "Increases TRP and EVA. Once per battle, protects another vanguard ship damaged below 20% HP and restores 8% of its maximum HP if it belongs to Iris Libre or Vichya Dominion."
+          },
+          {
+            "id": 28032,
+            "names": {
+              "en": "All Out Assault II"
+            },
+            "color": "red",
+            "description": "At maximum limit break, fires the Vauquelin-class barrage every ten main gun attacks.",
+            "wikiIconLabel": "All Out Assault"
+          }
+        ],
+        "obtainedFrom": {
+          "obtainedFrom": "Limited event construction with rate-up. JP and CN list 2.5%. The EN notice does not specify a percentage."
+        },
+        "construction": {
+          "availableIn": {
+            "limited": true
+          }
+        }
+      },
+      "wiki": {
+        "source": "Koumakan Wiki",
+        "sourceId": "90115",
+        "pageTitle": "Cassard",
+        "revision": 309476,
+        "rarity": "Elite",
+        "hullId": null,
+        "armor": "Light",
+        "artist": null,
+        "voiceActor": "Yuka Iwahashi",
+        "constructionTime": "00:26:00",
+        "stats": {
+          "levelBase": {
+            "health": 301,
+            "firepower": 25,
+            "antiwar": 30,
+            "torpedo": 57,
+            "aviation": 0,
+            "reload": 77,
+            "evasion": 78,
+            "accuracy": 77,
+            "antisub": 51,
+            "speed": 43,
+            "luck": 50,
+            "oil": 2
+          },
+          "level100": {
+            "health": 1686,
+            "firepower": 127,
+            "antiwar": 147,
+            "torpedo": 288,
+            "aviation": 0,
+            "reload": 198,
+            "evasion": 234,
+            "accuracy": 206,
+            "antisub": 195,
+            "speed": 43,
+            "luck": 50,
+            "oil": 9
+          },
+          "level120": {
+            "health": 1868,
+            "firepower": 134,
+            "antiwar": 161,
+            "torpedo": 304,
+            "aviation": 0,
+            "reload": 209,
+            "evasion": 264,
+            "accuracy": 231,
+            "antisub": 208,
+            "speed": 43,
+            "luck": 50,
+            "oil": 9
+          },
+          "level125": {
+            "health": 1914,
+            "firepower": 136,
+            "antiwar": 164,
+            "torpedo": 308,
+            "aviation": 0,
+            "reload": 212,
+            "evasion": 272,
+            "accuracy": 237,
+            "antisub": 211,
+            "speed": 43,
+            "luck": 50,
+            "oil": 9
+          }
+        },
+        "slots": [
+          {
+            "type": "DD Main Guns",
+            "maxMounts": 1,
+            "minEfficiency": 1.2,
+            "maxEfficiency": 1.4
+          },
+          {
+            "type": "Torpedoes",
+            "maxMounts": 2,
+            "minEfficiency": 1.35,
+            "maxEfficiency": 1.4
+          },
+          {
+            "type": "Anti-Air Guns",
+            "maxMounts": 1,
+            "minEfficiency": 0.7,
+            "maxEfficiency": 0.75
+          }
+        ],
+        "limitBreaks": [
+          [
+            "Gains All Out Assault I",
+            "Main Gun Efficiency +5%"
+          ],
+          [
+            "Max Torpedo Capacity +1",
+            "Pre-Loaded Torpedo +1",
+            "Main Gun Efficiency +10%"
+          ],
+          [
+            "Upgrades All Out Assault I→II",
+            "All Weapon Efficiency +5%",
+            "Boosts stats given by Aux Gear by 30%"
+          ]
+        ],
+        "skillIcons": {
+          "Greedy Gunslinger": 153140,
+          "Steadfast Pursuit": 153150,
+          "All Out Assault": 20000
+        },
+        "fleetTech": {
+          "collection": 16,
+          "maxLimitBreak": 32,
+          "maxLevel": 24,
+          "total": 72
+        },
+        "dropNote": null,
+        "augmentType": null
+      },
+      "slots": {
+        "sourceId": "90115",
+        "shipId": 772,
+        "hullId": 1,
+        "verifiedClientSlots": true,
+        "slots": [
+          {
+            "types": [
+              1
+            ],
+            "minEfficiency": 1.2,
+            "maxEfficiency": 1.4,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              5
+            ],
+            "minEfficiency": 1.35,
+            "maxEfficiency": 1.4,
+            "clientBaseMounts": 2,
+            "maxMounts": 2,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 1,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              6
+            ],
+            "minEfficiency": 0.7,
+            "maxEfficiency": 0.75,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          }
+        ]
+      },
+      "artwork": [],
+      "provenance": {
+        "checkedAt": "2026-12-17",
+        "clientCommit": "410061ec19cede65943ee5dc46422de6521c8830",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Cassard",
+        "wikiRevision": 309476,
+        "wikiRevisionDate": "2026-12-16T23:09:54Z",
+        "availabilitySource": "https://azurlane.yo-star.com/news/2026/12/15/maintenance-notice-12-16-12-a-m-utc-7-2/",
+        "license": "CC BY-NC-SA 4.0 for wiki-derived facts. Original game artwork belongs to its rights holders.",
+        "skillIconCommit": "a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e"
+      }
+    },
+    "90116": {
+      "sourceId": "90116",
+      "collectionId": 773,
+      "index": {
+        "id": "lyc-90116",
+        "sourceId": "90116",
+        "name": "Chevalier Paul",
+        "hull": "DD",
+        "sourceHull": "Destroyer",
+        "rarity": "Elite",
+        "nation": "Vichya Dominion",
+        "source": "avalon-verified",
+        "verified": "source-verified",
+        "tags": [],
+        "eventId": "to-you-my-hero"
+      },
+      "detail": {
+        "id": "90116",
+        "names": {
+          "en": "Chevalier Paul",
+          "jp": "シュヴァリエ・ポール",
+          "cn": "骑士保罗"
+        },
+        "class": "Vauquelin",
+        "hullType": "Destroyer",
+        "nationality": "Vichya Dominion",
+        "rarity": "Elite",
+        "stars": {
+          "value": 5,
+          "stars": "★★★★★"
+        },
+        "source": "avalon-verified",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Chevalier_Paul",
+        "eventId": "to-you-my-hero",
+        "skills": [
+          {
+            "id": 153240,
+            "names": {
+              "en": "Savior's Shieldwings"
+            },
+            "color": "blue",
+            "description": "Reduces damage taken and raises EVA. Every 20 seconds, gains a ten-second barrier with a chance to halve damage taken by the vanguard for eight seconds."
+          },
+          {
+            "id": 153250,
+            "names": {
+              "en": "The Swordsworn Chevalier"
+            },
+            "color": "red",
+            "description": "Increases FP and TRP. Every 20 seconds, fires a barrage that makes targets hit take more damage from Chevalier Paul for ten seconds."
+          },
+          {
+            "id": 28032,
+            "names": {
+              "en": "All Out Assault II"
+            },
+            "color": "red",
+            "description": "The skill lists a barrage every ten main gun attacks before the final limit break’s shot-count reduction.",
+            "wikiIconLabel": "All Out Assault"
+          }
+        ],
+        "obtainedFrom": {
+          "obtainedFrom": "Cumulative event rewards at 10,000, 20,000, 40,000 and 60,000 points."
+        },
+        "construction": null
+      },
+      "wiki": {
+        "source": "Koumakan Wiki",
+        "sourceId": "90116",
+        "pageTitle": "Chevalier Paul",
+        "revision": 309446,
+        "rarity": "Elite",
+        "hullId": null,
+        "armor": "Light",
+        "artist": null,
+        "voiceActor": "Tomoka Noda",
+        "constructionTime": null,
+        "stats": {
+          "levelBase": {
+            "health": 301,
+            "firepower": 25,
+            "antiwar": 31,
+            "torpedo": 57,
+            "aviation": 0,
+            "reload": 77,
+            "evasion": 78,
+            "accuracy": 76,
+            "antisub": 52,
+            "speed": 43,
+            "luck": 41,
+            "oil": 2
+          },
+          "level100": {
+            "health": 1686,
+            "firepower": 130,
+            "antiwar": 151,
+            "torpedo": 291,
+            "aviation": 0,
+            "reload": 198,
+            "evasion": 234,
+            "accuracy": 202,
+            "antisub": 200,
+            "speed": 43,
+            "luck": 41,
+            "oil": 9
+          },
+          "level120": {
+            "health": 1868,
+            "firepower": 137,
+            "antiwar": 165,
+            "torpedo": 307,
+            "aviation": 0,
+            "reload": 209,
+            "evasion": 264,
+            "accuracy": 227,
+            "antisub": 212,
+            "speed": 43,
+            "luck": 41,
+            "oil": 9
+          },
+          "level125": {
+            "health": 1914,
+            "firepower": 139,
+            "antiwar": 169,
+            "torpedo": 311,
+            "aviation": 0,
+            "reload": 212,
+            "evasion": 272,
+            "accuracy": 233,
+            "antisub": 215,
+            "speed": 43,
+            "luck": 41,
+            "oil": 9
+          }
+        },
+        "slots": [
+          {
+            "type": "DD Main Guns",
+            "maxMounts": 1,
+            "minEfficiency": 1.2,
+            "maxEfficiency": 1.4
+          },
+          {
+            "type": "Torpedoes",
+            "maxMounts": 2,
+            "minEfficiency": 1.35,
+            "maxEfficiency": 1.4
+          },
+          {
+            "type": "Anti-Air Guns",
+            "maxMounts": 1,
+            "minEfficiency": 0.7,
+            "maxEfficiency": 0.75
+          }
+        ],
+        "limitBreaks": [
+          [
+            "Gains All Out Assault I",
+            "Main Gun Efficiency +5%"
+          ],
+          [
+            "Max Torpedo Capacity +1",
+            "Pre-Loaded Torpedo +1",
+            "Main Gun Efficiency +10%"
+          ],
+          [
+            "Upgrades All Out Assault I→II",
+            "All Weapon Efficiency +5%",
+            "Main gun shots required to trigger All-Out Assault halved"
+          ]
+        ],
+        "skillIcons": {
+          "Savior's Shieldwings": 153240,
+          "The Swordsworn Chevalier": 153250,
+          "All Out Assault": 20000
+        },
+        "fleetTech": {
+          "collection": 16,
+          "maxLimitBreak": 32,
+          "maxLevel": 24,
+          "total": 72
+        },
+        "dropNote": null,
+        "augmentType": null
+      },
+      "slots": {
+        "sourceId": "90116",
+        "shipId": 773,
+        "hullId": 1,
+        "verifiedClientSlots": true,
+        "slots": [
+          {
+            "types": [
+              1
+            ],
+            "minEfficiency": 1.2,
+            "maxEfficiency": 1.4,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              5
+            ],
+            "minEfficiency": 1.35,
+            "maxEfficiency": 1.4,
+            "clientBaseMounts": 2,
+            "maxMounts": 2,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 1,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              6
+            ],
+            "minEfficiency": 0.7,
+            "maxEfficiency": 0.75,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10,
+              14
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          }
+        ]
+      },
+      "artwork": [],
+      "provenance": {
+        "checkedAt": "2026-12-17",
+        "clientCommit": "410061ec19cede65943ee5dc46422de6521c8830",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Chevalier_Paul",
+        "wikiRevision": 309446,
+        "wikiRevisionDate": "2026-12-16T12:59:33Z",
+        "availabilitySource": "https://azurlane.yo-star.com/news/2026/12/15/maintenance-notice-12-16-12-a-m-utc-7-2/",
+        "license": "CC BY-NC-SA 4.0 for wiki-derived facts. Original game artwork belongs to its rights holders.",
+        "skillIconCommit": "a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e"
+      }
+    },
+    "970511": {
+      "sourceId": "970511",
+      "collectionId": 30069,
+      "index": {
+        "id": "lyc-970511",
+        "sourceId": "970511",
+        "name": "Clemenceau META",
+        "hull": "BB",
+        "sourceHull": "Battleship",
+        "rarity": "Super Rare",
+        "nation": "META",
+        "source": "avalon-verified",
+        "verified": "source-verified",
+        "tags": [],
+        "eventId": "to-you-my-hero"
+      },
+      "detail": {
+        "id": "970511",
+        "names": {
+          "en": "Clemenceau META",
+          "jp": "クレマンソー(META)",
+          "cn": "克莱蒙梭·META"
+        },
+        "class": "Cinders of Hope",
+        "hullType": "Battleship",
+        "nationality": "META",
+        "rarity": "Super Rare",
+        "stars": {
+          "value": 6,
+          "stars": "★★★★★★"
+        },
+        "source": "avalon-verified",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Clemenceau_META",
+        "eventId": "to-you-my-hero",
+        "skills": [
+          {
+            "id": 802480,
+            "names": {
+              "en": "Corona of the Black Sun"
+            },
+            "color": "red",
+            "description": "Raises FP and accuracy. Marks an enemy at battle start and on each salvo reload, increasing damage from Clemenceau META. Salvos trigger a barrage. Another META, Iris Libre or Vichya Dominion ally also lets the salvo halt and weaken marked enemies."
+          },
+          {
+            "id": 802490,
+            "names": {
+              "en": "The Dawnstar of Hope"
+            },
+            "color": "yellow",
+            "description": "Increases AA. Iris Libre or Vichya Dominion allies boost reload and another META ally boosts main gun critical rate. As flagship, gains EVA and needs one fewer ally for each bonus."
+          },
+          {
+            "id": 802500,
+            "names": {
+              "en": "Gospel of the Order"
+            },
+            "color": "red",
+            "description": "Raises main gun critical damage and guarantees a critical hit on the first manually aimed salvo. Reduces incoming shell and torpedo damage. Firing a salvo restores 2% HP if she has the lowest HP percentage."
+          },
+          {
+            "id": 802512,
+            "names": {
+              "en": "Cinders of Hope - Clemenceau II"
+            },
+            "color": "yellow",
+            "description": "In Operation Siren, deals 8% more damage against humanoid Siren fleets and boss fleets at maximum limit break.",
+            "wikiIconLabel": "Cinders of Hope - Clemenceau"
+          }
+        ],
+        "obtainedFrom": {
+          "obtainedFrom": "Exchange 8,000 event points once or use limited construction. JP and CN list a 0.5% construction rate and possible event map drops. EN confirms construction and exchange. Drop rates are unverified."
+        },
+        "construction": {
+          "availableIn": {
+            "limited": true
+          }
+        }
+      },
+      "wiki": {
+        "source": "Koumakan Wiki",
+        "sourceId": "970511",
+        "pageTitle": "Clemenceau META",
+        "revision": 309477,
+        "rarity": "Super Rare",
+        "hullId": null,
+        "armor": "Heavy",
+        "artist": null,
+        "voiceActor": "Yurina Amami",
+        "constructionTime": "05:50:00",
+        "stats": {
+          "levelBase": {
+            "health": 1334,
+            "firepower": 89,
+            "antiwar": 49,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 64,
+            "evasion": 7,
+            "accuracy": 19,
+            "antisub": 0,
+            "speed": 32,
+            "luck": 60,
+            "oil": 9
+          },
+          "level100": {
+            "health": 7503,
+            "firepower": 434,
+            "antiwar": 249,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 165,
+            "evasion": 38,
+            "accuracy": 70,
+            "antisub": 0,
+            "speed": 32,
+            "luck": 60,
+            "oil": 16
+          },
+          "level120": {
+            "health": 8036,
+            "firepower": 455,
+            "antiwar": 263,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 174,
+            "evasion": 43,
+            "accuracy": 76,
+            "antisub": 0,
+            "speed": 32,
+            "luck": 60,
+            "oil": 16
+          },
+          "level125": {
+            "health": 8169,
+            "firepower": 461,
+            "antiwar": 267,
+            "torpedo": 0,
+            "aviation": 0,
+            "reload": 177,
+            "evasion": 44,
+            "accuracy": 78,
+            "antisub": 0,
+            "speed": 32,
+            "luck": 60,
+            "oil": 16
+          }
+        },
+        "slots": [
+          {
+            "type": "BB Main Guns",
+            "maxMounts": 2,
+            "minEfficiency": 1.3,
+            "maxEfficiency": 1.6
+          },
+          {
+            "type": "CL/DD Main Guns",
+            "maxMounts": 3,
+            "minEfficiency": 2,
+            "maxEfficiency": 2
+          },
+          {
+            "type": "Anti-Air Guns",
+            "maxMounts": 1,
+            "minEfficiency": 0.7,
+            "maxEfficiency": 0.7
+          }
+        ],
+        "limitBreaks": [
+          [
+            "Unlock Cinders of Hope - Clemenceau",
+            "Main gun preload +1",
+            "Main Gun Efficiency +5%"
+          ],
+          [
+            "Secondary Gun Mount +2",
+            "Main Gun Efficiency +10%"
+          ],
+          [
+            "Improve Cinders of Hope - Clemenceau",
+            "Main Gun Mount +1",
+            "Main Gun Efficiency +15%"
+          ]
+        ],
+        "skillIcons": {
+          "Corona of the Black Sun": 802480,
+          "The Dawnstar of Hope": 802490,
+          "Gospel of the Order": 802500,
+          "Cinders of Hope - Clemenceau": 802510
+        },
+        "fleetTech": {
+          "collection": 24,
+          "maxLimitBreak": 48,
+          "maxLevel": 36,
+          "total": 108
+        },
+        "dropNote": null,
+        "augmentType": null
+      },
+      "slots": {
+        "sourceId": "970511",
+        "shipId": 30069,
+        "hullId": 5,
+        "verifiedClientSlots": true,
+        "slots": [
+          {
+            "types": [
+              4
+            ],
+            "minEfficiency": 1.3,
+            "maxEfficiency": 1.6,
+            "clientBaseMounts": 1,
+            "maxMounts": 2,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 1,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              1,
+              2
+            ],
+            "minEfficiency": 2,
+            "maxEfficiency": 2,
+            "clientBaseMounts": 3,
+            "maxMounts": 3,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              6,
+              21
+            ],
+            "minEfficiency": 0.7,
+            "maxEfficiency": 0.7,
+            "clientBaseMounts": 1,
+            "maxMounts": 1,
+            "parallel": 1,
+            "capacity": null,
+            "preload": 0,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          },
+          {
+            "types": [
+              10
+            ],
+            "minEfficiency": null,
+            "maxEfficiency": null,
+            "clientBaseMounts": null,
+            "maxMounts": null,
+            "parallel": null,
+            "capacity": null,
+            "preload": null,
+            "source": "EN client 9.4.85 and Koumakan Wiki · final limit break"
+          }
+        ]
+      },
+      "artwork": [],
+      "provenance": {
+        "checkedAt": "2026-12-17",
+        "clientCommit": "410061ec19cede65943ee5dc46422de6521c8830",
+        "wikiUrl": "https://azurlane.koumakan.jp/wiki/Clemenceau_META",
+        "wikiRevision": 309477,
+        "wikiRevisionDate": "2026-12-16T23:10:32Z",
+        "availabilitySource": "https://azurlane.yo-star.com/news/2026/12/15/maintenance-notice-12-16-12-a-m-utc-7-2/",
+        "license": "CC BY-NC-SA 4.0 for wiki-derived facts. Original game artwork belongs to its rights holders.",
+        "skillIconCommit": "a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e"
+      }
+    }
+  },
+  "skillIconHashes": {
+    "4090": "e69fe450a7e7ecdec047aca820a41d6dbbb97c8a978b2a01f5d32c473086fe08",
+    "10880": "871d0d8fc204e689b5ba8bddb5332bf6d67e6d9763fabf9a8b99d76f902e5ed8",
+    "20000": "1dc72449973530c0cbf4e22fc70da916b4e9a4a2a9bf1ffcb50732afaffc7caa",
+    "20100": "7c8d17a3ed46027da1f6700b1797b1006267bde64c0ab4b0ddaae4506f29b388",
+    "30760": "df9d1024f3cf893ac109a0e41ba6937734a0c3a6e96dccfc937a9dc2d778508b",
+    "30770": "d5fd145ad4ce8850475e972c0509d15de63409ae51660a82369b79132e820f18",
+    "153110": "d23cdf93d19c85adcd7af638c0d27150116c64b7ca7360a3b00a48b07c8a58b4",
+    "153120": "10f3ee5d9310a0582757625b04e012c00a898ac6f05d25c00292b3c1d80887d8",
+    "153130": "5dd94aa2ac8e653c860a7e49d3af7dc33d32f6741a0e41d21b83f153c25fa38f",
+    "153140": "b304bb616b88e5fbb48e5dc207bed43da2e21d7db7948e4c3500bd1606c11035",
+    "153150": "f9a405eac158ffcc76b9777e164ca33a7fa04b2a6982ea53f0fadef5cbe84dd5",
+    "153160": "b80d39919b0dd795203867ab89f54bf37c1ca7c99eb9d0e5b5f0054c8bde1712",
+    "153170": "f268bef86aae110d03aa0063490eb2f6fd04b54bdb10cdb6477151fdf71f5366",
+    "153180": "02308b72488eccca557b652697d4e9084e84da4a7ceb5db8deb814fd5828df9d",
+    "153200": "0e2414723e3bf79609af88067bf711debf1aaec4800b3abd863ddf15057c963b",
+    "153220": "2144d8b5f137363d097ee251b188ed23b1da6d85c881b2273ccf86fed6fc44aa",
+    "153230": "301e25924fa08ba3ae0f5814cd00cc66c8b94d757687f898a6777d003a2e4a37",
+    "153240": "7b8f6511cb9189b3c31cdfd4af3a99eebf2628b9ab7d826d9362f6779fe9b221",
+    "153250": "fae81125f2db060ecd2d6f2201b7c88d8651e5a38e20db4ee41416b401aee62e",
+    "802480": "7a767da3904eae0d8d5568ef98d3aa754e66051add150ba9a0754ca5d8a8f624",
+    "802490": "3f86a3d1caf6c4aae9f273605fc62b034630d8f4e18b9b00ac6801859a17feb3",
+    "802500": "685ee0dfe77f7bb7b9dfc14d808036fccaf13f63f42ec0eff48376c34186d8ef",
+    "802510": "70ebccd79f689de6a8e42cefbd3baf2422b01d8884d39da2bd8efed928654a48"
+  }
+}

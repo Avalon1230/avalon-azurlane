@@ -117,3 +117,8 @@ await import('./cartographer-interaction-smoke.mjs');
 await import('./muster-plans-smoke.mjs');
 await import('./muster-suggestions-smoke.mjs');
 await import('./muster-account-smoke.mjs');
+
+// Exercise the same build and include SOLSTICE evidence in the ship artifact.
+await import('./solstice-interaction-smoke.mjs');
+await import('./solstice-persistence-smoke.mjs');
+await import('./solstice-events-smoke.mjs');

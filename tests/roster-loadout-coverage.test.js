@@ -29,10 +29,10 @@ const sampleGear=[
 
 test('verified game manifest uses exact source GroupIDs and five regular equipment slots',()=>{
   const artwork=JSON.parse(readFileSync(new URL('../data/ship-artwork.json',import.meta.url),'utf8'));
-  assert.equal(Object.keys(artwork.ships).length,894);
+  assert.equal(Object.keys(artwork.ships).length,900);
   assert.equal(VERIFIED_SLOT_RECORDS,860);
   const overlap=Object.keys(artwork.ships).filter(id=>!!gameShipSlots(id));
-  assert.equal(overlap.length,855);
+  assert.equal(overlap.length,861);
   for(const id of ['10156','10157','10158'])assert(overlap.includes(id));
   const knownTypes=new Set(Object.keys(EQUIPMENT_TYPE_HULL_SLOTS).map(Number));
   for(const id of overlap){

@@ -4,6 +4,7 @@ import {mkdtemp,mkdir,writeFile,readFile,rm} from 'node:fs/promises';
 import {tmpdir} from 'node:os';
 import {resolve,dirname,basename} from 'node:path';
 import {releaseErrors} from '../scripts/release-consistency.mjs';
+import {compareVersions,isProductVersion} from '../scripts/product-version.mjs';
 import {createHash} from 'node:crypto';
 import {verifyDeployment} from '../scripts/verify-deployment.mjs';
 import {finalizedDocuments,finalizeRelease} from '../scripts/finalize-release.mjs';
@@ -21,6 +22,29 @@ function preview(){return {
  html:'<meta name="avalon-version" content="1.2.3">'
 };}
 const released=()=>finalizedDocuments(preview(),options);
+test('optional revisions compare numerically and preserve the next three-component release',()=>{
+ const order=['0.8.19','0.8.19.1','0.8.19.2','0.8.19.10','0.8.20'];
+ assert.equal(compareVersions('0.8.19','0.8.19.0'),0);
+ for(const [i,v] of order.entries())for(const [j,w] of order.entries())
+  assert.equal(compareVersions(v,w),Math.sign(i-j));
+ for(const bad of ['0.8','0.8.19.','0.8.19.01','0.8.19.-1','0.8.19.1.1','0.8.19-1',null])
+  assert.equal(isProductVersion(bad),false);
+});
+test('revision checks require the full product string, with the same preview and approval gates',()=>{
+ const docs=JSON.parse(JSON.stringify(preview()).replaceAll('1.2.2','0.8.19').replaceAll('1.2.3','0.8.19.1'));
+ assert.deepEqual(releaseErrors(docs),[]);
+ assert.ok(releaseErrors(docs,{requireReleased:true}).length);
+ const fixture=finalizedDocuments(docs,options);
+ assert.deepEqual(releaseErrors(fixture,{requireReleased:true}),[]);
+ for(const state of [docs,fixture])for(const key of ['readme','status','changelog','html']){
+  for(const tag of ['0.8.19','0.8.19.10','0.8.19.1.2']){
+   assert.ok(releaseErrors({...state,[key]:state[key].replace('0.8.19.1',tag)}).length,key+' '+tag);
+  }
+ }
+ assert.ok(releaseErrors({...docs,readme:docs.readme.replace('live release is v0.8.19','live release is v0.8.19.2')}).length);
+ delete fixture.metadata.releaseApproval;
+ assert.ok(releaseErrors(fixture,{requireReleased:true}).length);
+});
 test('both valid document states pass, with preview barred from release preflight',()=>{
  assert.deepEqual(releaseErrors(preview()),[]);
  assert.deepEqual(releaseErrors(released(),{requireReleased:true}),[]);

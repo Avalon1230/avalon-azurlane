@@ -67,7 +67,7 @@ export function imageMarkup(record, kind, cssClass='asset-thumb') {
 export const assetCoverage = Object.freeze({
   availableShipThumbnails: 746,
   mappedShipyardPortraits: shipyardManifestCoverage,
-  indexedShipsAtAudit: 894,
+  indexedShipsAtAudit: shipyardManifestCoverage,
   availableEquipmentIcons: EQUIPMENT_ICON_COUNT,
-  checked: '2026-11-10'
+  checked: '2026-12-17'
 });

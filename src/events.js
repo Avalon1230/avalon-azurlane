@@ -8,6 +8,9 @@ const ID = /^[a-z0-9][a-z0-9-]{0,95}$/;
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const INSTANT = /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{3})?(?:Z|[+-]\d{2}:\d{2})$/;
 const CONTENT_KINDS=['ship','equipment','augment','gear-skin','outfit','cosmetic','furniture','currency','mission','reward','shop','mechanic','requirement','other'];
+export function isEventDeadline(phase){
+  return ['claim','shop','construction','stage-close'].includes(phase.kind);
+}
 export function eventOccurrenceTitle(event,occurrence){
   return occurrence?.capsuleOption ? event.title+' · Capsule option' : event.title;
 }
@@ -86,8 +89,9 @@ export function validateEventCatalog(catalog){
       for(const phase of Array.isArray(o.phases)?o.phases:[]){
         if(!phase){errors.push(p+': invalid phase');continue;}
         check(ID.test(phase.id)&&!phaseIds.has(phase.id)&&phase.label,p,'invalid/duplicate phase');phaseIds.add(phase.id);
-        check(['stage','mission','shop','claim','other'].includes(phase.kind),p,'invalid phase kind');
-        time(phase.at,p+'.phases.'+phase.id);refs(phase.sourceIds,p+'.phases.'+phase.id);
+        const closure=['construction','stage-close'].includes(phase.kind);
+        check(closure||['stage','mission','shop','claim','other'].includes(phase.kind),p,'invalid phase kind');
+        time(phase.at,p+'.phases.'+phase.id,{end:closure});refs(phase.sourceIds,p+'.phases.'+phase.id);
       }
       check(o.revisions==null||Array.isArray(o.revisions),p,'revisions must be an array');
       for(const revision of Array.isArray(o.revisions)?o.revisions:[]){check(validInstant(revision?.changedAt)&&revision?.note,p,'invalid revision');refs(revision?.sourceIds,p+'.revisions');}
@@ -104,6 +108,11 @@ export function validateEventCatalog(catalog){
       if(item.artwork){check(safeEventUrl(item.artwork.url)&&item.artwork.alt,path+'.'+item.id,'invalid item artwork');refs(item.artwork.sourceIds,path+'.'+item.id+'.artwork');}
       if(item.skinId)check(item.kind==='outfit'&&/^\d{5,10}$/.test(item.skinId)&&!!item.shipId,path+'.'+item.id,'skin link requires a ship and numeric skin ID');
       if(item.kind==='gear-skin')check(!item.equipmentId&&!item.stats,path+'.'+item.id,'cosmetics cannot be combat equipment');
+      if(item.relatedEventId){
+        const target=catalog.events.find(event=>event?.id===item.relatedEventId);
+        check(item.kind==='other'&&target&&target!==e&&Array.isArray(item.regions)&&
+          item.regions.every(region=>target.occurrences?.some?.(o=>o?.region===region)),path+'.'+item.id,'related event requires a matching regional occurrence');
+      }
       for(const key of ['shipId','equipmentId'])if(item[key])check(/^\d{2,8}$/.test(item[key]),path+'.'+item.id,'numeric source ID required');
       if(item.dropRate!=null){check(Number.isFinite(item.dropRate)&&item.dropRate>=0&&item.dropRate<=1&&item.dropRateSourceIds?.length,path+'.'+item.id,'drop rate requires evidence');refs(item.dropRateSourceIds,path+'.'+item.id+'.dropRate');}
       if(item.encounter){
@@ -113,7 +122,8 @@ export function validateEventCatalog(catalog){
         check(item.kind==='stage'&&item.occurrenceIds?.length===1&&item.regions?.length===1&&
           entry&&!entry.historical&&item.id==='stage-'+entry.id&&item.regions[0]===entry.region&&
           item.name===entry.stage.code+' · '+entry.stage.name&&evidenceClass==='verified-client'&&Array.isArray(sourceIds)&&
-          sourceIds.some(key=>sources[key]?.type==='client'&&key==='cartographer-'+entry.region.toLowerCase()),
+          sourceIds.some(key=>sources[key]?.type==='client'&&key===(entry.sourceId||'cartographer-'+entry.region.toLowerCase())&&
+            (!entry.revision||sources[key]?.revision===entry.revision)),
           path+'.'+item.id,'encounter requires evidence contract and exact regional stage');
         refs(sourceIds,path+'.'+item.id+'.encounter');
       }
@@ -199,7 +209,8 @@ export function formatEventTime(t,zone=EVENT_ZONE){
   return date+' · '+regionZone+(t.kind==='maintenance'?' · after maintenance':' · time TBA');
 }
 export function eventCountdown(t,now=Date.now()){
-  if(t?.kind==='maintenance-close')return 'Closes at maintenance · exact time TBA';
+  if(t?.kind==='maintenance-close')return dateInZone(now,t.zone)>t.date
+    ?'Closure date passed · exact time unconfirmed':'Closes at maintenance · exact time TBA';
   if(t?.kind!=='exact')return t?.kind==='maintenance'?'After maintenance · exact time TBA':t?.kind==='date'?(dateInZone(now,t.zone)>t.date?'Scheduled date passed · exact time unconfirmed':'Date confirmed · time TBA'):'TBA';
   if(!validInstant(t.value)||!Number.isFinite(now))return 'TBA';
   const left=Math.max(0,Math.ceil((Date.parse(t.value)-now)/1000));
@@ -208,7 +219,7 @@ export function eventCountdown(t,now=Date.now()){
   return `${d?d+'d ':''}${h}h ${m}m ${s}s`;
 }
 export function eventStateSignature(catalog,region,now=Date.now(),includeObservations=false){
-  return (catalog?.events||[]).flatMap(e=>e.occurrences.filter(o=>!region||o.region===region).map(o=>[o.id,occurrenceStatus(o,now),includeObservations&&now>=Date.parse(o.releaseConfirmedAt),...(o.phases||[]).map(p=>[ended(p.at,now),['shop','claim'].includes(p.kind)&&p.at.kind==='exact'&&now>=Date.parse(p.at.value)-48*60*60*1000].join('/'))].join(':'))).join('|');
+  return (catalog?.events||[]).flatMap(e=>e.occurrences.filter(o=>!region||o.region===region).map(o=>[o.id,occurrenceStatus(o,now),includeObservations&&now>=Date.parse(o.releaseConfirmedAt),...(o.phases||[]).map(p=>[ended(p.at,now),isEventDeadline(p)&&p.at.kind==='exact'&&now>=Date.parse(p.at.value)-48*60*60*1000].join('/'))].join(':'))).join('|');
 }
 export const DEFAULT_EVENT_FILTERS=Object.freeze({region:'EN',query:'',year:'all',category:'all',status:'all',sort:'newest',view:'cards',zone:EVENT_ZONE});
 export function parseEventRoute(hash){const match=String(hash).match(/^#\/events(?:\/([a-z0-9][a-z0-9-]{0,95})(?:\?occurrence=([a-z0-9][a-z0-9-]{0,95}))?)?$/);return match?{page:'events',eventId:match[1]||null,...(match[2]?{occurrenceId:match[2]}:{})}:null;}

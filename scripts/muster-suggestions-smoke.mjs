@@ -23,7 +23,7 @@ const raw=JSON.parse(bytes);
 const roster=normalizeShips(raw);
 const merged=mergeShipCatalog(SHIPS,roster);
 const reviewed=reviewedShips(merged);
-assert.equal(merged.length,901);
+assert.equal(merged.length,907);
 assert.equal(reviewed.length,39);
 for(const ship of reviewed){
   const profile=curatedProfile(ship);

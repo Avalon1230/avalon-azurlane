@@ -246,7 +246,7 @@ export function candidatesForSlot(ship,slot,equipment,mode='general') {
   const allowed=new Set(slot.categories);
   const exactHull=Number.isInteger(slot.hullId)?slot.hullId:null;
   const matches=equipment.filter(item=>{
-    if(item?.source!=='fernando'||!/^\d{2,8}$/.test(String(item.sourceId||''))||
+    if(!['fernando','avalon-verified'].includes(item?.source)||!/^\d{2,8}$/.test(String(item.sourceId||''))||
       !Number.isInteger(item.typeCode)||CATEGORY_BY_TYPE[item.typeCode]!==item.category||
       !allowed.has(item.category))return false;
     if(exactHull===null){

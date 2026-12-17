@@ -5,7 +5,7 @@ import { SHIPYARD_ASSET_HOST, shipyardManifestCoverage, shipyardPortraitUrl } fr
 
 test('every artwork-indexed source ship has its own ID-matched game shipyard fallback',()=>{
   const manifest=JSON.parse(readFileSync(new URL('../data/ship-artwork.json',import.meta.url),'utf8'));
-  assert.equal(manifest.shipCount,894);
+  assert.equal(manifest.shipCount,900);
   assert.equal(shipyardManifestCoverage,manifest.shipCount);
   const groups=Object.entries(manifest.ships);
   assert.equal(groups.length,manifest.shipCount);

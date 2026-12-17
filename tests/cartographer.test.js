@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {ENCOUNTERS,encounter,encounterRoute,parseEncounterRoute,forOccurrence,acquisitionLinks,designSources,combatReference} from '../src/encounters.js';
-import {client,wiki,archives,logistics} from '../src/encounter-data.js';
+import {client,wiki,archives,logistics,heroClient,heroChapters} from '../src/encounter-data.js';
 import {renderEncounter,combatEncounterLink,eventEncounterLinks,encounterHighlights} from '../src/encounter-view.js';
 import {SCENARIOS,suggestFleet,recipe,gearAdvisories} from '../src/fleet-suggest.js';
 import {renderSuggestedFleet} from '../src/fleet-suggest-view.js';
@@ -21,10 +21,10 @@ const campaign=id=>encounter('en-campaign-'+id);
 const zone=id=>encounter('en-opsi-'+id);
 const links=id=>acquisitionLinks(encounter(id));
 
-test('22 stable encounter URLs select exactly one mode, preserving the legacy options',()=>{
-  assert.equal(new Set(ENCOUNTERS.map(e=>e.id)).size,22);
-  assert.equal(ENCOUNTERS.length,22);
-  for(const [mode,legacy,n] of [['campaign',['ch15','ch16','general'],6],['events',['event'],7],['opsi',['sectors','bosses'],9]]){
+test('67 stable encounter URLs select exactly one mode, preserving the legacy options',()=>{
+  assert.equal(new Set(ENCOUNTERS.map(e=>e.id)).size,67);
+  assert.equal(ENCOUNTERS.length,67);
+  for(const [mode,legacy,n] of [['campaign',['ch15','ch16','general'],6],['events',['event'],52],['opsi',['sectors','bosses'],9]]){
     const entries=ENCOUNTERS.filter(e=>e.mode===mode);
     assert.equal(entries.length,n);
     assert.deepEqual(SCENARIOS[mode].map(s=>s.id),[...legacy,...entries.map(e=>e.id)]);
@@ -156,12 +156,13 @@ test('Visitors Dyed in Red assigns the archive award and design only to D3',()=>
 test('every regional encounter link has a matching catalog run and immutable source',()=>{
   const pins=json('docs/reconciliation/encounter-sources.json');
   assert.deepEqual(validateEventCatalog(catalog),[]);
-  assert.equal(catalog.events.length,97);
-  assert.equal(catalog.events.flatMap(e=>e.occurrences).length,298);
-  assert.equal(Object.keys(catalog.sources).length,108);
+  assert.equal(catalog.events.length,106);
+  assert.equal(catalog.events.flatMap(e=>e.occurrences).length,321);
+  assert.equal(Object.keys(catalog.sources).length,138);
   for(const e of ENCOUNTERS){
     const html=renderEncounter(e.id);
-    if(!e.historical)assert(html.includes(client[e.region]));
+    const revision=e.revision||client[e.region];
+    if(!e.historical)assert(html.includes(revision));
     for(const title of e.pages){
       assert.equal(wiki[title],pins.wiki[title].revision);
       assert(html.includes('oldid='+wiki[title]));
@@ -170,9 +171,81 @@ test('every regional encounter link has a matching catalog run and immutable sou
     const event=catalog.events.find(x=>x.id===e.run.event),run=event.occurrences.find(x=>x.id===e.run.occurrence);
     assert(eventEncounterLinks(event.id,run).includes(encounterRoute(e.id)));
     if(!e.historical)assert(event.stages.some(s=>s.encounter?.id===e.id&&s.occurrenceIds.includes(run.id)));
-    assert.equal(catalog.sources['cartographer-'+e.region.toLowerCase()].revision,client[e.region]);
+    assert.equal(catalog.sources[e.sourceId||'cartographer-'+e.region.toLowerCase()].revision,revision);
   }
   assert.doesNotMatch(renderEventDetail({catalog,eventId:tower.id,occurrenceId:'invalid',filters:normalizeEventFilters()}),/fleet\?scenario=/);
+});
+
+test('To You, My Hero binds 15 chapter records on six maps independently in every region',()=>{
+  const event=catalog.events.find(e=>e.id==='to-you-my-hero');
+  assert.deepEqual(heroClient,json('docs/reconciliation/solstice-encounters.json').client);
+  assert.deepEqual(Object.values(heroChapters).map(s=>s.code),
+    ['A1','A2','A3','B1','B2','B3','C1','C2','C3','D1','D2','D3','SP','EXTRA','EXTRA']);
+  assert.equal(event.stages.length,45);
+  for(const region of ['EN','JP','CN']){
+    const run=event.occurrences.find(o=>o.region===region);
+    const entries=forOccurrence(event.id,run);
+    assert.equal(entries.length,15);
+    assert.deepEqual([...new Set(entries.map(e=>e.stage.map))],[2080001,2080002,2080011,2080012,2080025,2080026]);
+    assert.deepEqual([...new Set(entries.map(e=>e.stage.activity))],[51211,51212]);
+    assert.deepEqual(forOccurrence(event.id,{...run,kind:'war-archives'}),[]);
+    assert.deepEqual(forOccurrence(event.id,{...run,region:region==='EN'?'CN':'EN'}),[]);
+    const html=renderEventDetail({catalog,eventId:event.id,occurrenceId:run.id,filters:normalizeEventFilters()});
+    for(const e of entries){
+      const stage=event.stages.find(s=>s.encounter.id===e.id);
+      assert.equal(stage.name,e.stage.code+' · '+heroChapters[e.stage.id].names[region]);
+      assert.equal(stage.difficulty,e.stage.difficulty);
+      assert.equal(stage.description,'Map '+e.stage.map+' · Chapter '+e.stage.id+' · Activity '+e.stage.activity);
+      assert.deepEqual(stage.encounter.sourceIds,['solstice-'+region.toLowerCase()]);
+      assert(html.includes(encounterRoute(e.id)));
+      assert.deepEqual(acquisitionLinks(e),[]);
+      assert.equal(combatReference(e.id,'boss').armor,null);
+      const dossier=renderEncounter(e.id);
+      assert.match(dossier,/drop locations and rates remain unverified/);
+      assert(!dossier.includes(client[region]));
+      assert(!dossier.includes('undefined'));
+      assert.doesNotMatch(dossier,/Wiki|archive|Guaranteed|Historical|possible drops|Test AI Ship/i);
+    }
+  }
+});
+
+test('To You, My Hero preserves strict entry checks, daily SP and separate EXTRA expeditions',()=>{
+  const stage=n=>encounter('en-event-'+n);
+  const html=n=>renderEncounter(stage(n).id);
+  assert.deepEqual(stage(2080001).stage.mobLevels,[21,22,23]);
+  assert.deepEqual(stage(2080001).stage.eliteLevels,[24]);
+  assert.match(html(2080023),/Total RLD &gt; 800/);
+  assert.doesNotMatch(html(2080023),/Fleet 2 slots/);
+  assert.deepEqual(stage(2080026).stage.oil,[35,47,16]);
+  assert.deepEqual(stage(2080026).stage.bosses,[{id:2083213,level:105}]);
+  assert.match(html(2080026),/Clear B2 or D2/);
+  assert.match(html(2080026),/Total EVA &gt; 800/);
+  assert.match(html(2080026),/Main CVL or CV/);
+  assert.match(html(2080041),/Clear D3/);
+  assert.match(html(2080041),/Daily clear limit · 1/);
+  assert.match(html(2080041),/Average level &gt; 110/);
+  assert.deepEqual(stage(2080041).stage.eliteLevels,[]);
+  assert.doesNotMatch(html(2080041),/Fleet 1 slots|Siren 1|Elite 1/);
+  for(const [id,boss,label] of [[2080051,2085001,'Unranked'],[2080052,2085002,'Hard']]){
+    assert.deepEqual(stage(id).stage.bosses,[{id:boss,level:125}]);
+    assert.equal(stage(id).stage.clearingRefresh,null);
+    assert(stage(id).label.endsWith('EXTRA · '+label));
+    assert.match(html(id),/Clear SP/);
+    assert.doesNotMatch(html(id),/Daily clear|Clearing Mode spawns only the boss/);
+  }
+});
+
+test('SOLSTICE stage links cannot inherit older client pins or another regional run',()=>{
+  for(const change of [
+    (s,c)=>{c.sources['solstice-en'].revision=client.EN;},
+    s=>s.encounter.sourceIds=['cartographer-en'],
+    s=>s.encounter.sourceIds=['solstice-cn'],
+    s=>s.occurrenceIds=['to-you-my-hero-jp-original-20261216']
+  ]){
+    const copy=structuredClone(catalog);
+    change(copy.events.find(e=>e.id==='to-you-my-hero').stages.find(s=>s.regions[0]==='EN'),copy);
+    assert(validateEventCatalog(copy).some(error=>error.includes('exact regional stage')));
+  }
 });
 
 test('catalog validation rejects swapped stages, regional sources and mismatched evidence',()=>{

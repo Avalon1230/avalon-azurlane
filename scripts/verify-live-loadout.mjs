@@ -3,9 +3,10 @@ import assert from 'node:assert/strict';
 import {mkdir, writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {chromium} from 'playwright';
+import {isProductVersion} from './product-version.mjs';
 
 const [url, version, output = '.audit/release-state'] = process.argv.slice(2);
-assert(url && /^\d+\.\d+\.\d+$/.test(version), 'Pass the public site URL and expected release version');
+assert(url && isProductVersion(version), 'Pass the public site URL and expected release version');
 const base = new URL(url);
 const key = 'avalon.azurlane.loadouts.v1';
 const existing = {'99901': {general: {0: 'fer-24140'}}};

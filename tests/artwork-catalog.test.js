@@ -8,9 +8,9 @@ import {
 const catalog=JSON.parse(readFileSync(new URL('../data/ship-artwork.json',import.meta.url),'utf8'));
 test('reconstructed artwork source covers all baseline ships with no guessed painting URLs',()=>{
   assert.equal(validArtworkCatalog(catalog),true);
-  assert.equal(catalog.shipCount,894);
-  assert.equal(catalog.skinCount,2613);
-  assert.equal(Object.keys(catalog.ships).length,894);
+  assert.equal(catalog.shipCount,900);
+  assert.equal(catalog.skinCount,2629);
+  assert.equal(Object.keys(catalog.ships).length,900);
   const total=Object.values(catalog.ships).reduce((sum,x)=>sum+x.length,0);
   assert.equal(total,catalog.skinCount);
 });

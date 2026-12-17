@@ -2,6 +2,18 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.8.19.1] - 2026-12-18
+
+Released on 2026-12-18; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).
+
+### Operation SOLSTICE — December content synchronization
+
+- Check To You, My Hero on EN, JP and CN, with separate construction, exchange and claim deadlines. Review Black Sun Phase II and its 2,800-point frame.
+- Open Normandie, Le Fantasque, Georges Leygues, Cassard, Chevalier Paul and Clemenceau META in the ship catalog and Fleet Lab. Sixteen new gallery appearances include the St. Louis retrofit.
+- Inspect Guardian’s Heart, its clue hunt and each enhancement level. Add a personal copy or quantity only when you choose to register it.
+- Browse 15 chapter records on six maps for each server. The two EXTRA records retain distinct IDs. Stage-specific drop odds remain unknown.
+- Allow an optional numeric revision in product versions while preserving the preview and release checks.
+
 ## [0.8.19] - 2026-12-16
 
 Released on 2026-12-16; this is the Manila date of metadata finalization on PR #44. [Commander authorization](https://github.com/Avalon1230/avalon-azurlane/pull/44#issuecomment-7745862490) · [Accepted corrective review](https://github.com/Avalon1230/avalon-azurlane/pull/44#pullrequestreview-6357180892).

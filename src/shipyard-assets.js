@@ -1,6 +1,6 @@
 /**
  * Complete, ID-verified base-skin shipyard portrait mapping.
- * Generated from data/ship-artwork.json (REPOSITORY 5.0.4 / EN 9.3.175, 2026-11-10).
+ * Generated from data/ship-artwork.json (EN 9.3.175 and SOLSTICE 9.4.85).
  * Each ID was validated to have its own base skin entry: skinID = GroupID * 10.
  * The files are not mirrored: display paths point at Fernando2603/AzurLane
  * extracted, original Azur Lane game assets. A verified ID does not guarantee
@@ -59,6 +59,7 @@ const VERIFIED_GROUP_IDS = new Set(`
 1070004 1070005 1070006 1070007 1080001 1080002 1080003 1080004 1080005 1080006 1080007 1080008 1080009 1090001 1090002 1090003 1090004 1090005
 1090006 1100001 1100002 1100003 1100004 1100005 1100006 1100007 1110001 1110002 1110003 1110004 1110005 1110006 1120001 1120002 1130001 1130002
 1130003 1130004 1140001 1140002 1150001 1150002 1150003 1150004 1150005 1150006 1170001 1170002
+80110 80205 80504 90115 90116 970511
 `.trim().split(/\s+/));
 export const shipyardManifestCoverage = VERIFIED_GROUP_IDS.size;
 export function shipyardPortraitUrl(sourceId) {

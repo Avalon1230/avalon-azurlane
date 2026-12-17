@@ -10,14 +10,17 @@ import {luaTable} from './lua-data.mjs';
 
 const {files}=JSON.parse(await readFile('docs/reconciliation/sources.json'));
 const {client:{en}}=JSON.parse(await readFile('docs/reconciliation/muster-review.json'));
+const solstice=JSON.parse(await readFile('docs/reconciliation/solstice-sources.json'));
 const hashes={...en.files,
-  'EN/sharecfg/ship_level.lua':'90f4538926197e71c275d8df1167c221576af8b5c9f721397fd75a738adf394b',
-  'EN/sharecfg/ship_data_trans.lua':'cc4fc39e668b779648bfe8939605946f483848ac9fe113239909a7ea12445876'
+  'EN/sharecfg/ship_level.lua':'90f4538926197e71c275d8df1167c221576af8b5c9f721397fd75a738adf394b'
 };
 async function pinned(file){
-  const [url,hash]=files[file]||['https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/'+en.client+'/'+file,hashes[file]];
-  const dir=files[file]?process.env.CARTOGRAPHER_SOURCE_DIR:process.env.MUSTER_CLIENT_DIR;
-  const bytes=dir?await readFile(join(dir,file)):Buffer.from(await (await fetch(url,{signal:AbortSignal.timeout(90000)})).arrayBuffer());
+  const path=file.replace(/^EN\//,'EN/current/');
+  const current=solstice.files[path];
+  const commit=current?solstice.pins.EN.current:en.client;
+  const [url,hash]=files[file]||['https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/'+commit+'/'+file,current||hashes[file]];
+  const dir=files[file]?process.env.CARTOGRAPHER_SOURCE_DIR:current?process.env.SOLSTICE_CLIENT_DIR:process.env.MUSTER_CLIENT_DIR;
+  const bytes=dir?await readFile(join(dir,current?path:file)):Buffer.from(await (await fetch(url,{signal:AbortSignal.timeout(90000)})).arrayBuffer());
   assert.equal(createHash('sha256').update(bytes).digest('hex'),hash,file);
   return bytes.toString();
 }
@@ -30,7 +33,7 @@ const ships=mergeShipCatalog(SHIPS,normalizeShips(JSON.parse(roster)));
 const equipment=mergeEquipmentCatalog(EQUIPMENT,normalizeEquipment(JSON.parse(gear)));
 const ids=rows=>rows.map(x=>Number(x.sourceId)).sort((a,b)=>a-b);
 const groups=ids(ships), items=ids(equipment.filter(x=>x.sourceId));
-assert.deepEqual([ships.length, new Set(groups).size,equipment.length,new Set(items).size],[901,901,943,937]);
+assert.deepEqual([ships.length, new Set(groups).size,equipment.length,new Set(items).size],[907,907,944,938]);
 const capture=(s,re)=>new Set(Array.from(s.matchAll(re),m=>Number(m[1])));
 const client=capture(group,/\bgroup_type = (\d+),/g);
 const stats=capture(statistics,/equip_data_statistics\[(\d+)\] = /g);
@@ -43,7 +46,11 @@ for(const rows of [ships,equipment]){
 }
 const bindings=[...ships,...equipment].map(x=>[x.id,x.sourceId??null]).sort();
 const digest=createHash('sha256').update(JSON.stringify(bindings)).digest('hex');
-assert.equal(digest,'315d753b5d2da79584c73629a510b02d2a51449ac17b72665cf248a7b05cef7e','Reviewed application/source ID pairs changed');
+const additions=new Set(['lyc-80110','lyc-80205','lyc-80504','lyc-90115','lyc-90116','lyc-970511','fer-91420']);
+const prior=bindings.filter(([key])=>!additions.has(key));
+assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'),
+  '315d753b5d2da79584c73629a510b02d2a51449ac17b72665cf248a7b05cef7e','MUSTER identity changed');
+assert.equal(digest,'71dea0541b39d760ede92534633ceb54bbfd393109288e3a794e353ffb2137ba','Reviewed application/source ID pairs changed');
 function all(text,name){
   const prefix='pg.'+name+'.all = ';
   assert(text.includes(prefix));

@@ -92,7 +92,7 @@ hullCodes.set(20,'DDG (vanguard)');
 hullCodes.set(21,'DDG (main fleet)');
 const classList=ids=>ids.map(n=>hullCodes.get(n)||'Hull '+n).join(', ')||'None listed';
 export function renderForgeDossier(item){
-  if(!['fernando','forge-client'].includes(item?.source) || !/^\d+$/.test(String(item.sourceId)))return '';
+  if(!['fernando','forge-client','avalon-verified'].includes(item?.source) || !/^\d+$/.test(String(item.sourceId)))return '';
   const id=item.sourceId, gear=FORGE_GEAR[id], data=COMBAT_DATA.equipment[id], w=data?.weapon;
   const profile=FORGE_WEAPONS[id];
   const levels=[...new Set([...(item.enhancementRows||[]).map(r=>r.level),...(profile?.reload||w?.reload||[]).map((_,i)=>i)])].sort((a,b)=>a-b);
@@ -107,7 +107,8 @@ export function renderForgeDossier(item){
     if(Number.isFinite(w.delay))firing+=field('Volley duration',w.delay+' s');
   }
   const hulls=gear?possibleEquipmentHulls({typeCode:gear.type,forbiddenHullIds:gear.forbidden}):[];
-  const currentSource=item.enhancementRows?.length?link('https://github.com/Fernando2603/AzurLane/blob/main/equipment.json','Equipment enhancement feed'):'';
+  const currentSource=item.source==='avalon-verified'?link(item.sourceUrl,'EN client enhancement data'):
+    item.enhancementRows?.length?link('https://github.com/Fernando2603/AzurLane/blob/main/equipment.json','Equipment enhancement feed'):'';
   const source=[currentSource,profile?clientLink:data?link('https://github.com/'+COMBAT_DATA.source.repository+'/tree/'+COMBAT_DATA.source.commit,'May 2 firing data'):''].filter(Boolean).join(' · ');
   return renderRecipe(id)+(gear?'<section class="forge-panel"><h3>Equipment restrictions</h3><dl class="forge-stats">'+
     field('Typical classes by equipment type',hulls.join(', ')||'Check ship slots')+field('Forbidden hulls',classList(gear.forbidden))+

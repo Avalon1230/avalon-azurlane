@@ -36,7 +36,7 @@ test('account · every alias and exact ID has a single reviewed binding',()=>{
   const index=catalogIdentities(
     mergeShipCatalog(SHIPS,SHIP_GROUPS.map(String).map(ship)),
     mergeEquipmentCatalog(EQUIPMENT,EQUIPMENT_IDS.map(String).map(gear)));
-  assert.deepEqual([index.ships.size,index.equipment.size,RETROFIT_GROUPS.length],[901,937,109]);
+  assert.deepEqual([index.ships.size,index.equipment.size,RETROFIT_GROUPS.length],[907,938,110]);
   for(const [id,alias] of Object.entries({'30510':'musashi','40303':'lyc-40303','30221':'noshiro','30224':'lyc-30224',
     '10706':'lyc-10706','20232':'lyc-20232','80107':'lyc-80107','970115':'lyc-970115'}))
     assert.equal(index.ships.get(id).id,alias);
@@ -85,7 +85,8 @@ test('account · strict equipment totals, including safe integer boundary, never
   assert.match(gearReport(index.equipment.get('4260'),index,snapshot),/2 copies/);
   assert.match(gearReport(index.equipment.get('47200'),index,snapshot),/Unrecorded/);
   assert.match(gearReport({id:'aug-15780'},index,snapshot),/unavailable/);
-  for(const [value,n] of [['owned',1],['none',1],['unknown',4]]){
+  assert.match(gearReport(index.equipment.get('91420'),index,snapshot),/Unrecorded/);
+  for(const [value,n] of [['owned',1],['none',1],['unknown',5]]){
     assert.equal(inventoryRows('equipment',[...index.equipment.values()],value,index,snapshot).length,n);
   }
 });

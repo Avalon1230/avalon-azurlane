@@ -1,0 +1,93 @@
+{
+  "client": {
+    "EN": "410061ec19cede65943ee5dc46422de6521c8830",
+    "JP": "3e5505a273cc796f152f6f683494e2530d1822ce",
+    "CN": "1d065fb21438875dce4cb90b8c382f70ab6611db"
+  },
+  "files": {
+    "CN-attributetype.lua": [
+      "CN/model/const/attributetype.lua",
+      "f7beea52f0cc14ce81c644748075456bd383709f2fcd1953695ec7d4b30ca7a9"
+    ],
+    "CN-chapter_template_loop.lua": [
+      "CN/sharecfgdata/chapter_template_loop.lua",
+      "8040b4ccc5921588665aad32438a72b7b67551f52b27c2c1ae93e7b43768fef4"
+    ],
+    "CN-chapter_template.lua": [
+      "CN/sharecfgdata/chapter_template.lua",
+      "873c7a32fa48076cbc8624621811653e89658392d61a0a929d3bdce1d7218840"
+    ],
+    "CN-chapter.lua": [
+      "CN/model/vo/chapter.lua",
+      "344facd5b41c549a6a463e2790563990e4770e17a7ec5780914410396db3e720"
+    ],
+    "CN-expedition_data_by_map.lua": [
+      "CN/sharecfg/expedition_data_by_map.lua",
+      "efe62ed0ce49625e9e372ebf4b5d56cea419e65bf71978f502fa39af1f000e00"
+    ],
+    "CN-expedition_data_template.lua": [
+      "CN/sharecfgdata/expedition_data_template.lua",
+      "8221f884e7b9776dfb590abc0f27d382430033e1aee44bf9adc87b66411b89d0"
+    ],
+    "CN-shiptype.lua": [
+      "CN/model/const/shiptype.lua",
+      "f9d6da1ae03e1a9f2d5e56f0a77802168cced68c421e9a75a72d2971d597f15b"
+    ],
+    "EN-attributetype.lua": [
+      "EN/model/const/attributetype.lua",
+      "f7beea52f0cc14ce81c644748075456bd383709f2fcd1953695ec7d4b30ca7a9"
+    ],
+    "EN-chapter_template_loop.lua": [
+      "EN/sharecfgdata/chapter_template_loop.lua",
+      "f0ab7462d985e42bbfe5ccd3dea8063a5c61597bf5ada7be449aa56fc1b5bc99"
+    ],
+    "EN-chapter_template.lua": [
+      "EN/sharecfgdata/chapter_template.lua",
+      "9a0139ea2ca20d8d7f2ee1e4eb576c3406ca5daf64146755e0b30b55277ab6c2"
+    ],
+    "EN-chapter.lua": [
+      "EN/model/vo/chapter.lua",
+      "4410edc125e6ff5786dd841123de56b33290e64c3002b37c4177d5cf4dcd6cac"
+    ],
+    "EN-expedition_data_by_map.lua": [
+      "EN/sharecfg/expedition_data_by_map.lua",
+      "bbbb783280a5c8d83426e74ff090bfb7583041fa8da25caf91a6e7cba0f8603a"
+    ],
+    "EN-expedition_data_template.lua": [
+      "EN/sharecfgdata/expedition_data_template.lua",
+      "06436f112933002fad06dd6baa7883fc86b2a22f983e52c88c282f7ce647b5b2"
+    ],
+    "EN-shiptype.lua": [
+      "EN/model/const/shiptype.lua",
+      "f9d6da1ae03e1a9f2d5e56f0a77802168cced68c421e9a75a72d2971d597f15b"
+    ],
+    "JP-attributetype.lua": [
+      "JP/model/const/attributetype.lua",
+      "f7beea52f0cc14ce81c644748075456bd383709f2fcd1953695ec7d4b30ca7a9"
+    ],
+    "JP-chapter_template_loop.lua": [
+      "JP/sharecfgdata/chapter_template_loop.lua",
+      "8040b4ccc5921588665aad32438a72b7b67551f52b27c2c1ae93e7b43768fef4"
+    ],
+    "JP-chapter_template.lua": [
+      "JP/sharecfgdata/chapter_template.lua",
+      "49ece7ddca6ebed5e0277ee00df5e050079f5dc49be25cc1d6022199351ec2f3"
+    ],
+    "JP-chapter.lua": [
+      "JP/model/vo/chapter.lua",
+      "344facd5b41c549a6a463e2790563990e4770e17a7ec5780914410396db3e720"
+    ],
+    "JP-expedition_data_by_map.lua": [
+      "JP/sharecfg/expedition_data_by_map.lua",
+      "a84cc36963e8f00a8fec7e20637474e7095c0e7c6944618715bbc33c873e75f8"
+    ],
+    "JP-expedition_data_template.lua": [
+      "JP/sharecfgdata/expedition_data_template.lua",
+      "e9aab4f6657571ba9d3f1440802198727cf569af112095015628d3609be71255"
+    ],
+    "JP-shiptype.lua": [
+      "JP/model/const/shiptype.lua",
+      "b8a2b15681d4d29fee5bd1c4aff10d253a0c4ba9ee12ac2d2ca687c20819b79c"
+    ]
+  }
+}

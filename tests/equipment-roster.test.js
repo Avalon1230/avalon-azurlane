@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import { EQUIPMENT_ICON_COUNT, EQUIPMENT_ICON_IDS, EQUIPMENT_ICON_ROOT, verifiedEquipmentIconUrl } from '../src/equipment-assets.js';
 import { renderEquipmentRosterTile, sortEquipmentRows } from '../src/equipment-roster.js';
 
-test('all 936 equipment records use explicit original game icon mappings',()=>{
-  assert.equal(EQUIPMENT_ICON_COUNT,936);
-  assert.equal(Object.keys(EQUIPMENT_ICON_IDS).length,936);
+test('all 937 mapped equipment records use explicit original game icon mappings',()=>{
+  assert.equal(EQUIPMENT_ICON_COUNT,937);
+  assert.equal(Object.keys(EQUIPMENT_ICON_IDS).length,937);
   for(const [id,iconId] of Object.entries(EQUIPMENT_ICON_IDS)){
     assert.match(id,/^\d{2,8}$/);
     assert.match(iconId,/^\d{2,8}$/);

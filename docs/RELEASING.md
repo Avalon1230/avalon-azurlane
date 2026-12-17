@@ -4,6 +4,8 @@ Use this procedure on the existing feature PR after independent implementation Q
 
 ## State contract
 
+AVALON uses three numeric components with an optional fourth revision. Compare components numerically, treating an omitted revision as zero. For example, `0.8.19 < 0.8.19.1 < 0.8.20` in product order. The private package keeps the exact product string for local scripts and CI. A four-component identifier is outside npm SemVer and must not be passed to npm version or published.
+
 | Item | Unreleased branch | Finalized release |
 | --- | --- | --- |
 | `data/release-status.json` | `status: unreleased`; `version` newer than `releasedVersion` | `status: released`; `releasedVersion === version`; actual release date and approval-record URL |

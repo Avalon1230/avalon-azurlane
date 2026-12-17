@@ -1,5 +1,5 @@
 /** Encounter facts stay separate from the qualitative roles used by Fleet Lab. */
-import {chapters,archives,sectors,reportedShips,reportedEquipment,gear,shipNames} from './encounter-data.js';
+import {chapters,archives,sectors,reportedShips,reportedEquipment,gear,shipNames,heroClient,heroChapters} from './encounter-data.js';
 
 const campaignNotes={
   '3-4':{boss:'Hiryuu',bossOnly:['30701','30702'],prior:'3-3',
@@ -55,6 +55,16 @@ function historical(rerun){
     shop:{id:'60107',text:rerun?'The EN exchange closed March 27, 2024 at 23:59 server time.':'Virtual Credits were redeemable in the original event shop.'},
     drops:reportedDrops('Virtual Tower',['60107'])};
 }
+function toYouMyHero(region,{names,...stage}){
+  const server=region.toLowerCase(),event='to-you-my-hero';
+  const prior=stage.previous.map(n=>heroChapters[n].code);
+  const label=stage.code==='EXTRA'?stage.difficulty:stage.code;
+  return {id:server+'-event-'+stage.id,region,mode:'events',role:'event',variant:stage.difficulty,
+    sourceId:'solstice-'+server,revision:heroClient[region],stage:{...stage,name:names[region]},
+    label:region+' · To You, My Hero · '+label,
+    run:{event,occurrence:event+'-'+server+'-original-20261216',kind:'original'},
+    unlock:prior.length?'Clear '+prior.join(' or ')+'.':'',pages:[]};
+}
 function operation(id,variant,observation={}){
   const zone=sectors[id];
   return {id:'en-opsi-'+id,mode:'opsi',region:'EN',variant,zone,pages:['Operation Siren'],
@@ -68,6 +78,7 @@ export const ENCOUNTERS=Object.freeze([
   historical(false),historical(true),
   ...['EN','JP','CN'].map(region=>archive(region,2200134,'SP3','War Archives')),
   archive('EN',2100006,'B2','War Archives · Normal'),archive('EN',2100016,'D2','War Archives · Hard'),
+  ...Object.keys(heroClient).flatMap(region=>Object.values(heroChapters).map(stage=>toYouMyHero(region,stage))),
   operation(11,'Explorable',{levels:'112–118',tuning:[99,108,99],notes:['The corrosion 6 table lists ten escort fleets and three bosses.']}),
   operation(1011,'Secured',{notes:['The client links this secured map to sector 11. First-clear rewards are outside this record.']}),
   operation(14,'Explorable',{levels:'92–98',tuning:[46,48,44],notes:['The corrosion 4 table lists eight escort fleets and two bosses.']}),

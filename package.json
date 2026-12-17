@@ -1,7 +1,7 @@
 {
   "name": "avalon-azurlane",
   "private": true,
-  "version": "0.8.19",
+  "version": "0.8.19.1",
   "type": "module",
   "description": "Independent Azur Lane fleet and equipment intelligence — foundation MVP",
   "scripts": {
@@ -12,7 +12,9 @@
     "test:encounter-browser": "node scripts/cartographer-interaction-smoke.mjs",
     "test:research-source": "node scripts/verify-research-source.mjs",
     "test:research-progression": "node scripts/verify-research-progression.mjs",
-    "test:chronicle-source": "node scripts/verify-chronicle-source.mjs",
+    "test:chronicle-source": "node scripts/verify-chronicle-source.mjs && npm run test:solstice-source",
+    "test:solstice-source": "node scripts/verify-solstice.mjs && node scripts/verify-solstice-ships.mjs --icons && node scripts/verify-solstice-events.mjs",
+    "test:solstice-browser": "node scripts/solstice-interaction-smoke.mjs && node scripts/solstice-persistence-smoke.mjs && node scripts/solstice-events-smoke.mjs",
     "test:deployment": "node scripts/verify-deployment.mjs",
     "check:release": "node scripts/build-release.mjs --check && node scripts/verify-release-consistency.mjs --require-released",
     "test:release-state": "node scripts/release-state-smoke.mjs",
