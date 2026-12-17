@@ -1,14 +1,22 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 17, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 18, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Active development — v0.8.19.1 Operation SOLSTICE (unreleased)
+## Current release — v0.8.19.1 (2026-12-18, Commander-approved)
+
+Released on 2026-12-18; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).
+
+- **Delivered:** Operation SOLSTICE — December content synchronization. See the current [changelog](../CHANGELOG.md).
+- **Release verification** — [Implementation QA](https://github.com/Avalon1230/avalon-azurlane/pull/45#pullrequestreview-6395738163) passed at 974a39eca63cd9891f8ff42b1e757eb56e0449f8. Authorization covers finalization only. Verify CI on the finalized commit and stop for independent release-state QA. Production remains MUSTER pending separate authorization for merge and deployment.
+- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+## Historical development — v0.8.19.1 Operation SOLSTICE (unreleased)
 
 [Commander scope](https://github.com/Avalon1230/avalon-azurlane/issues/39#issuecomment-7779505557) covers implementation and one preview PR. This branch includes the complete [MUSTER production handoff](https://github.com/Avalon1230/avalon-azurlane/commit/cdf73ee65beebffae292b47a8279467ca3c918dd) on verified main `0bd443850a075b15da34f8e894bdffc2c7a00eb8`. The [SOLSTICE evidence](reconciliation/solstice.md) records December 16 regional coverage, identities, limitations, the separate comparison warning and developer checks.
 
 The reviewed inventory now resolves 907 ship groups, 938 numeric equipment identities and 110 retrofit groups. The eight storage contracts are unchanged. The December additions do not create personal records. Regular ChatGPT retains independent QA and production release management. Leave Issue #39 open. Release preparation, merge and deployment require separate Commander authorization. QUARTERMASTER and TACTICIAN remain deferred.
 
-## Current release — v0.8.19 Operation MUSTER (released 2026-12-16)
+## Previous release — v0.8.19 Operation MUSTER (released 2026-12-16)
 
 Released on 2026-12-16; this is the Manila date of release finalization on [PR #44](https://github.com/Avalon1230/avalon-azurlane/pull/44). [Independent corrective QA](https://github.com/Avalon1230/avalon-azurlane/pull/44#pullrequestreview-6357180892) accepted [`7d122fed66636bf757a19216adedde143713e421`](https://github.com/Avalon1230/avalon-azurlane/commit/7d122fed66636bf757a19216adedde143713e421) after [both implementation CI jobs](https://github.com/Avalon1230/avalon-azurlane/actions/runs/49599697824) passed. [Commander AVALON’s authorization](https://github.com/Avalon1230/avalon-azurlane/pull/44#issuecomment-7745862490) covers release preparation only. The preceding production release was v0.8.18 at [`f2506bab4c2aa8385e6da0a481c6578ff7e372fd`](https://github.com/Avalon1230/avalon-azurlane/commit/f2506bab4c2aa8385e6da0a481c6578ff7e372fd).
 

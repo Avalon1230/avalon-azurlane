@@ -2,9 +2,9 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
-## [0.8.19.1] - 2026-12-17
+## [0.8.19.1] - 2026-12-18
 
-Unreleased; independent implementation QA and Commander approval pending.
+Released on 2026-12-18; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).
 
 ### Operation SOLSTICE — December content synchronization
 

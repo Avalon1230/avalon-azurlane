@@ -6,7 +6,7 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** The live release is v0.8.19. v0.8.19.1 Operation SOLSTICE is unreleased and awaits independent implementation QA and Commander approval.
+**Release status:** The live release is v0.8.19.1, released on 2026-12-18. Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).
 
 **December preview** · Choose EN, JP or CN in Events and open **To You, My Hero**. Check the construction window separately from the shop and milestone deadlines. Explore the 15 chapter records across six maps, follow Black Sun Phase II requirements, or open Le Fantasque’s clue hunt for Guardian’s Heart. The six new ships start unrecorded. St. Louis retains her existing identity and you decide whether to record a completed retrofit. [Regional evidence and verification](docs/reconciliation/solstice.md)
 
