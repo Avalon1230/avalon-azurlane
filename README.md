@@ -6,7 +6,9 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** This branch’s designated live release is v0.8.19, released on 2026-12-16. This date records [Commander-authorized finalization](https://github.com/Avalon1230/avalon-azurlane/pull/44#issuecomment-7745862490) on PR #44. Production rollout requires independent release-state QA and separate Commander approval.
+**Release status:** The live release is v0.8.19. v0.8.19.1 Operation SOLSTICE is unreleased and awaits independent implementation QA and Commander approval.
+
+**December preview** · Choose EN, JP or CN in Events and open **To You, My Hero**. Check the construction window separately from the shop and milestone deadlines. Explore the 15 chapter records across six maps, follow Black Sun Phase II requirements, or open Le Fantasque’s clue hunt for Guardian’s Heart. The six new ships start unrecorded. St. Louis retains her existing identity and you decide whether to record a completed retrofit. [Regional evidence and verification](docs/reconciliation/solstice.md)
 
 **Account Intelligence** keeps one manual collection in this browser. Open a ship profile or equipment dossier, choose **Edit inventory**, then save individual ships, optional levels and retrofit status, or an exact equipment quantity. A zero confirms none. Forgetting a record makes ownership unknown again. Open **Account Intelligence** to review totals, unresolved IDs and export a private JSON backup. Restore and import are unavailable. Clearing site data removes your records.
 

@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-13T22:23:00Z",
+  "updatedAt": "2026-12-17T03:40:34.123Z",
   "coverage": "partial",
   "sources": {
     "official-en-collab-20261112": {
@@ -1013,6 +1013,306 @@
       "shortTitle": "Koumakan",
       "license": "CC BY-NC-SA 4.0; game artwork retains original rights",
       "licenseUrl": "https://creativecommons.org/licenses/by-nc-sa/4.0/"
+    },
+    "en-update-20261216": {
+      "type": "official",
+      "title": "EN · December 16 maintenance and To You, My Hero",
+      "shortTitle": "EN notice",
+      "url": "https://azurlane.yo-star.com/news/2026/12/15/maintenance-notice-12-16-12-a-m-utc-7-2/",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "region": "EN"
+    },
+    "en-completion-20261216": {
+      "type": "official",
+      "title": "EN · December 16 maintenance complete",
+      "shortTitle": "EN reopened",
+      "url": "https://x.com/AzurLane_EN/status/2133217203898232892",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "transcriptUrl": "https://www.teapawt.org/AzurLane_EN/status/2133217203898232892",
+      "region": "EN"
+    },
+    "solstice-en": {
+      "type": "client",
+      "region": "EN",
+      "title": "EN client · Chapter records",
+      "shortTitle": "EN Chapter records",
+      "revision": "410061ec19cede65943ee5dc46422de6521c8830",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/410061ec19cede65943ee5dc46422de6521c8830/EN/sharecfgdata/chapter_template.lua",
+      "checkedAt": "2026-12-16T16:54:10.353Z",
+      "sha256": "9a0139ea2ca20d8d7f2ee1e4eb576c3406ca5daf64146755e0b30b55277ab6c2"
+    },
+    "solstice-en-shop": {
+      "type": "client",
+      "region": "EN",
+      "title": "EN client · Shop 51216",
+      "shortTitle": "EN Shop 51216",
+      "revision": "410061ec19cede65943ee5dc46422de6521c8830",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/410061ec19cede65943ee5dc46422de6521c8830/EN/sharecfg/activity_shop_template.lua",
+      "checkedAt": "2026-12-16T16:54:10.110Z",
+      "sha256": "4f78732f9679a64e3ceff8886198cee0d070fd4ad1aac440b04e264540656873"
+    },
+    "solstice-en-track": {
+      "type": "client",
+      "region": "EN",
+      "title": "EN client · Milestones 51217",
+      "shortTitle": "EN Milestones 51217",
+      "revision": "410061ec19cede65943ee5dc46422de6521c8830",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/410061ec19cede65943ee5dc46422de6521c8830/EN/sharecfg/activity_event_pt.lua",
+      "checkedAt": "2026-12-16T16:54:10.689Z",
+      "sha256": "7b9f415c20b2dd1131857bc685834f08b32422d27de07142847ba3095c5aa71e"
+    },
+    "solstice-en-frame": {
+      "type": "client",
+      "region": "EN",
+      "title": "EN client · Frame 42",
+      "shortTitle": "EN Frame 42",
+      "revision": "410061ec19cede65943ee5dc46422de6521c8830",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/410061ec19cede65943ee5dc46422de6521c8830/EN/sharecfg/activity_event_avatarframe.lua",
+      "checkedAt": "2026-12-16T16:55:16.627Z",
+      "sha256": "88719a3f2ad2b4f4c85c6faf4789508f7877a004da900070de56ae3dc3b4a7a7"
+    },
+    "solstice-en-tasks": {
+      "type": "client",
+      "region": "EN",
+      "title": "EN client · Mission rules",
+      "shortTitle": "EN Mission rules",
+      "revision": "410061ec19cede65943ee5dc46422de6521c8830",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/410061ec19cede65943ee5dc46422de6521c8830/EN/model/vo/task/avatarframetask.lua",
+      "checkedAt": "2026-12-17T03:40:34.123Z",
+      "blob": "9a9aa634371eafe1c2ed76608099e532f90b7b93",
+      "sha256": "250169d6ac4bd757e720435bf4ff67e9df39d3deb36150475e4c399399c725c6"
+    },
+    "solstice-en-tips": {
+      "type": "client",
+      "region": "EN",
+      "title": "EN client · Mission text",
+      "shortTitle": "EN Mission text",
+      "revision": "410061ec19cede65943ee5dc46422de6521c8830",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/410061ec19cede65943ee5dc46422de6521c8830/EN/sharecfgdata/gametip.lua",
+      "checkedAt": "2026-12-17T03:40:34.123Z",
+      "blob": "a8212491853c2a1612a870680c8c077701f1ce1d",
+      "sha256": "e475051d9e40368b62312dd7a36c114b8eefb73c0bddc3610a07ecdbe6cbf74c"
+    },
+    "solstice-en-skins": {
+      "type": "client",
+      "region": "EN",
+      "title": "EN client · Skin records",
+      "shortTitle": "EN Skin records",
+      "revision": "410061ec19cede65943ee5dc46422de6521c8830",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/410061ec19cede65943ee5dc46422de6521c8830/EN/sharecfgdata/ship_skin_template.lua",
+      "checkedAt": "2026-12-16T16:54:01.269Z",
+      "sha256": "0ca1efb41040f28c415ec1c4ca966a89be1e3c97e3461fe2169545ff6231dcdb"
+    },
+    "jp-update-20261216": {
+      "type": "official",
+      "title": "JP · December 16 maintenance and To You, My Hero",
+      "shortTitle": "JP notice",
+      "url": "https://azurlane.jp/news/777",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "region": "JP"
+    },
+    "jp-completion-20261216": {
+      "type": "official",
+      "title": "JP · December 16 maintenance complete",
+      "shortTitle": "JP reopened",
+      "url": "https://x.com/azurlane_staff/status/2133154547946401857",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "transcriptUrl": "https://www.teapawt.org/azurlane_staff/status/2133154547946401857",
+      "region": "JP"
+    },
+    "solstice-jp": {
+      "type": "client",
+      "region": "JP",
+      "title": "JP client · Chapter records",
+      "shortTitle": "JP Chapter records",
+      "revision": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/3e5505a273cc796f152f6f683494e2530d1822ce/JP/sharecfgdata/chapter_template.lua",
+      "checkedAt": "2026-12-16T16:54:11.235Z",
+      "sha256": "49ece7ddca6ebed5e0277ee00df5e050079f5dc49be25cc1d6022199351ec2f3"
+    },
+    "solstice-jp-shop": {
+      "type": "client",
+      "region": "JP",
+      "title": "JP client · Shop 51216",
+      "shortTitle": "JP Shop 51216",
+      "revision": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/3e5505a273cc796f152f6f683494e2530d1822ce/JP/sharecfg/activity_shop_template.lua",
+      "checkedAt": "2026-12-16T16:54:11.157Z",
+      "sha256": "6029c927bca7455f0eca56f1043b961f78e2f1c1b96e670d0d2d40d4b4895102"
+    },
+    "solstice-jp-track": {
+      "type": "client",
+      "region": "JP",
+      "title": "JP client · Milestones 51217",
+      "shortTitle": "JP Milestones 51217",
+      "revision": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/3e5505a273cc796f152f6f683494e2530d1822ce/JP/sharecfg/activity_event_pt.lua",
+      "checkedAt": "2026-12-16T16:54:11.337Z",
+      "sha256": "3d9ee29fd2d2ae32fa111f4157ea9d5552e1fb711c776e0c3a39caaeae4166b7"
+    },
+    "solstice-jp-frame": {
+      "type": "client",
+      "region": "JP",
+      "title": "JP client · Frame 42",
+      "shortTitle": "JP Frame 42",
+      "revision": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/3e5505a273cc796f152f6f683494e2530d1822ce/JP/sharecfg/activity_event_avatarframe.lua",
+      "checkedAt": "2026-12-16T16:55:17.524Z",
+      "sha256": "88719a3f2ad2b4f4c85c6faf4789508f7877a004da900070de56ae3dc3b4a7a7"
+    },
+    "solstice-jp-tasks": {
+      "type": "client",
+      "region": "JP",
+      "title": "JP client · Mission rules",
+      "shortTitle": "JP Mission rules",
+      "revision": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/3e5505a273cc796f152f6f683494e2530d1822ce/JP/model/vo/task/avatarframetask.lua",
+      "checkedAt": "2026-12-17T03:40:34.123Z",
+      "blob": "9a9aa634371eafe1c2ed76608099e532f90b7b93",
+      "sha256": "250169d6ac4bd757e720435bf4ff67e9df39d3deb36150475e4c399399c725c6"
+    },
+    "solstice-jp-tips": {
+      "type": "client",
+      "region": "JP",
+      "title": "JP client · Mission text",
+      "shortTitle": "JP Mission text",
+      "revision": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/3e5505a273cc796f152f6f683494e2530d1822ce/JP/sharecfgdata/gametip.lua",
+      "checkedAt": "2026-12-17T03:40:34.123Z",
+      "blob": "a1150a1507299450978eefee5ba27d62f8fb043b",
+      "sha256": "7b2749c37f52389ca008cdd5c3fd930dc404a77644d1ab5da8c68b8c37c0c33a"
+    },
+    "solstice-jp-skins": {
+      "type": "client",
+      "region": "JP",
+      "title": "JP client · Skin records",
+      "shortTitle": "JP Skin records",
+      "revision": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/3e5505a273cc796f152f6f683494e2530d1822ce/JP/sharecfgdata/ship_skin_template.lua",
+      "checkedAt": "2026-12-16T16:54:01.884Z",
+      "sha256": "317a6a1b41c2bd85465413043bb2504679eddc3852a5e7ec82a5bbb5f78da56f"
+    },
+    "cn-update-20261216": {
+      "type": "official",
+      "title": "CN · December 16 maintenance and To You, My Hero",
+      "shortTitle": "CN notice",
+      "url": "https://www.taptap.cn/moment/881961665409581477",
+      "publishedAt": "2026-12-15",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "region": "CN"
+    },
+    "cn-completion-20261216": {
+      "type": "official",
+      "title": "CN · December 16 maintenance complete",
+      "shortTitle": "CN reopened",
+      "url": "https://www.taptap.cn/moment/882293920518636771",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "region": "CN"
+    },
+    "solstice-cn": {
+      "type": "client",
+      "region": "CN",
+      "title": "CN client · Chapter records",
+      "shortTitle": "CN Chapter records",
+      "revision": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/1d065fb21438875dce4cb90b8c382f70ab6611db/CN/sharecfgdata/chapter_template.lua",
+      "checkedAt": "2026-12-16T16:54:11.962Z",
+      "sha256": "873c7a32fa48076cbc8624621811653e89658392d61a0a929d3bdce1d7218840"
+    },
+    "solstice-cn-shop": {
+      "type": "client",
+      "region": "CN",
+      "title": "CN client · Shop 51216",
+      "shortTitle": "CN Shop 51216",
+      "revision": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/1d065fb21438875dce4cb90b8c382f70ab6611db/CN/sharecfg/activity_shop_template.lua",
+      "checkedAt": "2026-12-16T16:54:11.718Z",
+      "sha256": "ab4e54d2999e73ac457327ce696431e9de41b870053d32598aa18115dc14a1d8"
+    },
+    "solstice-cn-track": {
+      "type": "client",
+      "region": "CN",
+      "title": "CN client · Milestones 51217",
+      "shortTitle": "CN Milestones 51217",
+      "revision": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/1d065fb21438875dce4cb90b8c382f70ab6611db/CN/sharecfg/activity_event_pt.lua",
+      "checkedAt": "2026-12-16T16:54:11.992Z",
+      "sha256": "de7015658d3b2b836659db902d9e4547272c1b68514b4cb0267af75c4197cc38"
+    },
+    "solstice-cn-frame": {
+      "type": "client",
+      "region": "CN",
+      "title": "CN client · Frame 42",
+      "shortTitle": "CN Frame 42",
+      "revision": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/1d065fb21438875dce4cb90b8c382f70ab6611db/CN/sharecfg/activity_event_avatarframe.lua",
+      "checkedAt": "2026-12-16T16:55:17.511Z",
+      "sha256": "88719a3f2ad2b4f4c85c6faf4789508f7877a004da900070de56ae3dc3b4a7a7"
+    },
+    "solstice-cn-tasks": {
+      "type": "client",
+      "region": "CN",
+      "title": "CN client · Mission rules",
+      "shortTitle": "CN Mission rules",
+      "revision": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/1d065fb21438875dce4cb90b8c382f70ab6611db/CN/model/vo/task/avatarframetask.lua",
+      "checkedAt": "2026-12-17T03:40:34.123Z",
+      "blob": "9a9aa634371eafe1c2ed76608099e532f90b7b93",
+      "sha256": "250169d6ac4bd757e720435bf4ff67e9df39d3deb36150475e4c399399c725c6"
+    },
+    "solstice-cn-tips": {
+      "type": "client",
+      "region": "CN",
+      "title": "CN client · Mission text",
+      "shortTitle": "CN Mission text",
+      "revision": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/1d065fb21438875dce4cb90b8c382f70ab6611db/CN/sharecfgdata/gametip.lua",
+      "checkedAt": "2026-12-17T03:40:34.123Z",
+      "blob": "46e84b53788ac659c0ccdd20d94cba7b58d36d44",
+      "sha256": "ed0b9f3c8521e3d3f4afaa5da539ad8dbcabe265ac66a9e4de29e7feeb258688"
+    },
+    "solstice-cn-skins": {
+      "type": "client",
+      "region": "CN",
+      "title": "CN client · Skin records",
+      "shortTitle": "CN Skin records",
+      "revision": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "url": "https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/1d065fb21438875dce4cb90b8c382f70ab6611db/CN/sharecfgdata/ship_skin_template.lua",
+      "checkedAt": "2026-12-16T16:54:01.957Z",
+      "sha256": "1e7dc43a10cb0721b8e652bc99136de79df153fea974c4e41e742cdf19b8695a"
+    },
+    "en-code-20261216": {
+      "type": "official",
+      "title": "EN · To You, My Hero and FANTASQUE cosmetic code",
+      "shortTitle": "EN gift dispatch",
+      "url": "https://x.com/AzurLane_EN/status/2133241425534083427",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "transcriptUrl": "https://www.teapawt.org/AzurLane_EN/status/2133241425534083427",
+      "region": "EN"
+    },
+    "jp-store-20261216": {
+      "type": "official",
+      "title": "JP · iOS purchase and download restrictions",
+      "shortTitle": "JP storefront notice",
+      "url": "https://azurlane.jp/news/778",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "region": "JP"
+    },
+    "cn-hotfix-20261216": {
+      "type": "official",
+      "title": "CN · December 16 battle and mission progress fixes",
+      "shortTitle": "CN hotfix",
+      "url": "https://www.taptap.cn/moment/882363929190205673",
+      "publishedAt": "2026-12-16",
+      "checkedAt": "2026-12-16T16:59:00Z",
+      "region": "CN"
     }
   },
   "events": [
@@ -14090,8 +14390,8 @@
       "id": "call-to-arms-black-sun",
       "title": "Call to Arms: Black Sun",
       "category": "mini",
-      "description": "Prepare the five designated ships, then complete training missions for a limited portrait frame.",
-      "verifiedAt": "2026-12-09T16:10:00Z",
+      "description": "Earn 2,800 Training Points in Phase II to claim the limited portrait frame. Stage missions require the designated ship to survive.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
       "sourceIds": [
         "en-update-20261210",
         "jp-update-20261210",
@@ -14155,6 +14455,38 @@
               "sourceIds": [
                 "en-update-20261210"
               ]
+            },
+            {
+              "id": "claim-frame",
+              "kind": "claim",
+              "label": "Last chance to claim the portrait frame",
+              "at": {
+                "kind": "exact",
+                "zone": "Etc/GMT+7",
+                "value": "2027-01-13T23:59:00-07:00",
+                "sourceIds": [
+                  "en-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261210"
+              ]
+            },
+            {
+              "id": "stage-training-end",
+              "kind": "stage-close",
+              "label": "Last chance to train on event maps",
+              "at": {
+                "kind": "exact",
+                "zone": "Etc/GMT+7",
+                "value": "2027-01-06T23:59:00-07:00",
+                "sourceIds": [
+                  "en-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261216"
+              ]
             }
           ],
           "releaseConfirmedAt": "2026-12-10T15:46:06Z"
@@ -14215,6 +14547,38 @@
               },
               "sourceIds": [
                 "jp-update-20261210"
+              ]
+            },
+            {
+              "id": "claim-frame",
+              "kind": "claim",
+              "label": "Last chance to claim the portrait frame",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Tokyo",
+                "value": "2027-01-13T23:59:00+09:00",
+                "sourceIds": [
+                  "jp-update-20261210"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261210"
+              ]
+            },
+            {
+              "id": "stage-training-end",
+              "kind": "stage-close",
+              "label": "Last chance to train on event maps",
+              "at": {
+                "kind": "maintenance-close",
+                "zone": "Asia/Tokyo",
+                "date": "2027-01-07",
+                "sourceIds": [
+                  "jp-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261216"
               ]
             }
           ],
@@ -14293,6 +14657,22 @@
               "sourceIds": [
                 "cn-update-20261210"
               ]
+            },
+            {
+              "id": "stage-training-end",
+              "kind": "stage-close",
+              "label": "Last chance to train on event maps",
+              "at": {
+                "kind": "maintenance-close",
+                "zone": "Asia/Shanghai",
+                "date": "2027-01-07",
+                "sourceIds": [
+                  "cn-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261216"
+              ]
             }
           ],
           "releaseConfirmedAt": "2026-12-10T14:30:00Z"
@@ -14303,7 +14683,7 @@
           "id": "preparation",
           "kind": "mechanic",
           "name": "Bonus sortie EXP",
-          "description": "The preparation phase features Clemenceau, Lexington II, Yorktown META, Lion and Fritz Rumey.",
+          "description": "Phase I offered bonus EXP for Clemenceau, Lexington II, Yorktown META, Lion and Fritz Rumey. Phase II uses those ships for the sortie missions below.",
           "regions": [
             "EN",
             "JP",
@@ -14324,7 +14704,7 @@
           "id": "training-frame",
           "kind": "cosmetic",
           "name": "Limited portrait frame",
-          "description": "Earn Training Points from the second-phase missions to claim the frame.",
+          "description": "Claim the portrait frame at 2,800 Training Points. You can reach the target without completing every mission. Finish sortie missions before the event maps close.",
           "regions": [
             "EN",
             "JP",
@@ -14338,7 +14718,312 @@
           "sourceIds": [
             "en-update-20261210",
             "jp-update-20261210",
-            "cn-update-20261210"
+            "cn-update-20261210",
+            "solstice-en-frame",
+            "solstice-jp-frame",
+            "solstice-cn-frame"
+          ]
+        },
+        {
+          "id": "sortie-90502",
+          "kind": "mission",
+          "name": "Clemenceau · A2 or C2",
+          "description": "Defeat the boss fleet 10 times with Clemenceau at maximum limit break. She must survive. Reward 300 Training Points.",
+          "shipId": "90502",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "sortie-970708",
+          "kind": "mission",
+          "name": "Yorktown META · A3 or C3",
+          "description": "Defeat the boss fleet 10 times with Yorktown META at maximum limit break. She must survive. Reward 300 Training Points.",
+          "shipId": "970708",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "sortie-10716",
+          "kind": "mission",
+          "name": "Lexington II · B2 or D2",
+          "description": "Defeat the boss fleet 10 times with Lexington II at maximum limit break. She must survive. Reward 300 Training Points.",
+          "shipId": "10716",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "sortie-20516",
+          "kind": "mission",
+          "name": "Lion · B3 or D3",
+          "description": "Defeat the boss fleet 10 times with Lion at maximum limit break. She must survive. Reward 300 Training Points.",
+          "shipId": "20516",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "sortie-40704",
+          "kind": "mission",
+          "name": "Fritz Rumey · B3 or D3",
+          "description": "Defeat the boss fleet 10 times with Fritz Rumey at maximum limit break. She must survive. Reward 300 Training Points.",
+          "shipId": "40704",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "ship-80504",
+          "kind": "mission",
+          "name": "Normandie",
+          "description": "Obtain Normandie for 800 Training Points.",
+          "shipId": "80504",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "ship-970511",
+          "kind": "mission",
+          "name": "Clemenceau META",
+          "description": "Obtain Clemenceau META for 600 Training Points.",
+          "shipId": "970511",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "ship-80205",
+          "kind": "mission",
+          "name": "Georges Leygues",
+          "description": "Fully limit break Georges Leygues for 600 Training Points.",
+          "shipId": "80205",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "ship-90115",
+          "kind": "mission",
+          "name": "Cassard",
+          "description": "Fully limit break Cassard for 400 Training Points.",
+          "shipId": "90115",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "ship-90116",
+          "kind": "mission",
+          "name": "Chevalier Paul",
+          "description": "Fully limit break Chevalier Paul for 400 Training Points.",
+          "shipId": "90116",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "solstice-en-frame",
+            "solstice-en-tasks",
+            "solstice-en-tips",
+            "solstice-jp-frame",
+            "solstice-jp-tasks",
+            "solstice-jp-tips",
+            "solstice-cn-frame",
+            "solstice-cn-tasks",
+            "solstice-cn-tips"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "call-to-arms-black-sun-en-20261210",
+            "call-to-arms-black-sun-jp-20261210",
+            "call-to-arms-black-sun-cn-20261210"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
           ]
         }
       ],
@@ -14687,6 +15372,3435 @@
           ],
           "sourceIds": [
             "cn-update-20261210"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "to-you-my-hero",
+      "title": "To You, My Hero",
+      "category": "major",
+      "description": "Collect Paraclete Crystals and My Inspiration vouchers. Stages and limited construction close before shop exchanges and milestone claims.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "en-update-20261216",
+        "jp-update-20261216",
+        "cn-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "to-you-my-hero-en-original-20261216",
+          "region": "EN",
+          "kind": "original",
+          "sourceIds": [
+            "en-update-20261216",
+            "en-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T15:06:29Z",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "kind": "other",
+              "label": "Scheduled maintenance begins",
+              "at": {
+                "kind": "exact",
+                "zone": "Etc/GMT+7",
+                "value": "2026-12-16T00:00:00-07:00",
+                "sourceIds": [
+                  "en-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261216"
+              ]
+            },
+            {
+              "id": "construction-end",
+              "kind": "construction",
+              "label": "Limited construction ends",
+              "at": {
+                "kind": "exact",
+                "zone": "Etc/GMT+7",
+                "value": "2027-01-06T23:59:00-07:00",
+                "sourceIds": [
+                  "en-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261216"
+              ]
+            },
+            {
+              "id": "shop-end",
+              "kind": "shop",
+              "label": "Shop exchanges and Le Fantasque recruitment close",
+              "at": {
+                "kind": "exact",
+                "zone": "Etc/GMT+7",
+                "value": "2027-01-13T23:59:00-07:00",
+                "sourceIds": [
+                  "en-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261216"
+              ]
+            },
+            {
+              "id": "milestone-claims",
+              "kind": "claim",
+              "label": "Final cumulative reward claims",
+              "at": {
+                "kind": "exact",
+                "zone": "Etc/GMT+7",
+                "value": "2027-01-13T23:59:00-07:00",
+                "sourceIds": [
+                  "en-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "en-update-20261216"
+              ]
+            }
+          ],
+          "note": "Service was confirmed by 15:06:29 UTC on December 16. The exact reopening time is unknown."
+        },
+        {
+          "id": "to-you-my-hero-jp-original-20261216",
+          "region": "JP",
+          "kind": "original",
+          "sourceIds": [
+            "jp-update-20261216",
+            "jp-completion-20261216",
+            "jp-store-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Tokyo",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T10:57:30Z",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "kind": "other",
+              "label": "Scheduled maintenance begins",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Tokyo",
+                "value": "2026-12-16T14:00:00+09:00",
+                "sourceIds": [
+                  "jp-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261216"
+              ]
+            },
+            {
+              "id": "construction-end",
+              "kind": "construction",
+              "label": "Limited construction ends",
+              "at": {
+                "kind": "maintenance-close",
+                "zone": "Asia/Tokyo",
+                "date": "2027-01-07",
+                "sourceIds": [
+                  "jp-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261216"
+              ]
+            },
+            {
+              "id": "shop-end",
+              "kind": "shop",
+              "label": "Shop exchanges and Le Fantasque recruitment close",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Tokyo",
+                "value": "2027-01-13T23:59:00+09:00",
+                "sourceIds": [
+                  "jp-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261216"
+              ]
+            },
+            {
+              "id": "milestone-claims",
+              "kind": "claim",
+              "label": "Final cumulative reward claims",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Tokyo",
+                "value": "2027-01-13T23:59:00+09:00",
+                "sourceIds": [
+                  "jp-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261216"
+              ]
+            }
+          ],
+          "note": "Service was confirmed by 10:57:30 UTC on December 16. The exact reopening time is unknown. Bulletin 778 reported iOS purchase and download restrictions. Existing players could continue playing."
+        },
+        {
+          "id": "to-you-my-hero-cn-original-20261216",
+          "region": "CN",
+          "kind": "original",
+          "sourceIds": [
+            "cn-update-20261216",
+            "cn-completion-20261216",
+            "cn-hotfix-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T08:01:03Z",
+          "phases": [
+            {
+              "id": "maintenance-start",
+              "kind": "other",
+              "label": "Scheduled maintenance begins",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2026-12-16T10:00:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261216"
+              ]
+            },
+            {
+              "id": "construction-end",
+              "kind": "construction",
+              "label": "Limited construction ends",
+              "at": {
+                "kind": "maintenance-close",
+                "zone": "Asia/Shanghai",
+                "date": "2027-01-07",
+                "sourceIds": [
+                  "cn-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261216"
+              ]
+            },
+            {
+              "id": "shop-end",
+              "kind": "shop",
+              "label": "Shop exchanges and Le Fantasque recruitment close",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2027-01-13T23:59:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261216"
+              ]
+            },
+            {
+              "id": "milestone-claims",
+              "kind": "claim",
+              "label": "Final cumulative reward claims",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2027-01-13T23:59:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261216"
+              ]
+            }
+          ],
+          "note": "Service was confirmed by 08:01:03 UTC on December 16. The exact reopening time is unknown. The December 16 hotfix addressed battle errors and mission progress."
+        }
+      ],
+      "content": [
+        {
+          "id": "normandie",
+          "kind": "ship",
+          "name": "Normandie",
+          "description": "Limited construction at 1.2%. Claim one additional copy every 200 attempts, up to four. Pulling her does not reset the count. Attempts expire with this pool.",
+          "shipId": "80504",
+          "rarity": "UR",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "le-fantasque",
+          "kind": "ship",
+          "name": "Le Fantasque",
+          "description": "Recruit the temporary guest permanently with 200 My Inspiration vouchers. A second copy costs 300. The guest alone does not establish ownership.",
+          "shipId": "80110",
+          "rarity": "UR",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-shop",
+            "jp-update-20261216",
+            "solstice-jp-shop",
+            "cn-update-20261216",
+            "solstice-cn-shop"
+          ]
+        },
+        {
+          "id": "georges-leygues-en",
+          "kind": "ship",
+          "name": "Georges Leygues",
+          "description": "Limited construction rate-up. The EN notice gives no percentage.",
+          "shipId": "80205",
+          "rarity": "SR",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216"
+          ]
+        },
+        {
+          "id": "georges-leygues",
+          "kind": "ship",
+          "name": "Georges Leygues",
+          "description": "Limited construction rate-up at 2%.",
+          "shipId": "80205",
+          "rarity": "SR",
+          "regions": [
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "cassard-en",
+          "kind": "ship",
+          "name": "Cassard",
+          "description": "Limited construction rate-up. The EN notice gives no percentage.",
+          "shipId": "90115",
+          "rarity": "Elite",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216"
+          ]
+        },
+        {
+          "id": "cassard",
+          "kind": "ship",
+          "name": "Cassard",
+          "description": "Limited construction rate-up at 2.5%.",
+          "shipId": "90115",
+          "rarity": "Elite",
+          "regions": [
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "clemenceau-meta-en",
+          "kind": "ship",
+          "name": "Clemenceau META",
+          "description": "Limited construction. The EN notice gives no rate or stage drop location. Exchange for one copy in the event shop.",
+          "shipId": "970511",
+          "rarity": "SR",
+          "cost": 8000,
+          "currency": "Paraclete Crystals",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-shop"
+          ]
+        },
+        {
+          "id": "clemenceau-meta-jp",
+          "kind": "ship",
+          "name": "Clemenceau META",
+          "description": "Limited construction at 0.5%. Also obtainable on selected Normal and Hard maps. The drop rate and exact stages are unverified. Exchange for one copy in the event shop.",
+          "shipId": "970511",
+          "rarity": "SR",
+          "cost": 8000,
+          "currency": "Paraclete Crystals",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216",
+            "solstice-jp-shop"
+          ]
+        },
+        {
+          "id": "clemenceau-meta-cn",
+          "kind": "ship",
+          "name": "Clemenceau META",
+          "description": "Limited construction at 0.5% and possible event stage drop. The drop rate and exact stages are unverified. Exchange for one copy in the event shop.",
+          "shipId": "970511",
+          "rarity": "SR",
+          "cost": 8000,
+          "currency": "Paraclete Crystals",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "cn-update-20261216",
+            "solstice-cn-shop"
+          ]
+        },
+        {
+          "id": "chevalier-paul",
+          "kind": "ship",
+          "name": "Chevalier Paul",
+          "description": "Claim one copy at each cumulative milestone of 10,000, 20,000, 40,000 and 60,000 event points.",
+          "shipId": "90116",
+          "rarity": "Elite",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-track",
+            "jp-update-20261216",
+            "solstice-jp-track",
+            "cn-update-20261216",
+            "solstice-cn-track"
+          ]
+        },
+        {
+          "id": "vouchers",
+          "kind": "currency",
+          "name": "My Inspiration · UR vouchers",
+          "description": "Earn vouchers from SP, daily missions and challenges. Exchange up to 500 in the shop for 150 Paraclete Crystals each.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-shop",
+            "jp-update-20261216",
+            "solstice-jp-shop",
+            "cn-update-20261216",
+            "solstice-cn-shop"
+          ]
+        },
+        {
+          "id": "meta-crystals",
+          "kind": "shop",
+          "name": "Clemenceau META crystals",
+          "description": "Limit break materials are sold separately. Exchange for up to four crystals.",
+          "cost": 2000,
+          "currency": "Paraclete Crystals each",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-shop",
+            "jp-update-20261216",
+            "solstice-jp-shop",
+            "cn-update-20261216",
+            "solstice-cn-shop"
+          ]
+        },
+        {
+          "id": "story",
+          "kind": "reward",
+          "name": "Story Mode",
+          "description": "Read the full story for five Wisdom Cubes. Operation Mode tracks stage progress separately.",
+          "regions": [
+            "EN",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "jp-tickets",
+          "kind": "mission",
+          "name": "UR ticket sources",
+          "description": "The seven-day convoy awards up to 105 tickets. Daily missions give five per day, one-time challenges up to 50, SP 50 for the first clear and five per daily clear.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "jp-stages",
+          "kind": "mechanic",
+          "name": "SP and EXTRA",
+          "description": "SP allows one attempt per day. EXTRA gives no ships, designs or experience from drops and costs no oil or morale.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "jp-medal",
+          "kind": "mission",
+          "name": "Operation achievements",
+          "description": "Complete achievement missions for commemorative stickers and a medal. A separate claim cutoff is unconfirmed.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "cn-sp",
+          "kind": "mechanic",
+          "name": "SP and EXTRA",
+          "description": "Clear D3 to earn a commemorative reward. Reach 100% progress to challenge SP once daily. Reach 100% in SP to open EXTRA.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "cn-meta",
+          "kind": "shop",
+          "name": "META shop change",
+          "description": "The META shop adds Clemenceau META crystals on January 14 at 00:00 China time. This applies only to limit break materials.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "st-louis",
+          "kind": "other",
+          "name": "St. Louis retrofit",
+          "description": "Permanent retrofit eligibility arrived with the update. Completion depends on the individual ship and is never assumed.",
+          "shipId": "10213",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "related-call-to-arms-black-sun",
+          "kind": "other",
+          "name": "Call to Arms: Black Sun",
+          "description": "Earn 2,800 Training Points in Phase II to claim the limited portrait frame. Stage missions require the designated ship to survive.",
+          "relatedEventId": "call-to-arms-black-sun",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261210",
+            "jp-update-20261210",
+            "cn-update-20261210"
+          ]
+        },
+        {
+          "id": "related-fantasque-clue-hunt",
+          "kind": "other",
+          "name": "Le Fantasque’s Romantic Journey",
+          "description": "Collect the clues Le Fantasque left behind to earn the auxiliary Guardian’s Heart.",
+          "relatedEventId": "fantasque-clue-hunt",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "related-racing-relay-2026",
+          "kind": "other",
+          "name": "Ready, Go! Racing Relay",
+          "description": "Complete seven rounds of the convoy minigame for the Trouble Express furniture reward.",
+          "relatedEventId": "racing-relay-2026",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "related-hero-commemorative-album",
+          "kind": "other",
+          "name": "Commemorative Album",
+          "description": "Complete commemorative missions and trade the stickers for a medal.",
+          "relatedEventId": "hero-commemorative-album",
+          "regions": [
+            "EN",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "related-port-fashion-romance-i",
+          "kind": "other",
+          "name": "Port Fashion Collection · Tonight, Let Us Fall Into Romance I",
+          "description": "Log in each day to unlock outfit stories.",
+          "relatedEventId": "port-fashion-romance-i",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "related-romance-outfit-shop",
+          "kind": "other",
+          "name": "Romance Outfit Shop",
+          "description": "Seven new limited outfits, including both forms of Fantastic Cinderella in one offer.",
+          "relatedEventId": "romance-outfit-shop",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "related-romance-rental-outfits",
+          "kind": "other",
+          "name": "Romance Rental Outfits",
+          "description": "Use login vouchers to try the new Le Fantasque, Normandie and Albion outfits.",
+          "relatedEventId": "romance-rental-outfits",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "related-yorktown-ii-gift-box",
+          "kind": "other",
+          "name": "Yorktown II Gift Box",
+          "description": "Redeem the gift box code for a Yorktown II outfit on CN.",
+          "relatedEventId": "yorktown-ii-gift-box",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "related-romance-supplies",
+          "kind": "other",
+          "name": "Romance Supplies and Cosmetics",
+          "description": "Browse the themed furniture, gear skins and limited supply packs.",
+          "relatedEventId": "romance-supplies",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216",
+            "to-you-my-hero-jp-original-20261216",
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        }
+      ],
+      "stages": [
+        {
+          "id": "stage-en-event-2080001",
+          "kind": "stage",
+          "name": "A1 · Multi-Layered Projection",
+          "description": "Map 2080001 · Chapter 2080001 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080001",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080002",
+          "kind": "stage",
+          "name": "A2 · Hell's Warlord",
+          "description": "Map 2080001 · Chapter 2080002 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080002",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080003",
+          "kind": "stage",
+          "name": "A3 · The Sin-Eating Nun",
+          "description": "Map 2080001 · Chapter 2080003 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080003",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080004",
+          "kind": "stage",
+          "name": "B1 · Thread of Fate",
+          "description": "Map 2080002 · Chapter 2080004 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080004",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080005",
+          "kind": "stage",
+          "name": "B2 · Deeper into the Abyss",
+          "description": "Map 2080002 · Chapter 2080005 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080005",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080006",
+          "kind": "stage",
+          "name": "B3 · She Who Seeks a Name",
+          "description": "Map 2080002 · Chapter 2080006 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080006",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080021",
+          "kind": "stage",
+          "name": "C1 · Multi-Layered Projection",
+          "description": "Map 2080011 · Chapter 2080021 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080021",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080022",
+          "kind": "stage",
+          "name": "C2 · Hell's Warlord",
+          "description": "Map 2080011 · Chapter 2080022 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080022",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080023",
+          "kind": "stage",
+          "name": "C3 · The Sin-Eating Nun",
+          "description": "Map 2080011 · Chapter 2080023 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080023",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080024",
+          "kind": "stage",
+          "name": "D1 · Thread of Fate",
+          "description": "Map 2080012 · Chapter 2080024 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080024",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080025",
+          "kind": "stage",
+          "name": "D2 · Deeper into the Abyss",
+          "description": "Map 2080012 · Chapter 2080025 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080025",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080026",
+          "kind": "stage",
+          "name": "D3 · She Who Seeks a Name",
+          "description": "Map 2080012 · Chapter 2080026 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080026",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080041",
+          "kind": "stage",
+          "name": "SP · A Dream in Fantasy's Court",
+          "description": "Map 2080025 · Chapter 2080041 · Activity 51212",
+          "difficulty": "SP",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080041",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080051",
+          "kind": "stage",
+          "name": "EXTRA · La Conquérante's Journeys",
+          "description": "Map 2080026 · Chapter 2080051 · Activity 51212",
+          "difficulty": "EXTRA · Unranked",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080051",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-en-event-2080052",
+          "kind": "stage",
+          "name": "EXTRA · La Conquérante's Journeys",
+          "description": "Map 2080026 · Chapter 2080052 · Activity 51212",
+          "difficulty": "EXTRA · Hard",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-en-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-en"
+          ],
+          "encounter": {
+            "id": "en-event-2080052",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-en"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080001",
+          "kind": "stage",
+          "name": "A1 · 多重層映射",
+          "description": "Map 2080001 · Chapter 2080001 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080001",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080002",
+          "kind": "stage",
+          "name": "A2 · 征戦の主長",
+          "description": "Map 2080001 · Chapter 2080002 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080002",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080003",
+          "kind": "stage",
+          "name": "A3 · 罪喰いのシスター",
+          "description": "Map 2080001 · Chapter 2080003 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080003",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080004",
+          "kind": "stage",
+          "name": "B1 · 運命の一線",
+          "description": "Map 2080002 · Chapter 2080004 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080004",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080005",
+          "kind": "stage",
+          "name": "B2 · 地獄のさらに奥へ",
+          "description": "Map 2080002 · Chapter 2080005 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080005",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080006",
+          "kind": "stage",
+          "name": "B3 · 名を探す者",
+          "description": "Map 2080002 · Chapter 2080006 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080006",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080021",
+          "kind": "stage",
+          "name": "C1 · 多重層映射",
+          "description": "Map 2080011 · Chapter 2080021 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080021",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080022",
+          "kind": "stage",
+          "name": "C2 · 征戦の主長",
+          "description": "Map 2080011 · Chapter 2080022 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080022",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080023",
+          "kind": "stage",
+          "name": "C3 · 罪喰いのシスター",
+          "description": "Map 2080011 · Chapter 2080023 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080023",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080024",
+          "kind": "stage",
+          "name": "D1 · 運命の一線",
+          "description": "Map 2080012 · Chapter 2080024 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080024",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080025",
+          "kind": "stage",
+          "name": "D2 · 地獄のさらに奥へ",
+          "description": "Map 2080012 · Chapter 2080025 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080025",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080026",
+          "kind": "stage",
+          "name": "D3 · 名を探す者",
+          "description": "Map 2080012 · Chapter 2080026 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080026",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080041",
+          "kind": "stage",
+          "name": "SP · 「ファンタスクの庭にて夢を」",
+          "description": "Map 2080025 · Chapter 2080041 · Activity 51212",
+          "difficulty": "SP",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080041",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080051",
+          "kind": "stage",
+          "name": "EXTRA · 「コンケラント紀行」",
+          "description": "Map 2080026 · Chapter 2080051 · Activity 51212",
+          "difficulty": "EXTRA · Unranked",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080051",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-jp-event-2080052",
+          "kind": "stage",
+          "name": "EXTRA · 「コンケラント紀行」",
+          "description": "Map 2080026 · Chapter 2080052 · Activity 51212",
+          "difficulty": "EXTRA · Hard",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-jp-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-jp"
+          ],
+          "encounter": {
+            "id": "jp-event-2080052",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-jp"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080001",
+          "kind": "stage",
+          "name": "A1 · 多层映射",
+          "description": "Map 2080001 · Chapter 2080001 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080001",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080002",
+          "kind": "stage",
+          "name": "A2 · 战争领主",
+          "description": "Map 2080001 · Chapter 2080002 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080002",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080003",
+          "kind": "stage",
+          "name": "A3 · 噬罪修女",
+          "description": "Map 2080001 · Chapter 2080003 · Activity 51211",
+          "difficulty": "Normal",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080003",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080004",
+          "kind": "stage",
+          "name": "B1 · 命运悬丝",
+          "description": "Map 2080002 · Chapter 2080004 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080004",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080005",
+          "kind": "stage",
+          "name": "B2 · 地狱的更深处",
+          "description": "Map 2080002 · Chapter 2080005 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080005",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080006",
+          "kind": "stage",
+          "name": "B3 · 寻找名字的人",
+          "description": "Map 2080002 · Chapter 2080006 · Activity 51212",
+          "difficulty": "Normal",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080006",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080021",
+          "kind": "stage",
+          "name": "C1 · 多层映射",
+          "description": "Map 2080011 · Chapter 2080021 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080021",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080022",
+          "kind": "stage",
+          "name": "C2 · 战争领主",
+          "description": "Map 2080011 · Chapter 2080022 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080022",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080023",
+          "kind": "stage",
+          "name": "C3 · 噬罪修女",
+          "description": "Map 2080011 · Chapter 2080023 · Activity 51211",
+          "difficulty": "Hard",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080023",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080024",
+          "kind": "stage",
+          "name": "D1 · 命运悬丝",
+          "description": "Map 2080012 · Chapter 2080024 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080024",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080025",
+          "kind": "stage",
+          "name": "D2 · 地狱的更深处",
+          "description": "Map 2080012 · Chapter 2080025 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080025",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080026",
+          "kind": "stage",
+          "name": "D3 · 寻找名字的人",
+          "description": "Map 2080012 · Chapter 2080026 · Activity 51212",
+          "difficulty": "Hard",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080026",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080041",
+          "kind": "stage",
+          "name": "SP · 「空庭绘梦」",
+          "description": "Map 2080025 · Chapter 2080041 · Activity 51212",
+          "difficulty": "SP",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080041",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080051",
+          "kind": "stage",
+          "name": "EXTRA · 「征服者纪行」",
+          "description": "Map 2080026 · Chapter 2080051 · Activity 51212",
+          "difficulty": "EXTRA · Unranked",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080051",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        },
+        {
+          "id": "stage-cn-event-2080052",
+          "kind": "stage",
+          "name": "EXTRA · 「征服者纪行」",
+          "description": "Map 2080026 · Chapter 2080052 · Activity 51212",
+          "difficulty": "EXTRA · Hard",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "to-you-my-hero-cn-original-20261216"
+          ],
+          "sourceIds": [
+            "solstice-cn"
+          ],
+          "encounter": {
+            "id": "cn-event-2080052",
+            "evidenceClass": "verified-client",
+            "sourceIds": [
+              "solstice-cn"
+            ]
+          }
+        }
+      ],
+      "missing": [
+        "Exact event drop nodes and probabilities remain unverified.",
+        "EN confirms a rate for Normandie only."
+      ],
+      "featured": true,
+      "aliases": [
+        "私の主人公へ",
+        "致我的主角"
+      ],
+      "artwork": {
+        "url": "https://pbs.twimg.com/media/HZrLuOtagAAvQPy.jpg?name=small",
+        "alt": "To You, My Hero · Le Fantasque and Normandie",
+        "sourceIds": [
+          "en-code-20261216"
+        ]
+      }
+    },
+    {
+      "id": "fantasque-clue-hunt",
+      "title": "Le Fantasque’s Romantic Journey",
+      "aliases": [
+        "Le Fantasque's Romantic Journey",
+        "Guardian's Heart",
+        "空想のロマン旅路",
+        "空想的浪漫循迹"
+      ],
+      "category": "mini",
+      "description": "Collect the clues Le Fantasque left behind to earn the auxiliary Guardian’s Heart.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "en-update-20261216",
+        "jp-update-20261216",
+        "cn-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "fantasque-clue-hunt-en-campaign-20261216",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261216",
+            "en-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T15:06:29Z",
+          "phases": []
+        },
+        {
+          "id": "fantasque-clue-hunt-jp-campaign-20261216",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261216",
+            "jp-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Tokyo",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T10:57:30Z",
+          "phases": []
+        },
+        {
+          "id": "fantasque-clue-hunt-cn-campaign-20261216",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261216",
+            "cn-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T08:01:03Z",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "guardian-heart",
+          "kind": "equipment",
+          "name": "Guardian’s Heart",
+          "description": "Collect the hidden clues for this limited auxiliary. Cosmetic gear skins are separate rewards.",
+          "equipmentId": "91420",
+          "rarity": "SR",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "fantasque-clue-hunt-en-campaign-20261216",
+            "fantasque-clue-hunt-jp-campaign-20261216",
+            "fantasque-clue-hunt-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "jp-tips",
+          "kind": "mission",
+          "name": "Four hidden clues",
+          "description": "Open each of the four Tips buttons on the event banner to find a clue location.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "fantasque-clue-hunt-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "fantasque-clue-hunt-en-campaign-20261216",
+            "fantasque-clue-hunt-jp-campaign-20261216",
+            "fantasque-clue-hunt-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": [],
+      "aliases": [
+        "空想のロマン旅路",
+        "空想的浪漫循迹",
+        "Guardian's Heart"
+      ]
+    },
+    {
+      "id": "racing-relay-2026",
+      "title": "Ready, Go! Racing Relay",
+      "category": "mini",
+      "description": "Complete seven rounds of the convoy minigame for the Trouble Express furniture reward.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "en-update-20261216",
+        "jp-update-20261216",
+        "cn-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "racing-relay-2026-en-campaign-20261216",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261216",
+            "en-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T15:06:29Z",
+          "phases": []
+        },
+        {
+          "id": "racing-relay-2026-jp-campaign-20261216",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261216",
+            "jp-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Tokyo",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T10:57:30Z",
+          "phases": []
+        },
+        {
+          "id": "racing-relay-2026-cn-campaign-20261216",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261216",
+            "cn-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T08:01:03Z",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "express",
+          "kind": "furniture",
+          "name": "Trouble Express",
+          "description": "Finish the seven daily rounds to earn this limited furniture item.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "racing-relay-2026-en-campaign-20261216",
+            "racing-relay-2026-jp-campaign-20261216",
+            "racing-relay-2026-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "jp-rewards",
+          "kind": "reward",
+          "name": "UR tickets",
+          "description": "Earn up to 105 UR tickets over seven days toward Le Fantasque recruitment.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "racing-relay-2026-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "racing-relay-2026-en-campaign-20261216",
+            "racing-relay-2026-jp-campaign-20261216",
+            "racing-relay-2026-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": [],
+      "aliases": [
+        "発進！艦船車列",
+        "出发！旅行车队"
+      ]
+    },
+    {
+      "id": "hero-commemorative-album",
+      "title": "Commemorative Album",
+      "category": "mini",
+      "description": "Complete commemorative missions and trade the stickers for a medal.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "en-update-20261216",
+        "cn-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "hero-commemorative-album-en-campaign-20261216",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261216",
+            "en-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T15:06:29Z",
+          "phases": []
+        },
+        {
+          "id": "hero-commemorative-album-cn-campaign-20261216",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261216",
+            "cn-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T08:01:03Z",
+          "phases": [
+            {
+              "id": "medal-claim",
+              "kind": "claim",
+              "label": "Last chance to claim the commemorative medal",
+              "at": {
+                "kind": "exact",
+                "zone": "Asia/Shanghai",
+                "value": "2027-01-13T23:59:00+08:00",
+                "sourceIds": [
+                  "cn-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261216"
+              ]
+            }
+          ]
+        }
+      ],
+      "content": [
+        {
+          "id": "medal",
+          "kind": "reward",
+          "name": "Battle for the Conjunction Commemorative Medal",
+          "description": "Collect commemorative stickers by completing the event missions.",
+          "regions": [
+            "EN",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "hero-commemorative-album-en-campaign-20261216",
+            "hero-commemorative-album-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "EN",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "hero-commemorative-album-en-campaign-20261216",
+            "hero-commemorative-album-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "cn-update-20261216"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "port-fashion-romance-i",
+      "title": "Port Fashion Collection · Tonight, Let Us Fall Into Romance I",
+      "category": "mini",
+      "description": "Log in each day to unlock outfit stories.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "en-update-20261216",
+        "jp-update-20261216",
+        "cn-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "port-fashion-romance-i-en-campaign-20261216",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261216",
+            "en-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T15:06:29Z",
+          "phases": []
+        },
+        {
+          "id": "port-fashion-romance-i-jp-campaign-20261216",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261216",
+            "jp-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2027-01-06T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T10:57:30Z",
+          "phases": [
+            {
+              "id": "extra-stories",
+              "kind": "mission",
+              "label": "Additional stories and two daily unlocks",
+              "at": {
+                "kind": "maintenance",
+                "zone": "Asia/Tokyo",
+                "date": "2026-12-24",
+                "sourceIds": [
+                  "jp-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "jp-update-20261216"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "port-fashion-romance-i-cn-campaign-20261216",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261216",
+            "cn-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-30T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T08:01:03Z",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "daily",
+          "kind": "mission",
+          "name": "Daily story unlock",
+          "description": "Each day grants one unlock opportunity.",
+          "regions": [
+            "EN",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "port-fashion-romance-i-en-campaign-20261216",
+            "port-fashion-romance-i-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "daily-jp",
+          "kind": "mission",
+          "name": "Daily story unlock",
+          "description": "Log in for one daily unlock. After December 24 maintenance the daily allowance rises to two and more stories open.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "port-fashion-romance-i-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "box",
+          "kind": "gear-skin",
+          "name": "Romantique appearance reward",
+          "description": "Read an outfit story for a random cosmetic gear skin.",
+          "regions": [
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "port-fashion-romance-i-jp-campaign-20261216",
+            "port-fashion-romance-i-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "port-fashion-romance-i-en-campaign-20261216",
+            "port-fashion-romance-i-jp-campaign-20261216",
+            "port-fashion-romance-i-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "romance-outfit-shop",
+      "title": "Romance Outfit Shop",
+      "category": "mini",
+      "description": "Seven new limited outfits, including both forms of Fantastic Cinderella in one offer.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "en-update-20261216",
+        "jp-update-20261216",
+        "cn-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "romance-outfit-shop-en-campaign-20261216",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261216",
+            "en-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T15:06:29Z",
+          "phases": []
+        },
+        {
+          "id": "romance-outfit-shop-jp-campaign-20261216",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261216",
+            "jp-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2027-01-06T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T10:57:30Z",
+          "phases": []
+        },
+        {
+          "id": "romance-outfit-shop-cn-campaign-20261216",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261216",
+            "cn-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-23T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T08:01:03Z",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "outfit-801102",
+          "kind": "outfit",
+          "name": "Le Fantasque · Fantastic Cinderella",
+          "description": "Dual-form outfit. Both forms are included in a single purchase.",
+          "shipId": "80110",
+          "skinId": "801102",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216",
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins",
+            "cn-update-20261216",
+            "solstice-cn-skins"
+          ]
+        },
+        {
+          "id": "outfit-805041",
+          "kind": "outfit",
+          "name": "Normandie · Who Shall be Conquered Tonight?",
+          "description": "Limited outfit shop offer.",
+          "shipId": "80504",
+          "skinId": "805041",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216",
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins",
+            "cn-update-20261216",
+            "solstice-cn-skins"
+          ]
+        },
+        {
+          "id": "outfit-206074",
+          "kind": "outfit",
+          "name": "Albion · Awkward Fairy of the Arcade",
+          "description": "Limited outfit shop offer.",
+          "shipId": "20607",
+          "skinId": "206074",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216",
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins",
+            "cn-update-20261216",
+            "solstice-cn-skins"
+          ]
+        },
+        {
+          "id": "outfit-802051",
+          "kind": "outfit",
+          "name": "Georges Leygues · Hopping to the Brink",
+          "description": "Limited outfit shop offer.",
+          "shipId": "80205",
+          "skinId": "802051",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216",
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins",
+            "cn-update-20261216",
+            "solstice-cn-skins"
+          ]
+        },
+        {
+          "id": "outfit-802023",
+          "kind": "outfit",
+          "name": "Jeanne d’Arc · Sacramental Magic \"Performance\"",
+          "description": "Limited outfit shop offer.",
+          "shipId": "80202",
+          "skinId": "802023",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216",
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins",
+            "cn-update-20261216",
+            "solstice-cn-skins"
+          ]
+        },
+        {
+          "id": "outfit-901151",
+          "kind": "outfit",
+          "name": "Cassard · Une Nuit de Réjouissance!",
+          "description": "Limited outfit shop offer.",
+          "shipId": "90115",
+          "skinId": "901151",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216",
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins",
+            "cn-update-20261216",
+            "solstice-cn-skins"
+          ]
+        },
+        {
+          "id": "outfit-901161",
+          "kind": "outfit",
+          "name": "Chevalier Paul · Cowering Beneath the Bar Counter",
+          "description": "Limited outfit shop offer.",
+          "shipId": "90116",
+          "skinId": "901161",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216",
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins",
+            "cn-update-20261216",
+            "solstice-cn-skins"
+          ]
+        },
+        {
+          "id": "returns",
+          "kind": "shop",
+          "name": "Returning outfits",
+          "description": "Seven outfits return for a limited time. Nine others join the permanent shop.",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "cn-returns",
+          "kind": "shop",
+          "name": "Returning outfits and trials",
+          "description": "Sixteen outfits return. Commanders at level 80 can buy trial packs for Le Fantasque, Normandie and Albion for 300 gems each.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "jp-bag",
+          "kind": "shop",
+          "name": "Lucky Bag 2027A",
+          "description": "The lucky bag excludes Le Fantasque’s dual-form outfit.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "jp-update-20261216"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-outfit-shop-en-campaign-20261216",
+            "romance-outfit-shop-jp-campaign-20261216",
+            "romance-outfit-shop-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "romance-rental-outfits",
+      "title": "Romance Rental Outfits",
+      "category": "mini",
+      "description": "Use login vouchers to try the new Le Fantasque, Normandie and Albion outfits.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "en-update-20261216",
+        "jp-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "romance-rental-outfits-en-campaign-20261216",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261216",
+            "en-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T15:06:29Z",
+          "phases": []
+        },
+        {
+          "id": "romance-rental-outfits-jp-campaign-20261216",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261216",
+            "jp-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2027-01-06T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T10:57:30Z",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "outfit-801102",
+          "kind": "outfit",
+          "name": "Le Fantasque · Fantastic Cinderella",
+          "description": "Try this outfit with a rental voucher.",
+          "shipId": "80110",
+          "skinId": "801102",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "romance-rental-outfits-en-campaign-20261216",
+            "romance-rental-outfits-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins"
+          ]
+        },
+        {
+          "id": "outfit-805041",
+          "kind": "outfit",
+          "name": "Normandie · Who Shall be Conquered Tonight?",
+          "description": "Try this outfit with a rental voucher.",
+          "shipId": "80504",
+          "skinId": "805041",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "romance-rental-outfits-en-campaign-20261216",
+            "romance-rental-outfits-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins"
+          ]
+        },
+        {
+          "id": "outfit-206074",
+          "kind": "outfit",
+          "name": "Albion · Awkward Fairy of the Arcade",
+          "description": "Try this outfit with a rental voucher.",
+          "shipId": "20607",
+          "skinId": "206074",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "romance-rental-outfits-en-campaign-20261216",
+            "romance-rental-outfits-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "solstice-en-skins",
+            "jp-update-20261216",
+            "solstice-jp-skins"
+          ]
+        },
+        {
+          "id": "en-rentals",
+          "kind": "currency",
+          "name": "Rental vouchers",
+          "description": "Log in to receive three rental vouchers for this selection.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "romance-rental-outfits-en-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "romance-rental-outfits-en-campaign-20261216",
+            "romance-rental-outfits-jp-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "yorktown-ii-gift-box",
+      "title": "Yorktown II Gift Box",
+      "category": "mini",
+      "description": "Redeem the gift box code for a Yorktown II outfit on CN.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "cn-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "yorktown-ii-gift-box-cn-campaign-20261216",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261216",
+            "cn-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2027-12-15T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T08:01:03Z",
+          "phases": [
+            {
+              "id": "shop-debut",
+              "kind": "other",
+              "label": "Separate outfit shop debut scheduled",
+              "at": {
+                "kind": "maintenance",
+                "zone": "Asia/Shanghai",
+                "date": "2026-12-24",
+                "sourceIds": [
+                  "cn-update-20261216"
+                ]
+              },
+              "sourceIds": [
+                "cn-update-20261216"
+              ]
+            }
+          ]
+        }
+      ],
+      "content": [
+        {
+          "id": "outfit-107104",
+          "kind": "outfit",
+          "name": "Yorktown II · Peaceful Sleep, Tranquil Dreams",
+          "description": "Each gift box code works once, with one redemption per account. The shop debut is scheduled separately.",
+          "shipId": "10710",
+          "skinId": "107104",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "yorktown-ii-gift-box-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "cn-update-20261216",
+            "solstice-cn-skins"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "yorktown-ii-gift-box-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "cn-update-20261216"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "romance-supplies",
+      "title": "Romance Supplies and Cosmetics",
+      "category": "mini",
+      "description": "Browse the themed furniture, gear skins and limited supply packs.",
+      "verifiedAt": "2026-12-17T03:40:34.123Z",
+      "sourceIds": [
+        "en-update-20261216",
+        "jp-update-20261216",
+        "cn-update-20261216"
+      ],
+      "occurrences": [
+        {
+          "id": "romance-supplies-en-campaign-20261216",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261216",
+            "en-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T15:06:29Z",
+          "phases": []
+        },
+        {
+          "id": "romance-supplies-jp-campaign-20261216",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261216",
+            "jp-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2027-01-06T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T10:57:30Z",
+          "phases": []
+        },
+        {
+          "id": "romance-supplies-cn-campaign-20261216",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261216",
+            "cn-completion-20261216"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-16",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2027-01-06T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261216"
+            ]
+          },
+          "releaseState": "released",
+          "releaseConfirmedAt": "2026-12-16T08:01:03Z",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "romantique",
+          "kind": "gear-skin",
+          "name": "Gear Skin Box · Romantique",
+          "description": "The shop sells cosmetic gear skins for a limited time.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-supplies-en-campaign-20261216",
+            "romance-supplies-jp-campaign-20261216",
+            "romance-supplies-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "synthwave",
+          "kind": "furniture",
+          "name": "Synthwave Overload",
+          "description": "The themed set is available in the furniture shop.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-supplies-en-campaign-20261216",
+            "romance-supplies-jp-campaign-20261216",
+            "romance-supplies-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "ui",
+          "kind": "shop",
+          "name": "Chocolate Tidings",
+          "description": "Choose either the basic or the premium battle UI pack. Buying one excludes the other.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-supplies-en-campaign-20261216",
+            "romance-supplies-jp-campaign-20261216",
+            "romance-supplies-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "code",
+          "kind": "gear-skin",
+          "name": "FANTASQUE gift code",
+          "description": "EN only. The publisher lists a limited gear skin through January 6, 2027 at 23:59 UTC−7.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "romance-supplies-en-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-code-20261216"
+          ]
+        },
+        {
+          "id": "keepsake",
+          "kind": "cosmetic",
+          "name": "A Dream Rippling in Dawnlight",
+          "description": "Limited Le Fantasque Keepsake for the main screen.",
+          "regions": [
+            "EN"
+          ],
+          "occurrenceIds": [
+            "romance-supplies-en-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216"
+          ]
+        },
+        {
+          "id": "offers",
+          "kind": "shop",
+          "name": "Supply packs",
+          "description": "The shop offers limited supply, construction, furniture coin and cognitive chip packs.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-supplies-en-campaign-20261216",
+            "romance-supplies-jp-campaign-20261216",
+            "romance-supplies-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
+          ]
+        },
+        {
+          "id": "operation",
+          "kind": "other",
+          "name": "To You, My Hero",
+          "description": "View regional stages, construction, exchanges and claim deadlines.",
+          "relatedEventId": "to-you-my-hero",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "romance-supplies-en-campaign-20261216",
+            "romance-supplies-jp-campaign-20261216",
+            "romance-supplies-cn-campaign-20261216"
+          ],
+          "sourceIds": [
+            "en-update-20261216",
+            "jp-update-20261216",
+            "cn-update-20261216"
           ]
         }
       ],

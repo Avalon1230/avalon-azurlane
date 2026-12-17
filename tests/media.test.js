@@ -32,8 +32,8 @@ test('remote artwork markup escapes untrusted text and uses no inline script', (
   assert.doesNotMatch(html,/<img[^>]*\bonerror\s*=/i);
   assert.doesNotMatch(html,/<script/);
   assert.equal(assetCoverage.availableShipThumbnails,746);
-  assert.equal(assetCoverage.mappedShipyardPortraits,894);
-  assert.equal(assetCoverage.availableEquipmentIcons,936);
+  assert.equal(assetCoverage.mappedShipyardPortraits,900);
+  assert.equal(assetCoverage.availableEquipmentIcons,937);
 });
 test('the image host is allowlisted, not read from potentially malicious catalog fields', () => {
   const malicious={name:'Musashi',sourceId:'30510',image:'https://attacker.example/p.png'};

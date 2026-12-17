@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { changelogToHtml } from '../src/changelog.js';
+import {compareVersions, isProductVersion} from '../scripts/product-version.mjs';
 
 test('renders dated release sections and change categories', () => {
   const result = changelogToHtml('# Changelog\n\n## [0.2.1] - 2026-11-10\n\n### Added\n- **Updates** page\n');
@@ -22,27 +23,23 @@ test('escapes HTML in changelog data and closes lists', () => {
 
 test('project release history stays newest-first in CHANGELOG.md', () => {
   const changelog = readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
-  const versions = [...changelog.matchAll(/^## \[(\d+)\.(\d+)\.(\d+)\]/gm)]
-    .map(([,major,minor,patch]) => [Number(major),Number(minor),Number(patch)]);
+  const versions = [...changelog.matchAll(/^## \[([^\]]+)\]/gm)].map(m=>m[1]);
   assert.ok(versions.length >= 2, 'expected multiple recorded releases');
   for (let i = 1; i < versions.length; i++) {
     const previous = versions[i-1];
     const current = versions[i];
-    const descending = previous[0] > current[0] ||
-      (previous[0] === current[0] && previous[1] > current[1]) ||
-      (previous[0] === current[0] && previous[1] === current[1] && previous[2] > current[2]);
-    assert.ok(descending, `release ${current.join('.')} must appear below ${previous.join('.')}`);
+    assert.ok(compareVersions(previous,current)>0, current+' must appear below '+previous);
   }
 });
 
 
-test('every semantic version has exactly one release heading and one rendered release card', () => {
+test('every product version has exactly one release heading and one rendered release card', () => {
   const changelog = readFileSync(new URL('../CHANGELOG.md', import.meta.url), 'utf8');
   const headings = [...changelog.matchAll(/^## (.+)$/gm)].map(m=>m[1]);
   assert.ok(headings.length >= 20);
   const versions = headings.map(title=>{
-    const match = title.match(/^\[(\d+\.\d+\.\d+)\] - \d{4}-\d{2}-\d{2}$/);
-    assert.ok(match, 'release heading must be canonical: '+title);
+    const match = title.match(/^\[([^\]]+)\] - \d{4}-\d{2}-\d{2}$/);
+    assert.ok(isProductVersion(match?.[1]), 'release heading must be canonical: '+title);
     return match[1];
   });
   assert.equal(new Set(versions).size, versions.length, 'duplicate version heading');

@@ -1,0 +1,259 @@
+{
+  "baseline": "0bd443850a075b15da34f8e894bdffc2c7a00eb8",
+  "pins": {
+    "EN": {
+      "previous": "9157783ef9c9ddb502f1defe398be84377f2d641",
+      "current": "410061ec19cede65943ee5dc46422de6521c8830",
+      "version": "9.4.85",
+      "at": "2026-12-16T13:25:02Z"
+    },
+    "JP": {
+      "previous": "69ff64d68692df4b74405ad5cc65e56d69d68b13",
+      "current": "3e5505a273cc796f152f6f683494e2530d1822ce",
+      "version": "9.3.531",
+      "at": "2026-12-16T14:08:55Z"
+    },
+    "CN": {
+      "previous": "a9d8f51114c4d3f3e6646de505931e993d7ba558",
+      "current": "1d065fb21438875dce4cb90b8c382f70ab6611db",
+      "version": "9.8.166",
+      "at": "2026-12-16T13:07:49Z"
+    }
+  },
+  "files": {
+    "EN/current/sharecfg/ship_data_group.lua": "1277f98def87293deabbd4bc1e36f5553f8a7d1086090657c26b304610a90a12",
+    "JP/current/sharecfg/ship_data_group.lua": "6a2312384108a9c58b34f2507b2a135e67b01271784972967eceaacbdd03dbad",
+    "CN/current/sharecfg/ship_data_group.lua": "b66f7ac63bdf6ea6ed6a589e9590b25174bc2db650fa25b18eda28a7ae915808",
+    "EN/previous/sharecfg/ship_data_group.lua": "8fc80afab8bab37cedf13bf50ae50ff18ffeeaf70349b1d5f961d1ffc6ebdc9d",
+    "JP/previous/sharecfg/ship_data_group.lua": "14deb608f7120a93ace6a8bf2c7d623e729a43a121c1f44d32495ee57356c028",
+    "CN/previous/sharecfg/ship_data_group.lua": "d252eea0c94bd272b8a0670bfbb7660e26e71003908784fc42d1176b44ae084f",
+    "EN/current/sharecfg/ship_data_trans.lua": "34dc7cba97f70f9747e58daeb577d6a722b449578770e9792e4f01282550eba7",
+    "JP/current/sharecfg/ship_data_trans.lua": "34dc7cba97f70f9747e58daeb577d6a722b449578770e9792e4f01282550eba7",
+    "CN/current/sharecfg/ship_data_trans.lua": "34dc7cba97f70f9747e58daeb577d6a722b449578770e9792e4f01282550eba7",
+    "EN/previous/sharecfg/ship_data_trans.lua": "cc4fc39e668b779648bfe8939605946f483848ac9fe113239909a7ea12445876",
+    "JP/previous/sharecfg/ship_data_trans.lua": "cc4fc39e668b779648bfe8939605946f483848ac9fe113239909a7ea12445876",
+    "CN/previous/sharecfg/ship_data_trans.lua": "cc4fc39e668b779648bfe8939605946f483848ac9fe113239909a7ea12445876",
+    "EN/current/sharecfg/equip_upgrade_data.lua": "3470e39828d56d4575ac5635678b3e442d2328fdbc550ba7ff00f33223df1f82",
+    "JP/current/sharecfg/equip_upgrade_data.lua": "3470e39828d56d4575ac5635678b3e442d2328fdbc550ba7ff00f33223df1f82",
+    "CN/current/sharecfg/equip_upgrade_data.lua": "3470e39828d56d4575ac5635678b3e442d2328fdbc550ba7ff00f33223df1f82",
+    "EN/previous/sharecfg/equip_upgrade_data.lua": "3470e39828d56d4575ac5635678b3e442d2328fdbc550ba7ff00f33223df1f82",
+    "JP/previous/sharecfg/equip_upgrade_data.lua": "3470e39828d56d4575ac5635678b3e442d2328fdbc550ba7ff00f33223df1f82",
+    "CN/previous/sharecfg/equip_upgrade_data.lua": "3470e39828d56d4575ac5635678b3e442d2328fdbc550ba7ff00f33223df1f82",
+    "EN/current/sharecfg/equip_data_statistics.lua": "521433d7627516c63ead8dbd26eaf389097b8dc62560e63b852230faf734851e",
+    "JP/current/sharecfg/equip_data_statistics.lua": "20b0ba16eda9fbdc531a84faadf227c53af623125a2fd64c066d18e144623473",
+    "CN/current/sharecfg/equip_data_statistics.lua": "c58cdf0a9750538ad32c2387888248c3b4c2c7a1ff0a5b36b24291e64a604732",
+    "EN/previous/sharecfg/equip_data_statistics.lua": "4d204a12f60e498359e8d1721d805e5b2a60d4414a2c0ac5a02450253dee115a",
+    "JP/previous/sharecfg/equip_data_statistics.lua": "790fe15650380abbc6385759b38b6a06209f45cadb4ee94219ffcdb945ffec6d",
+    "CN/previous/sharecfg/equip_data_statistics.lua": "b812aa1adb95a328787cf80383ed21dfb80eea1f6287b788eec0b1a0683a1542",
+    "EN/current/sharecfg/spweapon_data_statistics.lua": "8f96079e1bd787e48242e30f01ebd33f49d3a9729d8449504f3902f5bf16cadf",
+    "JP/current/sharecfg/spweapon_data_statistics.lua": "407cc413d9904003c70b8569810d638feab7b14895543ec02c9e44bed8d88e04",
+    "CN/current/sharecfg/spweapon_data_statistics.lua": "f84873707735803d667961c5a6c1b3f05f1aa28df5f4eb0c73742a45bcb2a10d",
+    "EN/previous/sharecfg/spweapon_data_statistics.lua": "8f96079e1bd787e48242e30f01ebd33f49d3a9729d8449504f3902f5bf16cadf",
+    "JP/previous/sharecfg/spweapon_data_statistics.lua": "407cc413d9904003c70b8569810d638feab7b14895543ec02c9e44bed8d88e04",
+    "CN/previous/sharecfg/spweapon_data_statistics.lua": "f84873707735803d667961c5a6c1b3f05f1aa28df5f4eb0c73742a45bcb2a10d",
+    "EN/current/sharecfg/ship_skin_template.lua": "472f5c97c2245f5fe72655315806467075aafa72d3d353b90a344907fef04c84",
+    "JP/current/sharecfg/ship_skin_template.lua": "61515630dffd41abb669adde82e59f88258996b1afd337cfc912c190b02fbf9c",
+    "CN/current/sharecfg/ship_skin_template.lua": "a522bf4df336dfee4002dfe1a20651a5dcbfbe8ca1e62141ff177897eabdb118",
+    "EN/previous/sharecfg/ship_skin_template.lua": "c7adf51cdc1a41bb64e493d710735cc1feeb9acd6decf488859be33437c1b49c",
+    "JP/previous/sharecfg/ship_skin_template.lua": "1e46b8f99b67231a9ff0161d4b587dd65c45f6cf9fc12055747d1a1aa4a89400",
+    "CN/previous/sharecfg/ship_skin_template.lua": "9bedb7bd46fbd376bbce5dbdfd4da9ea6bb117868b67e8dd716556b699d31e9e",
+    "EN/current/sharecfg/ship_data_statistics.lua": "914ba26b9b9f4aeadc387819922343fabeb577aaea8513012cefd3c73e1fc07a",
+    "JP/current/sharecfg/ship_data_statistics.lua": "fe28e6d599710506585ffa5ebb7c9b9310e99e1eb528949c26cc61e1a58b3760",
+    "CN/current/sharecfg/ship_data_statistics.lua": "44053eb32083272cdfbd0103c69c4ed76c65f5e265b75df6c8bfe651c9382ca0",
+    "EN/previous/sharecfg/ship_data_statistics.lua": "ed2cc0e24a263c1ab551e6f53df4defec14984767e4c2e2fe6cd324394c370d5",
+    "JP/previous/sharecfg/ship_data_statistics.lua": "af6117ca6609055cd0fcdf43846f6dd9d4f15fbdb54753a6786018656dfb1318",
+    "CN/previous/sharecfg/ship_data_statistics.lua": "b98b95685967ed6ab77ad036ca48432bd61f4969d5a7b92760f272aabc7b8442",
+    "EN/current/sharecfgdata/ship_data_statistics.lua": "fa80418210edc2f3db5cc6ac1db9d89aa13a0158587dd4c117f3c5f3aa0ccc45",
+    "JP/current/sharecfgdata/ship_data_statistics.lua": "62d3e6c8bc41e34454365d9c066ace1e293f5f00881ec268b491e5b0a227d3af",
+    "CN/current/sharecfgdata/ship_data_statistics.lua": "9270fd641031ba9c87b4991b72057a6f12da7f1162c6dcaf05f1245066fc0e64",
+    "EN/current/sharecfgdata/equip_data_statistics.lua": "cfb449fcbdd7303fa8610e8d7777f147cd32401b3bd08ba09a28f1565eb381f9",
+    "JP/current/sharecfgdata/equip_data_statistics.lua": "90e94dba8d58df0ee7f131d6c504163970c6f8c88f3fd36edb1456a3c127bedf",
+    "CN/current/sharecfgdata/equip_data_statistics.lua": "f32a50a4bc29d66f1c716c9e30fe6a52a864f30f919e11f9b5e3f87b1d2e4605",
+    "EN/current/sharecfgdata/equip_data_template.lua": "5254b73843b31988ccb3eaa7fbb2ab507cfeb220eb87a2de028a3e0ece14558f",
+    "JP/current/sharecfgdata/equip_data_template.lua": "05f13ac9a65757bcd7678c9e81407ac3275155756322ed82012d16e5e3ad96b1",
+    "CN/current/sharecfgdata/equip_data_template.lua": "8ea2cf971ce638e6e36cbac812cbf88e35530b782acf1f8e20bf5cb1f265105a",
+    "EN/previous/sharecfgdata/equip_data_template.lua": "da84b2c3875e3f1faad87002ceed4ab2761e8926c7330dd0614e2dabd3fb3f8a",
+    "JP/previous/sharecfgdata/equip_data_template.lua": "6435ad71b1dfa89f63317d2eb1345bfac25b6b3fb473764c5386fa6725e6e1f3",
+    "CN/previous/sharecfgdata/equip_data_template.lua": "a37d9453e316da96e64f9a1eabb34a4e869e1c8500d31aade7132277aad24a6e",
+    "EN/current/sharecfgdata/ship_skin_template.lua": "0ca1efb41040f28c415ec1c4ca966a89be1e3c97e3461fe2169545ff6231dcdb",
+    "JP/current/sharecfgdata/ship_skin_template.lua": "317a6a1b41c2bd85465413043bb2504679eddc3852a5e7ec82a5bbb5f78da56f",
+    "CN/current/sharecfgdata/ship_skin_template.lua": "1e7dc43a10cb0721b8e652bc99136de79df153fea974c4e41e742cdf19b8695a",
+    "EN/current/sharecfgdata/spweapon_data_statistics.lua": "7c320eeaac899c1e89921adeebda9adc8a3729789ebf3a708442bebb8f026342",
+    "JP/current/sharecfgdata/spweapon_data_statistics.lua": "a1353da321cc862cd4b3d3d3fdc74f9dc208769582de1e163ded6c953e52848c",
+    "CN/current/sharecfgdata/spweapon_data_statistics.lua": "d33d6ca238ae996eae7f9f2ef56810046ebdd0a268f3546b584839e493576591",
+    "EN/previous/sharecfgdata/spweapon_data_statistics.lua": "7c320eeaac899c1e89921adeebda9adc8a3729789ebf3a708442bebb8f026342",
+    "JP/previous/sharecfgdata/spweapon_data_statistics.lua": "a1353da321cc862cd4b3d3d3fdc74f9dc208769582de1e163ded6c953e52848c",
+    "CN/previous/sharecfgdata/spweapon_data_statistics.lua": "d33d6ca238ae996eae7f9f2ef56810046ebdd0a268f3546b584839e493576591"
+  },
+  "skins": [
+    {
+      "id": 102139,
+      "group": 10213,
+      "kind": "retrofit",
+      "paintingKey": "shengluyisi_g"
+    },
+    {
+      "id": 107104,
+      "group": 10710,
+      "kind": "variant",
+      "paintingKey": "yuekechengII_5"
+    },
+    {
+      "id": 206074,
+      "group": 20607,
+      "kind": "variant",
+      "paintingKey": "aerbien_5"
+    },
+    {
+      "id": 801100,
+      "group": 80110,
+      "kind": "original",
+      "paintingKey": "kongxiang"
+    },
+    {
+      "id": 801101,
+      "group": 80110,
+      "kind": "variant",
+      "paintingKey": "kongxiang_2"
+    },
+    {
+      "id": 801102,
+      "group": 80110,
+      "kind": "variant",
+      "paintingKey": "kongxiang_3"
+    },
+    {
+      "id": 802023,
+      "group": 80202,
+      "kind": "variant",
+      "paintingKey": "shengnvzhende_4"
+    },
+    {
+      "id": 802050,
+      "group": 80205,
+      "kind": "original",
+      "paintingKey": "qiaozhilaige"
+    },
+    {
+      "id": 802051,
+      "group": 80205,
+      "kind": "variant",
+      "paintingKey": "qiaozhilaige_2"
+    },
+    {
+      "id": 805040,
+      "group": 80504,
+      "kind": "original",
+      "paintingKey": "nuomandi"
+    },
+    {
+      "id": 805041,
+      "group": 80504,
+      "kind": "variant",
+      "paintingKey": "nuomandi_2"
+    },
+    {
+      "id": 900566,
+      "group": 900566,
+      "kind": "outsideCollection",
+      "paintingKey": "npcnuomandi"
+    },
+    {
+      "id": 900567,
+      "group": 900567,
+      "kind": "outsideCollection",
+      "paintingKey": "npcqiaozhilaige"
+    },
+    {
+      "id": 900568,
+      "group": 900568,
+      "kind": "outsideCollection",
+      "paintingKey": "npcz46_alter"
+    },
+    {
+      "id": 900569,
+      "group": 900569,
+      "kind": "outsideCollection",
+      "paintingKey": "z46_alter"
+    },
+    {
+      "id": 900570,
+      "group": 900570,
+      "kind": "outsideCollection",
+      "paintingKey": "qingchuzhe"
+    },
+    {
+      "id": 900571,
+      "group": 900571,
+      "kind": "outsideCollection",
+      "paintingKey": "unknown1"
+    },
+    {
+      "id": 901150,
+      "group": 90115,
+      "kind": "original",
+      "paintingKey": "kasaer"
+    },
+    {
+      "id": 901151,
+      "group": 90115,
+      "kind": "variant",
+      "paintingKey": "kasaer_2"
+    },
+    {
+      "id": 901160,
+      "group": 90116,
+      "kind": "original",
+      "paintingKey": "qishibaoluo"
+    },
+    {
+      "id": 901161,
+      "group": 90116,
+      "kind": "variant",
+      "paintingKey": "qishibaoluo_2"
+    },
+    {
+      "id": 9705110,
+      "group": 970511,
+      "kind": "original",
+      "paintingKey": "kelaimengsuo_alter"
+    }
+  ],
+  "clientSkill": "48547ccf2cf0abd2a44a18014f214a08ed1d1d9eadbe410ffaa4b5f4ebb74c78",
+  "artworkCommit": "a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e",
+  "artworkTables": {
+    "ship_skin.json": "bfb74dd95370114f612a6dae9663ff62415619c8f1469b49db27cfce51a4df6a",
+    "equipment_icon.json": "72c762f62390fbfbf6de710b75bf92ef43966bb1cd2757b62c4d130a6d6b5b21",
+    "equipment.json": "ff7a04a5803aade4ab9eb4613d92ecc81e0f0c9a189d9b364bb31ea3534b3ef2"
+  },
+  "assets": {
+    "images/equipment/91420.png": "16a8695863288699477c77f867732425ec53442a8b92c31d40550007079cdaca",
+    "images/skin/102139/painting.png": "217655970821a2ecc74bfe9c4119364b435c2c41cd70c159600a51f79e6d9b18",
+    "images/skin/102139/painting_n.png": "0353ce310fc0a77279c3fa076a18252043bac0f90ec0d0ab3c372b430563c0b2",
+    "images/skin/107104/painting.png": "e6646603d0d53c5837a4f386a538a2ee7413411b704ad7b6fe2f10b456658603",
+    "images/skin/206074/painting.png": "ca8825110fd6637011814a3577eade964b57c7132b1c1db404d1d91d9790b6cd",
+    "images/skin/801100/painting.png": "323cf229637736b4b1fb359fdef1300276353b6207125a85fe8d5efc761f189c",
+    "images/skin/801100/painting_n.png": "e9f59fc3d329629f91cee5f1a001a9443b401c2e566604b2b9ab10a6e4399374",
+    "images/skin/801100/shipyard.png": "deff1f5d132170ce7080e6aae033917c1793c84221556f2707dff01a0ee5465d",
+    "images/skin/801101/painting.png": "f693060a3d9f0d9ad393d74dd5f6bdd932a4d6cca91485d96c10939e6fa347f0",
+    "images/skin/801102/painting.png": "942b7e205ae8ccc9a3cbe82a22f5cd3b01724351e8893c5e700c7b963e8c7ff6",
+    "images/skin/801102/painting_n.png": "d868451e7a0b0ec17ec900a1066213661aec5900431a4e56431b6a784bc61388",
+    "images/skin/802023/painting.png": "207aa0a85affb593f9ba9960cb01fde1f36144d777793efec9043ae6392e58f3",
+    "images/skin/802050/painting.png": "f3de5b10ba67aa269872860047159896be83d2d4ddf6b61aa330a3ca564aa670",
+    "images/skin/802050/painting_n.png": "2b41d15ec63cd005153a2604a8f39d64fb4450f08af6f087b0f6b905836d1cd7",
+    "images/skin/802050/shipyard.png": "be3ffc612c9f70cc66c7e7b1b82f2f19bc42814d84148353268562899c659a10",
+    "images/skin/802051/painting.png": "b4bf7fc8dfc48a73239c5adbe358e389b797ba391eaa81306617e5340388c857",
+    "images/skin/805040/painting.png": "0e980670aaf8d8f50db9545beb9ed8ecf03dafd9fc2ac4295e78c8dba0bbdf32",
+    "images/skin/805040/shipyard.png": "5dc47acc59ecc271111c9ae4fdaa554a2c74656f5c0f521eeb90dd94227e9430",
+    "images/skin/805041/painting.png": "7a8eb4306b87b029c506d3e5e1be9973784cad8424dc00555faffb0a74a7c137",
+    "images/skin/805041/painting_n.png": "f5436c90cc91d5ad65a03595c54caad47fde3a9d96fab7e1853f2634f936ff69",
+    "images/skin/901150/painting.png": "3fb127b58442d761e16c362135b882f625efde72a0ef8b4194c52f5f054f4765",
+    "images/skin/901150/shipyard.png": "6ffd08dcc834b066ef56a1a53a5d0c7beb4904fbf7f6fc5df621ebf7bd6a47a7",
+    "images/skin/901151/painting.png": "83d2b33c4a2efb1e331cf0c958bf5add8e5d6bb612faaa3363e72de22b8e9248",
+    "images/skin/901160/painting.png": "0f4c805d07df59b309b71121bdf67a0f7efe79429b4c8aecb79887a5f02732c8",
+    "images/skin/901160/shipyard.png": "b48280c57563ad0754fe52b04d4afe388f65fe3648a2b23520795a2d7cfd176e",
+    "images/skin/901161/painting.png": "d41c1449001b0903d7e97da6e864be4a7990116658e743cbb8b46b2c8060d6f8",
+    "images/skin/9705110/painting.png": "cf928d3c2cd403e5e45917a4bcd3a20f0ed8caa2e706e06f98caa94d94da7062",
+    "images/skin/9705110/shipyard.png": "90ba0ca99d9887ef8763ab6f36ce600b35fc7b1613de433178e2293a466c57e1"
+  }
+}

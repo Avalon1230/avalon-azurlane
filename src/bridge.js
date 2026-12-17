@@ -1,4 +1,4 @@
-import {eventRows,occurrenceSortTime,dateInZone,safeEventUrl} from './events.js';
+import {eventRows,occurrenceSortTime,dateInZone,safeEventUrl,isEventDeadline} from './events.js';
 
 export const SERVER_ZONES={EN:'Etc/GMT+7',JP:'Asia/Tokyo',CN:'Asia/Shanghai'};
 
@@ -21,19 +21,27 @@ export function bridgeOperations(catalog,region,now){
         for(const id of item.sourceIds)sources.add(id);
       }
     }
+    const construction=phases.some(phase=>phase.kind==='construction');
+    const sameEnd=phase=>phase.at.kind===o.end?.kind&&(phase.at.value||phase.at.date)===(o.end.value||o.end.date);
     if(section==='ongoing'&&o.end?.kind==='exact'&&Date.parse(o.end.value)>now){
-      deadlines.push({row,id:'end',label:'Operation ends',at:o.end});
+      const frame=phases.find(p=>p.id==='claim-frame'&&sameEnd(p));
+      const label=construction?'Stages and limited construction end':frame?.label||'Operation ends';
+      deadlines.push({row,id:'end',label,at:o.end});
     }
     if(section==='ongoing'||status==='ended'){
       for(const phase of phases){
-        if(['claim','shop'].includes(phase.kind)&&phase.at.kind==='exact'&&Date.parse(phase.at.value)>now){
+        const coveredByEnd=(phase.kind==='construction'||phase.id==='claim-frame')&&sameEnd(phase);
+        if(isEventDeadline(phase)&&phase.at.kind==='exact'&&Date.parse(phase.at.value)>now&&!coveredByEnd){
           deadlines.push({row,id:'phase-'+phase.id,label:phase.label,at:phase.at});
+        }
+        if(phase.kind==='stage-close'&&phase.at.kind==='maintenance-close'&&!sameEnd(phase)&&dateInZone(now,phase.at.zone)<=phase.at.date){
+          maintenance.push({row,label:phase.label,at:phase.at});
         }
       }
     }
     if(section==='upcoming'&&o.start.kind==='maintenance')maintenance.push({row,label:'Opens after maintenance',at:o.start});
     if((section==='upcoming'||section==='ongoing')&&o.end?.kind==='maintenance-close'){
-      maintenance.push({row,label:'Closes at maintenance',at:o.end});
+      maintenance.push({row,label:construction?'Stages and limited construction close':'Closes at maintenance',at:o.end});
     }
   }
   deadlines.sort((a,b)=>Date.parse(a.at.value)-Date.parse(b.at.value));

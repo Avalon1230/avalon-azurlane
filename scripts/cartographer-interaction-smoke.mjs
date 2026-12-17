@@ -31,7 +31,7 @@ const {origin,close}=await serveTestSite();
 const browser=await chromium.launch({channel:'chrome',headless:true});
 const report={build:BUILD,browser:browser.version(),checks:[]};
 try{
-  for(const width of [390,1280]){
+  for(const width of [320,390,1280]){
     const page=await browser.newPage({viewport:{width,height:950},reducedMotion:'reduce'});
     page.setDefaultTimeout(18000);
     const errors=[];
@@ -116,6 +116,26 @@ try{
     await locator('#event-stages a[href="#/fleet?scenario=en-virtual-tower-2024-sp4"]').click();
     assert.match(await locator('.encounter').innerText(),/Historical shop/);
     assert.equal(await locator('.encounter-award').count(),0);
+    const regionalChapters={};
+    for(const [region,id,expected] of [['en',2080026,'Total EVA > 800'],['jp',2080041,'Daily clear limit · 1'],['cn',2080052,'EXTRA · Hard']]){
+      const run='events/to-you-my-hero?occurrence=to-you-my-hero-'+region+'-original-20261216';
+      const scenario=region+'-event-'+id;
+      await go(run);
+      const stage=locator('#event-stages a[href="#/fleet?scenario='+scenario+'"]');
+      await stage.waitFor();
+      assert.equal(await locator('#event-stages a[href^="#/fleet?scenario='+region+'-event-"]').count(),15);
+      await fits();
+      await stage.focus();await page.keyboard.press('Enter');await at(scenario).waitFor();
+      assert.equal(await selected.inputValue(),scenario);
+      assert((await at(scenario).innerText()).toLowerCase().includes(expected.toLowerCase()),scenario);
+      assert.equal(await at(scenario).locator('.encounter-loot').count(),0);
+      await evidence.click();
+      await fits();await snapshot('solstice-'+region,at(scenario));
+      await locator('.encounter-head a[href="#/'+run+'"]').click();
+      await stage.waitFor();
+      regionalChapters[region]=scenario;
+    }
+    await go('fleet');
     for(const mode of ['campaign','events','opsi']){
       await locator('#mode-select').selectOption(mode);
       for(const e of ENCOUNTERS.filter(row=>row.mode===mode)){
@@ -143,7 +163,7 @@ try{
     assert.deepEqual(saved.gear,gear);
     assert.deepEqual(saved.pool,{...pool,scenario:'en-opsi-43012'});
     assert.deepEqual(errors,[]);
-    report.checks.push({width,scenarios:ENCOUNTERS.length,keyboard:true,links:['event','gear','ship','combat'],saved,errors});
+    report.checks.push({width,scenarios:ENCOUNTERS.length,regionalChapters,keyboard:true,links:['event','gear','ship','combat'],saved,errors});
     await page.close();
     console.log('PASS CARTOGRAPHER · '+width+'px · '+ENCOUNTERS.length+' scenarios, links, keyboard and saved state');
   }

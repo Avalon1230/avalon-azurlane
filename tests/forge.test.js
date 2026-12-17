@@ -103,8 +103,10 @@ test('regular mounts and exclusive modules match the ship and preserve historica
 
 test('CODEX identities survive the December update and each region uses its own release observation',()=>{
   const additions=['call-to-arms-black-sun','prelude-of-the-entombed','cn-homecoming-gifts-december-2026','cn-winter-gift-cruise-2026','cn-winter-outfit-sale-2026'];
-  const occurrences=events.events.flatMap(e=>e.occurrences);
-  assert.equal(digest(events.events.map(e=>e.id).filter(id=>!additions.includes(id))),'64fd0aa7fcf43b2f3b10dff28915c41a867ec1f91dc098b106e3bd01f9ded68d');
+  // The December 16 intake appends identities after all 97 FORGE entries.
+  const baseline=events.events.slice(0,97);
+  const occurrences=baseline.flatMap(e=>e.occurrences);
+  assert.equal(digest(baseline.map(e=>e.id).filter(id=>!additions.includes(id))),'64fd0aa7fcf43b2f3b10dff28915c41a867ec1f91dc098b106e3bd01f9ded68d');
   assert.equal(digest(occurrences.map(o=>o.id).filter(id=>!id.endsWith('-20261210'))),'df9fe9e5a1f14ffea2e4fff105e570cc6d8f5689eab96be744589cd2e516c85d');
   const reviewed=occurrences.filter(o=>o.start?.date==='2026-12-10'&&o.sourceIds.includes(o.region.toLowerCase()+'-update-20261210'));
   assert.equal(reviewed.length,15);

@@ -8,25 +8,31 @@ const range=n=>n.length>1?n[0]+'–'+n.at(-1):n[0];
 const paragraphs=lines=>lines.map(line=>'<p>'+E(line)+'</p>').join('');
 const facts=rows=>'<dl class="encounter-facts">'+rows.map(([key,value])=>
   '<div><dt>'+E(key)+'</dt><dd>'+E(value)+'</dd></div>').join('')+'</dl>';
-const stat={level:'Average level',cannon:'Total FP',air:'Total AVI',antiaircraft:'Total AA',torpedo:'Total TRP'};
-const hull={2:'CL',3:'CA',4:'BC',5:'BB',6:'CVL',7:'CV',qianpaiquzhu:'DD or vanguard DDG',zhan:'BC or BB'};
+const stat={level:'Average level',cannon:'Total FP',air:'Total AVI',antiaircraft:'Total AA',torpedo:'Total TRP',dodge:'Total EVA',reload:'Total RLD'};
+const hull={2:'CL',3:'CA',4:'BC',5:'BB',6:'CVL',7:'CV',qianpaiquzhu:'DD or vanguard DDG',zhan:'BC or BB',hang:'CVL or CV'};
+const restrictions=slots=>slots.filter(Boolean).map(n=>hull[n]).join(', ')||'open';
 function entry(e){
   const s=e.stage;
-  const levels=range(s.mobLevels)+(s.sirenLevels?' · Siren '+range(s.sirenLevels):'');
+  const levels=s.mobLevels.length?range(s.mobLevels)+(s.sirenLevels?' · Siren '+range(s.sirenLevels):'')+
+    (s.eliteLevels?.length?' · Elite '+range(s.eliteLevels):''):'None listed';
   const oil=s.oil?.map(n=>n??'—').join(' / ')||'Unverified';
   const beforeBoss=s.id===1504?'3 fights · first boss':s.opening?s.refresh+' · 5 with opening win':s.refresh+' fights';
   const rows=[['Escort level',levels],['Boss level',s.bosses[0]?.level??(s.id===1504?'130 · Wiki':'Unknown')],
-    ['Before boss',beforeBoss],
-    ['Oil · Escort / Boss / Sub',oil]];
+    ['Before boss',beforeBoss],['Oil · Escort / Boss / Sub',s.clearingRefresh===null?'No Clearing Mode record':oil]];
   const checks=Object.entries(s.requirements||{}).map(([key,value])=>stat[key]+' > '+value);
+  const fleetRules=(s.slots||[]).flatMap(([main,front],index)=>main.some(Boolean)||front.some(Boolean)?
+    ['Fleet '+(index+1)+' slots · Main '+restrictions(main)+' / Vanguard '+restrictions(front)]:[]);
   const conditions=[
     [s.commander?'Commander Lv. '+s.commander+' or higher.':'',e.unlock].filter(Boolean).join(' '),
+    s.daily?'Daily clear limit · '+s.daily:'',
     s.clearingRefresh===0?'Clearing Mode spawns only the boss. The fight count above is for progression.':'',
     s.oil?'Caps apply in Clearing Mode. A dash means no verified cap.':'',
-    ...(checks.length?[checks.join(' · '),
-      ...s.slots.map(([main,front],index)=>'Fleet '+(index+1)+' slots · Main '+main.filter(Boolean).map(n=>hull[n]).join(', ')+' / Vanguard '+front.filter(Boolean).map(n=>hull[n]).join(', ')),
-      'Each deployed fleet needs a matching main and vanguard ship. Stat totals span the participating fleets. Role suggestions do not certify entry.']:[])
+    checks.join(' · '),...fleetRules,
+    fleetRules.length?(s.activity?'':'Each deployed fleet needs a matching main and vanguard ship. ')+
+      'Stat totals span the participating fleets. Role suggestions do not certify entry.':''
   ].filter(Boolean);
+  if(s.activity)return facts(rows)+paragraphs(conditions)+
+    '<p>See the regional event run for availability and rewards. Specific drop locations and rates remain unverified.</p>';
   return facts(rows)+paragraphs(conditions)+
     '<div class="encounter-observation"><strong>'+(e.drops.source==='archive'?'Archive notes · Client and wiki':'Reported mechanics · Wiki')+'</strong>'+
     paragraphs(['Boss · '+(e.boss||'Identity unverified'),...e.notes])+'</div>';
@@ -62,7 +68,7 @@ function siren(e){
 }
 function sources(e){
   const base='https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/';
-  const table=(path,caption,region=e.region)=>sourceLink(base+client[region]+'/'+region+'/'+path+'.lua',caption);
+  const table=(path,caption,region=e.region)=>sourceLink(base+(e.revision||client[region])+'/'+region+'/'+path+'.lua',caption);
   const links=e.pages.map(title=>sourceLink('https://azurlane.koumakan.jp/w/index.php?oldid='+wiki[title],title+' · r'+wiki[title]));
   let ids=e.id;
   if(e.stage?.id){
@@ -70,7 +76,11 @@ function sources(e){
     ids+=' · Stage '+s.id+' · Map '+s.map+' · Boss expedition '+(s.bosses.map(x=>x.id).join(', ')||'unverified');
     if(s.opening)ids+=' · Opening '+s.opening.id+' (Lv. '+s.opening.level+')';
     links.unshift(table('sharecfgdata/chapter_template',e.region+' stages'),table('sharecfgdata/chapter_template_loop','Clearing Mode'),table('sharecfgdata/expedition_data_template','Expeditions'));
-    if(e.run)links.push(table('sharecfg/re_map_template',e.region+' archive'));
+    if(s.activity){
+      ids+=' · Activity '+s.activity;
+      links.push(table('sharecfg/expedition_data_by_map','Event maps'),table('model/vo/chapter','Entry and oil rules'),
+        table('model/const/attributetype','Stat checks'),table('model/const/shiptype','Ship groups'));
+    }else if(e.run)links.push(table('sharecfg/re_map_template',e.region+' archive'));
   }
   if(e.zone){
     ids+=' · Zone '+e.zone.id+' · Template '+e.zone.template+' · Base level '+e.zone.baseLevel+' (individual enemy levels vary)';
@@ -79,12 +89,12 @@ function sources(e){
   }
   if(e.drops?.designs.length)links.push(table('sharecfg/compose_data_template','EN design IDs','EN'));
   return section('Sources and limits','<p>'+E(ids)+'</p><p>'+
-    (e.historical?'Archived wiki report. The permanent client map is separate.':e.region+' client fields supply the map values. Wiki observations are labeled separately.')+
+    (e.historical?'Archived wiki report. The permanent client map is separate.':e.region+' client fields supply the map values.'+(e.pages.length?' Wiki observations are labeled separately.':''))+
     ' Attack timing, full wave behavior and clear rates remain unverified.</p><div class="encounter-links">'+links.join('')+'</div>');
 }
 const highlights=new Map([
   ['campaign',[['en-campaign-10304','3-4 Hard'],['en-campaign-1504','15-4'],['en-campaign-1601','16-1']]],
-  ['events',[['en-archive-2200134','Virtual Tower · SP4'],['en-archive-2100016','Visitors Dyed in Red · D3']]],
+  ['events',[['en-event-2080001','To You, My Hero · EN A1'],['en-archive-2200134','Virtual Tower · SP4'],['en-archive-2100016','Visitors Dyed in Red · D3']]],
   ['opsi',[['en-opsi-11','Caribbean Sea A'],['en-opsi-30001','Stronghold'],['en-opsi-43012','Arbiter · Hard']]]
 ]);
 export function encounterHighlights(mode){
@@ -100,7 +110,7 @@ export function renderEncounter(id,mode){
     '<div class="encounter-head"><div><div class="eyebrow">'+E(e.region+' / '+e.variant+' / '+(e.historical?'Historical · ended':'Encounter intelligence'))+'</div>'+
     '<h3 id="encounter-title" tabindex="-1">'+E(e.zone?e.zone.name:e.stage.code+' · '+e.stage.name)+'</h3></div>'+
     '<div class="encounter-links">'+run+link(encounterRoute(e.id),'Permalink')+'</div></div>'+
-    (e.zone?siren(e):entry(e)+drops(e))+sources(e)+'</section>';
+    (e.zone?siren(e):entry(e)+(e.drops?drops(e):''))+sources(e)+'</section>';
 }
 export function eventEncounterLinks(eventId,run){
   const rows=forOccurrence(eventId,run);

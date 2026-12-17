@@ -47,6 +47,12 @@ export function equipmentAcquisitionFor(record,index) {
   return validId(id)?index.get(id)||null:null;
 }
 export function renderEquipmentAcquisition(record,{status='idle',index=null,error=''}={}) {
+  if(record?.source==='avalon-verified'&&record.sourceId==='91420'){
+    return '<section class="equipment-acquisition-panel" aria-label="Where to obtain equipment">'+
+      '<h3>Where to obtain</h3><p>'+esc(record.acquisition)+' EN ends January 6, 2027 at 23:59 (UTC−7). JP and CN end at January 7 maintenance, in server time.</p>'+
+      '<a class="text-link" href="#/events/fantasque-clue-hunt">Clue hunt and regional deadlines</a>'+
+      '<h3>Skill requirement</h3><p>'+esc(record.summary)+'</p><a class="text-link" href="#/ships/80110">Le Fantasque profile</a></section>';
+  }
   const recipes=['fernando','forge-client'].includes(record?.source)&&validId(record.sourceId)?recipesTo(record.sourceId):[];
   const prerequisites=recipes.map(({from})=>'<a class="text-link" href="#/equipment/'+from+'">'+esc(FORGE_GEAR[from].name)+' T'+FORGE_GEAR[from].tech+'</a>');
   const lab=recipes.length?'<p class="equipment-acquisition-craft"><strong>Gear Lab</strong> · Craft from '+prerequisites.join(' or ')+'. '+

@@ -24,7 +24,8 @@ export function detailedShipRecord(dataset, sourceId) {
   const remote=record && String(record.id)===id && record.names?.en ? record : null;
   const reviewed=liveShip(id);
   if(!reviewed)return remote;
-  if(!reviewed.slots.verifiedClientSlots || !reviewed.wiki)return reviewed.detail;
+  // A retrofit can reuse the original GroupID's existing slot manifest.
+  if(!reviewed.wiki || (reviewed.slots && !reviewed.slots.verifiedClientSlots))return reviewed.detail;
   return {...remote,...reviewed.detail,names:{...remote?.names,...reviewed.detail.names},
     stats:{...remote?.stats,...reviewed.wiki.stats},slots:reviewed.wiki.slots};
 }
@@ -54,7 +55,7 @@ function profilePanel(title, body, id = '') {
  */
 export function trustedReconstructedPainting(url) {
   return typeof url==='string' &&
-    /^https:\/\/raw\.githubusercontent\.com\/Fernando2603\/AzurLane\/main\/images\/skin\/\d{5,10}\/painting(?:_n)?\.png$/.test(url) ? url : null;
+    /^https:\/\/raw\.githubusercontent\.com\/Fernando2603\/AzurLane\/(?:main|a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e)\/images\/skin\/\d{5,10}\/painting(?:_n)?\.png$/.test(url) ? url : null;
 }
 export function resolveSkinArtwork(skin,variant='default') {
   const wiki=trustedWikiImage(skin?.images?.wiki);
@@ -161,12 +162,13 @@ function profileHead(ship, data, skinIndex, artworkSkins=[], wiki=null, loadout=
 function statPanel(data, level, wiki=null) {
   const wikiStats=wiki?.stats||{};
   const combined={...data.stats,...wikiStats};
-  const levels=['levelBase','level100','level120','level125','level100Retrofit','level120Retrofit'].filter(k=>combined[k]);
+  const levels=['levelBase','level100','level120','level125','level100Retrofit','level120Retrofit','level125Retrofit'].filter(k=>combined[k]);
   if(!levels.length) return profilePanel('Statistics','<p class="profile-unavailable">No verified stat block loaded.</p>');
   const active=levels.includes(level)?level:(levels.includes('level120')?'level120':levels[0]);
   const names={
     levelBase:'Base',level100:'Lv. 100',level120:'Lv. 120',
-    level125:'Lv. 125',level100Retrofit:'Lv. 100 · Retrofit',level120Retrofit:'Lv. 120 · Retrofit'
+    level125:'Lv. 125',level100Retrofit:'Lv. 100 · Retrofit',level120Retrofit:'Lv. 120 · Retrofit',
+    level125Retrofit:'Lv. 125 · Retrofit'
   };
   const choices=levels.map(k=>'<button type="button" class="filter-chip'+(k===active?' active':'')+
     '" data-action="profile-level" data-level="'+E(k)+'" aria-pressed="'+(k===active)+'">'+
@@ -175,7 +177,7 @@ function statPanel(data, level, wiki=null) {
   const vals=STAT_FIELDS.filter(([key])=>Number.isFinite(current?.[key]))
     .map(([key,title])=>'<div class="ship-stat"><span>'+E(title)+'</span><strong>'+num(current[key])+'</strong></div>').join('');
   const fromWiki=!!wikiStats[active];
-  const clientBase=!fromWiki && active==='levelBase' && data.source==='avalon-verified' && liveShip(data.id)?.slots.verifiedClientSlots;
+  const clientBase=!fromWiki && active==='levelBase' && data.source==='avalon-verified' && liveShip(data.id)?.slots?.verifiedClientSlots;
   const note=clientBase?'EN client · starting form, before META enhancement.':fromWiki
     ?(active==='levelBase'?'Koumakan Wiki · base stats (no enhancements).':
       'Koumakan Wiki · level 100+ stats at 100 affinity with max enhancements.')
@@ -199,7 +201,7 @@ function gearPanel(data,wiki=null,loadout=null) {
     return '<div class="ship-gear-slot"><span class="slot-number">'+(i+1)+'</span>'+
       '<strong>'+E(slot.type||'Equipment slot')+source+'</strong>'+
       (Number.isInteger(slot.maxMounts)?'<span class="ship-gear-mount">Max '+slot.maxMounts+'</span>':'')+
-      efficiency+(slot.preload>0?'<span>Preloaded torpedoes: '+E(slot.preload)+'</span>':'')+'</div>';
+      efficiency+(slot.preload>0?'<span>'+(slot.typeCodes?.includes(4)?'Preloaded salvos: ':'Preloaded torpedoes: ')+E(slot.preload)+'</span>':'')+'</div>';
   }).join('');
   const augmentSlot=loadout?.slots?.find(slot=>slot.kind==='augment');
   const augment=augmentSlot
@@ -219,16 +221,18 @@ function gearPanel(data,wiki=null,loadout=null) {
 
 function skillsPanel(data,wiki=null) {
   const skills=Array.isArray(data.skills)?data.skills:[];
+  const revision=liveShip(data.id)?.provenance.skillIconCommit||'main';
   return profilePanel('Skills',skills.length?
     '<div class="ship-skills-list">' + skills.map(x=>{
       const name=x.names?.en||'Unnamed skill';
-      const icon=wiki?.skillIcons?.[name];
+      const icon=wiki?.skillIcons?.[x.wikiIconLabel||name];
       const skillIcon=Number.isInteger(icon)&&icon>0&&icon<100000000
-        ?'<img class="ship-skill-icon" src="https://raw.githubusercontent.com/Fernando2603/AzurLane/main/images/skill/'+icon+
+        ?'<img class="ship-skill-icon" src="https://raw.githubusercontent.com/Fernando2603/AzurLane/'+E(revision)+'/images/skill/'+icon+
           '.png" alt="" loading="lazy" decoding="async">':'';
       return '<article class="ship-skill skill-'+E(['red','yellow','blue'].includes(x.color)?x.color:'other')+'">' +
         '<div class="ship-skill-head">'+skillIcon+'<h3>'+E(name)+'</h3></div>'+
       (x.augmentOnly?'<small class="ship-data-source">Requires exclusive augment at +10 · replaces the base skill</small>':'')+
+      (x.retrofitOnly?'<small class="ship-data-source">Retrofit only · Requires Tactical Learning</small>':'')+
       '<p>'+E(x.description||'Description unavailable')+'</p></article>';
     }).join('')+'</div>' +
     '<p class="ship-data-source">Skill descriptions: '+(data.source==='avalon-verified'?'AVALON summaries of pinned wiki/client mechanics':'Lycoris game-data snapshot')+
@@ -236,10 +240,31 @@ function skillsPanel(data,wiki=null) {
     :'<p class="profile-unavailable">Skill descriptions unavailable.</p>','ship-profile-skills');
 }
 
+function retrofitReference(data) {
+  const info=data.retrofitInfo;
+  const labels={durability:'HP',cannon:'FP',reload:'RLD',antiaircraft:'AA',hit:'ACC',
+    equipment_proficiency_1:'Main gun efficiency',equipment_proficiency_3:'AA gun efficiency'};
+  const effect=([key,value])=>key==='skill_id'
+    ?data.skills.find(skill=>skill.id===value)?.names.en
+    :labels[key]+' +'+(key.startsWith('equipment_proficiency_')?pct(value):value);
+  const names=new Map(info.nodes.map(node=>[node.id,node.name]));
+  const nodes=info.nodes.map(node=>{
+    const bonuses=node.effects.map(rank=>Object.entries(rank).map(effect).join(', ')).join(' / ');
+    const requires=node.requires.map(id=>names.get(id)).join(' and ');
+    return '<li><strong>Lv. '+E(node.minLevel)+' · '+E(node.stars)+'★</strong><span>'+E(node.name)+' · '+E(bonuses)+
+      (requires?'<br>Requires '+E(requires):'')+'</span></li>';
+  }).join('');
+  return '<h3>Permanent retrofit</h3><p>Reference only. Viewing the upgraded form leaves your recorded progress unchanged.</p>'+
+    '<p>Fully retrofitted efficiencies for the main gun, secondary and AA gun are '+info.efficiency.map(pct).join(' / ')+
+    '. The loadout planner uses the original form.</p><details><summary>Retrofit levels and prerequisites</summary>'+
+    '<ol class="ship-break-list">'+nodes+'</ol></details>';
+}
+
 function progressionPanel(data,wiki=null) {
   const breaks=wiki?.limitBreaks||(Array.isArray(data.limitBreaks)?data.limitBreaks:[]);
   const tech=wiki?.fleetTech||data.fleetTech?.techPoints;
-  const parts=[];
+  const reviewed=liveShip(data.id)?.detail;
+  const parts=reviewed?.retrofitInfo?[retrofitReference(reviewed)]:[];
   if(breaks.length)parts.push('<h3>Limit breaks</h3><ol class="ship-break-list">'+
     breaks.map((x,i)=>'<li><strong>Stage '+(i+1)+'</strong><span>'+E(Array.isArray(x)?x.join(' · '):String(x))+'</span></li>').join('')+'</ol>');
   if(tech) parts.push('<h3>Fleet technology</h3><div class="ship-quick-facts">'+
@@ -319,7 +344,7 @@ export function renderShipProfile({ inventory='', ship = null, data = null, stat
       '</div>' + (reviewedSkin ? artworkPanel({names:{en:name},eventId:reviewedSkin.eventId},skinIndex,artworkSkins,artVariant) +
         (viewerOpen ? artworkViewer({names:{en:name}},skinIndex,artworkSkins,artVariant) : '') : '') + '</div>';
   }
-  const wiki=wikiFacts && String(wikiFacts.sourceId)===String(data.id)?wikiFacts:null;
+  const wiki=wikiFacts && String(wikiFacts.sourceId)===String(data.id)?wikiFacts:liveShip(data.id)?.wiki||null;
   const research=researchShip(ship||data);
   const researchModel=research?researchProgression(research.id,{...researchState,level:RESEARCH_LEVELS[level]}):null;
   const progression=research?'':progressionPanel(data,wiki);

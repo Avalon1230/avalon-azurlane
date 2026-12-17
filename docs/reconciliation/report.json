@@ -1,10 +1,10 @@
 {
-  "reviewedAt": "2026-12-14",
+  "reviewedAt": "2026-12-18",
   "baseInventoryReviewedAt": "2026-12-04",
   "roster": {
-    "total": 901,
+    "total": 907,
     "pinnedFeed": 900,
-    "clientAdditions": ["970115"],
+    "clientAdditions": ["80110", "80205", "80504", "90115", "90116", "970115", "970511"],
     "feedMatches": {
       "faction": 900,
       "portrait": 900,
@@ -14,11 +14,11 @@
     },
     "duplicates": [],
     "matches": {
-      "faction": 901,
-      "portrait": 901,
-      "gallery": 901,
-      "profile": 901,
-      "slots": 862
+      "faction": 907,
+      "portrait": 907,
+      "gallery": 907,
+      "profile": 907,
+      "slots": 868
     },
     "unmatched": {
       "faction": [],
@@ -64,6 +64,46 @@
         "slots": true
       },
       {
+        "id": "80110",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "80205",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "80504",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "90115",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
+        "id": "90116",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
+      },
+      {
         "id": "970114",
         "faction": true,
         "portrait": true,
@@ -78,18 +118,53 @@
         "gallery": true,
         "profile": true,
         "slots": true
+      },
+      {
+        "id": "970511",
+        "faction": true,
+        "portrait": true,
+        "gallery": true,
+        "profile": true,
+        "slots": true
       }
     ]
   },
   "gallery": {
-    "sourceSkinIds": 2499,
+    "sourceSkinIds": 2515,
     "verifiedImageHashes": {
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/102139/painting.png": "217655970821a2ecc74bfe9c4119364b435c2c41cd70c159600a51f79e6d9b18",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/102139/painting_n.png": "0353ce310fc0a77279c3fa076a18252043bac0f90ec0d0ab3c372b430563c0b2",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/107104/painting.png": "e6646603d0d53c5837a4f386a538a2ee7413411b704ad7b6fe2f10b456658603",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/206074/painting.png": "ca8825110fd6637011814a3577eade964b57c7132b1c1db404d1d91d9790b6cd",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/painting.png": "323cf229637736b4b1fb359fdef1300276353b6207125a85fe8d5efc761f189c",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/painting_n.png": "e9f59fc3d329629f91cee5f1a001a9443b401c2e566604b2b9ab10a6e4399374",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/shipyard.png": "deff1f5d132170ce7080e6aae033917c1793c84221556f2707dff01a0ee5465d",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801101/painting.png": "f693060a3d9f0d9ad393d74dd5f6bdd932a4d6cca91485d96c10939e6fa347f0",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801102/painting.png": "942b7e205ae8ccc9a3cbe82a22f5cd3b01724351e8893c5e700c7b963e8c7ff6",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801102/painting_n.png": "d868451e7a0b0ec17ec900a1066213661aec5900431a4e56431b6a784bc61388",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802023/painting.png": "207aa0a85affb593f9ba9960cb01fde1f36144d777793efec9043ae6392e58f3",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/painting.png": "f3de5b10ba67aa269872860047159896be83d2d4ddf6b61aa330a3ca564aa670",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/painting_n.png": "2b41d15ec63cd005153a2604a8f39d64fb4450f08af6f087b0f6b905836d1cd7",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/shipyard.png": "be3ffc612c9f70cc66c7e7b1b82f2f19bc42814d84148353268562899c659a10",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802051/painting.png": "b4bf7fc8dfc48a73239c5adbe358e389b797ba391eaa81306617e5340388c857",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805040/painting.png": "0e980670aaf8d8f50db9545beb9ed8ecf03dafd9fc2ac4295e78c8dba0bbdf32",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805040/shipyard.png": "5dc47acc59ecc271111c9ae4fdaa554a2c74656f5c0f521eeb90dd94227e9430",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805041/painting.png": "7a8eb4306b87b029c506d3e5e1be9973784cad8424dc00555faffb0a74a7c137",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805041/painting_n.png": "f5436c90cc91d5ad65a03595c54caad47fde3a9d96fab7e1853f2634f936ff69",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901150/painting.png": "3fb127b58442d761e16c362135b882f625efde72a0ef8b4194c52f5f054f4765",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901150/shipyard.png": "6ffd08dcc834b066ef56a1a53a5d0c7beb4904fbf7f6fc5df621ebf7bd6a47a7",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901151/painting.png": "83d2b33c4a2efb1e331cf0c958bf5add8e5d6bb612faaa3363e72de22b8e9248",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901160/painting.png": "0f4c805d07df59b309b71121bdf67a0f7efe79429b4c8aecb79887a5f02732c8",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901160/shipyard.png": "b48280c57563ad0754fe52b04d4afe388f65fe3648a2b23520795a2d7cfd176e",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901161/painting.png": "d41c1449001b0903d7e97da6e864be4a7990116658e743cbb8b46b2c8060d6f8",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/9705110/painting.png": "cf928d3c2cd403e5e45917a4bcd3a20f0ed8caa2e706e06f98caa94d94da7062",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/9705110/shipyard.png": "90ba0ca99d9887ef8763ab6f36ce600b35fc7b1613de433178e2293a466c57e1",
       "https://azurlane.netojuu.com/images/8/83/Le_Terrible_METAShipyardIcon.png": "7148eccaa24e1fc2a12cb660e9670f0580da0f55ba450805751727723b1dda98",
       "https://azurlane.netojuu.com/images/2/2e/Le_Terrible_META.png": "0aa63f557be983dc33ef9b5a533b158d961d29ec48ea7d8a81e66e81e4af7c6d"
     },
     "missingSkinIds": [],
     "ownership": {
-      "distinctSkinIds": 2499,
+      "distinctSkinIds": 2515,
       "multipleGallerySkinIds": ["101172", "101173", "101174", "101175", "101176", "101177", "101178", "101251", "101252", "101253", "101254", "101255", "101501", "101502", "101511", "101512", "102091", "102092", "102093", "102094", "102095", "102096", "102097", "102098", "102291", "102292", "102293", "102294", "102311", "103161", "103162", "103163", "103164", "103165", "103168", "103261", "103262", "107021", "107051", "107052", "107058", "107071", "107072", "107073", "107101", "107102", "107103", "107121", "107161", "107271", "108021", "108022", "131170", "131171", "131172", "202041", "202081", "202082", "202083", "202084", "202085", "207031", "207032", "207033", "207035", "207036", "207037", "207038", "207051", "207052", "207053", "207054", "207055", "237030", "237031", "302211", "302212", "302213", "302214", "302215", "302216", "302217", "302218", "304011", "304012", "304013", "304014", "307011", "307012", "307013", "307014", "307015", "307018", "307071", "307072", "307073", "307074", "307075", "307076", "307078", "332210", "403012", "403031", "403032", "403033", "403034", "403035", "403036", "403037", "403038", "405011", "405012", "405013", "405018", "405051", "405052", "499011", "499012", "499013", "499018", "701041", "701042", "701043", "801031", "801032", "801033", "901111", "901112", "901113", "999011", "999012"],
       "nonOwnerLinks": 131,
       "permittedSharing": [
@@ -887,7 +962,7 @@
     "unverifiedAssets": ["10312/103122/wiki", "10312/103122/wikiNoBackground", "69902/699022/wiki", "69902/699022/wikiNoBackground", "70213/702130/wiki", "70213/702131/wiki", "70213/702131/wikiNoBackground", "70213/fallback", "70510/705100/wiki", "70510/705100/wikiNoBackground", "70510/705101/wiki", "70510/705101/wikiNoBackground", "70510/fallback", "70511/705110/wiki", "70511/705111/wiki", "70511/705111/wikiNoBackground", "70511/fallback", "80702/807023/wiki", "80702/807023/wikiNoBackground", "970114/9701140/wiki", "970114/fallback", "1180001/11800010/wiki", "1180001/11800010/wikiNoBackground", "1180001/11800011/wiki", "1180001/11800011/wikiNoBackground", "1180001/portrait", "1180002/11800020/wiki", "1180002/11800020/wikiNoBackground", "1180002/11800021/wiki", "1180002/11800021/wikiNoBackground", "1180002/portrait"]
   },
   "equipment": {
-    "total": 937,
+    "total": 938,
     "missingType": [],
     "missingEligibility": [],
     "missingEnhancements": [],
@@ -977,10 +1052,10 @@
   },
   "encounters": {
     "baseline": 0,
-    "scenarios": ["en-campaign-304", "en-campaign-10304", "en-campaign-1204", "en-campaign-11204", "en-campaign-1504", "en-campaign-1601", "en-virtual-tower-2022-sp4", "en-virtual-tower-2024-sp4", "en-archive-2200134", "jp-archive-2200134", "cn-archive-2200134", "en-archive-2100006", "en-archive-2100016", "en-opsi-11", "en-opsi-1011", "en-opsi-14", "en-opsi-1014", "en-opsi-20016", "en-opsi-30001", "en-opsi-43002", "en-opsi-43012", "en-opsi-43020"],
+    "scenarios": ["en-campaign-304", "en-campaign-10304", "en-campaign-1204", "en-campaign-11204", "en-campaign-1504", "en-campaign-1601", "en-virtual-tower-2022-sp4", "en-virtual-tower-2024-sp4", "en-archive-2200134", "jp-archive-2200134", "cn-archive-2200134", "en-archive-2100006", "en-archive-2100016", "en-event-2080001", "en-event-2080002", "en-event-2080003", "en-event-2080004", "en-event-2080005", "en-event-2080006", "en-event-2080021", "en-event-2080022", "en-event-2080023", "en-event-2080024", "en-event-2080025", "en-event-2080026", "en-event-2080041", "en-event-2080051", "en-event-2080052", "jp-event-2080001", "jp-event-2080002", "jp-event-2080003", "jp-event-2080004", "jp-event-2080005", "jp-event-2080006", "jp-event-2080021", "jp-event-2080022", "jp-event-2080023", "jp-event-2080024", "jp-event-2080025", "jp-event-2080026", "jp-event-2080041", "jp-event-2080051", "jp-event-2080052", "cn-event-2080001", "cn-event-2080002", "cn-event-2080003", "cn-event-2080004", "cn-event-2080005", "cn-event-2080006", "cn-event-2080021", "cn-event-2080022", "cn-event-2080023", "cn-event-2080024", "cn-event-2080025", "cn-event-2080026", "cn-event-2080041", "cn-event-2080051", "cn-event-2080052", "en-opsi-11", "en-opsi-1011", "en-opsi-14", "en-opsi-1014", "en-opsi-20016", "en-opsi-30001", "en-opsi-43002", "en-opsi-43012", "en-opsi-43020"],
     "byMode": {
       "campaign": 6,
-      "events": 7,
+      "events": 52,
       "opsi": 9
     },
     "ships": ["10103", "10104", "10106", "10107", "10109", "10112", "10113", "10114", "10115", "10117", "10124", "10201", "10202", "10203", "10205", "10206", "10209", "10231", "10301", "10302", "10303", "10304", "10305", "10306", "10307", "10501", "10502", "10503", "10601", "10602", "10701", "10702", "10704", "10705", "10707", "20106", "20107", "20108", "20109", "20110", "20111", "20112", "20121", "20122", "20201", "20214", "20301", "20302", "20303", "20304", "20305", "20601", "30113", "30117", "30118", "30137", "30141", "30209", "30301", "30302", "30314", "30402", "30701", "30702", "30706", "40123", "40201", "40202", "40203", "60107"],
@@ -991,10 +1066,10 @@
     "newlyLocated": []
   },
   "events": {
-    "total": 97,
-    "occurrences": 298,
+    "total": 106,
+    "occurrences": 321,
     "coverage": "partial",
-    "contentItems": 159,
+    "contentItems": 235,
     "contentWithThumbnails": 41,
     "duplicateIds": [],
     "duplicateOccurrences": [],
@@ -1005,9 +1080,9 @@
     },
     "missing": {
       "content": ["pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "campaign-drop-support-2026", "autumnal-waterworld"],
-      "stages": ["divergent-chessboard", "the-fools-scales", "bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "transfer-student-veritas-academy", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync", "call-to-arms-black-sun", "prelude-of-the-entombed", "cn-homecoming-gifts-december-2026", "cn-winter-gift-cruise-2026", "cn-winter-outfit-sale-2026"],
-      "artwork": ["bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "confluence-of-nothingness", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync", "call-to-arms-black-sun", "prelude-of-the-entombed", "cn-homecoming-gifts-december-2026", "cn-winter-gift-cruise-2026", "cn-winter-outfit-sale-2026"],
-      "synopsis": ["angels-azur-stage", "effulgence-before-eclipse", "divergent-chessboard", "visitors-dyed-in-red", "the-fools-scales", "tempesta-corridor-of-fog", "bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "transfer-student-veritas-academy", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync", "call-to-arms-black-sun", "prelude-of-the-entombed", "cn-homecoming-gifts-december-2026", "cn-winter-gift-cruise-2026", "cn-winter-outfit-sale-2026"]
+      "stages": ["divergent-chessboard", "the-fools-scales", "bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "transfer-student-veritas-academy", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync", "call-to-arms-black-sun", "prelude-of-the-entombed", "cn-homecoming-gifts-december-2026", "cn-winter-gift-cruise-2026", "cn-winter-outfit-sale-2026", "fantasque-clue-hunt", "racing-relay-2026", "hero-commemorative-album", "port-fashion-romance-i", "romance-outfit-shop", "romance-rental-outfits", "yorktown-ii-gift-box", "romance-supplies"],
+      "artwork": ["bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "confluence-of-nothingness", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync", "call-to-arms-black-sun", "prelude-of-the-entombed", "cn-homecoming-gifts-december-2026", "cn-winter-gift-cruise-2026", "cn-winter-outfit-sale-2026", "fantasque-clue-hunt", "racing-relay-2026", "hero-commemorative-album", "port-fashion-romance-i", "romance-outfit-shop", "romance-rental-outfits", "yorktown-ii-gift-box", "romance-supplies"],
+      "synopsis": ["angels-azur-stage", "effulgence-before-eclipse", "divergent-chessboard", "visitors-dyed-in-red", "the-fools-scales", "tempesta-corridor-of-fog", "bayard-blueprint-completion", "island-development-season-v", "pledge-of-the-radiant-court", "tempesta-fountain-of-youth", "violet-tempest-blooming-lycoris", "parallel-superimposition", "revelations-of-dust", "anthem-of-remembrance", "confluence-of-nothingness", "interlude-of-illusions", "frostfall", "welcome-to-little-academy", "tempesta-sleeping-sea", "tempesta-islas-de-libertad", "a-note-through-the-firmament", "hammanns-scrumptious-spells", "the-strict-maid-isnt-so-strict", "joint-operation-big-shots-proclamation", "light-of-the-martyrium", "sharing-sweet-slumbers", "big-lessons-for-the-little-lady", "shipbuilding-support-northern-parliament", "fallen-wings", "encircling-graf-spee", "winter-s-crown", "strive-wish-and-strategize", "glorious-battle", "iris-of-light-and-dark", "ink-stained-steel-sakura", "crimson-echoes", "scherzo-of-iron-and-blood", "moonlit-overture", "crescendo-of-polaris", "empyreal-tragicomedy", "ashen-simulacrum", "the-solomon-ranger", "swirling-cherry-blossoms", "the-enigma-and-the-shark", "universe-in-unison", "microlayer-medley", "stars-of-the-shimmering-fjord", "skybound-oratorio", "the-way-home-in-the-night", "northern-overture", "aurora-noctis", "counterattack-within-the-fjord", "inverted-orthant", "dreamwaker-s-butterfly", "mirror-involution", "khorovod-of-dawn-s-rime", "sundered-blue", "the-flame-touched-dagger", "upon-the-shimmering-blue", "daedalian-hymn", "tower-of-transcendence", "abyssal-refrain", "aquilifer-s-ballade", "rondo-at-rainbow-s-end", "operation-convergence", "black-friday-rerun-outfits", "black-friday-skin-coupon", "black-friday-cruise-missions", "black-friday-returnee-stash", "heartful-remedies", "heartful-remedies-outfit-shop", "heartful-remedies-rentals", "campaign-drop-support-2026", "anchorage-haven-of-innocence", "transfer-student-veritas-academy", "veritas-point-rewards", "autumnal-waterworld", "veritas-outfit-shop", "veritas-outfit-rentals", "rapid-training-november-2026", "cruise-missions-december-2026", "whence-flowers-bear-no-fruit", "capsule-rerun-december-2026", "emergency-module-development", "december-2026-rental-outfits", "december-2026-supply-packs", "december-2026-capsule-outfit-shop", "popularity-poll-2025-thank-you", "december-2026-two-window-outfit-return", "admiral-nakhimov-blueprint-completion", "le-terrible-meta-beacon-sync", "call-to-arms-black-sun", "prelude-of-the-entombed", "cn-homecoming-gifts-december-2026", "cn-winter-gift-cruise-2026", "cn-winter-outfit-sale-2026", "to-you-my-hero", "fantasque-clue-hunt", "racing-relay-2026", "hero-commemorative-album", "port-fashion-romance-i", "romance-outfit-shop", "romance-rental-outfits", "yorktown-ii-gift-box", "romance-supplies"]
     },
     "withheld": ["Virtual Tower source conflict. The archive index names B3/D3 for Pompeo Magno. The EN, JP and CN clients specify SP4. B3/D3 links, rates and exact archive drop nodes remain unverified."]
   }

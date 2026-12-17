@@ -4,6 +4,7 @@
  * third-party database content is bundled here. See docs/SOURCES.md.
  */
 import {LIVE_SHIPS} from './live-content.js';
+import {guardiansHeart} from './solstice-equipment.js';
 export const MODES = [
   { id: 'campaign', name: 'Main Campaign', eyebrow: 'PVE · CHAPTERS', icon: '⚓', summary: 'Normal/Hard maps, mob and boss fleets, AA, ASW and stage-specific farming.', metrics: ['Mob + boss', 'Support air', 'Submarines'], fleetTypes: ['mob', 'boss', 'support', 'sub'] },
   { id: 'opsi', name: 'Operation Siren', eyebrow: 'PVE · ENDURANCE', icon: '◈', summary: 'Four-fleet operations, strongholds, Abyssal bosses and Arbiters.', metrics: ['4 surface fleets', 'Boss matchups', 'Sustain'], fleetTypes: ['opsi-a', 'opsi-b', 'opsi-c', 'opsi-d', 'sub'] },
@@ -101,6 +102,7 @@ export const SHIPS = [
 
 // No stat lines or "best in slot" claims until the wiki/provenance pipeline is validated.
 export const EQUIPMENT = [
+  guardiansHeart,
   { id: 'fw190g3', sourceId: '47200', name: 'Prototype Carrier-Based FW-190 G-3/R1', category: 'Fighter', acquisition: 'Gear Lab', provenance: 'official', summary: 'Interception-oriented fighter. Confirm compatibility and enhancement before use.' },
   { id: 'flapjack', name: 'Vought XF5U Flying Flapjack', category: 'Fighter', acquisition: 'Gear Lab — verify recipe', provenance: 'guide', summary: 'Fighter frequently discussed for interception-oriented setups.' },
   { id: 'wyvern', name: 'Westland Wyvern', category: 'Torpedo Bomber', acquisition: 'Gear Lab — verify recipe', provenance: 'guide', summary: 'Torpedo bomber referenced in endgame equipment discussions.' },

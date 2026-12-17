@@ -1,0 +1,208 @@
+{
+  "80110": {
+    "artwork": [
+      {
+        "id": "801100",
+        "shipId": "80110",
+        "name": "Le Fantasque",
+        "paintingKey": "kongxiang",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/painting.png",
+          "paintingNoBackground": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/painting_n.png"
+        }
+      },
+      {
+        "id": "801101",
+        "shipId": "80110",
+        "name": "Fantastic Cinderella · 801101",
+        "paintingKey": "kongxiang_2",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801101/painting.png"
+        },
+        "eventId": "romance-outfit-shop",
+        "acquisition": "One outfit with two appearances. Both belong to the same purchase."
+      },
+      {
+        "id": "801102",
+        "shipId": "80110",
+        "name": "Fantastic Cinderella · 801102",
+        "paintingKey": "kongxiang_3",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801102/painting.png",
+          "paintingNoBackground": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801102/painting_n.png"
+        },
+        "eventId": "romance-outfit-shop",
+        "acquisition": "One outfit with two appearances. Both belong to the same purchase."
+      }
+    ],
+    "assetSha256": {
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/painting.png": "323cf229637736b4b1fb359fdef1300276353b6207125a85fe8d5efc761f189c",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/painting_n.png": "e9f59fc3d329629f91cee5f1a001a9443b401c2e566604b2b9ab10a6e4399374",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/shipyard.png": "deff1f5d132170ce7080e6aae033917c1793c84221556f2707dff01a0ee5465d",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801101/painting.png": "f693060a3d9f0d9ad393d74dd5f6bdd932a4d6cca91485d96c10939e6fa347f0",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801102/painting.png": "942b7e205ae8ccc9a3cbe82a22f5cd3b01724351e8893c5e700c7b963e8c7ff6",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801102/painting_n.png": "d868451e7a0b0ec17ec900a1066213661aec5900431a4e56431b6a784bc61388"
+    },
+    "portrait": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/shipyard.png",
+    "portraitFallback": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/801100/painting.png"
+  },
+  "80205": {
+    "artwork": [
+      {
+        "id": "802050",
+        "shipId": "80205",
+        "name": "Georges Leygues",
+        "paintingKey": "qiaozhilaige",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/painting.png",
+          "paintingNoBackground": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/painting_n.png"
+        }
+      },
+      {
+        "id": "802051",
+        "shipId": "80205",
+        "name": "Hopping to the Brink",
+        "paintingKey": "qiaozhilaige_2",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802051/painting.png"
+        },
+        "eventId": "romance-outfit-shop",
+        "acquisition": "Limited outfit shop."
+      }
+    ],
+    "assetSha256": {
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/painting.png": "f3de5b10ba67aa269872860047159896be83d2d4ddf6b61aa330a3ca564aa670",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/painting_n.png": "2b41d15ec63cd005153a2604a8f39d64fb4450f08af6f087b0f6b905836d1cd7",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/shipyard.png": "be3ffc612c9f70cc66c7e7b1b82f2f19bc42814d84148353268562899c659a10",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802051/painting.png": "b4bf7fc8dfc48a73239c5adbe358e389b797ba391eaa81306617e5340388c857"
+    },
+    "portrait": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/shipyard.png",
+    "portraitFallback": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/802050/painting.png"
+  },
+  "80504": {
+    "artwork": [
+      {
+        "id": "805040",
+        "shipId": "80504",
+        "name": "Normandie",
+        "paintingKey": "nuomandi",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805040/painting.png"
+        }
+      },
+      {
+        "id": "805041",
+        "shipId": "80504",
+        "name": "Who Shall be Conquered Tonight?",
+        "paintingKey": "nuomandi_2",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805041/painting.png",
+          "paintingNoBackground": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805041/painting_n.png"
+        },
+        "eventId": "romance-outfit-shop",
+        "acquisition": "Limited outfit shop."
+      }
+    ],
+    "assetSha256": {
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805040/painting.png": "0e980670aaf8d8f50db9545beb9ed8ecf03dafd9fc2ac4295e78c8dba0bbdf32",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805040/shipyard.png": "5dc47acc59ecc271111c9ae4fdaa554a2c74656f5c0f521eeb90dd94227e9430",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805041/painting.png": "7a8eb4306b87b029c506d3e5e1be9973784cad8424dc00555faffb0a74a7c137",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805041/painting_n.png": "f5436c90cc91d5ad65a03595c54caad47fde3a9d96fab7e1853f2634f936ff69"
+    },
+    "portrait": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805040/shipyard.png",
+    "portraitFallback": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/805040/painting.png"
+  },
+  "90115": {
+    "artwork": [
+      {
+        "id": "901150",
+        "shipId": "90115",
+        "name": "Cassard",
+        "paintingKey": "kasaer",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901150/painting.png"
+        }
+      },
+      {
+        "id": "901151",
+        "shipId": "90115",
+        "name": "Une Nuit de Réjouissance!",
+        "paintingKey": "kasaer_2",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901151/painting.png"
+        },
+        "eventId": "romance-outfit-shop",
+        "acquisition": "Limited outfit shop."
+      }
+    ],
+    "assetSha256": {
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901150/painting.png": "3fb127b58442d761e16c362135b882f625efde72a0ef8b4194c52f5f054f4765",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901150/shipyard.png": "6ffd08dcc834b066ef56a1a53a5d0c7beb4904fbf7f6fc5df621ebf7bd6a47a7",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901151/painting.png": "83d2b33c4a2efb1e331cf0c958bf5add8e5d6bb612faaa3363e72de22b8e9248"
+    },
+    "portrait": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901150/shipyard.png",
+    "portraitFallback": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901150/painting.png"
+  },
+  "90116": {
+    "artwork": [
+      {
+        "id": "901160",
+        "shipId": "90116",
+        "name": "Chevalier Paul",
+        "paintingKey": "qishibaoluo",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901160/painting.png"
+        }
+      },
+      {
+        "id": "901161",
+        "shipId": "90116",
+        "name": "Cowering Beneath the Bar Counter",
+        "paintingKey": "qishibaoluo_2",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901161/painting.png"
+        },
+        "eventId": "romance-outfit-shop",
+        "acquisition": "Limited outfit shop."
+      }
+    ],
+    "assetSha256": {
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901160/painting.png": "0f4c805d07df59b309b71121bdf67a0f7efe79429b4c8aecb79887a5f02732c8",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901160/shipyard.png": "b48280c57563ad0754fe52b04d4afe388f65fe3648a2b23520795a2d7cfd176e",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901161/painting.png": "d41c1449001b0903d7e97da6e864be4a7990116658e743cbb8b46b2c8060d6f8"
+    },
+    "portrait": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901160/shipyard.png",
+    "portraitFallback": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/901160/painting.png"
+  },
+  "970511": {
+    "artwork": [
+      {
+        "id": "9705110",
+        "shipId": "970511",
+        "name": "Clemenceau META",
+        "paintingKey": "kelaimengsuo_alter",
+        "source": "reconstructed",
+        "images": {
+          "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/9705110/painting.png"
+        }
+      }
+    ],
+    "assetSha256": {
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/9705110/painting.png": "cf928d3c2cd403e5e45917a4bcd3a20f0ed8caa2e706e06f98caa94d94da7062",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/9705110/shipyard.png": "90ba0ca99d9887ef8763ab6f36ce600b35fc7b1613de433178e2293a466c57e1"
+    },
+    "portrait": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/9705110/shipyard.png",
+    "portraitFallback": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/9705110/painting.png"
+  }
+}

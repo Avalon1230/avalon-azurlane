@@ -2,9 +2,22 @@
 import {readFile,writeFile} from 'node:fs/promises';
 const output=new URL('../src/live-content-data.js',import.meta.url);
 const data={schemaVersion:1,checkedAt:null,clientSources:[],ships:{},augments:{}};
-for(const batch of ['november-2026','december-2026','forge-december-2026']){
+for(const batch of ['november-2026','december-2026','forge-december-2026','solstice-december-2026']){
   const input=new URL('../data/live-content/'+batch+'.json',import.meta.url);
   const records=JSON.parse(await readFile(input,'utf8'));
+  if(batch==='solstice-december-2026'){
+    const images=JSON.parse(await readFile(new URL('solstice-artwork.json',input),'utf8'));
+    for(const [id,ship] of Object.entries(records.ships)){
+      if(ship.index.eventId && !images[id])throw Error('Missing SOLSTICE artwork '+id);
+    }
+    for(const [id,{portrait,portraitFallback,artwork,assetSha256}] of Object.entries(images)){
+      const ship=records.ships[id];
+      if(!ship || artwork[0]?.id!==id+'0' || artwork.some(skin=>skin.shipId!==id))
+        throw Error('Unmatched SOLSTICE artwork '+id);
+      Object.assign(ship,{portrait,portraitFallback,artwork});
+      ship.provenance.assetSha256=assetSha256;
+    }
+  }
   data.checkedAt=records.checkedAt;
   data.clientSources.push(...records.clientSources);
   for(const section of ['ships','augments']){

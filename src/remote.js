@@ -124,6 +124,10 @@ export function mergeEquipmentCatalog(editorial,remote) {
   for(const gear of remote){
     const i=sources.get(gear.sourceId);
     if(i===undefined)original.push(gear);
+    else if(original[i].source==='avalon-verified'){
+      // A later community row must not replace the pinned item or its binding.
+      if(gear.ambiguous)original[i]={...original[i],ambiguous:true};
+    }
     else original[i]={...original[i],...gear,id:original[i].id,acquisition:original[i].acquisition||gear.acquisition};
   }
   return original;

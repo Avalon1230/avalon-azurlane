@@ -1,0 +1,229 @@
+{
+  "gallery": {
+    "browser": "159.0.8154.59",
+    "build": {
+      "version": "0.8.19.1",
+      "status": "unreleased",
+      "fingerprint": "0206014a1758870048e097c85d42f871c73a088494e9a3db29479e6b1db3c59d"
+    },
+    "checks": [
+      {
+        "width": 320,
+        "decoded": 28,
+        "errors": [],
+        "account": "unrecorded"
+      },
+      {
+        "width": 390,
+        "decoded": 28,
+        "errors": [],
+        "account": "unrecorded"
+      },
+      {
+        "width": 1280,
+        "decoded": 28,
+        "errors": [],
+        "account": "unrecorded"
+      }
+    ],
+    "files": 102
+  },
+  "persistence": {
+    "build": {
+      "version": "0.8.19.1",
+      "status": "unreleased",
+      "fingerprint": "0206014a1758870048e097c85d42f871c73a088494e9a3db29479e6b1db3c59d"
+    },
+    "browser": "159.0.8154.59",
+    "checks": [
+      {
+        "width": 320,
+        "initiallyUnrecorded": [
+          "80504",
+          "80110",
+          "80205",
+          "970511",
+          "90115",
+          "90116"
+        ],
+        "retrofit": "unknown",
+        "gear": "fer-91420",
+        "fleet": "lyc-80110",
+        "legacy": {
+          "99901": {
+            "general": {
+              "0": "fer-24140"
+            }
+          }
+        },
+        "reload": [
+          "outage",
+          "restored"
+        ],
+        "unchangedSha256": {
+          "avalon.azurlane.account.v1": "6b3513b3938a2fa62784a9ea9a0f84d05a6c12d2babe802eb0e6d943d3532824",
+          "avalon.azurlane.plans.v1": "a3c41f820ab9371335bbf52958998c59f4eb3dd93b8e9b747f25e5cd6e88fd8d",
+          "avalon.azurlane.loadouts.v1": "1d6ce261009efbc876ff45184c9f7047fbfe4f87f44182c43a703016ec4b2f6d"
+        },
+        "errors": []
+      },
+      {
+        "width": 390,
+        "initiallyUnrecorded": [
+          "80504",
+          "80110",
+          "80205",
+          "970511",
+          "90115",
+          "90116"
+        ],
+        "retrofit": "unknown",
+        "gear": "fer-91420",
+        "fleet": "lyc-80110",
+        "legacy": {
+          "99901": {
+            "general": {
+              "0": "fer-24140"
+            }
+          }
+        },
+        "reload": [
+          "outage",
+          "restored"
+        ],
+        "unchangedSha256": {
+          "avalon.azurlane.account.v1": "da73b7fb6f56a94747601f3766a45d037bd77f53322ac1cbfb735a330e560af1",
+          "avalon.azurlane.plans.v1": "a3c41f820ab9371335bbf52958998c59f4eb3dd93b8e9b747f25e5cd6e88fd8d",
+          "avalon.azurlane.loadouts.v1": "1d6ce261009efbc876ff45184c9f7047fbfe4f87f44182c43a703016ec4b2f6d"
+        },
+        "errors": []
+      },
+      {
+        "width": 1280,
+        "initiallyUnrecorded": [
+          "80504",
+          "80110",
+          "80205",
+          "970511",
+          "90115",
+          "90116"
+        ],
+        "retrofit": "unknown",
+        "gear": "fer-91420",
+        "fleet": "lyc-80110",
+        "legacy": {
+          "99901": {
+            "general": {
+              "0": "fer-24140"
+            }
+          }
+        },
+        "reload": [
+          "outage",
+          "restored"
+        ],
+        "unchangedSha256": {
+          "avalon.azurlane.account.v1": "27d001a4d96a43c11139e7f28b79df4cf38b7676800dac3a99f9df2c5be210f1",
+          "avalon.azurlane.plans.v1": "a3c41f820ab9371335bbf52958998c59f4eb3dd93b8e9b747f25e5cd6e88fd8d",
+          "avalon.azurlane.loadouts.v1": "1d6ce261009efbc876ff45184c9f7047fbfe4f87f44182c43a703016ec4b2f6d"
+        },
+        "errors": []
+      }
+    ],
+    "musterComparison": {
+      "ship": "40303",
+      "mode": "general",
+      "slot": 0,
+      "pick": "fer-33120",
+      "withoutWiki": "Highest direct damage: Twin 203mm (SK C/34) — 97.88 damage/s if every shot lands. Skills and accuracy can change the result.",
+      "wikiRevision": 298788,
+      "observation": "The slot data disagrees with our mechanics snapshot, or its efficiency is missing. We cannot calculate a reliable comparison.",
+      "loadoutsUnchanged": true,
+      "errors": []
+    }
+  },
+  "events": {
+    "browser": "159.0.8154.59",
+    "build": {
+      "version": "0.8.19.1",
+      "status": "unreleased",
+      "fingerprint": "0206014a1758870048e097c85d42f871c73a088494e9a3db29479e6b1db3c59d"
+    },
+    "observed": "2026-12-18T05:00:00Z",
+    "liveArt": true,
+    "checks": [
+      {
+        "width": 320,
+        "region": "EN",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      },
+      {
+        "width": 320,
+        "region": "JP",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      },
+      {
+        "width": 320,
+        "region": "CN",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      },
+      {
+        "width": 390,
+        "region": "EN",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      },
+      {
+        "width": 390,
+        "region": "JP",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      },
+      {
+        "width": 390,
+        "region": "CN",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      },
+      {
+        "width": 1280,
+        "region": "EN",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      },
+      {
+        "width": 1280,
+        "region": "JP",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      },
+      {
+        "width": 1280,
+        "region": "CN",
+        "shipMissions": 5,
+        "sortieMissions": 5,
+        "chapters": 15,
+        "auxiliary": 91420
+      }
+    ]
+  }
+}

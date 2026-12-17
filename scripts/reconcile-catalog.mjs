@@ -125,6 +125,18 @@ export async function reconcile(input,runtime=root){
   const ids=unique([...feedIds,...clientAdditions]),idSet=new Set(ids),factions=flattenGroups(input.details.faction);
   const skinGroups={...input.skinGroups};
   const verifiedImages=new Map();
+  const supplement=art.supplement?await readJson(resolve(runtime,'docs/reconciliation/solstice-sources.json')):null;
+  if(supplement){
+    assert.equal(art.supplement.commit,supplement.artworkCommit);
+    for(const {id,group,kind} of supplement.skins){
+      if(kind==='outsideCollection'||!feedIds.has(String(group)))continue;
+      skinGroups[group]=unique([...(skinGroups[group]??[]),String(id)]);
+    }
+    for(const [path,hash] of Object.entries(supplement.assets)){
+      assert.match(hash,/^[a-f0-9]{64}$/);
+      if(path.startsWith('images/skin/'))verifiedImages.set('https://raw.githubusercontent.com/Fernando2603/AzurLane/'+supplement.artworkCommit+'/'+path,hash);
+    }
+  }
   for(const id of clientAdditions){
     const ship=api.liveShip(id);
     skinGroups[id]=ship.artwork.filter(skin=>skin.shipId===id).map(skin=>skin.id);
@@ -174,7 +186,9 @@ export async function reconcile(input,runtime=root){
     if(!registeredSkins.get(id)?.has(skin))missingSkinIds.push(id+'/'+skin);
   }
   const augments=api.allAugmentRecords(),identified=augments.filter(a=>a.source!=='official-announcement');
-  const equipment=input.equipment,unmatchedEquipmentIcons=equipment.ids.filter(id=>!api.verifiedEquipmentIconUrl(id));
+  const equipment=input.equipment;
+  const equipmentIds=supplement?unique([...equipment.ids,'91420']):equipment.ids;
+  const unmatchedEquipmentIcons=equipmentIds.filter(id=>!api.verifiedEquipmentIconUrl(id));
   const recipes=api.FORGE_RECIPES||[];
   const targets=new Set(recipes.map(step=>String(step.to)));
   const previousGaps=equipment.missingDropOrCraftLocation;
@@ -193,14 +207,14 @@ export async function reconcile(input,runtime=root){
   const encounters={baseline:0,scenarios:ENCOUNTERS.map(e=>e.id),byMode:Object.fromEntries(
     ['campaign','events','opsi'].map(mode=>[mode,ENCOUNTERS.filter(e=>e.mode===mode).length])),
     ships:encounterShips,designTargets:designs,unmatchedShips:missing(encounterShips,idSet),
-    unmatchedEquipment:missing(designs,new Set(equipment.ids)),guaranteed:links.filter(l=>l.kind==='guaranteed').length,
+    unmatchedEquipment:missing(designs,new Set(equipmentIds)),guaranteed:links.filter(l=>l.kind==='guaranteed').length,
     newlyLocated:designs.filter(id=>gearLab.withoutEitherRoute.includes(id))};
   assert.deepEqual(encounters.unmatchedShips,[]);
   assert.deepEqual(encounters.unmatchedEquipment,[]);
   const content=events.events.flatMap(e=>e.content??[]);
   const eventFields={content:e=>!!e.content?.length,stages:e=>!!e.stages?.length,artwork:e=>!!e.artwork?.url,synopsis:e=>!!e.synopsis};
   return {
-    reviewedAt:'2026-12-14',
+    reviewedAt:'2026-12-18',
     baseInventoryReviewedAt:sources.reviewDate,
     roster:{total:ids.length,pinnedFeed:feedIds.size,clientAdditions,feedMatches:makeTotals(rows.filter(row=>feedIds.has(row.id))),duplicates:duplicates(input.roster.ids),matches:makeTotals(rows),
       unmatched:Object.fromEntries(Object.keys(makeTotals(rows)).map(k=>[k,rows.filter(r=>!r[k]).map(r=>r.id)])),
@@ -209,7 +223,7 @@ export async function reconcile(input,runtime=root){
       reviewedTargets:rows.filter(r=>sources.priorityGroupIds.includes(r.id)||clientAdditions.includes(r.id))},
     gallery:{sourceSkinIds:ids.reduce((n,id)=>n+(skinGroups[id]?.length??0),0),verifiedImageHashes:Object.fromEntries(verifiedImages),
       missingSkinIds,ownership:reconcileOwnership(skinGroups,referencedSkins,input.sharing),duplicateRows,brokenAssets,unverifiedAssets},
-    equipment:{total:equipment.ids.length,missingType:equipment.missingType,missingEligibility:equipment.missingEligibility,
+    equipment:{total:equipmentIds.length,missingType:equipment.missingType,missingEligibility:equipment.missingEligibility,
       missingEnhancements:equipment.missingEnhancements,unmatchedEquipmentIcons,missingDropRecord:equipment.missingDropRecord,
       missingDatedDropOrCraftLocation:equipment.missingDropOrCraftLocation,acquisitionSnapshot:'2026-05-02',gearLab},
     augments:{identified:identified.length,exclusive:identified.filter(a=>a.limitGroup>0).length,
@@ -251,8 +265,8 @@ function markdown(report,before){
   const guns=e.gearLab.pinnedRosterGunChoices;
   const lines=[
     '# CODEX reconciliation report','',
-    'The pinned Lycoris list contains '+r.pinnedFeed+' GroupIDs. Adding the EN client record for Le Terrible META ('+r.clientAdditions.join(', ')+') gives '+r.total+' reviewed ships. The final column includes the client addition. [Source ledger and reproduction instructions](README.md) · [Exact IDs and discrepancies](report.json).','',
-    '| Matched by GroupID | OVERWATCH (pinned feed) | FORGE (same feed) | FORGE (reviewed roster) |','| --- | ---: | ---: | ---: |',
+    'The pinned Lycoris list contains '+r.pinnedFeed+' GroupIDs. The seven client additions ('+r.clientAdditions.join(', ')+') bring the reviewed roster to '+r.total+' ships. [Source ledger and reproduction instructions](README.md) · [Exact IDs and discrepancies](report.json).','',
+    '| Matched by GroupID | OVERWATCH (pinned feed) | SOLSTICE (same feed) | SOLSTICE (reviewed roster) |','| --- | ---: | ---: | ---: |',
     ...Object.entries(r.matches).map(([k,n])=>'| '+k+' | '+before.matches[k]+' | '+r.feedMatches[k]+' | '+n+' |'),'',
     'A portrait match means the application declares an image. Gallery coverage requires at least one accepted painting. The profile count includes ID-validated optional detailed-feed records. Slot coverage requires an exact five-slot manifest. Source field presence does not establish mechanics, player ownership, or regional availability.','',
     '## Priority batch','',
@@ -264,7 +278,7 @@ function markdown(report,before){
     '## Open evidence','',
     '- '+r.duplicates.length+' duplicate roster IDs, '+r.factionConflicts.length+' faction disagreements and '+r.listDetailConflicts.length+' list/detail hull or rarity disagreements. See the JSON for the source-specific stats, skills, limit break, retrofit, efficiency and acquisition field gaps.',
     '- '+g.missingSkinIds.length+' of '+g.sourceSkinIds+' source-listed skin IDs on this roster lack a linked painting. '+g.brokenAssets.length+' declared image links are absent from a complete pinned tree. '+g.unverifiedAssets.length+' links require separate host evidence. File listings do not establish live HTTP availability.',
-    '- The new ship’s original portrait and painting are checked against recorded SHA-256 values in the browser workflow. [Original image evidence and client intake](forge.md).',
+    '- The [SOLSTICE audit](solstice.md) verifies six shipyard portraits, 16 paintings, five background-free variants and the new equipment icon by SHA-256. The earlier [FORGE audit](forge.md) covers Le Terrible META.',
     '- '+gallerySummary(g),
     '- '+e.total+' equipment IDs, '+e.unmatchedEquipmentIcons.length+' without a local icon mapping, '+e.missingDatedDropOrCraftLocation.length+' without a usable route in the May 2 snapshot. The pinned EN client provides '+e.gearLab.recipes+' recipes for '+e.gearLab.targets+' targets across '+e.gearLab.linkedEquipment+' equipment IDs and '+e.gearLab.materials+' materials. '+e.gearLab.firingProfiles+' gun and torpedo profiles have verified firing data.',
     '- Of '+guns.eligible.toLocaleString('en-US')+' eligible gun and slot combinations on the pinned roster, '+guns.outsideDisplay.toLocaleString('en-US')+' across '+Object.keys(guns.outsideDisplayByShip).length+' ships fall outside both display lists. They pass the client slot and hull checks. Shared limits still apply to a complete loadout. [Client rules and exceptions](forge.md#equipment-eligibility).',
@@ -274,7 +288,7 @@ function markdown(report,before){
     '- '+v.total+' event identities and '+v.occurrences+' regional occurrences. Confirmed War Archives: '+v.warArchives.EN+' EN, '+v.warArchives.JP+' JP, '+v.warArchives.CN+' CN. '+Object.entries(v.missing).map(([key,items])=>items.length+' without '+key).join(', ')+'. '+v.contentWithThumbnails+' of '+v.contentItems+' content entries carry their own thumbnail.',
     '- '+v.withheld.join(' '),'',
     '## CARTOGRAPHER encounter coverage','',
-    'FORGE had no exact Fleet Lab dossiers. The preview has '+report.encounters.scenarios.length+' across Campaign ('+report.encounters.byMode.campaign+'), Events and War Archives ('+report.encounters.byMode.events+') and Operation Siren ('+report.encounters.byMode.opsi+'). '+report.encounters.ships.length+' ship IDs and '+report.encounters.designTargets.length+' design targets match the existing catalogs. The number of events without any stage records fell from 93 to '+v.missing.stages.length+' of '+v.total+'. [Source reconciliation and limits](cartographer.md).','',
+    'The preview has '+report.encounters.scenarios.length+' Fleet Lab dossiers across Campaign ('+report.encounters.byMode.campaign+'), Events and War Archives ('+report.encounters.byMode.events+') and Operation Siren ('+report.encounters.byMode.opsi+'). '+report.encounters.ships.length+' ship IDs and '+report.encounters.designTargets.length+' design targets match the existing catalogs. '+(v.total-v.missing.stages.length)+' of '+v.total+' event identities have stage records. [CARTOGRAPHER sources](cartographer.md) · [SOLSTICE chapter coverage](solstice-encounters.md).','',
     '## Review queue','',
     '| Proposed batch | Stable IDs | Evidence needed |','| --- | --- | --- |',
     '| Loadout slots | '+r.unmatched.slots.slice(0,5).join(', ')+' | Match all five positions and mounts to the client GroupID. |',

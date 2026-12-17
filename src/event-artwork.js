@@ -1,8 +1,10 @@
 import {blackFridayArtwork} from './black-friday-artwork.js';
+import {solsticeArtwork} from './solstice-artwork.js';
 
 // Event-only additions to the November painting index. See docs/reconciliation/events-batch.md.
 export const reviewedEventArtwork = {
   ...blackFridayArtwork,
+  ...solsticeArtwork,
   '20235': [{
     id:'202352', shipId:'20235', shipName:'Cleopatra', name:'Trial of Refreshing Blessings',
     eventId:'veritas-outfit-shop', source:'reconstructed', acquisition:'Limited Veritas Academy outfit shop.',
