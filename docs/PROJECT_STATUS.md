@@ -7,8 +7,14 @@ _Last updated December 18, 2026 (Asia/Manila). This is the permanent cross-conve
 Released on 2026-12-18; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).
 
 - **Delivered:** Operation SOLSTICE — December content synchronization. See the current [changelog](../CHANGELOG.md).
-- **Release verification** — [Implementation QA](https://github.com/Avalon1230/avalon-azurlane/pull/45#pullrequestreview-6395738163) passed at 974a39eca63cd9891f8ff42b1e757eb56e0449f8. Authorization covers finalization only. Verify CI on the finalized commit and stop for independent release-state QA. Production remains MUSTER pending separate authorization for merge and deployment.
-- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+**Production verified December 18, 2026 (Manila).** [Implementation QA](https://github.com/Avalon1230/avalon-azurlane/pull/45#pullrequestreview-6395738163) passed at 974a39eca63cd9891f8ff42b1e757eb56e0449f8. [Release-state QA](https://github.com/Avalon1230/avalon-azurlane/pull/45#pullrequestreview-6396144709) and [production authorization](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813957737) covered 0d585873ae9645cd7df1f9cf375ad655e5dd518f. [PR #45 merged](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813964233) as 489a963f0d3e40541ae3d4ab49463fc62f2118ee with the identical tree 892178b1e352d54f6ec393accc3142b742828050. [Main CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/50109488125) and [Pages](https://github.com/Avalon1230/avalon-azurlane/actions/runs/50109485099) passed.
+
+At 10:52 Manila, the [public site](https://avalon1230.github.io/avalon-azurlane/) matched all 102 certified SHA-256 entries and both generated files byte for byte. The strict deployment check passed. The fingerprint recomputed from public responses was 54c89a4dee3b31ee8f44956a1bf10d0bfe9d1530f7df938a22f1bfac036d4c63. [Per-file evidence and browser results](reconciliation/solstice-public.json)
+
+**Persistence.** Three isolated Chrome profiles at 320, 390 and 1280 px displayed exactly v0.8.19.1, with current build status, no reload notice and no page errors. Synthetic Le Fantasque (80110) and Guardian’s Heart (91420) records, the Campaign mob fleet’s first vanguard assignment and general loadout slot 3 survived a Bridge reload and Chrome restart. All three stored values remained byte-identical. The UI restored six slots and the saved choice. A separate public test restored Prinz Eugen’s fer-33120 selection and retained 99901 / fer-24140. No personal profile was used. All eight storage contracts remain unchanged.
+
+**Next review.** Independent production acceptance is pending. Keep [Issue #39](https://github.com/Avalon1230/avalon-azurlane/issues/39) open. QUARTERMASTER and TACTICIAN remain deferred. The historical entries below retain earlier verification results and limitations.
 
 ## Historical development — v0.8.19.1 Operation SOLSTICE (unreleased)
 
