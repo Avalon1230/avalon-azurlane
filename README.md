@@ -6,11 +6,13 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** The live release is v0.8.19.1, released on 2026-12-18. Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).
+**Release status:** The live release is v0.8.20, released on 2026-12-19. Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7854788860).
 
 **December preview** · Choose EN, JP or CN in Events and open **To You, My Hero**. Check the construction window separately from the shop and milestone deadlines. Explore the 15 chapter records across six maps, follow Black Sun Phase II requirements, or open Le Fantasque’s clue hunt for Guardian’s Heart. The six new ships start unrecorded. St. Louis retains her existing identity and you decide whether to record a completed retrofit. [Regional evidence and verification](docs/reconciliation/solstice.md)
 
-**Account Intelligence** keeps one manual collection in this browser. Open a ship profile or equipment dossier, choose **Edit inventory**, then save individual ships, optional levels and retrofit status, or an exact equipment quantity. A zero confirms none. Forgetting a record makes ownership unknown again. Open **Account Intelligence** to review totals, unresolved IDs and export a private JSON backup. Restore and import are unavailable. Clearing site data removes your records.
+**Account Intelligence** keeps one manual collection in this browser. In the preview, use **Archives** for ships you have acquired and **My Dock** for copies you own today. Neither list fills in the other. Select ships directly or select the missing ones and review the remaining visible ships before confirming. Changing a filter clears the selection. **+ Own** opens a draft for one copy with an optional level. Edit duplicates separately. **Research** records personal Dev and Fate for each copy. Profile settings and mission timers stay separate.
+
+**Equipment** records totals by variant, including equipped copies. **Backup & Restore** downloads an unencrypted JSON file and previews missing records from a backup. Local conflicts, duplicate copy identities and unresolved entries are skipped. Keep the original file. Clearing site data removes your records. Fleet plans, loadouts and preferences are outside the account backup.
 
 Personal levels are self-reported integers from 1 to 125. AVALON checks only the overall ceiling. It does not validate a ship’s current form, limit breaks or awakening.
 

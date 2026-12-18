@@ -122,3 +122,4 @@ await import('./muster-account-smoke.mjs');
 await import('./solstice-interaction-smoke.mjs');
 await import('./solstice-persistence-smoke.mjs');
 await import('./solstice-events-smoke.mjs');
+await import('./quartermaster-smoke.mjs');

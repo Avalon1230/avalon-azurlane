@@ -9,7 +9,7 @@ import {renderAugmentIndex} from '../src/augment-index.js';
 import {allAugmentRecords} from '../src/augment-manifest.js';
 import {combatModel} from '../tests/helpers/combat-fixture.js';
 
-const css=readFileSync(new URL('../assets/styles.css',import.meta.url),'utf8');
+const css=['styles','account'].map(name=>readFileSync(new URL('../assets/'+name+'.css',import.meta.url),'utf8')).join('\n');
 const ship={id:'lyc-60701',sourceId:'60701',name:'Aquila',hull:'CV',nation:'Sardegna Empire',rarity:'Super Rare'};
 const item=(n,category='Auxiliary',typeCode=10)=>({
   id:'fer-'+n,sourceId:String(n),source:'fernando',name:'Equipment Candidate '+n,
