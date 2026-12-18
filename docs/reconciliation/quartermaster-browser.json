@@ -1,0 +1,112 @@
+{
+  "build": {
+    "version": "0.8.20",
+    "status": "unreleased",
+    "fingerprint": "086bcdcfb8e574a79cec42e3bfc3be8639ecb65b45773d25b174d3058cad79c5"
+  },
+  "checks": [
+    {
+      "width": 320,
+      "layout": {
+        "primary": 292,
+        "total": 292,
+        "stacked": true,
+        "gap": 17
+      },
+      "verifiedGroups": 907,
+      "inverseScope": [
+        "970112",
+        "970111",
+        "970110",
+        "970102",
+        "970107",
+        "970103",
+        "970101",
+        "970106",
+        "970108",
+        "970114",
+        "970104",
+        "970115",
+        "970113",
+        "970105",
+        "970109"
+      ],
+      "partialBlocked": true,
+      "staleRestoreBlocked": true,
+      "accountSHA256": "493ec9d6144092ff51e8ec20683c837e8aa347214b5faae1273fddc7ef7a645c",
+      "reload": true,
+      "browserRestart": true,
+      "errors": [],
+      "leaks": []
+    },
+    {
+      "width": 390,
+      "layout": {
+        "primary": 362,
+        "total": 362,
+        "stacked": true,
+        "gap": 17
+      },
+      "verifiedGroups": 907,
+      "inverseScope": [
+        "970112",
+        "970111",
+        "970110",
+        "970102",
+        "970107",
+        "970103",
+        "970101",
+        "970106",
+        "970108",
+        "970114",
+        "970104",
+        "970115",
+        "970113",
+        "970105",
+        "970109"
+      ],
+      "partialBlocked": true,
+      "staleRestoreBlocked": true,
+      "accountSHA256": "5adf25dd4ec22d00509dd788aaf54aa33b34ed1935605c351d175635851f7ea0",
+      "reload": true,
+      "browserRestart": true,
+      "errors": [],
+      "leaks": []
+    },
+    {
+      "width": 1280,
+      "layout": {
+        "primary": 592.78125,
+        "total": 928.5,
+        "stacked": false,
+        "gap": 17
+      },
+      "verifiedGroups": 907,
+      "inverseScope": [
+        "970112",
+        "970111",
+        "970110",
+        "970102",
+        "970107",
+        "970103",
+        "970101",
+        "970106",
+        "970108",
+        "970114",
+        "970104",
+        "970115",
+        "970113",
+        "970105",
+        "970109"
+      ],
+      "partialBlocked": true,
+      "staleRestoreBlocked": true,
+      "accountSHA256": "2b516773d2ba698d2db03e54ed45f6a243094f42dcc988c4fa8d641f74d5d9ec",
+      "reload": true,
+      "browserRestart": true,
+      "errors": [],
+      "leaks": []
+    }
+  ],
+  "browser": "159.0.8154.112"
+}

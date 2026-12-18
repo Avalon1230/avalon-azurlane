@@ -116,7 +116,15 @@ try{
     await at('.suggest-account a').click();
     await at('#edit-ships-20603').click();
     await at('#inventory-dialog [name="retrofit"]').last().selectOption('no');
-    await at('#inventory-dialog [type="submit"]').click();
+    const submit=()=>at('#inventory-dialog [type="submit"]').click();
+    // A recorded progression field now needs explicit replacement consent.
+    const original=await get(ACCOUNT_KEY);
+    page.once('dialog',dialog=>dialog.dismiss());
+    await submit();
+    assert.deepEqual(await get(ACCOUNT_KEY),original);
+    assert(await at('#inventory-dialog').isVisible());
+    page.once('dialog',dialog=>dialog.accept());
+    await submit();
     await at('#inventory-dialog').waitFor({state:'detached'});
     await page.goBack();
     await count(1);await noPreview();
