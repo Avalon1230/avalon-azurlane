@@ -8,7 +8,7 @@ Commander authorized implementation and one draft PR for [Issue #39 §5](https:/
 
 The six account sections separate history, ownership and individual progression. The existing eight keys remain in use. See [reconciliation, verification and remaining work](reconciliation/quartermaster.md). Independent implementation QA comes next. Leave Issue #39 open. No finalization, merge, deployment or TACTICIAN work is authorized.
 
-GitHub handoff `ff86f444963cb78b9089656c98e82b62d41716ba` and application commit `0e01a9c3bfed1429f7d5dba59e8fc6a27659927e` match the complete local trees. All 505 Node tests passed. [Synthetic Chrome sessions](reconciliation/quartermaster-browser.json) at 320, 390 and 1280 px verified registration, protected conflicts, layout and restart persistence. Personal skill levels await verified mappings across forms and replacements. Consult both CI jobs on the draft PR for the final evidence commit.
+GitHub handoff `ff86f444963cb78b9089656c98e82b62d41716ba` and application commit `0e01a9c3bfed1429f7d5dba59e8fc6a27659927e` match the complete local trees. All 505 Node tests passed. [Synthetic Chrome sessions](reconciliation/quartermaster-browser.json) at 320, 390 and 1280 px verified registration, protected conflicts, layout and restart persistence. A separate full-roster exercise preserved all eight stored strings across restart after three batch writes. Personal skill levels await verified mappings across forms and replacements. The interface follow-up to `fbdea2bd6507e24cd4b5706cae5a70d3f0e2f4d3` adds desktop heading and personal progress display assertions. Review the current head and both CI jobs on [draft PR #46](https://github.com/Avalon1230/avalon-azurlane/pull/46).
 
 ## Current release — v0.8.19.1 (2026-12-18, Commander-approved)
 

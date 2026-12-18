@@ -73,6 +73,14 @@ async function exercise(width){
     await page.locator('#edit-ships-40303').waitFor();
     await page.locator('#account-archives').press('Enter');
     assert.equal(await page.locator('[data-pick]').count(),907);
+    if(width===1280){
+      const lines=await page.locator('.reg-table th').first().evaluate(el=>{
+        const range=document.createRange();
+        range.selectNodeContents(el);
+        return range.getClientRects().length;
+      });
+      assert.equal(lines,1,'selection heading should stay on one line');
+    }
     await click('reg-all');
     await page.locator('#reg-category').selectOption('META');
     assert.equal(await page.locator('[data-pick]:checked').count(),0);
@@ -145,6 +153,7 @@ async function exercise(width){
     await save();
     const copy=(await data()).ships['29901'].copies[0];
     assert.deepEqual(copy,{id:copy.id,oath:true,affinity:155,dev:30,fate:3,awakening:115});
+    assert.match(await page.locator('tr:has([data-pick="29901"]) .reg-status').innerText(),/Dev 30 · Fate 3/);
     await click('account-equipment');
     await query('91420');
     await click('reg-all');
@@ -183,6 +192,7 @@ async function exercise(width){
     await page.reload();
     await page.locator('#edit-ships-20603').waitFor();
     assert.equal(await raw(),saved);
+    assert.match(await page.locator('.account-page').innerText(),/1 completed retrofit · 1 development level recorded/);
     await shot('overview');
     await context.close();
     await start();

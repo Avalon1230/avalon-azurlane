@@ -98,15 +98,16 @@ export function renderAccount(snapshot,identities,state=workspace()){
     if(!identities.ships.has(id))missing.push('<li class="account-record">Archive · GroupID '+id+' · '+acquisitionLabel(value)+'</li>');
   }
   const history=Object.values(acquisition);
+  const countText=(n,noun)=>number(n)+' '+noun+(n===1?'':'s');
   return top+'<div class="account-page"><dl class="account-metrics">'+
     metric(copies.length,'Ship copies',owned(Object.values(ships).map(x=>x.copies.length),'group'))+
     metric(copies.filter(c=>c.level).length,'Levels entered',copies.filter(c=>!c.level).length+' unknown')+
     metric(quantities.reduce((sum,q)=>sum+BigInt(q),0n),'Equipment copies',owned(quantities,'variant'))+
     metric(missing.length,'Unresolved','Included in totals')+'</dl>'+
     '<section class="account-list"><h2>Collection progress</h2><p>'+history.filter(Boolean).length+' acquired · '+history.filter(x=>!x).length+' unacquired · '+
-    [...identities.ships.keys()].filter(id=>acquisition[id]===undefined).length+' available groups without history</p><p>'+
+    countText([...identities.ships.keys()].filter(id=>acquisition[id]===undefined).length,'available group')+' without history</p><p>'+
     copies.filter(c=>c.oath).length+' oathed · '+copies.filter(c=>c.oath===undefined).length+' oath unknown · '+
-    copies.filter(c=>c.retrofit).length+' completed retrofits · '+copies.filter(c=>c.dev!==undefined).length+' development levels recorded</p></section>'+backup+
+    countText(copies.filter(c=>c.retrofit).length,'completed retrofit')+' · '+countText(copies.filter(c=>c.dev!==undefined).length,'development level')+' recorded</p></section>'+backup+
     (missing.length?'<section class="account-list account-unresolved"><h2>Unresolved records</h2><p>These IDs are missing or ambiguous in the current catalogs. Data is preserved. Retry the catalog to resolve them.</p>'+
       '<button type="button" class="outline-btn compact" data-action="sync-data">Retry catalogs</button><ul>'+missing.join('')+'</ul></section>':'')+
     lists+'<p>Levels and retrofit status are personal reports. Research planning, enhancement details, gear reservations and Fleet Tech contributions are separate and excluded from the totals.</p></div>';

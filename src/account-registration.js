@@ -1,5 +1,6 @@
 import {escapeHtml as E} from './domain.js';
 import {renderShipRosterTile} from './ship-roster.js';
+import {researchShip} from './research-ships.js';
 import {SHIP_GROUPS,EQUIPMENT_IDS} from './account-identities.js';
 import {ACCOUNT_KEY,saveBatch,conflict} from './account.js';
 import {workspace,roster,filteredRows,selectVisible,sectionModes,modes,acquisitionLabel,ownershipLabel,
@@ -51,9 +52,12 @@ export function registrationView(snapshot,identities,state){
       (quick?'+ Own':gear?'Edit total':'Edit copies')+'</button>';
     const pick='<input type="checkbox" data-pick="'+id+'" '+checked+' aria-label="Select '+E(name)+' · '+id+'">';
     const facts='<small>'+E([faction,hull,rarity,id].filter(Boolean).join(' · '))+'</small>';
+    const research=section==='research'&&researchShip(id);
+    const copySummary=c=>(c.level?'Lv. '+c.level:'Level unknown')+(research?' · Dev '+(c.dev??'unknown'):'')+
+      (research?.fateIds?.length===5?' · Fate '+(c.fate??'unknown'):'');
     const info=gear?'<span>Quantity · '+(data.equipment[id]?.quantity??'Unrecorded')+'</span>':
       '<span><small>Archives</small>'+acquisitionLabel(data.acquisition?.[id])+'</span><span><small>My Dock</small>'+ownershipLabel(entry)+(owned?' × '+copies.length:'')+
-      (owned?'<small>'+copies.map(c=>(c.level?'Lv. '+c.level:'Lv. ?')+(section==='research'?' · Dev '+(c.dev??'?')+' · Fate '+(c.fate??'?'):'')).join(' / ')+'</small>':'')+'</span>';
+      (owned?'<small>'+copies.map(copySummary).join(' / ')+'</small>':'')+'</span>';
     if(grid)return '<li>'+renderShipRosterTile(item,{local:Boolean(filters.ownership||filters.history)})+
       '<label>'+pick+' Select</label>'+facts+info+edit+'</li>';
     return '<tr><td>'+pick+'</td><td><a class="text-link" href="#/'+(gear?'equipment':'ships')+'/'+id+'">'+E(name)+'</a>'+facts+'</td>'+

@@ -105,8 +105,10 @@ function describe(kind,entry){
   if(!entry.copies.length)return 'Not owned';
   return entry.copies.map((copy,index)=>{
     const fields=['Copy '+(index+1),copy.level?'Lv. '+copy.level:'Level unknown'];
-    for(const key of ['oath','affinity','breaks','retrofit','awakening','dev','fate']){
-      if(key in copy)fields.push(key+' '+copy[key]);
+    if('oath' in copy)fields.push(copy.oath?'Oathed':'No oath');
+    if('retrofit' in copy)fields.push(copy.retrofit?'Retrofit complete':'Retrofit incomplete');
+    for(const [key,label] of Object.entries({affinity:'Affinity',breaks:'Limit breaks',awakening:'Awakening cap',dev:'Dev',fate:'Fate'})){
+      if(key in copy)fields.push(label+' '+copy[key]);
     }
     return fields.join(' · ');
   }).join(' / ');
