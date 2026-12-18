@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.8.20",
-  "status": "unreleased",
-  "fingerprint": "ab5ebb5ffc68de7f16f6ee29da8b97b94dffad6a34c4a836daef1f5483a17898",
+  "status": "released",
+  "fingerprint": "a1bec18baf8df15db008ca97285ab94e9e6dd2a84d40e6e824415b205675e768",
   "files": {
-    "CHANGELOG.md": "fb9fb427f5cd4bc7f5edb4876b15fa3570177e16325e1883d3b62263b5db1371",
+    "CHANGELOG.md": "fe99f00fe54fd7015ac654e320b7b0a3421825337e08f6dd7acc513d95c28ddd",
     "assets/account.css": "9b3e82b63f7c555059a22cabe5d85525e8a5f706e06ef012953b6c607d777248",
     "assets/bridge.css": "012f52aa153334829bb4d26e24cd69afe1303dd06e2090a2ccaf07dc44f6a9e5",
     "assets/encounters.css": "98d9a420e180079e442a2b0735d23b2d6f358a6c5ae0b32e8d70cbf8691237b2",
@@ -21,7 +21,7 @@
     "data/live-content/november-2026.json": "a068703cb74c9d38272ceb3fd5cd6b8fe8ff054f1d14aae4b12b73b489b50d24",
     "data/live-content/solstice-artwork.json": "85cc3271da877d9a58a08c04729cf839c5e54160ec2a9c4ea78ced7ef4d3bd79",
     "data/live-content/solstice-december-2026.json": "0bf14e9595ddc1d21a56ba664e65de5cb9c61db55875b8c2ae0c0aa0e77bf155",
-    "data/release-status.json": "d38fb4ae6a10c2278627c0e6a03922dc2cea7c3f2b6bb1dc4accd6f249150183",
+    "data/release-status.json": "092c5d9e32618a3814a84c244f8ff487ea454ba0cff6ed82bf8cd67522d4f043",
     "data/ship-artwork.json": "c8e876f1518f3b31d0ccc528ae780aa12b3599246c52ff567352779e5bfb07db",
     "index.html": "95e8498450943bc822306fc742c8273bc3c210bb69395f39ab848972b28f8eed",
     "src/account-batch.js": "cd975fc8a777ca2dd613f0b7a342003596a7b76438ebd243bf9973c32660d10b",

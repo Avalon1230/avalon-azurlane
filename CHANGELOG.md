@@ -2,9 +2,9 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
-## [0.8.20] - 2026-12-18
+## [0.8.20] - 2026-12-19
 
-Unreleased; awaiting independent implementation QA.
+Released on 2026-12-19; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7854788860).
 
 ### Operation QUARTERMASTER — Account management and interface intelligence
 

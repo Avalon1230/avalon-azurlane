@@ -1,8 +1,16 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 18, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 19, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Active development — v0.8.20 Operation QUARTERMASTER (unreleased)
+## Current release — v0.8.20 (2026-12-19, Commander-approved)
+
+Released on 2026-12-19; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7854788860).
+
+- **Delivered:** Operation QUARTERMASTER — Account management and interface intelligence. See the current [changelog](../CHANGELOG.md).
+- [Independent implementation QA](https://github.com/Avalon1230/avalon-azurlane/pull/46#pullrequestreview-6414004311) passed at `bf02d913f78d5e1057e11ee3a0e1c30a0ffbf6ab`. Commander approval covers finalization only. Regular ChatGPT retains independent release-state QA and production release responsibility. Check CI on the finalized head of [PR #46](https://github.com/Avalon1230/avalon-azurlane/pull/46) before review. Merge and deployment require separate authorization. Issue #39 remains open and TACTICIAN remains deferred.
+- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+## Historical development — v0.8.20 Operation QUARTERMASTER (unreleased)
 
 Commander authorized implementation and one draft PR for [Issue #39 §5](https://github.com/Avalon1230/avalon-azurlane/issues/39). Branch `codex/quartermaster-v0820` includes the documentation-only handoff `7c949e3c1ef006571a323455369112cb7ab71ef0` directly above production `489a963f0d3e40541ae3d4ab49463fc62f2118ee`. The [independent SOLSTICE acceptance](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7828604006) verified GitHub, CI and the release manifest. It accepted the public browser evidence on developer attestation.
 
@@ -10,7 +18,7 @@ The six account sections separate history, ownership and individual progression.
 
 GitHub handoff `ff86f444963cb78b9089656c98e82b62d41716ba` and application commit `0e01a9c3bfed1429f7d5dba59e8fc6a27659927e` match the complete local trees. All 505 Node tests passed. [Synthetic Chrome sessions](reconciliation/quartermaster-browser.json) at 320, 390 and 1280 px verified registration, protected conflicts, layout and restart persistence. A separate full-roster exercise preserved all eight stored strings across restart after three batch writes. Personal skill levels await verified mappings across forms and replacements. The interface follow-up to `fbdea2bd6507e24cd4b5706cae5a70d3f0e2f4d3` adds desktop heading and personal progress display assertions. Review the current head and both CI jobs on [draft PR #46](https://github.com/Avalon1230/avalon-azurlane/pull/46).
 
-## Current release — v0.8.19.1 (2026-12-18, Commander-approved)
+## Previous release — v0.8.19.1 (2026-12-18, Commander-approved)
 
 Released on 2026-12-18; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).
 
