@@ -1,4 +1,4 @@
-import {ACCOUNT_KEY,conflict,personalCopy,parseQuantity,saveAccount,supportsRetrofit,accountBackup} from './account.js';
+import {ACCOUNT_KEY,conflict,copyDraft,parseQuantity,saveAccount,newCopyId,accountBackup} from './account.js';
 import {accountEditor,copyFields} from './account-view.js';
 
 export function downloadAccount(snapshot){
@@ -44,8 +44,8 @@ export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
   };
   function draft(){
     if(!ship)return {quantity:parseQuantity(form.elements.quantity.value)};
-    const list=Array.from(copies.children,group=>personalCopy(group.dataset.copy,
-      group.querySelector('input').value,group.querySelector('select')?.value));
+    const list=Array.from(copies.children,group=>copyDraft(id,group.dataset.copy,
+      Object.fromEntries([...group.querySelectorAll('[name]')].map(el=>[el.name,el.value]))));
     if(!list.length&&!(previous?.copies.length))throw Error('Add a copy or choose Set to none.');
     return {copies:list};
   }
@@ -55,9 +55,13 @@ export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
       if(stale)throw Error(conflict);
       const entry=action==='forget'?null:action==='none'?(ship?{copies:[]}:{quantity:0}):draft();
       const lowerQuantity=!ship&&previous&&entry&&entry.quantity<previous.quantity;
-      if(action==='forget'&&!confirm('Forget all saved information for '+row.name+' ('+id+')? Ownership will be unknown.'))return;
+      if(action==='forget'&&!confirm('Forget inventory and personal progress for '+row.name+'? Ownership will be unknown. Acquisition history stays separate.'))return;
       if(action==='none'&&ship&&previous?.copies.length&&
-        !confirm('Remove all '+previous.copies.length+' saved copies of '+row.name+' and their levels?'))return;
+        !confirm('Remove all '+previous.copies.length+' saved copies of '+row.name+' and their personal progress?'))return;
+      if(ship&&action==='edit'&&previous?.copies.some(copy=>{
+        const saved=entry.copies.find(c=>c.id===copy.id);
+        return saved&&Object.keys(copy).some(key=>saved[key]!==copy[key]);
+      })&&!confirm('Replace or clear previously recorded progress for '+row.name+'?'))return;
       if(lowerQuantity&&!confirm('Reduce '+row.name+' from '+previous.quantity+' to '+entry.quantity+' copies?'))return;
       saving=true;
       form.inert=true;
@@ -80,9 +84,7 @@ export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
     if(!action||saving)return;
     if(action==='cancel')return finish();
     if(action==='add'){
-      const bytes=crypto.getRandomValues(new Uint8Array(16));
-      const copy={id:Array.from(bytes,n=>n.toString(16).padStart(2,'0')).join('')};
-      copies.insertAdjacentHTML('beforeend',copyFields(copy,serial++,supportsRetrofit(id)));
+      copies.insertAdjacentHTML('beforeend',copyFields({id:newCopyId()},serial++,id));
       copies.lastElementChild.querySelector('input').focus();
     }else if(action==='remove'){
       const group=event.target.closest('fieldset');
@@ -96,4 +98,5 @@ export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
   document.body.append(dialog);
   window.addEventListener('storage',onStorage);
   dialog.showModal();
+  if(ship&&trigger.dataset.quick==='true'&&!previous?.copies.length)form.querySelector('[data-edit=add]').click();
 }

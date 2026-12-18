@@ -2,6 +2,12 @@
 
 _Last updated December 18, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
+## Active development — v0.8.20 Operation QUARTERMASTER (unreleased)
+
+Commander authorized implementation and one draft PR for [Issue #39 §5](https://github.com/Avalon1230/avalon-azurlane/issues/39). Branch `codex/quartermaster-v0820` includes the documentation-only handoff `7c949e3c1ef006571a323455369112cb7ab71ef0` directly above production `489a963f0d3e40541ae3d4ab49463fc62f2118ee`. The [independent SOLSTICE acceptance](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7828604006) verified GitHub, CI and the release manifest. It accepted the public browser evidence on developer attestation.
+
+The six account sections separate history, ownership and individual progression. The existing eight keys remain in use. See [reconciliation, verification and remaining work](reconciliation/quartermaster.md). Independent implementation QA comes next. Leave Issue #39 open. No finalization, merge, deployment or TACTICIAN work is authorized.
+
 ## Current release — v0.8.19.1 (2026-12-18, Commander-approved)
 
 Released on 2026-12-18; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).
@@ -14,7 +20,7 @@ At 10:52 Manila, the [public site](https://avalon1230.github.io/avalon-azurlane/
 
 **Persistence.** Three isolated Chrome profiles at 320, 390 and 1280 px displayed exactly v0.8.19.1, with current build status, no reload notice and no page errors. Synthetic Le Fantasque (80110) and Guardian’s Heart (91420) records, the Campaign mob fleet’s first vanguard assignment and general loadout slot 3 survived a Bridge reload and Chrome restart. All three stored values remained byte-identical. The UI restored six slots and the saved choice. A separate public test restored Prinz Eugen’s fer-33120 selection and retained 99901 / fer-24140. No personal profile was used. All eight storage contracts remain unchanged.
 
-**Next review.** Independent production acceptance is pending. Keep [Issue #39](https://github.com/Avalon1230/avalon-azurlane/issues/39) open. QUARTERMASTER and TACTICIAN remain deferred. The historical entries below retain earlier verification results and limitations.
+**Production accepted.** [Independent review](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7828604006) accepted the SOLSTICE handoff. The historical entries below retain earlier verification results and limitations.
 
 ## Historical development — v0.8.19.1 Operation SOLSTICE (unreleased)
 

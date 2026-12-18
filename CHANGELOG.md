@@ -2,6 +2,17 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.8.20] - 2026-12-18
+
+Unreleased; awaiting independent implementation QA.
+
+### Operation QUARTERMASTER — Account management and interface intelligence
+
+- Track historical acquisition in Archives and current copies in My Dock. Filter the roster, select positive or missing entries, then review the exact scope and protected records before saving.
+- Register levels and equipment quantities in batches. Record optional oath, affinity, limit breaks, retrofit, awakening and personal research stages on individual copies.
+- Preview an account backup and restore missing records without replacing existing data. Existing accounts open without a migration write.
+- Ship profiles now keep loadouts, stats, equipment and skills together. Artwork and collapsible reference sections flow independently on desktop.
+
 ## [0.8.19.1] - 2026-12-18
 
 Released on 2026-12-18; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/45#issuecomment-7813340962).

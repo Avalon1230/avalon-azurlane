@@ -1,11 +1,17 @@
 import {escapeHtml as E} from './domain.js';
-import {ownership,resolvedId,supportsRetrofit} from './account.js';
+import {ownership,resolvedId,supportsRetrofit,supportsBreaks,awakeningCaps} from './account.js';
+import {researchShip} from './research-ships.js';
+import {acquisitionLabel,sections,workspace} from './account-batch.js';
+import {registrationView} from './account-registration.js';
 import {ACCOUNT_LEVEL_CAP} from './account-identities.js';
 
 const label=(kind,id)=>(kind==='ships'?'GroupID ':'Equipment ID ')+id;
 const number=n=>n.toLocaleString('en-US');
 const copyText=(copy,i,showRetrofit)=>'Copy '+(i+1)+' · '+(copy.level?'Lv. '+copy.level:'Level unknown')+
-  (showRetrofit?' · Retrofit '+(copy.retrofit===true?'complete':copy.retrofit===false?'incomplete':'unknown'):'');
+  (showRetrofit?' · Retrofit '+(copy.retrofit===true?'complete':copy.retrofit===false?'incomplete':'unknown'):'')+
+  (copy.oath===undefined?'':copy.oath?' · Oathed':' · No oath')+
+  Object.entries({affinity:'Affinity',breaks:'Limit breaks',awakening:'Awakening cap',dev:'Dev',fate:'Fate'})
+    .map(([key,title])=>copy[key]===undefined?'':' · '+title+' '+copy[key]).join('');
 // Editorial titles can refer to a retrofit used for role planning. The
 // inventory itself is grouped by the underlying ship, across all forms.
 const displayName=row=>row?.name?.replace(/ \(Retrofit\)$/,'');
@@ -23,7 +29,7 @@ export function accountPanel(kind,item,identities,snapshot){
   if(snapshot.error)return '<p role="alert" class="inventory-error">'+E(snapshot.error)+'</p>';
   const entry=snapshot.data[kind][id], ship=kind==='ships';
   return '<section class="inventory-panel" aria-label="Personal inventory"><div><span class="eyebrow">MY INVENTORY · '+label(kind,id)+
-    '</span><strong>'+summary(kind,entry)+'</strong>'+
+    '</span><strong>'+summary(kind,entry)+'</strong>'+(ship?' · Archives · '+acquisitionLabel(snapshot.data.acquisition?.[id]):'')+
     (ship&&entry?.copies.length?'<ul>'+entry.copies.map((c,i)=>'<li>'+copyText(c,i,supportsRetrofit(id))+'</li>').join('')+'</ul>':'')+
     '<p>'+(ship?'Profile forms, stats and R&amp;D selections are references. Record your own levels'+
       (supportsRetrofit(id)?' and retrofit completion':'')+' here.':
@@ -53,11 +59,19 @@ export function inventoryBadge(kind,item,identities,snapshot){
   if(!entry)return '';
   return total(kind,entry)?'Owned · '+number(total(kind,entry)):'None · 0';
 }
-export function renderAccount(snapshot,identities){
+export function renderAccount(snapshot,identities,state=workspace()){
   const heading='<header class="page-heading"><div class="eyebrow">LOCAL RECORDS</div><h1>Account Intelligence</h1>'+
-    '<p>Enter your collection manually. Records stay in this browser for this site. A missing record means ownership is unknown.</p></header>';
+    '<p>Records stay in this browser. Archives track acquisition history. My Dock tracks the copies you own now.</p></header>';
   if(snapshot.error)return heading+'<p role="alert" class="inventory-error">'+E(snapshot.error)+'</p>';
-  const {ships,equipment}=snapshot.data;
+  const top=heading+'<nav class="account-nav" aria-label="Account sections">'+Object.entries(sections).map(([key,name])=>
+    '<button id="account-'+key+'" data-action="register-section" data-section="'+key+'" '+(state.section===key?'aria-current="page"':'')+'>'+E(name)+'</button>').join('')+'</nav>';
+  const backup='<div class="account-backup"><div><strong>Local backup</strong><p>Save an unencrypted copy of this account, including unresolved IDs. Clearing site data removes local records.</p></div>'+
+    '<button type="button" data-action="account-export" class="outline-btn compact">Export JSON backup ↓</button></div>';
+  if(state.section==='backup')return top+'<div class="account-page">'+backup+
+    '<section class="account-list"><h2>Restore missing records</h2><p>Choose an AVALON account JSON backup to review. Only missing, resolved records can be added. Local records, fleet plans, loadouts and preferences stay intact.</p>'+
+    '<label>Account backup <input id="account-file" type="file" accept=".json,application/json"></label><p role="alert" id="restore-error"></p></section></div>';
+  if(state.section!=='overview')return top+registrationView(snapshot,identities,state);
+  const {ships,equipment,acquisition={}}=snapshot.data;
   const copies=Object.values(ships).flatMap(x=>x.copies);
   const quantities=Object.values(equipment).map(x=>x.quantity);
   const owned=(values,noun)=>{
@@ -80,31 +94,45 @@ export function renderAccount(snapshot,identities){
   }
   const lists=list('ships','Ships','Ship Index')+list('equipment','Equipment','Browse equipment');
   const metric=(value,name,detail)=>'<div><dt>'+name+'</dt><dd>'+number(value)+'</dd><dd>'+detail+'</dd></div>';
-  return heading+'<div class="account-page"><dl class="account-metrics">'+
+  for(const [id,value] of Object.entries(acquisition)){
+    if(!identities.ships.has(id))missing.push('<li class="account-record">Archive · GroupID '+id+' · '+acquisitionLabel(value)+'</li>');
+  }
+  const history=Object.values(acquisition);
+  return top+'<div class="account-page"><dl class="account-metrics">'+
     metric(copies.length,'Ship copies',owned(Object.values(ships).map(x=>x.copies.length),'group'))+
     metric(copies.filter(c=>c.level).length,'Levels entered',copies.filter(c=>!c.level).length+' unknown')+
     metric(quantities.reduce((sum,q)=>sum+BigInt(q),0n),'Equipment copies',owned(quantities,'variant'))+
     metric(missing.length,'Unresolved','Included in totals')+'</dl>'+
-    '<div class="account-backup"><div><strong>Local backup</strong><p>Download all saved account records, including unresolved IDs. Import and restoration are unavailable. Clearing site data removes local records.</p></div>'+
-    '<button type="button" data-action="account-export" class="outline-btn compact">Export JSON backup ↓</button></div>'+
+    '<section class="account-list"><h2>Collection progress</h2><p>'+history.filter(Boolean).length+' acquired · '+history.filter(x=>!x).length+' unacquired · '+
+    [...identities.ships.keys()].filter(id=>acquisition[id]===undefined).length+' available groups without history</p><p>'+
+    copies.filter(c=>c.oath).length+' oathed · '+copies.filter(c=>c.oath===undefined).length+' oath unknown · '+
+    copies.filter(c=>c.retrofit).length+' completed retrofits · '+copies.filter(c=>c.dev!==undefined).length+' development levels recorded</p></section>'+backup+
     (missing.length?'<section class="account-list account-unresolved"><h2>Unresolved records</h2><p>These IDs are missing or ambiguous in the current catalogs. Data is preserved. Retry the catalog to resolve them.</p>'+
       '<button type="button" class="outline-btn compact" data-action="sync-data">Retry catalogs</button><ul>'+missing.join('')+'</ul></section>':'')+
     lists+'<p>Levels and retrofit status are personal reports. Research planning, enhancement details, gear reservations and Fleet Tech contributions are separate and excluded from the totals.</p></div>';
 }
 
-export function copyFields(copy,i,retrofit){
-  return '<fieldset data-copy="'+E(copy.id)+'"><legend>Copy '+(i+1)+' · '+E(copy.id.slice(0,8))+'</legend>'+
+export function copyFields(copy,i,id){
+  const research=researchShip(id);
+  const select=(key,label,options)=>'<label>'+label+'<select name="'+key+'"><option value="">Unknown</option>'+
+    options.map(([value,name])=>'<option value="'+(typeof value==='boolean'?(value?'yes':'no'):value)+'" '+(copy[key]===value?'selected':'')+'>'+name+'</option>').join('')+'</select></label>';
+  const numbers=(key,label,max)=>select(key,label,Array.from({length:max+1},(_,n)=>[n,n]));
+  return '<fieldset data-copy="'+E(copy.id)+'"><legend>Copy '+(i+1)+'</legend><div class="copy-progress">'+
     '<label>Level (optional)<input name="level" inputmode="numeric" autocomplete="off" placeholder="1–'+ACCOUNT_LEVEL_CAP+'" value="'+(copy.level??'')+'"></label>'+
-    (retrofit?'<label>Retrofit<select name="retrofit"><option value="">Unknown</option><option value="yes" '+(copy.retrofit===true?'selected':'')+'>Complete</option>'+
-      '<option value="no" '+(copy.retrofit===false?'selected':'')+'>Incomplete</option></select></label>':'')+
-    '<button type="button" class="ghost-btn danger" data-edit="remove" aria-label="Remove copy '+(i+1)+'">Remove</button></fieldset>';
+    '<label>Affinity<input name="affinity" inputmode="numeric" placeholder="0–200" value="'+(copy.affinity??'')+'"></label>'+
+    select('oath','Oath',[[true,'Oathed'],[false,'No oath']])+
+    (supportsRetrofit(id)?select('retrofit','Retrofit',[[true,'Complete'],[false,'Incomplete']]):'')+
+    (supportsBreaks(id)?numbers('breaks','Limit breaks',3):'')+
+    select('awakening','Awakening cap',awakeningCaps.map(n=>[n,n===100?'100 (base)':n]))+
+    (research?numbers('dev','Development',30):'')+(research?.fateIds?.length===5?numbers('fate','Fate Simulation',5):'')+
+    '</div><button type="button" class="ghost-btn danger" data-edit="remove" aria-label="Remove copy '+(i+1)+'">Remove</button></fieldset>';
 }
 export function accountEditor(kind,id,row,entry){
   const ship=kind==='ships';
   return '<form novalidate><div class="eyebrow">'+label(kind,id)+'</div><h2 id="inventory-title">'+E(displayName(row))+'</h2>'+
     '<p>Saved here · '+summary(kind,entry)+'</p>'+
     (ship?'<p>Leave unknown levels blank. We check the overall range of 1–'+ACCOUNT_LEVEL_CAP+' only. Form limits are unverified. Reference forms and R&amp;D plans do not change your record.</p>'+
-      '<div id="account-copies">'+(entry?.copies||[]).map((copy,i)=>copyFields(copy,i,supportsRetrofit(id))).join('')+'</div>'+
+      '<div id="account-copies">'+(entry?.copies||[]).map((copy,i)=>copyFields(copy,i,id)).join('')+'</div>'+
       '<button type="button" class="outline-btn compact" data-edit="add">+ Add copy</button>':
       '<label>Reported quantity<input autofocus name="quantity" inputmode="numeric" autocomplete="off" placeholder="Whole number" value="'+(entry?.quantity??'')+'"></label>'+
       '<p>Count this exact variant, including equipped copies. Enhancement levels are unrecorded.</p>')+

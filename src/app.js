@@ -88,6 +88,7 @@ function updateEventFilters(patch){
 const $ = selector => document.querySelector(selector);
 const E = escapeHtml;
 import {editAccount,downloadAccount} from './account-editor.js';
+import {registrationController} from './account-registration.js';
 import {accountPanel,renderAccount,inventoryFilter,inventoryRows,inventoryBadge,gearReport} from './account-view.js';
 import {ACCOUNT_KEY,readAccount,catalogIdentities,resolvedId} from './account.js';
 const accountStorage={
@@ -97,6 +98,8 @@ const accountStorage={
 const accountSnapshot=()=>readAccount(accountStorage);
 const builtins={ships:SHIPS.slice(),equipment:EQUIPMENT.slice()};
 let identities=catalogIdentities(SHIPS,EQUIPMENT);
+const registration=registrationController({catalog:()=>identities,snapshot:accountSnapshot,storage:accountStorage,render,
+  changed:message=>{invalidateAccountPreview();render();notify(message);}});
 function accountShipId(ship){return resolvedId(identities.ships,ship);}
 const storageKey = 'avalon.azurlane.plans.v1';
 const tierStorageKey = 'avalon.azurlane.tiers.v1';
@@ -367,7 +370,14 @@ function inventoryCatalog(kind,records,renderCard){
     records:inventoryRows(kind,records,filter,identities,snapshot),
     facetRows:records,
     inventoryActive:filter!=='all'&&!snapshot.error,
-    renderCard:item=>renderCard(item,{badge:inventoryBadge(kind,item,identities,snapshot),local:filter!=='all'})
+    renderCard:item=>{
+      const card=renderCard(item,{badge:inventoryBadge(kind,item,identities,snapshot),local:filter!=='all'});
+      const id=kind==='ships'&&!snapshot.error&&accountShipId(item);
+      if(!id)return card;
+      const owned=snapshot.data.ships[id]?.copies.length;
+      return '<div class="roster-inventory">'+card+'<button id="edit-ships-'+id+'" class="reg-edit" data-action="account-edit" data-kind="ships" data-id="'+id+
+        '" data-quick="true" aria-label="Inventory for '+E(item.name)+'">'+(owned?'Edit copies':'+ Own')+'</button></div>';
+    }
   };
 }
 function renderShips() {
@@ -700,7 +710,7 @@ function render() {
   if(state.page!=='ships'||state.detail?.kind!=='ship')researchOpen=false;
   nav();
   document.body.classList.toggle('ship-art-viewing', state.artViewerOpen && state.page==='ships' && state.detail?.kind==='ship');
-  const views = { account:()=>renderAccount(accountSnapshot(),identities), overview:()=>renderBridge(eventState,researchSaved), modes:renderModes, events:()=>eventState.eventId?renderEventDetail(eventState):renderEvents(eventState), ships:renderShips, equipment:renderEquipment, augments:renderAugments, fleet:renderFleet, sources:renderSources, updates:renderUpdates,
+  const views = { account:()=>renderAccount(accountSnapshot(),identities,registration), overview:()=>renderBridge(eventState,researchSaved), modes:renderModes, events:()=>eventState.eventId?renderEventDetail(eventState):renderEvents(eventState), ships:renderShips, equipment:renderEquipment, augments:renderAugments, fleet:renderFleet, sources:renderSources, updates:renderUpdates,
     tiers: () => renderTierView({ boardId: state.tierBoard, boards: state.tierBoards, ships: SHIPS, equipment: EQUIPMENT, query: state.tierQuery, filter: state.tierFilter, sourceStatus: state.sync.status }) };
   if (state.page === 'ships' && state.detail?.kind === 'ship') {
     const ship=SHIP_MAP.get(state.detail.id) || SHIPS.find(x=>String(x.sourceId||'')===state.detail.sourceId);
@@ -714,6 +724,7 @@ function render() {
     if(selectedSkin>=0)state.profileSkin=selectedSkin;
     const loadoutModel=data?currentShipLoadoutModel(ship,data,recordId):null;
     const snapshot=accountSnapshot();
+    const collapsed=[...document.querySelectorAll('.ship-profile-side>details:not([open])')].map(el=>el.id);
     $('#app-content').innerHTML=renderShipProfile({
       inventory:accountPanel('ships',ship||{sourceId:recordId},identities,snapshot),
       ship, data, status:state.shipDetails.status, error:state.shipDetails.error,
@@ -725,6 +736,10 @@ function render() {
       (loadoutModel&&state.profileAugmentId
         ?renderAugmentDetails(loadoutModel.slots.flatMap(slot=>slot.candidates)
           .find(item=>item.id===state.profileAugmentId&&item.kind==='augment')):'');
+    for(const id of collapsed){
+      const panel=document.getElementById(id);
+      if(panel)panel.open=false;
+    }
   } else {
     $('#app-content').innerHTML = views[state.page]() + (state.detail?.kind==='augment'
       ?renderAugmentDetails(AUGMENT_BY_ID.get(state.detail.id))
@@ -752,6 +767,7 @@ function handleAction(target) {
     const resolve=()=>identities[kind]?.get(id);
     if(base.error||!resolve()){render();notify(base.error||'Catalog entry unavailable.');return;}
     editAccount({trigger:target,kind,id,base,storage:accountStorage,resolve,changed:message=>{
+      registration.selected.clear();
       invalidateAccountPreview();
       const scroll=document.querySelector('.detail-scroll')?.scrollTop;
       render();
@@ -1021,7 +1037,14 @@ function handleAction(target) {
     window.scrollTo(0,top);return;
   }
   if (action === 'profile-jump') {
-    document.getElementById(target.dataset.section)?.scrollIntoView({block:'start',behavior:'smooth'});return;
+    const section=document.getElementById(target.dataset.section);
+    if(section?.matches('details'))section.open=true;
+    if(section){
+      section.tabIndex=-1;
+      section.focus({preventScroll:true});
+      section.scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+    }
+    return;
   }
   if (action === 'profile-retry') { state.shipDetails={status:'idle',data:null,error:''};void loadShipProfileData();return; }
   if (action === 'catalog-home') {
@@ -1399,6 +1422,7 @@ async function syncData() {
       EQUIPMENT.splice(0,EQUIPMENT.length,...mergeEquipmentCatalog(builtins.equipment,result.equipment));
     }
     identities=catalogIdentities(SHIPS,EQUIPMENT);
+    registration.selected.clear();
     state.sync={status:result.ships&&result.equipment?'ready':result.ships||result.equipment?'partial':'failed',
       ships:result.ships?.length||0,equipment:result.equipment?.length||0,
       shipVersion:result.shipVersion,checkedAt:result.checkedAt,errors:result.errors};
@@ -1410,6 +1434,7 @@ async function syncData() {
 }
 window.addEventListener('storage',event=>{
   if(event.key!==ACCOUNT_KEY&&event.key!==null)return;
+  registration.selected.clear();
   invalidateAccountPreview();
   if(['account','fleet','ships','equipment'].includes(state.page))render();
 });

@@ -274,10 +274,13 @@ async function assertWideDetails(page,width){
   const layout=document.querySelector('.ship-profile-layout').getBoundingClientRect();
   const gear=document.querySelector('#ship-profile-gear').getBoundingClientRect();
   const skills=document.querySelector('#ship-profile-skills').getBoundingClientRect();
-  return {layout:layout.width,gear:gear.width,skills:skills.width};
+  const main=document.querySelector('.ship-profile-main').getBoundingClientRect();
+  return {layout:layout.width,main:main.width,gear:gear.width,skills:skills.width};
  });
- assert.ok(size.gear>=size.layout-2,'equipment uses full summary width');
- assert.ok(size.skills>=size.layout-2,'skills use full summary width');
+ const expected=baseline?size.layout:size.main;
+ if(!baseline)assert.ok(size.main/size.layout>=.60&&size.main/size.layout<=.67,'independent primary column');
+ assert.ok(size.gear>=expected-2,'equipment fills its column');
+ assert.ok(size.skills>=expected-2,'skills fill their column');
 }
 
 async function captureMixedRoster(page,tiles,width,prefix){
