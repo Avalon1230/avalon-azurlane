@@ -195,7 +195,16 @@ async function transact({storage,locks,base,isCurrent},apply){
     if(readAccount(storage).raw!==raw)throw Error(conflict);
     return {data:next,raw,error:''};
   };
-  return locks?.request?locks.request(ACCOUNT_KEY,{mode:'exclusive'},commit):commit();
+  if(!locks?.request)return commit();
+  // A queued renderer can still read its old localStorage bytes after the
+  // preceding exclusive lock was released. Remember contention at submission,
+  // before waiting on the account queue. Only the holder may commit. Both
+  // outcomes stay ordered with account readers and writers on the original lock.
+  return locks.request(ACCOUNT_KEY+':writer',{mode:'exclusive',ifAvailable:true},writer=>
+    locks.request(ACCOUNT_KEY,{mode:'exclusive'},()=>{
+      if(!writer)throw Error(conflict);
+      return commit();
+    }));
 }
 export function accountBackup(snapshot){
   if(snapshot.error||!validAccount(snapshot.data))throw Error(protectedData);

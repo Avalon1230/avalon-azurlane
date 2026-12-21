@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "0.8.20",
   "status": "released",
-  "fingerprint": "a1bec18baf8df15db008ca97285ab94e9e6dd2a84d40e6e824415b205675e768",
+  "fingerprint": "6f5c80f293cff04d080f74269a942d1234b9b395ff436f52b9188d451828c17a",
   "files": {
     "CHANGELOG.md": "fe99f00fe54fd7015ac654e320b7b0a3421825337e08f6dd7acc513d95c28ddd",
     "assets/account.css": "9b3e82b63f7c555059a22cabe5d85525e8a5f706e06ef012953b6c607d777248",
@@ -29,7 +29,7 @@
     "src/account-identities.js": "a5f77c7cee70a19aa6c6830ebf28a15727eaec051250f79fcc84a7b86ef9f77d",
     "src/account-registration.js": "481289bd1290f6913a97c41a1269767fa3e19da166ec6658dea52fc68afdbae4",
     "src/account-view.js": "c020e9c316f80222ecfc8fbe80def696a61f7a43ac89766fe52c40c6bf64eb3d",
-    "src/account.js": "788034f4323002dac601af3183a5693ea4109ad3e46b84222f9b0d907efe757c",
+    "src/account.js": "f537fda0ec66c7427345ece954737e7b78358a71ea6e39969cdb66a938492189",
     "src/app.js": "1342b7668d0222c36aa14e5765216355b3a43e4c5b457cedd9e19dc9fe26575e",
     "src/artwork-catalog.js": "220705fea78ac50c51941391bbedcf3fb6b9813c8aed9aedb35f093141c8f384",
     "src/artwork-merge.js": "41ea0c26bdc485d87f58d7d8ee2058f3ae3f0ac2e320dc966ec6390a721d3b7e",

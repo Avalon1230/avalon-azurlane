@@ -6,6 +6,7 @@ import {SHIP_GROUPS} from '../src/account-identities.js';
 import {accountBackup,catalogIdentities,copyDraft,ownership,parseBackup,readAccount,saveBatch,validAccount} from '../src/account.js';
 import {planBatch,planRestore,workspace,filteredRows,roster,selectVisible,completeRoster} from '../src/account-batch.js';
 import {copyFields,renderAccount} from '../src/account-view.js';
+import {accountLocks} from './account-locks.js';
 
 const ship=sourceId=>({id:'lyc-'+sourceId,sourceId,name:'Ship '+sourceId,rarity:'Rare',hull:'DD'});
 const full=catalogIdentities(mergeShipCatalog(SHIPS,SHIP_GROUPS.map(String).map(ship)),
@@ -70,7 +71,7 @@ test('QUARTERMASTER · inverse rejects absent, ambiguous or extra unverified IDs
   }
   const plan=batch(base,'dock','unowned',[],{filters:{query:'970511'}});
   let current=true;
-  await assert.rejects(commit(plan,{locks:{request(k,o,fn){current=false;return fn();}},isCurrent:()=>current}));
+  await assert.rejects(commit(plan,{locks:{request(k,o,fn){current=false;return fn({name:k});}},isCurrent:()=>current}));
   assert.equal(storage.writes,0);
 });
 test('QUARTERMASTER · inverse ownership protects positive copies even if selected as missing',async()=>{
@@ -151,8 +152,7 @@ test('QUARTERMASTER · batch and restore race on the same lock, reject reset, sa
   const {base,commit,storage}=fixture();
   const restore=planRestore(base,full,accountBackup({data:{...legacy,acquisition:{'80110':false}}}));
   const batchPlan=batch(base,'dock','owned',['80110']);
-  let queue=Promise.resolve();
-  const locks={request(key,{mode},fn){assert.equal(mode,'exclusive');return queue=queue.then(fn);}};
+  const locks=accountLocks();
   const results=await Promise.allSettled([commit(batchPlan,{locks}),commit(restore,{locks})]);
   assert.deepEqual(results.map(r=>r.status),['fulfilled','rejected']);
   assert.equal(storage.writes,1);

@@ -6,7 +6,7 @@ import {join} from 'node:path';
 import {chromium} from 'playwright';
 import {serveTestSite} from './serve-test-site.mjs';
 import {REMOTE_FEEDS,FULL_SHIP_FEED} from '../src/remote.js';
-import {ACCOUNT_KEY,validAccount} from '../src/account.js';
+import {ACCOUNT_KEY,conflict,validAccount} from '../src/account.js';
 import {createWorkspace} from '../src/domain.js';
 import {BUILD} from '../src/release-data.js';
 
@@ -33,7 +33,7 @@ const legacy={
 };
 const {origin,close}=await serveTestSite();
 const browser=await chromium.launch({channel:'chrome',headless:true});
-const report={build:BUILD,browser:browser.version(),checks:[]};
+const report={build:BUILD,browser:browser.version(),checks:[],races:[]};
 const raw=page=>page.evaluate(key=>localStorage.getItem(key),ACCOUNT_KEY);
 const account=async page=>JSON.parse(await raw(page));
 const editor='#inventory-dialog';
@@ -186,26 +186,105 @@ try{
     assert.deepEqual(await page.evaluate(keys=>Object.fromEntries(keys.map(k=>[k,localStorage.getItem(k)])),Object.keys(legacy)),legacy);
     assert.equal((await account(page)).ships['20603'].copies[0].retrofit,true);
 
-    // Force two stale drafts to queue behind the same real Web Lock.
+    // Observe native writes in both renderers. A revision increment alone cannot
+    // distinguish a single commit from two overwrites of the same revision.
     const second=await context.newPage();
     await second.goto(origin+'/#/account');
-    await Promise.all([open(page,'ships','40303'),open(second,'ships','40303')]);
-    const revision=(await account(page)).revision;
-    await levels.fill('81');
-    await second.locator('[name=level]').fill('82');
-    await page.evaluate(async key=>new Promise(ready=>{
-      navigator.locks.request(key,()=>new Promise(done=>{window.releaseTestLock=done;ready();}));
-    }),ACCOUNT_KEY);
-    await Promise.all([page.locator(save).click(),second.locator(save).click()]);
-    await page.waitForFunction(async key=>(await navigator.locks.query()).pending.filter(x=>x.name===key).length===2,ACCOUNT_KEY);
-    await page.evaluate(()=>window.releaseTestLock());
-    await Promise.race([page,second].map(p=>p.locator('#inventory-error').waitFor()));
-    const winner=(await account(page)).ships['40303'].copies[0].level;
-    assert([81,82].includes(winner));
-    assert.equal((await account(page)).revision,revision+1);
-    const loser=winner===81?second:page;
-    assert.equal(await loser.locator('[name=level]').inputValue(),winner===81?'82':'81');
-    await loser.keyboard.press('Escape');
+    const tabs=[page,second];
+    for(const tab of tabs)await tab.evaluate(key=>{
+      const {setItem,getItem}=Storage.prototype;
+      window.accountTrace=[];
+      const record=(op,raw)=>{
+        const data=JSON.parse(raw);
+        window.accountTrace.push({op,revision:data?.revision,level:data?.ships?.['40303']?.copies?.[0]?.level});
+      };
+      Storage.prototype.setItem=function(k,v){
+        setItem.apply(this,arguments);
+        if(this===localStorage&&k===key)record('write',v);
+      };
+      Storage.prototype.getItem=function(k){
+        const result=getItem.apply(this,arguments);
+        if(this===localStorage&&k===key)record('read',result);
+        return result;
+      };
+      const observe=e=>{if(e.key===key)record('event',e.newValue);};
+      window.addEventListener('storage',observe);
+      window.stopRecording=()=>{
+        Object.assign(Storage.prototype,{getItem,setItem});
+        window.removeEventListener('storage',observe);
+      };
+    },ACCOUNT_KEY);
+    const draft=tab=>tab.locator(editor+' form').evaluate(form=>Array.from(form.elements,
+      field=>[field.name,field.value,field.checked,field.closest('[data-copy]')?.dataset.copy]));
+    const otherKeys=tab=>tab.evaluate(key=>Object.fromEntries(Object.keys(localStorage)
+      .filter(k=>k!==key).map(k=>[k,localStorage.getItem(k)])),ACCOUNT_KEY);
+    for(let round=0;round<5;round++){
+      const expected=await account(page);
+      const unrelated=await otherKeys(page);
+      for(const [key,value] of Object.entries(legacy))assert.equal(unrelated[key],value);
+      const levels=[81+2*round,82+2*round];
+      const drafts=await Promise.all(tabs.map(async(tab,i)=>{
+        await open(tab,'ships','40303');
+        await tab.locator(editor+' [name=level]').fill(String(levels[i]));
+        await tab.evaluate(()=>{window.accountTrace=[];});
+        return draft(tab);
+      }));
+      const trial={width,round,baseRevision:expected.revision,levels};
+      report.races.push(trial);
+      try{
+        // Both exclusive saves must be queued before either can run.
+        await page.evaluate(key=>new Promise(ready=>{
+          navigator.locks.request(key,()=>new Promise(done=>{window.releaseTestLock=done;ready();}));
+        }),ACCOUNT_KEY);
+        try{
+          await Promise.all(tabs.map(tab=>tab.locator(save).click()));
+          await page.waitForFunction(async key=>(await navigator.locks.query()).pending
+            .filter(x=>x.name===key&&x.mode==='exclusive').length===2,ACCOUNT_KEY);
+        }finally{
+          await page.evaluate(()=>window.releaseTestLock());
+        }
+        // Join the queue behind both transactions before counting the writes.
+        await page.evaluate(key=>navigator.locks.request(key,{mode:'shared'},()=>{}),ACCOUNT_KEY);
+        const writes=await Promise.all(tabs.map(tab=>tab.evaluate(()=>window.accountTrace.filter(e=>e.op==='write'))));
+        trial.successfulWrites=writes.flat().length;
+        assert.equal(trial.successfulWrites,1,JSON.stringify(writes));
+        const winner=writes.findIndex(w=>w.length);
+        const loser=tabs[1-winner];
+        await tabs[winner].locator(editor).waitFor({state:'detached'});
+        const alert=loser.locator(editor+' #inventory-error[role=alert]');
+        await alert.waitFor({state:'visible'});
+        assert.equal(await alert.innerText(),conflict);
+        await loser.locator(editor+' form:not([inert])').waitFor();
+        // A non-empty layout box can still be clipped by the mobile dialog.
+        // Check the app's own focus/scroll result without scrolling for it.
+        await loser.waitForFunction(()=>{
+          const el=document.querySelector('#inventory-error');
+          if(!el)return false;
+          const {left,width,top,bottom}=el.getBoundingClientRect();
+          return [top+1,bottom-1].every(y=>document.elementFromPoint(left+width/2,y)===el);
+        });
+        assert.deepEqual(await draft(loser),drafts[1-winner]);
+        assert.equal(await loser.locator(editor+' [name=level]').inputValue(),String(levels[1-winner]));
+        expected.revision++;
+        expected.ships['40303'].copies[0].level=levels[winner];
+        await loser.waitForFunction(revision=>window.accountTrace.some(e=>
+          e.op==='event'&&e.revision===revision),expected.revision);
+        for(const tab of tabs){
+          assert.equal(await raw(tab),JSON.stringify(expected));
+          assert.deepEqual(await otherKeys(tab),unrelated);
+        }
+        if(round===0)await loser.screenshot({path:join(out,'conflict-'+width+'.png')});
+        Object.assign(trial,{winner:levels[winner],losingDraft:levels[1-winner],alert:conflict,
+          alertInViewport:true,draftPreserved:true,unrelatedRecordsPreserved:true,otherKeys:Object.keys(unrelated).length});
+        await loser.keyboard.press('Escape');
+        await loser.locator(editor).waitFor({state:'detached'});
+      }finally{
+        trial.traces=await Promise.all(tabs.map(tab=>tab.evaluate(()=>window.accountTrace)));
+        if(!trial.draftPreserved)console.error(JSON.stringify(trial));
+      }
+    }
+    for(const tab of tabs)await tab.evaluate(()=>window.stopRecording());
+    console.log('PASS 5 queued conflicts · one write, visible alert, intact draft and unrelated storage · '+width+'px');
     await open(page,'ships','40303');
     await second.evaluate(key=>localStorage.removeItem(key),ACCOUNT_KEY);
     await page.locator('#inventory-error').waitFor();
@@ -237,7 +316,8 @@ try{
     assert.deepEqual(errors,[]);
     assert.deepEqual(leaks,[]);
     report.checks.push({width,keyboard:true,copyIds:true,quantity:true,backup:true,legacyKeys:7,unresolvedRecovery:true,
-      simultaneousWriters:2,successfulWrites:1,protected:['stale draft','reset','malformed','unsupported version','quota','blocked'],errors,leaks});
+      simultaneousWriters:2,writesPerRace:report.races.filter(r=>r.width===width).map(r=>r.successfulWrites),
+      protected:['stale draft','reset','malformed','unsupported version','quota','blocked'],errors,leaks});
     await context.close();
     console.log('PASS account inventory, recovery, concurrency and backup · '+width+'px');
   }

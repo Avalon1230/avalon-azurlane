@@ -37,6 +37,21 @@ Only `avalon.azurlane.account.v1` gains optional fields. Existing accounts load 
 - Restore validates the complete envelope and account, including duplicate JSON members, integer syntax, unique copy IDs and timestamp. Missing resolved records can be restored after review. Existing keys win even for explicit zero or false. Unresolved entries and whole groups with colliding copy IDs stay in the original file. Keep that file for a future retry. There is no destructive replacement or automatic merge of copies.
 - Confirmation rechecks the catalog, exact account bytes and revision under the shared account write protocol. Each operation writes once. Storage events invalidate drafts. Other writers that ignore Web Locks and browsers without lock support retain the [MUSTER limitations](muster.md#local-storage-and-safety). Remote portraits are suppressed when filtering by personal status.
 
+## Release QA follow-up — simultaneous account saves (R1)
+
+At `b0349fc`, [attempt 1](https://github.com/Avalon1230/avalon-azurlane/actions/runs/50405746071/job/155519376053) timed out at 390 px and [attempt 2](https://github.com/Avalon1230/avalon-azurlane/actions/runs/50405746071/job/155521969179) at 1280 px. [Attempt 3](https://github.com/Avalon1230/avalon-azurlane/actions/runs/50405746071/job/155525051382) passed. Those logs show a missing alert but do not record writes.
+
+A synthetic two-tab Chrome 159.0.8154.112 probe on the original app observed one double write in 180 queued races (60 per width). The first 320 px race logged the following operations for the same copy. Both editors closed and both tabs ended at level 82.
+
+| Tab | Read inside lock | Successful write | Immediate verification | Later storage event from peer |
+| --- | --- | --- | --- | --- |
+| A | revision 8, level 70 | revision 9, level 81 | revision 9, level 81 | revision 9, level 82 |
+| B | revision 8, level 70 | revision 9, level 82 | revision 9, level 82 | revision 9, level 81 |
+
+The Web Lock serialized callbacks, but the next renderer could still read the old bytes. The new non-queuing writer claim covers the entire wait and commit on the existing account lock. Overlapping saves without the claim fail closed, even if the first save fails. No automatic retries or new storage keys are involved. The existing byte, revision, current-draft and read-back checks remain in force. Browsers without Web Locks and writers outside this protocol retain the limitations above.
+
+Run `node --test tests/muster-account.test.js` for deterministic independent storage views. Run `node scripts/muster-account-smoke.mjs` for five queued races per width. In the CI artifact `codex-ship-profiles/muster-account`, inspect `report.json` and `conflict-*.png`. Each race checks one native write, the exact resulting account in both tabs, the full losing draft, the visible alert and unchanged unrelated storage.
+
 ## Verification and staged work
 
 The 104-file unreleased fingerprint is `ab5ebb5ffc68de7f16f6ee29da8b97b94dffad6a34c4a836daef1f5483a17898`. A clean export passed `npm run check` and `npm test` with 505 passes, zero skips or failures. Existing catalog, live roster and source audits passed. The external collaboration logo host intermittently returned HTTP 429 locally. The existing portrait fallback remains available.
