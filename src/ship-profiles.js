@@ -44,6 +44,9 @@ function trustedWikiUrl(url) {
 const pct = n => Number.isFinite(n) ? (Math.round(n * 1000) / 10).toLocaleString('en-US') + '%' : '—';
 const num = n => Number.isFinite(n) ? n.toLocaleString('en-US') : '—';
 function profilePanel(title, body, id = '') {
+  if(id==='ship-profile-progress'||id==='ship-profile-acquire'||title==='Sources & more information'){
+    return '<details open class="ship-profile-panel" id="'+(id||'ship-profile-sources')+'"><summary>'+E(title)+'</summary>'+body+'</details>';
+  }
   return '<section class="ship-profile-panel"' + (id ? ' id="' + E(id) + '"' : '') +
     '><h2>' + E(title) + '</h2>' + body + '</section>';
 }
@@ -137,7 +140,7 @@ function rarityBadge(rarity) {
     'Elite':'elite','Rare':'rare','Normal':'normal'}[rarity]||'unknown';
   return '<span class="ship-profile-rarity rarity-'+kind+'">'+E(rarity||'Unclassified')+'</span>';
 }
-function profileHead(ship, data, skinIndex, artworkSkins=[], wiki=null, loadout=null,artVariant='default') {
+function profileHead(ship,data,wiki,inventory,loadout) {
   const fallbackName = data?.names?.en || ship?.name || 'Unknown ship';
   const identity = ship ? shipBrowseDisplayNation(ship) : data?.nationality || 'Unclassified';
   const metadata = [identity,data?.class,data?.hullType].filter(Boolean);
@@ -151,19 +154,19 @@ function profileHead(ship, data, skinIndex, artworkSkins=[], wiki=null, loadout=
     '<dl class="ship-profile-facts">'+knownFacts.map(([key,value])=>
       '<div><dt>'+E(key)+'</dt><dd>'+E(value)+'</dd></div>').join('')+'</dl>':'';
   // Never replace the small shipyard portrait when changing skin art.
-  return '<div class="ship-profile-top"><div class="ship-profile-left"><section class="ship-profile-overview '+portraitClasses(ship||data)+'">' + researchFrame(ship||data) +
+  return '<div class="ship-profile-left"><section class="ship-profile-overview '+portraitClasses(ship||data)+'">' + researchFrame(ship||data) +
     '<div class="ship-profile-cover">' + imageMarkup(ship || data,'ship','asset-profile') + '</div>' +
     '<div class="ship-profile-identity"><span class="eyebrow">SHIP RECORD</span><h1>' + E(fallbackName).replaceAll('/', '/<wbr>') + '</h1>' +
     '<p>' + E(metadata.join(' · ')) + '</p>' + rarityBadge(data?.rarity||ship?.rarity) +
     (data?.stars?.stars ? '<div class="ship-profile-stars" aria-label="' + E(data.stars.value) + ' stars">' + E(data.stars.stars) + '</div>' : '') +
-    (researchShip(ship||data)?'<p class="research-identity">'+researchShip(ship||data).classification+' · Research Series '+researchShip(ship||data).series+'</p>':'')+facts + '</div></section>' + (loadout?renderLoadoutPanel(loadout):'') + '</div>' + artworkPanel(data,skinIndex,artworkSkins,artVariant) + '</div>';
+    (researchShip(ship||data)?'<p class="research-identity">'+researchShip(ship||data).classification+' · Research Series '+researchShip(ship||data).series+'</p>':'')+facts + '</div></section>' + inventory + (loadout?renderLoadoutPanel(loadout):'') + '</div>';
 }
 
 function statPanel(data, level, wiki=null) {
   const wikiStats=wiki?.stats||{};
   const combined={...data.stats,...wikiStats};
   const levels=['levelBase','level100','level120','level125','level100Retrofit','level120Retrofit','level125Retrofit'].filter(k=>combined[k]);
-  if(!levels.length) return profilePanel('Statistics','<p class="profile-unavailable">No verified stat block loaded.</p>');
+  if(!levels.length) return profilePanel('Statistics','<p class="profile-unavailable">No verified stat block loaded.</p>','ship-profile-stats');
   const active=levels.includes(level)?level:(levels.includes('level120')?'level120':levels[0]);
   const names={
     levelBase:'Base',level100:'Lv. 100',level120:'Lv. 120',
@@ -351,15 +354,18 @@ export function renderShipProfile({ inventory='', ship = null, data = null, stat
   const actions='<div class="ship-profile-toolbar" role="group" aria-label="Ship profile actions">' + back +
     (ship ? `<button type="button" class="primary-btn compact" data-action="add-ship" data-ship="${E(ship.id)}" ${ship.ambiguous?'disabled':''}>${ship.ambiguous?'Identity conflict · Cannot assign':'+ Assign to fleet'}</button>` : '') +
     '</div>';
-  return '<div class="ship-profile-page">'+actions+inventory+profileHead(ship,data,skinIndex,artworkSkins,wiki,loadoutModel,artVariant)+
+  return '<div class="ship-profile-page">'+actions+
     '<nav class="ship-profile-nav" aria-label="Ship information sections">' +
     [...(loadoutModel?[['Loadout','#ship-profile-loadout']]:[]),
-      [research?'Research & Statistics':'Statistics','#ship-profile-stats'],['Gear','#ship-profile-gear'],['Skills','#ship-profile-skills'],...(progression?[['Progression','#ship-profile-progress']]:[]),['Acquisition','#ship-profile-acquire']]
+      [research?'Research & Statistics':'Statistics','#ship-profile-stats'],['Gear','#ship-profile-gear'],['Skills','#ship-profile-skills'],['Artwork','#ship-profile-gallery'],...(progression?[['Progression','#ship-profile-progress']]:[]),['Acquisition','#ship-profile-acquire'],['Sources','#ship-profile-sources']]
       .map(([label,href])=>'<button type="button" data-action="profile-jump" data-section="'+E(href.slice(1))+'">'+E(label)+'</button>').join('')+'</nav>'+
     '<div class="ship-profile-layout"><div class="ship-profile-main">'+
+    profileHead(ship,data,wiki,inventory,loadoutModel)+
     (researchModel?renderResearchStats(researchModel,level,ship||data,researchState,researchView):statPanel(data,level,wiki))+
+    '<div class="ship-profile-details">'+(researchModel?renderResearchGear(researchModel)+renderResearchSkills(researchModel):gearPanel(data,wiki,loadoutModel)+skillsPanel(data,wiki))+'</div>'+
     '</div><div class="ship-profile-side">'+
+    '<details id="ship-profile-gallery" open><summary>Artwork &amp; skins</summary>'+artworkPanel(data,skinIndex,artworkSkins,artVariant)+'</details>'+
     acquisitionPanel(data,wiki)+progression+sourcePanel(data,ship,wiki)+
-    '</div></div><div class="ship-profile-details">'+(researchModel?renderResearchGear(researchModel)+renderResearchSkills(researchModel):gearPanel(data,wiki,loadoutModel)+skillsPanel(data,wiki))+'</div>'+(viewerOpen?artworkViewer(data,skinIndex,artworkSkins,artVariant):'')+'</div>';
+    '</div></div>'+(viewerOpen?artworkViewer(data,skinIndex,artworkSkins,artVariant):'')+'</div>';
 }
 

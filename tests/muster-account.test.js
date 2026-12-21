@@ -7,6 +7,7 @@ import {SHIP_GROUPS,EQUIPMENT_IDS,RETROFIT_GROUPS} from '../src/account-identiti
 import {SHIPS,EQUIPMENT} from '../src/catalog.js';
 import {mergeShipCatalog,mergeEquipmentCatalog,normalizeShips} from '../src/remote.js';
 import {readPlans} from '../src/fleet-plans.js';
+import {accountLocks} from './account-locks.js';
 
 const empty=()=>({schemaVersion:1,revision:0,ships:{},equipment:{}});
 function local(raw=null){
@@ -151,13 +152,7 @@ test('account · save validates all fields and the resolved identity before writ
 
 test('account · simultaneous saves admit only the first writer, fallback detects stale data, resets and identical revisions',async()=>{
   const storage=local(),base=readAccount(storage);
-  let queue=Promise.resolve();
-  const locks={request(key,options,fn){
-    assert.equal(key,ACCOUNT_KEY);
-    assert.equal(options.mode,'exclusive');
-    queue=queue.then(fn);
-    return queue;
-  }};
+  const locks=accountLocks();
   const results=await Promise.allSettled(['a','b'].map(id=>change(storage,{copies:[{id}]},{locks,base})));
   assert.deepEqual(results.map(x=>x.status),['fulfilled','rejected']);
   const saved=readAccount(storage);
@@ -167,4 +162,36 @@ test('account · simultaneous saves admit only the first writer, fallback detect
   storage.raw=null;
   await assert.rejects(change(storage,null,{base:saved}),/another tab/);
   assert.equal(storage.writes,1);
+});
+
+test('account · queued tabs with independent stale storage views cannot both commit revision 9',async()=>{
+  const base=JSON.stringify({...empty(),revision:8,equipment:{'33120':{quantity:2}}});
+  const tabs=[local(base),local(base)];
+  const locks=accountLocks();
+  // Neither renderer sees the other write or a storage event during the race.
+  const results=await Promise.allSettled(tabs.map((storage,i)=>
+    change(storage,{copies:[{id:'stable',level:81+i}]},{locks})));
+  assert.deepEqual(results.map(r=>r.status),['fulfilled','rejected']);
+  assert.match(results[1].reason.message,/another tab/);
+  assert.deepEqual(tabs.map(t=>t.writes),[1,0]);
+  assert.equal(tabs[1].raw,base);
+  const saved=JSON.parse(tabs[0].raw);
+  assert.equal(saved.revision,9);
+  assert.equal(saved.ships['40303'].copies[0].level,81);
+  assert.deepEqual(saved.equipment,JSON.parse(base).equipment);
+  tabs[1].raw=tabs[0].raw;
+  await change(tabs[1],{copies:[{id:'stable',level:83}]},{locks});
+  assert.equal(JSON.parse(tabs[1].raw).revision,10);
+});
+
+test('account · a failed writer releases its claim without admitting a queued stale draft',async()=>{
+  const locks=accountLocks(),failed=local(),other=local();
+  failed.setItem=()=>{throw Error('quota');};
+  const entry={copies:[{id:'stable',level:81}]};
+  const [first,second]=await Promise.allSettled([failed,other].map(tab=>change(tab,entry,{locks})));
+  assert.match(first.reason.message,/space/);
+  assert.match(second.reason.message,/another tab/);
+  assert.equal(other.writes,0);
+  await change(other,entry,{locks});
+  assert.equal(other.writes,1);
 });

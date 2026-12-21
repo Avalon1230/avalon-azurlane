@@ -65,6 +65,74 @@
 }
 .ship-roster-portrait:has(.inventory-badge), .equipment-roster-art:has(.inventory-badge) {position:relative}
 .inventory-glyph {display:grid; height:100%; place-items:center; color:#d2e8f7; font-size:16px}
+.account-nav,.reg-tools,.reg-fields {display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.account-nav {margin:0 0 20px;gap:4px;border-bottom:1px solid #345771}
+.account-nav button,.reg-edit {background:transparent;color:#bed6e8;font-weight:650;border:0;padding:10px 12px;min-height:42px}
+.account-nav button {border-bottom:3px solid transparent}
+.account-nav button[aria-current],.account-nav button:hover,.reg-edit:hover {color:var(--aqua);background:#15364b;border-color:var(--aqua)}
+.reg-filters {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr));gap:10px;align-items:end}
+.reg-filters label:first-child {grid-column:span 2}
+.registration label,.copy-progress {display:grid;gap:4px;font-weight:600;font-size:13px;min-width:0}
+.registration label {color:#c5dcec}
+.registration input:not([type=checkbox]),.registration select,#account-file {
+  width:100%;min-width:0;min-height:42px;padding:9px;background:#081729;color:var(--text);border:1px solid #4c718f;border-radius:7px
+}
+.registration input[type=checkbox] {width:20px;height:20px;accent-color:var(--aqua);cursor:pointer;vertical-align:middle}
+.reg-batch {background:linear-gradient(120deg,#123249,#102137);padding:16px;border-radius:12px;border:1px solid #335a72}
+.reg-fields {align-items:end}
+.reg-fields label {flex:1 1 190px;max-width:340px}
+.reg-fields .primary-btn {margin-inline-start:auto}
+.reg-tools {border-top:1px solid #345771;margin-top:12px;padding-top:12px}
+.reg-tools b {color:var(--aqua);font-size:14px;margin-right:auto}
+.reg-return {position:sticky;top:8px;justify-self:end;z-index:5;border:1px solid #52869f;background:#10354a;color:var(--aqua);font-weight:700;border-radius:8px;padding:8px 13px}
+.reg-table {width:100%;border-collapse:collapse;text-align:left;font-size:14px}
+.reg-table th {font-size:12px;color:#a3c1d5;text-transform:uppercase;letter-spacing:.06em}
+.reg-table td,.reg-table th {padding:6px 10px;border-bottom:1px solid #24445b}
+.reg-table :is(th,td):first-child {width:60px;white-space:nowrap;text-align:center}
+.reg-table td:last-child,.reg-table th:last-child {text-align:right}
+.registration small {display:block;color:#a9c4d6;font-size:12px}
+.reg-status {display:grid;grid-auto-columns:minmax(0,1fr);grid-auto-flow:column;gap:10px}
+@media(min-width:701px){.reg-status span>small:first-child {display:none}}
+.reg-table tr:has(:checked),.reg-grid li:has(:checked){background:#134457;box-shadow:inset 3px 0 var(--aqua)}
+.reg-edit {font-size:13px;color:var(--aqua);padding:6px 10px;border:1px solid #37647e;border-radius:6px}
+.reg-grid {display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));list-style:none;gap:12px;margin:0;padding:0}
+.reg-grid li,.roster-inventory {display:flex;flex-direction:column;min-width:0;gap:6px}
+.reg-grid li {font-size:13px;background:#0f2034;padding:9px;border-radius:8px}
+.reg-grid label {display:flex;gap:6px;align-items:center;cursor:pointer;min-height:34px}
+.reg-grid .reg-edit {margin-top:auto}
+.roster-inventory .ship-roster-tile {flex:1}
+.roster-inventory .reg-edit {min-height:36px}
+.copy-progress {grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr));column-gap:12px}
+.review-list {max-height:40dvh;overflow:auto;background:#09192a;padding:10px;font-size:14px}
+.review-list ul {list-style:none;padding:0;margin:0}
+.review-list li {padding:8px;border-bottom:1px solid #345771}
+.review-list summary {color:var(--gold);cursor:pointer}
+.ship-profile-side>details {min-width:0;overflow-wrap:anywhere}
+.ship-profile-side>details>summary {font-size:17px;font-weight:700;color:#dbf3ff;cursor:pointer;line-height:1.5}
+.ship-profile-side>details[open]>summary {margin-bottom:12px}
+#ship-profile-gallery>summary {padding:8px 12px;background:#102339;border:1px solid #31536b;border-radius:10px}
+.ship-profile-left .inventory-panel,.ship-profile-main .ship-profile-details {margin:0}
+.ship-profile-main .ship-profile-details :is(.ship-skills-list,.ship-gear-list){grid-template-columns:minmax(0,1fr)}
+@media(min-width:1100px){
+  .ship-profile-layout {grid-template-columns:minmax(0,1.86fr) minmax(265px,1fr)}
+  .ship-profile-side .ship-art-preview {height:clamp(285px,28vw,455px)}
+  .ship-profile-side .ship-quick-facts {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:700px){
+  .account-nav button {padding:8px;font-size:14px}
+  .reg-filters {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .reg-fields label,.reg-fields .primary-btn {width:100%;max-width:none;flex-basis:100%}
+  .reg-tools b {width:100%}
+  .reg-tools button {flex:1 1 42%;padding:7px;font-size:13px}
+  .reg-table,.reg-table tbody {display:block}
+  .reg-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .reg-table tr {display:grid;grid-template-columns:32px minmax(0,1fr) auto;align-items:center;border-bottom:1px solid #345771;padding:8px 0}
+  .reg-table td,.reg-table td:first-child {padding:4px;border:none;width:auto}
+  .reg-table td:nth-child(3){grid-column:2/-1;grid-row:2}
+  .reg-table td:last-child {grid-column:3;grid-row:1}
+  .reg-status {display:flex;flex-wrap:wrap;font-size:13px}
+  .reg-grid {grid-template-columns:repeat(auto-fill,minmax(125px,1fr))}
+}
 @media(max-width:1000px) {
   .account-metrics {grid-template-columns:repeat(2,minmax(0,1fr))}
   .account-metrics div {padding:14px}
