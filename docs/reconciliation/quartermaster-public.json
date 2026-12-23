@@ -1,0 +1,509 @@
+{
+  "operation": "QUARTERMASTER",
+  "result": "PASS",
+  "acceptance": "PASS — accepted in production",
+  "site": "https://avalon1230.github.io/avalon-azurlane/",
+  "production": "22eaeb078272ea47b1dfbd8d1b36ef979b278090",
+  "candidate": "ee720ac176f90eed698c0573f0d8e2906071e712",
+  "tree": "a752fd61baa94b48e06b6ab850f8179e68584716",
+  "build": {
+    "version": "0.8.20",
+    "status": "released",
+    "fingerprint": "6f5c80f293cff04d080f74269a942d1234b9b395ff436f52b9188d451828c17a"
+  },
+  "releaseMetadataDate": "2026-12-19",
+  "productionDateManila": "2026-12-22",
+  "authorization": "https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7922209999",
+  "qa": "https://github.com/Avalon1230/avalon-azurlane/pull/46#pullrequestreview-6445870812",
+  "mainCI": {
+    "run": 50868152970,
+    "jobs": [
+      {
+        "id": 157007632922,
+        "name": "viewport",
+        "result": "success"
+      },
+      {
+        "id": 157007633564,
+        "name": "check",
+        "result": "success"
+      }
+    ],
+    "passed": 507,
+    "failed": 0,
+    "skipped": 0
+  },
+  "pages": {
+    "run": 50868150111,
+    "jobs": [
+      {
+        "id": 157007635715,
+        "name": "build",
+        "result": "success"
+      },
+      {
+        "id": 157008081797,
+        "name": "report-build-status",
+        "result": "success"
+      },
+      {
+        "id": 157008081991,
+        "name": "deploy",
+        "result": "success"
+      }
+    ]
+  },
+  "integrity": {
+    "passed": true,
+    "manifestMatches": 104,
+    "manifestCount": 104,
+    "generatedMatches": 2,
+    "generatedCount": 2,
+    "manifestFingerprint": "6f5c80f293cff04d080f74269a942d1234b9b395ff436f52b9188d451828c17a",
+    "publicFingerprint": "6f5c80f293cff04d080f74269a942d1234b9b395ff436f52b9188d451828c17a",
+    "totalPublicBytes": 3032781,
+    "method": "HTTPS GET with default TLS verification, no redirects, no-store, identity encoding. Byte comparison to approved Git blobs in the identical production tree. SHA-256 on raw content. Fingerprints use SHA-256 of JSON.stringify in manifest order, once with declared hashes and again with independently measured public hashes.",
+    "completedUTC": "2026-12-21T18:35:44.015Z",
+    "artifacts": [
+      {
+        "path": "data/deployment.json",
+        "publicSHA256": "d1f5500bb60279b95094687a8dfc253a72eb0c842ab5e094bb9d7d4795548307"
+      },
+      {
+        "path": "src/release-data.js",
+        "publicSHA256": "be815204293d22dc1d369faa68917bd31fe53bb1dddc12a71e3305f38aa71b29"
+      }
+    ]
+  },
+  "method": "Fresh persistent Chrome directory per width on public Pages with no network interception. Synthetic data only. Eight exact storage strings compared before reload, after reload and after browser relaunch. Public BUILD and footer checked on both launches. Confirmed fleet and loadout in UI. Five paired drafts per width queued behind an exclusive Web Lock. Counted successful native writes, compared both exact account strings with the expected mutation and all seven other strings, checked losing form and hit-tested alert top and bottom.",
+  "trials": 15,
+  "browsers": [
+    {
+      "chrome": "159.0.8154.112",
+      "started": "2026-12-21T18:38:42.339Z",
+      "finished": "2026-12-21T18:39:02.757Z",
+      "width": 320,
+      "layout": {
+        "primary": 292,
+        "total": 292,
+        "stacked": true,
+        "gap": 17
+      },
+      "art": [
+        [
+          1500,
+          1250
+        ]
+      ],
+      "footer": "v0.8.20",
+      "sections": [
+        "Overview",
+        "Archives",
+        "My Dock",
+        "Research",
+        "Equipment",
+        "Backup & Restore"
+      ],
+      "verifiedGroups": 907,
+      "inverseScope": [
+        "970112",
+        "970111",
+        "970110",
+        "970102",
+        "970107",
+        "970103",
+        "970101",
+        "970106",
+        "970108",
+        "970114",
+        "970104",
+        "970115",
+        "970113",
+        "970105",
+        "970109"
+      ],
+      "ownership": true,
+      "batchLevel": 118,
+      "equipmentQuantity": 4,
+      "staleRestoreBlocked": true,
+      "additiveRestore": true,
+      "copyProgress": true,
+      "storageHashes": {
+        "avalon.azurlane.account.v1": "562da0819fd6ff8078215b92cf23626e5bf640e82e7a247b1d9c80f7ebd8cf3e",
+        "avalon.azurlane.loadouts.v1": "1d6ce261009efbc876ff45184c9f7047fbfe4f87f44182c43a703016ec4b2f6d",
+        "avalon.azurlane.plans.v1": "a3c41f820ab9371335bbf52958998c59f4eb3dd93b8e9b747f25e5cd6e88fd8d",
+        "avalon.azurlane.suggest.v1": "f8d1a2c4e561cfa9e651c79d07acec85a11eb7cf842deaf1e903056420801f59",
+        "avalon.azurlane.tiers.v1": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "avalon.bridge.sidebar.v1": "691661b386fd34d08d9e14f20e3a4dffa5d74f03492e3a7ce8a6e648d25a28a3",
+        "avalon.chronicle.filters.v1": "5ac404326587702e64c40c3ba1e280bf4320fc9a7438433e1d2a2a48b3f4ba4d",
+        "avalon.research.v1": "0368b2fa0f67842f7fdb521ecfc7c0072e6dba6bd694cfa1497843f834e98e83"
+      },
+      "reload": true,
+      "browserRestart": true,
+      "fleet": "campaign mob vanguard-1 lyc-80110",
+      "loadout": "80110 general 3 fer-91420",
+      "errors": [],
+      "leaks": [],
+      "races": [
+        {
+          "round": 0,
+          "baseRevision": 14,
+          "successfulWrites": 1,
+          "winner": 82,
+          "losingDraft": 81,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 1,
+          "baseRevision": 15,
+          "successfulWrites": 1,
+          "winner": 84,
+          "losingDraft": 83,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 2,
+          "baseRevision": 16,
+          "successfulWrites": 1,
+          "winner": 86,
+          "losingDraft": 85,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 3,
+          "baseRevision": 17,
+          "successfulWrites": 1,
+          "winner": 88,
+          "losingDraft": 87,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 4,
+          "baseRevision": 18,
+          "successfulWrites": 1,
+          "winner": 90,
+          "losingDraft": 89,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        }
+      ],
+      "supplement": {
+        "width": 320,
+        "art": [
+          1500,
+          1250
+        ],
+        "method": "Separate sequential stale draft, one peer save, no overlapping writes",
+        "alert": "Account changed in another tab. Review the latest records before editing again.",
+        "draft": 81,
+        "peer": 82,
+        "footer": "v0.8.20"
+      }
+    },
+    {
+      "chrome": "159.0.8154.112",
+      "started": "2026-12-21T18:38:42.339Z",
+      "finished": "2026-12-21T18:39:02.746Z",
+      "width": 390,
+      "layout": {
+        "primary": 362,
+        "total": 362,
+        "stacked": true,
+        "gap": 17
+      },
+      "art": [
+        [
+          1500,
+          1250
+        ]
+      ],
+      "footer": "v0.8.20",
+      "sections": [
+        "Overview",
+        "Archives",
+        "My Dock",
+        "Research",
+        "Equipment",
+        "Backup & Restore"
+      ],
+      "verifiedGroups": 907,
+      "inverseScope": [
+        "970112",
+        "970111",
+        "970110",
+        "970102",
+        "970107",
+        "970103",
+        "970101",
+        "970106",
+        "970108",
+        "970114",
+        "970104",
+        "970115",
+        "970113",
+        "970105",
+        "970109"
+      ],
+      "ownership": true,
+      "batchLevel": 118,
+      "equipmentQuantity": 4,
+      "staleRestoreBlocked": true,
+      "additiveRestore": true,
+      "copyProgress": true,
+      "storageHashes": {
+        "avalon.azurlane.account.v1": "bab205f4cf2366fc45526dcfd20379d953b866755eed9aaa587decda604d489a",
+        "avalon.azurlane.loadouts.v1": "1d6ce261009efbc876ff45184c9f7047fbfe4f87f44182c43a703016ec4b2f6d",
+        "avalon.azurlane.plans.v1": "a3c41f820ab9371335bbf52958998c59f4eb3dd93b8e9b747f25e5cd6e88fd8d",
+        "avalon.azurlane.suggest.v1": "f8d1a2c4e561cfa9e651c79d07acec85a11eb7cf842deaf1e903056420801f59",
+        "avalon.azurlane.tiers.v1": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "avalon.bridge.sidebar.v1": "691661b386fd34d08d9e14f20e3a4dffa5d74f03492e3a7ce8a6e648d25a28a3",
+        "avalon.chronicle.filters.v1": "5ac404326587702e64c40c3ba1e280bf4320fc9a7438433e1d2a2a48b3f4ba4d",
+        "avalon.research.v1": "0368b2fa0f67842f7fdb521ecfc7c0072e6dba6bd694cfa1497843f834e98e83"
+      },
+      "reload": true,
+      "browserRestart": true,
+      "fleet": "campaign mob vanguard-1 lyc-80110",
+      "loadout": "80110 general 3 fer-91420",
+      "errors": [],
+      "leaks": [],
+      "races": [
+        {
+          "round": 0,
+          "baseRevision": 14,
+          "successfulWrites": 1,
+          "winner": 82,
+          "losingDraft": 81,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 1,
+          "baseRevision": 15,
+          "successfulWrites": 1,
+          "winner": 84,
+          "losingDraft": 83,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 2,
+          "baseRevision": 16,
+          "successfulWrites": 1,
+          "winner": 86,
+          "losingDraft": 85,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 3,
+          "baseRevision": 17,
+          "successfulWrites": 1,
+          "winner": 88,
+          "losingDraft": 87,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 4,
+          "baseRevision": 18,
+          "successfulWrites": 1,
+          "winner": 90,
+          "losingDraft": 89,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        }
+      ],
+      "supplement": {
+        "width": 390,
+        "art": [
+          1500,
+          1250
+        ],
+        "method": "Separate sequential stale draft, one peer save, no overlapping writes",
+        "alert": "Account changed in another tab. Review the latest records before editing again.",
+        "draft": 81,
+        "peer": 82,
+        "footer": "v0.8.20"
+      }
+    },
+    {
+      "chrome": "159.0.8154.112",
+      "started": "2026-12-21T18:38:42.339Z",
+      "finished": "2026-12-21T18:38:59.155Z",
+      "width": 1280,
+      "layout": {
+        "primary": 592.78125,
+        "total": 928.5,
+        "stacked": false,
+        "gap": 17
+      },
+      "art": [
+        [
+          1699,
+          1416
+        ]
+      ],
+      "footer": "v0.8.20",
+      "sections": [
+        "Overview",
+        "Archives",
+        "My Dock",
+        "Research",
+        "Equipment",
+        "Backup & Restore"
+      ],
+      "verifiedGroups": 907,
+      "inverseScope": [
+        "970112",
+        "970111",
+        "970110",
+        "970102",
+        "970107",
+        "970103",
+        "970101",
+        "970106",
+        "970108",
+        "970114",
+        "970104",
+        "970115",
+        "970113",
+        "970105",
+        "970109"
+      ],
+      "ownership": true,
+      "batchLevel": 118,
+      "equipmentQuantity": 4,
+      "staleRestoreBlocked": true,
+      "additiveRestore": true,
+      "copyProgress": true,
+      "storageHashes": {
+        "avalon.azurlane.account.v1": "4782ed678de14be6978cea7cd23826430fab3a6d64b556b97a657d0ab4192b0b",
+        "avalon.azurlane.loadouts.v1": "1d6ce261009efbc876ff45184c9f7047fbfe4f87f44182c43a703016ec4b2f6d",
+        "avalon.azurlane.plans.v1": "a3c41f820ab9371335bbf52958998c59f4eb3dd93b8e9b747f25e5cd6e88fd8d",
+        "avalon.azurlane.suggest.v1": "f8d1a2c4e561cfa9e651c79d07acec85a11eb7cf842deaf1e903056420801f59",
+        "avalon.azurlane.tiers.v1": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "avalon.bridge.sidebar.v1": "691661b386fd34d08d9e14f20e3a4dffa5d74f03492e3a7ce8a6e648d25a28a3",
+        "avalon.chronicle.filters.v1": "5ac404326587702e64c40c3ba1e280bf4320fc9a7438433e1d2a2a48b3f4ba4d",
+        "avalon.research.v1": "0368b2fa0f67842f7fdb521ecfc7c0072e6dba6bd694cfa1497843f834e98e83"
+      },
+      "reload": true,
+      "browserRestart": true,
+      "fleet": "campaign mob vanguard-1 lyc-80110",
+      "loadout": "80110 general 3 fer-91420",
+      "errors": [],
+      "leaks": [],
+      "races": [
+        {
+          "round": 0,
+          "baseRevision": 14,
+          "successfulWrites": 1,
+          "winner": 82,
+          "losingDraft": 81,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 1,
+          "baseRevision": 15,
+          "successfulWrites": 1,
+          "winner": 84,
+          "losingDraft": 83,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 2,
+          "baseRevision": 16,
+          "successfulWrites": 1,
+          "winner": 86,
+          "losingDraft": 85,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 3,
+          "baseRevision": 17,
+          "successfulWrites": 1,
+          "winner": 88,
+          "losingDraft": 87,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        },
+        {
+          "round": 4,
+          "baseRevision": 18,
+          "successfulWrites": 1,
+          "winner": 90,
+          "losingDraft": 89,
+          "alertInViewport": true,
+          "draftPreserved": true,
+          "unrelatedRecordsPreserved": true,
+          "bothTabsExactBytes": true
+        }
+      ],
+      "supplement": {
+        "width": 1280,
+        "art": [
+          1500,
+          1250
+        ],
+        "method": "Separate sequential stale draft, one peer save, no overlapping writes",
+        "alert": "Account changed in another tab. Review the latest records before editing again.",
+        "draft": 81,
+        "peer": 82,
+        "footer": "v0.8.20"
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic desktop Chrome viewports, no personal account or physical device tests. Sampled profile artwork only. Five collaboration logos throttled in main CI. Existing combat comparison caveat remains.",
+    "Web Locks protect cooperating writers in supported browsers. No cross-device synchronization.",
+    "Restore is additive. Local conflicts and unresolved identities remain untouched. Backup files are unencrypted.",
+    "Personal skill levels and form-specific progression legality remain deferred. Progression is self-reported and does not certify combat effects. Issue #39 remains open. TACTICIAN deferred."
+  ],
+  "evidence": "QUARTERMASTER-v0.8.20-production-22eaeb0.zip",
+  "visualEvidence": "The original 390 px conflict frame caught scrolling. See 390/stale-draft-390.png for the settled alert and retained level 81 after a sequential peer save of 82. This separate demonstration is excluded from the 15 overlapping trials. Each report.json contains actual queued-trial traces. Use decoded-art screenshots for loaded artwork.",
+  "fixtureNotes": "An initial synthetic scenario did not select Campaign. Explicitly changing theater cleared the scenario by design. Final runs used en-campaign-304 and inspected the active mode without changing it. Both copies were retained and the first was edited. Setup attempts ended before any overlapping writes.",
+  "independentReview": {
+    "url": "https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7955324989",
+    "pagesArtifact": "17466497329",
+    "matched": 104,
+    "mismatches": 0,
+    "fingerprint": "6f5c80f293cff04d080f74269a942d1234b9b395ff436f52b9188d451828c17a",
+    "scope": "The reviewer verified the merge and candidate trees, CI and Pages logs, and hashed all 104 files in the Pages artifact. Direct public HTTP checks, full Chrome restart and 15 public-origin races rely on developer evidence. The reviewer could not fetch the site or rehash the local handoff and ZIP.",
+    "localHandoff": "241c4860a5ab61352be215483dc8dfdaa6f80b05",
+    "localZipSHA256": "42ae5855597f23191ff7180a46031c21bd1f88f55cff98ecadaa68948a739a08"
+  }
+}

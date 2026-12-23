@@ -1,12 +1,21 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 19, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 23, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
 ## Current release — v0.8.20 (2026-12-19, Commander-approved)
 
 Released on 2026-12-19; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7854788860).
 
 - **Delivered:** Operation QUARTERMASTER — Account management and interface intelligence. See the current [changelog](../CHANGELOG.md).
+- Commander authorized the [production merge](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7922209999) after [corrective QA](https://github.com/Avalon1230/avalon-azurlane/pull/46#pullrequestreview-6445870812). [PR #46](https://github.com/Avalon1230/avalon-azurlane/pull/46) reached production December 22, 2026 (Manila). The release metadata retains December 19.
+- Main commit `22eaeb078272ea47b1dfbd8d1b36ef979b278090` and certified candidate `ee720ac176f90eed698c0573f0d8e2906071e712` share tree `a752fd61baa94b48e06b6ab850f8179e68584716`. [Main CI](https://github.com/Avalon1230/avalon-azurlane/actions/runs/50868152970) passed both jobs with 507 tests. [Pages](https://github.com/Avalon1230/avalon-azurlane/actions/runs/50868150111) succeeded.
+- [Public verification](reconciliation/quartermaster-public.json) passed for all 104 manifest files and both generated artifacts. The footer reads `v0.8.20`. Fingerprint `6f5c80f293cff04d080f74269a942d1234b9b395ff436f52b9188d451828c17a`.
+- Fresh synthetic Chrome profiles at 320, 390 and 1280 px retained all eight stored values across reload and browser restart. All 15 overlapping saves produced one write, an intact losing draft, a visible conflict and identical account bytes in both tabs. See [R1 investigation and limitations](reconciliation/quartermaster.md).
+- [Independent production acceptance](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7955324989) passed. The reviewer checked Git trees, CI and deployment logs, rehashed all 104 files in Pages artifact `17466497329` and confirmed the fingerprint. The reviewer could not access the public site or rehash the local handoff and ZIP. Direct HTTP checks, Chrome restart and the 15 public trials rely on developer evidence.
+- Keep [Issue #39](https://github.com/Avalon1230/avalon-azurlane/issues/39) open. TACTICIAN and personal skill levels remain deferred.
+
+### Earlier finalization record
+
 - [Independent implementation QA](https://github.com/Avalon1230/avalon-azurlane/pull/46#pullrequestreview-6414004311) passed at `bf02d913f78d5e1057e11ee3a0e1c30a0ffbf6ab`. Commander approval covers finalization only. Regular ChatGPT retains independent release-state QA and production release responsibility. Check CI on the finalized head of [PR #46](https://github.com/Avalon1230/avalon-azurlane/pull/46) before review. Merge and deployment require separate authorization. Issue #39 remains open and TACTICIAN remains deferred.
 - **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
 
