@@ -1178,3 +1178,6 @@
 #gear-results li{padding:12px;border-radius:7px;background:var(--surface2)}
 #gear-results strong{display:block}
 #gear-results em{color:var(--gold)}
+#gear-results .swap-impact{white-space:pre-line;color:var(--gold)}
+#gear-results small{display:block;margin-top:6px}
+#gear-results button{white-space:normal;overflow-wrap:anywhere;max-width:100%}

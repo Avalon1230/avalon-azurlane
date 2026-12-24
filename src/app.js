@@ -1,4 +1,4 @@
-import {gearPanel,planGear,gearResults} from './tactician.js';
+import {gearPanel,planGear,gearResults,swapReport} from './tactician.js';
 import {FORGE_GEAR} from './forge-data.js';
 import {renderForgeDossier,renderGearLabPicker,renderGearLevel,renderRecipeResult} from './forge-view.js';
 import { researchShip, researchSelection, readResearchState, saveResearchState, missionCountdown, countdownLabel } from './research-ships.js';
@@ -468,11 +468,11 @@ function invalidateAccountPreview(){
   state.suggestPreview=null;
   if(state.page==='fleet')notify('Account records changed. Generate a new preview.');
 }
-function suggestionInputs(){
+function suggestionInputs(account=undefined){
   const {modeId,suggestOptions:options}=state;
   const workspace=currentPlan();
   const scenario=(SCENARIOS[modeId].find(item=>item.id===options.scenario)??SCENARIOS[modeId][0]).id;
-  const snapshot=state.suggestConfirmed?accountSnapshot():null;
+  const snapshot=state.suggestConfirmed?(account??accountSnapshot()):null;
   const confirmed=snapshot?confirmedRoster(SHIPS,workspace,snapshot,accountShipId):null;
   const {ownedOnly,ownedIds}=options;
   // Re-read on Apply even before a storage event arrives. The raw value also
@@ -702,7 +702,31 @@ function observeEquipmentRosterScroll() {
 function resetEquipmentBatch() {
   state.gearVisibleCount=EQUIPMENT_ROSTER_BATCH_SIZE;
 }
+// Any application render replaces the planner DOM. Keep a private, detached
+// result and compare the bytes even before another tab's storage event arrives.
+let gearView=null;
+function invalidateGear(message){
+  gearView=null;
+  const output=document.getElementById('gear-results');
+  if(output)output.textContent=message;
+}
+function gearStamp(){
+  return JSON.stringify([readPlanStorage(),localStorage.getItem(suggestStorageKey),
+    localStorage.getItem(loadoutStorageKey),localStorage.getItem(ACCOUNT_KEY),
+    currentPlan(),state.suggestOptions,state.suggestConfirmed,state.suggestPreview?.plan,
+    document.getElementById('gear-armor')?.value]);
+}
+function currentGear(){
+  if(!gearView)return false;
+  try{if(gearView.stamp===gearStamp())return true;}catch{ /* storage changed or unavailable */ }
+  invalidateGear('Inputs changed. Run the plan again.');
+  return false;
+}
+window.addEventListener('pageshow',currentGear);
+window.addEventListener('focus',currentGear);
+document.addEventListener('visibilitychange',currentGear);
 function render() {
+  gearView=null;
   // Feed refreshes should leave the current disclosure and keyboard position intact.
   const dossier=state.page==='fleet'?document.querySelector('[data-encounter]'):null;
   const focused=dossier?.contains(document.activeElement)?document.activeElement:null;
@@ -825,7 +849,9 @@ function handleAction(target) {
   if (action === 'suggest-generate') {
     try {
       const {input,signature}=suggestionInputs();
-      state.suggestPreview={...suggestFleet(input),baseSignature:signature};
+      let preferenceBytes;
+      try{preferenceBytes=localStorage.getItem(suggestStorageKey);}catch{ /* temporary preview */ }
+      state.suggestPreview={...suggestFleet(input),baseSignature:signature,preferenceBytes};
       render();
       $('.suggest-result-head')?.focus();
       notify('Suggested formations are ready for review.');
@@ -1091,7 +1117,7 @@ function handleAction(target) {
   }
   if (action === 'navigate'){go(page);$('#app-content').focus({preventScroll:true});return;}
   if (action === 'open-mode') { selectTheater(mode); return go('fleet'); }
-  if (action === 'add-ship') { state.suggestPreview=null;
+  if (action === 'add-ship') {
     const item = SHIP_MAP.get(ship);
     if (item?.ambiguous) return notify('Identity conflict. This ship cannot be assigned until its catalog ID is unique.');
     const location = findFirstVacancy(currentPlan(), item);
@@ -1106,34 +1132,56 @@ function handleAction(target) {
   }
   if (action === 'close-picker') return closePicker();
   if (action === 'place-ship' || action === 'clear-slot') {
-    state.suggestPreview=null;
     const {fleetId,slotId} = state.picker;
     const nextId=action==='place-ship'?ship:null;
     const issue=assignmentIssues(currentPlan()).find(row=>row.fleet===fleetId && row.slot===slotId);
     if (issue && !window.confirm(`${nextId?'Replace':'Remove'} ${issue.id} in ${FLEET_BLUEPRINTS[fleetId].name}? This changes the reserved slot.`)) return;
     return savePlan(plan=>assignShip(plan,fleetId,slotId,nextId),nextId?'Ship assigned.':'Assignment removed.');
   }
-  if (action === 'reset-plan') { state.suggestPreview=null;
+  if (action === 'reset-plan') {
     if (!window.confirm(`Clear all ${selectedMode().name} assignments? This only affects this browser.`)) return;
     return savePlan(()=>createWorkspace(state.modeId),'Plan cleared.');
   }
+  if(action==='gear-swap'){
+    if(!currentGear())return;
+    const message=swapReport(gearView.result,Number(target.dataset.row));
+    if(currentGear()){
+      document.querySelectorAll('.swap-impact').forEach(el=>el.textContent='');
+      target.nextElementSibling.textContent=message;
+    }
+    return;
+  }
   if(action==='plan-owned'||action==='plan-free'){
     const output=document.getElementById('gear-results');
+    invalidateGear('');
     const armor=document.getElementById('gear-armor').value;
     const plan=state.suggestPreview?.plan??currentPlan();
     const options={owned:action==='plan-owned',armor,preview:!!state.suggestPreview};
-    let saved;
+    let stamp,saved,snapshot;
     try{
-      if(state.plans.warning||readPlanStorage()!==state.plans.raw)throw Error();
-      saved=JSON.parse(localStorage.getItem(loadoutStorageKey)??'{}');
+      stamp=gearStamp();
+      const [plans,preferences,picks,account]=JSON.parse(stamp);
+      if(state.plans.warning||plans!==state.plans.raw)throw Error();
+      snapshot=readAccount({getItem:()=>account});
+      if(state.suggestPreview&&(state.suggestPreview.baseSignature!==suggestionInputs(snapshot).signature||
+        state.suggestPreview.preferenceBytes!==preferences)){
+        invalidateGear('Suggestion changed. Generate it again.');
+        return;
+      }
+      saved=JSON.parse(picks??'{}');
       if(!saved||typeof saved!=='object'||Array.isArray(saved))throw Error();
+      if(gearStamp()!==stamp)throw Error();
     }catch{
-      output.textContent='Check saved plans and loadouts, then reload before planning gear.';
+      invalidateGear('Check saved plans and loadouts, then reload before planning gear.');
       output.focus();return;
     }
-    output.innerHTML=assignmentIssues(plan).some(x=>x.conflict)
-      ?'Resolve formation conflicts before planning gear.'
-      :gearResults(planGear({plan,identities,saved,snapshot:accountSnapshot(),...options}),options);
+    if(assignmentIssues(plan).some(x=>x.conflict)){
+      output.textContent='Resolve formation conflicts before planning gear.';
+    }else{
+      const result=planGear({plan,identities,saved,snapshot,...options});
+      gearView=Object.freeze({stamp,result});
+      if(currentGear())output.innerHTML=gearResults(result,options);
+    }
     output.focus();return;
   }
   if (action === 'export-plan') {
@@ -1202,7 +1250,7 @@ document.addEventListener('change', event => {
       document.getElementById('forge-level-readout').innerHTML=renderGearLevel(item,Number(event.target.value));
       return;
     }
-  if(event.target.id==='gear-armor'){document.getElementById('gear-results').textContent='Run again for this armor.';return;}
+  if(event.target.id==='gear-armor'){invalidateGear('Run again for this armor.');return;}
   const eventField=event.target.dataset.eventFilter;
   if(eventField&&state.page==='events'){
     if(eventField==='occurrence'){eventState.occurrenceId=event.target.value;refreshEventView();}
@@ -1455,8 +1503,14 @@ async function syncData() {
 }
 window.addEventListener('storage',event=>{
   if(event.key===loadoutStorageKey&&state.page==='fleet'){
-    const output=document.getElementById('gear-results');
-    if(output)output.textContent='Saved picks changed. Run the plan again.';
+    invalidateGear('Saved picks changed. Run the plan again.');
+  }
+  if(event.key===suggestStorageKey){
+    state.suggestPreview=null;
+    if(state.page==='fleet'){
+      render();
+      invalidateGear('Suggestion settings changed in another tab. Review local settings and run again.');
+    }
   }
   if(event.key!==ACCOUNT_KEY&&event.key!==null)return;
   registration.selected.clear();

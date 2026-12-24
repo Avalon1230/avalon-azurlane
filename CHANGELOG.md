@@ -6,6 +6,7 @@ All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates a
 
 Unreleased; Operation TACTICIAN
 
+- Reassign scarce gear across fleets to preserve saved choices and fill gaps. Check a swap to see released equipment, displaced picks and the revised slot count. Changes to planning inputs clear the results.
 - Preview surface gear across fleets with shared quantities, saved-pick conflict explanations, swaps and reference gun estimates.
 
 ## [0.8.21] - 2026-12-24

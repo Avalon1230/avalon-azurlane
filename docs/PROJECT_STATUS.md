@@ -4,7 +4,9 @@ _Last updated December 24, 2026 (Asia/Manila). This is the permanent cross-conve
 
 ## Active development — v0.9.0 (unreleased)
 
-TACTICIAN milestone 1 adds a read-only surface gear preview to Fleet Lab. [Test plan and limits](FLEET_SUGGESTIONS.md#tactician-gear-preview). Keep #39 open. Independent implementation review and separate finalization and release decisions remain pending.
+[PR #48](https://github.com/Avalon1230/avalon-azurlane/pull/48) continues from the [independent milestone 1 review](https://github.com/Avalon1230/avalon-azurlane/pull/48#pullrequestreview-6492455441) at 1f7a0b3b6b6d739bdde14bd29fce5002b33f8ef5. Milestone 2 adds bounded allocation, one-swap impact checks and freshness guards across all four OpSi surface fleets. No storage changes. The four-slot regression improves from three fills to four. The 120-slot synthetic case and 300 small exhaustive comparisons cover the solver. [Method, test plan and rollback](FLEET_SUGGESTIONS.md#tactician-gear-preview). Check the PR for exact-head CI and screenshots.
+
+Keep [#39](https://github.com/Avalon1230/avalon-azurlane/issues/39) open. Next, validate scenario-specific timing and skill interactions against pinned evidence. Personal Dev/Fate calculations and battle outcomes remain unverified. Weekly regional intake stays independent. The December 24 recheck found no urgent new deadline correction. Separate independent QA, finalization and Commander release decisions remain pending.
 
 ## Current release — v0.8.21 (2026-12-24)
 

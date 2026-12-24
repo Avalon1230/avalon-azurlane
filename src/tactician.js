@@ -1,3 +1,4 @@
+import {CLIENT_URL} from './forge.js';
 import {FORGE_GEAR} from './forge-data.js';
 import {FLEET_BLUEPRINTS} from './catalog.js';
 import {escapeHtml as E} from './domain.js';
@@ -7,45 +8,8 @@ import {verifiedShipSlots,candidatesForSlot} from './loadout-intelligence.js';
 import {compareSlot} from './combat-evaluate.js';
 import {researchShip} from './research-ships.js';
 
-// One ledger for the entire formation. Only selected items consume copies.
-// Stable sorting preserves fleet/position order on ties.
-export function distribute(rows,stock){
-  const auxiliaries=new Set(),remaining=new Map(stock),limits=new Map(),uses=new Map();
-  const available=(row,item)=>item&&(!stock||remaining.get(item.sourceId)>0)&&
-    (!item.equipLimit||!limits.get(row.group)?.has(item.equipLimit));
-  function reserve(row,item){
-    if(!available(row,item))return;
-    row.selected=item;
-    if(row.kind==='auxiliary')auxiliaries.add(row.group+'/'+item.sourceId);
-    if(stock)remaining.set(item.sourceId,remaining.get(item.sourceId)-1);
-    if(!limits.has(row.group))limits.set(row.group,new Set());
-    if(item.equipLimit)limits.get(row.group).add(item.equipLimit);
-    if(!uses.has(item.sourceId))uses.set(item.sourceId,[]);
-    uses.get(item.sourceId).push(row.position);
-  }
-  for(const row of rows){
-    if(!row.saved)continue;
-    const item=row.candidates.find(x=>x.id===row.saved);
-    reserve(row,item);
-    if(!row.selected)row.warning=!item?'Saved pick unavailable or incompatible':
-      stock&&!stock.has(item.sourceId)?'Saved quantity unknown':
-      stock&&stock.get(item.sourceId)===0?'Saved quantity zero':
-      stock&&!remaining.get(item.sourceId)?'Saved copy used by '+uses.get(item.sourceId).join(', '):
-      'Saved pick shares a limit group';
-  }
-  const pending=rows.filter(row=>!row.selected);
-  for(const row of pending)row.options=row.candidates.filter(item=>available(row,item));
-  pending.sort((a,b)=>a.options.length-b.options.length);
-  const distinct=(row,item)=>row.kind!=='auxiliary'||!auxiliaries.has(row.group+'/'+item.sourceId);
-  for(const row of pending)reserve(row,row.options.find(item=>available(row,item)&&distinct(row,item)));
-  for(const row of rows){
-    row.alternative=row.candidates.find(item=>item!==row.selected&&available(row,item)&&distinct(row,item));
-    if(!row.selected)row.gap=!row.candidates.length?'No matching pinned gear loaded':
-      stock&&row.candidates.every(x=>!stock.has(x.sourceId))?'Record quantities in Account':
-      'Check stock, repeat auxiliaries and limit groups';
-  }
-  return rows;
-}
+import {allocate,distribute,replacement} from './gear-allocation.js';
+export {distribute};
 
 export function planGear({plan,identities,snapshot,saved,owned,armor}){
   if(owned&&snapshot.error)return {error:'Account unavailable. Check your backup before editing inventory.'};
@@ -81,7 +45,7 @@ export function planGear({plan,identities,snapshot,saved,owned,armor}){
         const kind=s.categories.includes('Auxiliary')?'auxiliary':'weapon';
         const candidates=candidatesForSlot(ship,{...s,kind},gear,mode);
         const pick=saved?.[group]?.[mode]?.[s.index];
-        return {...s,kind,candidates,group,mode,position,saved:typeof pick==='string'?pick:null};
+        return {...s,kind,candidates,group,mode,position,fleet,slot,saved:typeof pick==='string'?pick:null};
       });
       rows.push(...slots);
       models.push({sourceId:group,mode,slots,position});
@@ -100,7 +64,8 @@ export function planGear({plan,identities,snapshot,saved,owned,armor}){
       }
     }
   }
-  return {models,skipped,total:rows.length,filled:rows.filter(r=>r.selected).length};
+  const unlimited=owned?allocate(rows,null):null;
+  return {models,skipped,rows,stock,unlimited:unlimited?.picks.size,limited:unlimited?.limited||rows.some(r=>r.limited),total:rows.length,filled:rows.filter(r=>r.selected).length};
 }
 
 export function gearPanel(){
@@ -112,16 +77,32 @@ export function gearPanel(){
     <div id="gear-results" tabindex="-1" ></div></details>`;
 }
 
-function describe(row){
+export function swapReport(result,index){
+  const row=result.rows[index];
+  if(!row?.alternative)return '';
+  const {released,changes,limited,filled}=replacement(result.rows,result.stock,row,row.alternative);
+  const lines=[released?'Releases '+released.name+'.':'Fills this empty slot.',
+    filled+'/'+result.total+' filled after this change.'];
+  if(released&&released.id===row.saved)lines.push('Replaces your saved pick here.');
+  for(const change of changes){
+    lines.push(change.position+' · slot '+(change.index+1)+' · '+(change.from?.name??'Empty')+' → '+
+      (change.to?.name??'Empty')+(change.lostSaved?' (saved pick displaced)':''));
+  }
+  if(!changes.length)lines.push('All other assignments stay in place.');
+  if(limited)lines.push('Search limit reached. Other arrangements may exist.');
+  return lines.join('\n');
+}
+
+function describe(row,number){
   const pair=row.estimates;
   const estimate=pair?'Estimated cycles '+pair.map(x=>x.cycle.toFixed(2)+'s').join(' vs ')+
     ' · firings in 60s '+pair.map(x=>x.activations).join(' vs ')+
     ' · direct damage in 60s '+pair.map(x=>Math.round(x.directTotal)).join(' vs '):
     row.selected&&row.kind==='weapon'?'Combat comparison unknown':'';
   return `<li>${row.index+1} · ${E(row.type)} — <strong>${E(row.selected?.name||row.gap)}</strong>
-    ${row.selected?.id===row.saved?'(saved)':''}${row.warning?'<br><em>'+E(row.warning)+'</em>':''}
-    ${row.alternative?'<br>Swap option · '+E(row.alternative.name):''}
-    ${estimate?'<br>'+E(estimate):''}</li>`;
+    ${row.selected&&row.selected.id===row.saved?'(saved)':''}${row.warning?'<br><em>'+E(row.warning)+'</em>':''}
+    ${row.alternative?'<button type="button" data-action="gear-swap" data-row="'+number+'">Check swap · '+E(row.alternative.name)+'</button><div class="swap-impact" role="status"></div>':''}
+    ${estimate?'<small>'+E(estimate)+'</small>':''}</li>`;
 }
 
 export function gearResults(result,{owned,armor,preview}){
@@ -129,10 +110,15 @@ export function gearResults(result,{owned,armor,preview}){
   const {total,filled,models,skipped}=result;
   return `<h3>${preview?'Suggested':'Current'} formation · ${owned?'Reported inventory':'Theoretical'} · ${filled}/${total} slots filled</h3>
   ${!total?'<p>Assign eligible surface ships or generate a suggestion first.</p>':''}
-  <p>Read-only. Saved picks first, then slots with fewer options. Automatic picks avoid repeated auxiliaries. Only loaded gear with pinned restrictions is considered. Check each swap separately. Reported totals include gear used elsewhere. Augments, support and subs are excluded.</p>
-  <p>Reference slot types at maximum limit break. Check actual ship progression in game. Estimates assume ${E(armor)} armor, +10, reload and base stat 100, every shot hits. No skill damage, survival, adaptation or clear prediction. Armor affects comparisons only.</p>
+  ${owned&&total?'<p>With unlimited copies, this search fills '+result.unlimited+'/'+total+' on these same ships. The theoretical option also includes unreported ships.</p>':''}
+  ${result.limited?'<p>Search limit reached. More slots may be fillable.</p>':''}
+  <p>Read-only. Each swap starts from this plan. Recheck ship progression and gear used outside these fleets in game.</p>
+  <details><summary>Rules, estimates and sources</summary>
+  <p>Keep saved picks first, then fill slots. Ties use scarcity, stable positions and loadout order. Repeated automatic auxiliaries are excluded. Reported totals include gear used elsewhere. Augments, support and subs are excluded. Swaps test inventory and slot rules only.</p>
+  <p>Reference slots at maximum limit break. Gun estimates compare current and proposed gear in that order, assuming ${E(armor)} armor, +10, reload and base stat 100, every shot hits. Armor affects comparisons only. Skill damage, survival and adaptation are unknown.</p>
+  <a href="${CLIENT_URL}" target="_blank" rel="noopener">Pinned EN gear rules</a> · <a href="./data/combat-source.json" target="_blank" rel="noopener">Combat evidence</a></details>
   ${skipped.map(s=>'<p>Skipped · '+E(s)+'</p>').join('')}
   ${models.map(m=>`<details><summary>${E(m.position)} · ${m.slots.filter(s=>s.selected).length}/${m.slots.length}</summary>
     <a href="#/ships/${m.sourceId}">Review ${m.mode} picks on ship profile</a>
-    <ol >${m.slots.map(describe).join('')}</ol></details>`).join('')}`;
+    <ol >${m.slots.map(row=>describe(row,result.rows.indexOf(row))).join('')}</ol></details>`).join('')}`;
 }

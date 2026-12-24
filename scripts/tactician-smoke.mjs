@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
-import {mkdir} from 'node:fs/promises';
+import {tmpdir} from 'node:os';
+import {join} from 'node:path';
+import {mkdir,mkdtemp,rm} from 'node:fs/promises';
 import {chromium} from 'playwright';
 import {serveTestSite} from './serve-test-site.mjs';
 import {createWorkspace} from '../src/domain.js';
@@ -36,6 +38,10 @@ try{
     assert.match(await results.innerText(),/1\/10 slots filled/);
     await results.locator('summary').last().press('Enter');
     assert.match(await results.innerText(),/Saved copy used by OpSi Fleet Alpha/);
+    assert.match(await results.innerText(),/this search fills 2\/10/);
+    await results.locator('[data-action="gear-swap"]:visible').first().press('Enter');
+    assert.match(await results.innerText(),/Alpha.*saved pick displaced/);
+    assert.deepEqual(await p.evaluate(()=>({...localStorage})),seed);
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
     await p.locator('#gear-planner').screenshot({path:'.audit/tactician/gear-'+width+'.png'});
     await p.selectOption('#gear-armor','heavy');
@@ -50,13 +56,63 @@ try{
     await tab.goto(origin+'/data/release-status.json');
     await tab.evaluate(k=>localStorage.setItem(k,'{}'),loadout);
     await results.getByText(/Saved picks changed/).waitFor();
+    await p.locator('[data-action="plan-free"]').click();
+    await p.locator('[data-action="suggest-generate"]').click();
+    await p.locator('.suggest-results').waitFor();
+    assert.equal(await results.textContent(),'');
+    await summary.press('Enter');
+    await p.locator('[data-action="plan-free"]').click();
+    assert.match(await results.innerText(),/Suggested formation/);
+    await tab.evaluate(()=>localStorage.setItem('avalon.azurlane.suggest.v1','{"ownedOnly":true}'));
+    await p.waitForFunction(()=>!document.querySelector('.suggest-results'));
+    assert.doesNotMatch(await results.textContent(),/slots filled/);
+    await summary.press('Enter');
+    await p.locator('[data-action="plan-free"]').click();
+    await p.locator('#suggest-owned-only').press('Space');
+    assert.equal(await results.textContent(),'');
+    await summary.press('Enter');
+    await p.locator('[data-action="plan-owned"]').click();
     await tab.evaluate(k=>localStorage.setItem(k,'invalid'),ACCOUNT_KEY);
     await p.waitForFunction(()=>!document.querySelector('#gear-planner').open);
     await summary.press('Enter');
     await p.locator('[data-action="plan-owned"]').click();
     assert.match(await results.innerText(),/Account unavailable/);
+    await p.locator('[data-action="plan-free"]').click();
+    p.once('dialog',dialog=>dialog.accept());
+    await p.locator('[data-action="reset-plan"]').press('Enter');
+    await p.waitForFunction(()=>document.querySelector('#gear-results').textContent==='');
+    await summary.press('Enter');
+    await p.locator('[data-action="plan-free"]').click();
+    assert.match(await results.innerText(),/0\/0 slots filled/);
+    await tab.evaluate(()=>localStorage.setItem('avalon.azurlane.plans.v1','{}'));
+    await p.waitForFunction(()=>!document.querySelector('#gear-planner').open);
+    assert.equal(await results.textContent(),'');
+    await summary.press('Enter');
+    await p.locator('[data-action="plan-free"]').click();
+    assert.match(await results.innerText(),/reload before planning/);
     assert.deepEqual(errors,[]);
     await ctx.close();
     console.log('PASS TACTICIAN',width);
   }
+  const dir=await mkdtemp(join(tmpdir(),'tactician-restart-'));
+  try{
+    for(const restart of [false,true]){
+      const ctx=await chromium.launchPersistentContext(dir,{channel:'chrome',headless:true});
+      try{
+        await ctx.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
+        const p=ctx.pages()[0];
+        if(!restart){
+          await p.goto(origin+'/data/release-status.json');
+          await p.evaluate(d=>Object.assign(localStorage,d),seed);
+        }
+        await p.goto(origin+'/#/fleet',{waitUntil:'networkidle'});
+        assert.equal(await p.locator('#gear-results').textContent(),'');
+        await p.locator('#gear-planner > summary').press('Enter');
+        await p.locator('[data-action="plan-owned"]').click();
+        assert.match(await p.locator('#gear-results').innerText(),/1\/10 slots filled/);
+        assert.deepEqual(await p.evaluate(()=>({...localStorage})),seed);
+      }finally{await ctx.close();}
+    }
+    console.log('PASS TACTICIAN restart');
+  }finally{await rm(dir,{recursive:true,force:true,maxRetries:3});}
 }finally{await browser.close();await close();}
