@@ -1,6 +1,7 @@
 /** Read-only verification of a served static build and its generated release identity. */
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {fileURLToPath} from 'node:url';
 import {readReleaseDocuments} from './release-documents.mjs';
@@ -37,5 +38,14 @@ if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
  const requireReleased=process.argv.includes('--require-released');let expected=null;
  if(requireReleased){const docs=await readReleaseDocuments(fileURLToPath(new URL('..',import.meta.url)));assert.deepEqual(releaseErrors(docs,{requireReleased:true}),[]);expected=docs.deployment;}
  const manifest=await verifyDeployment(base,{requireReleased,expected});
+ if(requireReleased){
+  for(const file of ['data/deployment.json','src/release-data.js']){
+   const response=await fetch(new URL(file,base),{cache:'no-store',redirect:'error',signal:AbortSignal.timeout(30000)});
+   assert.equal(response.status,200);
+   const local=await readFile(new URL('../'+file,import.meta.url));
+   assert(Buffer.from(await response.arrayBuffer()).equals(local),file+' differs from the local release artifact');
+  }
+  console.log('PASS both generated artifacts match byte for byte');
+ }
  console.log('PASS deployed '+manifest.version+' '+manifest.status+' '+manifest.fingerprint+' ('+Object.keys(manifest.files).length+' matching files)');
 }

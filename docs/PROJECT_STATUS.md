@@ -1,8 +1,20 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 23, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 24, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.8.20 (2026-12-19, Commander-approved)
+## Current release — v0.8.21 (2026-12-24, prepared for consolidated QA)
+
+Released on 2026-12-24; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/70a29a8d800151a8d7195a491488471965df0822/docs/reconciliation/rapid-current.md#preparation-authorization).
+
+- **Delivered:** Operation RAPID CURRENT — December 24 regional notices. See the current [changelog](../CHANGELOG.md).
+- **Release verification:** Require full CI, independent QA and explicit Commander merge approval for this commit. After Pages completes, verify the served manifest and version label before reporting deployment success.
+- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+## Historical development — v0.8.21 Operation RAPID CURRENT (unreleased)
+
+[Regional evidence and Commander preparation scope](reconciliation/rapid-current.md) cover 15 announced runs across six new event records. Follow the [weekly release procedure](RELEASING.md). Record independent QA, explicit Commander merge authorization, production SHA and served checks on the release PR. Keep Issue #39 open and TACTICIAN deferred.
+
+## Previous release — v0.8.20 (2026-12-19, Commander-approved)
 
 Released on 2026-12-19; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7854788860).
 
