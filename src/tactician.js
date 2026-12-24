@@ -1,3 +1,5 @@
+import {STAGE} from './combat-timing.js';
+import {timingPanel,formationView} from './combat-timing-view.js';
 import {CLIENT_URL} from './forge.js';
 import {FORGE_GEAR} from './forge-data.js';
 import {FLEET_BLUEPRINTS} from './catalog.js';
@@ -68,19 +70,21 @@ export function planGear({plan,identities,snapshot,saved,owned,armor}){
   return {models,skipped,rows,stock,unlimited:unlimited?.picks.size,limited:unlimited?.limited||rows.some(r=>r.limited),total:rows.length,filled:rows.filter(r=>r.selected).length};
 }
 
-export function gearPanel(){
+export function gearPanel(scenario){
   return `<details class="method-disclosure" id="gear-planner"><summary>TACTICIAN · Plan gear across fleets</summary>
     <p>Uses the suggestion preview when present, otherwise your current formation. Surface fleets only. Record copies in <a href="#/account">Account</a> or try unlimited gear.</p>
-    <label>Assumed target armor <select id="gear-armor"><option>light</option><option>medium</option><option>heavy</option></select></label>
+    ${timingPanel(scenario)}
+    <label>Assumed target armor <select id="gear-armor"><option>light</option><option ${scenario===STAGE?'selected':''}>medium</option><option>heavy</option></select></label>
     <button type="button" class="outline-btn compact" data-action="plan-owned">Use reported ships and gear</button>
     <button type="button" class="outline-btn compact" data-action="plan-free">Try theoretical gear</button>
     <div id="gear-results" tabindex="-1" ></div></details>`;
 }
 
-export function swapReport(result,index){
+export function swapReport(result,index,reportTiming){
   const row=result.rows[index];
   if(!row?.alternative)return '';
-  const {released,changes,limited,filled}=replacement(result.rows,result.stock,row,row.alternative);
+  const {released,changes,limited,filled,picks}=replacement(result.rows,result.stock,row,row.alternative);
+  reportTiming?.(picks);
   const lines=[released?'Releases '+released.name+'.':'Fills this empty slot.',
     filled+'/'+result.total+' filled after this change.'];
   if(released&&released.id===row.saved)lines.push('Replaces your saved pick here.');
@@ -105,7 +109,7 @@ function describe(row,number){
     ${estimate?'<small>'+E(estimate)+'</small>':''}</li>`;
 }
 
-export function gearResults(result,{owned,armor,preview}){
+export function gearResults(result,{owned,armor,preview,timing}){
   if(result.error)return E(result.error);
   const {total,filled,models,skipped}=result;
   return `<h3>${preview?'Suggested':'Current'} formation · ${owned?'Reported inventory':'Theoretical'} · ${filled}/${total} slots filled</h3>
@@ -117,6 +121,7 @@ export function gearResults(result,{owned,armor,preview}){
   <p>Keep saved picks first, then fill slots. Ties use scarcity, stable positions and loadout order. Repeated automatic auxiliaries are excluded. Reported totals include gear used elsewhere. Augments, support and subs are excluded. Swaps test inventory and slot rules only.</p>
   <p>Reference slots at maximum limit break. Gun estimates compare current and proposed gear in that order, assuming ${E(armor)} armor, +10, reload and base stat 100, every shot hits. Armor affects comparisons only. Skill damage, survival and adaptation are unknown.</p>
   <a href="${CLIENT_URL}" target="_blank" rel="noopener">Pinned EN gear rules</a> · <a href="./data/combat-source.json" target="_blank" rel="noopener">Combat evidence</a></details>
+  ${formationView(timing,models)}
   ${skipped.map(s=>'<p>Skipped · '+E(s)+'</p>').join('')}
   ${models.map(m=>`<details><summary>${E(m.position)} · ${m.slots.filter(s=>s.selected).length}/${m.slots.length}</summary>
     <a href="#/ships/${m.sourceId}">Review ${m.mode} picks on ship profile</a>

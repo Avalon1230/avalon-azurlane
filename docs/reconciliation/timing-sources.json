@@ -1,0 +1,32 @@
+{
+  "region": "EN",
+  "revision": "73f1cd5d60587359bf64c53460d425dce960c874",
+  "files": {
+    "sharecfgdata/expedition_data_template.lua": "220312507f870f2d5bc20b165a36c811854cb5c70ba17364794f8b29a097bd9f",
+    "sharecfgdata/enemy_data_statistics.lua": "8fc6e2dffe5685f265b154b276d1ab194aa465dc2b2a04abe87e4a55b085bdb8",
+    "sharecfgdata/ship_data_template.lua": "5e03a454983fd1e46b690e5a20f86017be733050b989d97abe7cc0af8d47c82e",
+    "sharecfgdata/ship_data_statistics.lua": "9232e4dffc9a9c83f33f5347d3c4484d431f07f03089625380ddb7926c74388b",
+    "sharecfgdata/weapon_property.lua": "4e93577cfddf0688ea73cb90454e7ee2ceff9b7699e8bdbe02f118d1cf7880c4",
+    "sharecfg/transform_data_template.lua": "f0c8b14a3b351b11589ef48aadafc865584ecd98742d32a5e65853426d4d3ad2",
+    "sharecfg/skill_data_template.lua": "77c548191a9a1bb147ad23d5b3b01fbf3917ed9ad1a2757671ebbab77b82eed2",
+    "gamecfg/dungeon/305400.lua": "f1f25d8dd2560c66249911d973f528aa7bc0a6a53b5bad1b7a3bf82461a22639",
+    "mod/battle/data/weapon/battleweaponunit.lua": "19bcfff2ce788ec60ea96b66cfc648f6341fc72c08884f5af098d7a9ab5a9e07",
+    "mod/battle/data/buff/buffeffect/battlebuffaddbuff.lua": "4f5c9db67b6de2a25e35a817044ef601e90bc21235b174a5951a71fc72e65c0f",
+    "mod/battle/data/buff/buffeffect/battlebuffcastskill.lua": "cc95143d9571c91215afaa041812fbf51a04f1f514494592efe0cd7d263872a6",
+    "gamecfg/buff/buff_13400.lua": "331238488709f27b1a4b9e8014d2275abce92624af6f288f15f6781ccce54f82",
+    "gamecfg/buff/buff_13401.lua": "5d3b17ef2fbee2daf6a6600ed634e6ed5e39e1d58de8dc4a9461de0c65001e39",
+    "gamecfg/buff/buff_13402.lua": "b23296e4c2c1fee7bf4542275d7e75b6f4354317d7b1da2f724765409e8967ff",
+    "gamecfg/buff/buff_13403.lua": "3ba93061d739be050bef2b0d6dfcfcf720736f014e54b783ea21de7655d41851",
+    "gamecfg/buff/buff_13406.lua": "761e23f961cf8f14d3195efbf1b9467f1d637f864a32dcf4ef1798bff1511441",
+    "gamecfg/buff/buff_13407.lua": "d4144e2e7f62ed06fb8c37e35cc72df74140507941b46874fe6207ed310c907d",
+    "gamecfg/buff/buff_10290.lua": "f7f69eab1e8070907053f7c640f983e09150aa24f37d5d67819aa712ae570a73",
+    "gamecfg/buff/buff_10292.lua": "5085a926629825dc9c5e7a99b67a27067a3c509ccab98fbcafb2268edc403deb",
+    "gamecfg/buff/buff_14380.lua": "4e973e52ec8e76fe64a28ce5ec8ef9fe75ceaa104ab1f9b3971b15292a8c985c",
+    "gamecfg/buff/buff_14383.lua": "90da1de711153ad5898a59d92fa175963a2b9ba833972ff7d2b03218babc475d",
+    "gamecfg/skill/skill_13400.lua": "d185ee9fe220457c6f5a489c92da3ad152c46e3337925b5d20694d7a45d69795",
+    "gamecfg/skill/skill_13401.lua": "78cc3d7d71fcdeb929313a8b2165ccf605483deef0ef41a83896b8cb6b2b6451",
+    "gamecfg/skill/skill_13405.lua": "2764677e0b4d59fcb3e159d3ef30965dbe508a9f76473beb75725d045e6bde5e",
+    "gamecfg/skill/skill_10291.lua": "eb50226482a492817c7dcc33d891595eec05e29f3a2a8eff7bc1504ff0ecf45f",
+    "gamecfg/skill/skill_14382.lua": "defbb8594f0b92d941db2531eed49cb4f415a51240c2708d64bc6d3f1999ca82"
+  }
+}

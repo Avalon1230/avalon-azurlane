@@ -48,6 +48,10 @@ See [the full optimization architecture](FLEET_OPTIMIZER_SPEC.md) and [source pr
 
 The planner intersects resolved Account identities with loaded gear and local FORGE restrictions (330 entries plus Guardian’s Heart). Missing feed rows reduce coverage. It uses the existing reference slot manifest and filters by hull and slot types. The first priority is the number of saved picks retained, followed by the number of filled slots. Reported zero and unknown quantities cannot supply copies. A swap requires the proposed item first, then follows the same priorities and prefers fewer changes to existing assignments on a tie. It can displace a saved choice. Check the impact before editing a profile. Counts include items used outside this formation.
 
+### Firing windows
+
+Open [EN 3-4 Normal](https://avalon1230.github.io/avalon-azurlane/#/fleet?scenario=en-campaign-304) in a build containing v0.9.0 or select that exact scenario in Fleet Lab. Expand **TACTICIAN** and **Combat timeline**. The sample compares two guns on Hood. For your own formation, put supported ships in the Boss Fleet and run either gear plan. Open a ship row and check one swap to see the recomputed timing alongside the inventory consequences. A ship losing a supported weapon loses timing coverage. [Timing evidence and assumptions](COMBAT_MECHANICS.md#en-3-4-normal-timing-preview).
+
 ### Search and consistency
 
 A feasible starting plan tries saved picks before automatic choices, prioritizing fewer eligible options and then stable fleet, position and slot keys. The existing mode-specific candidate order breaks item ties. Residual paths can move previous assignments to release scarce copies. For n slots, a saved choice adds (n+1)², a fill adds n+1 and a retained assignment adds 1 during swap checks. These weights encode priorities only. Shared item capacity enforces stock. Auxiliary gates prevent repeated automatic picks, while explicitly saved repeats still need sufficient stock and compatible limit groups. If two assignments conflict on one ship, the search tries forbidding each in turn. Every returned plan passes the same stock and conflict checks.
@@ -56,7 +60,7 @@ The solver stops at 4,000,000 residual edge inspections or 64 search nodes per c
 
 A four-slot example has options [a,c], [a,b], [a,b], [c,d] and one copy of each. First-fit leaves the third slot empty. Moving the first slot to c and the fourth to d lets the middle slots share a and b. Tests compare 300 small seeded cases with exhaustive enumeration and exercise 120 slots across 24 synthetic ships. These checks establish behavior for those fixtures only.
 
-The [combat engine](COMBAT_MECHANICS.md) compares only supported gun pairs against the chosen armor under the displayed reference assumptions. The timing and damage are estimates. The pinned client evidence covers input fields and formulas. Research ships have no new comparison. Armor does not rerank gear. Personal progression, Dev/Fate effects, augment allocation, support fleets, submarines, adaptation, survivability, skill interactions, synchronized burst windows and reproducible combined export remain open in [#39](https://github.com/Avalon1230/avalon-azurlane/issues/39).
+The [combat engine](COMBAT_MECHANICS.md) compares only supported gun pairs against the chosen armor under the displayed reference assumptions. The timing and damage are estimates. The pinned client evidence covers input fields and formulas. Research ships have no new comparison. Armor does not rerank gear. Personal progression, Dev/Fate effects, augment allocation, support fleets, submarines, adaptation, survivability, skill interactions, full burst optimization and reproducible combined export remain open in [#39](https://github.com/Avalon1230/avalon-azurlane/issues/39).
 
 ### Review and rollback
 

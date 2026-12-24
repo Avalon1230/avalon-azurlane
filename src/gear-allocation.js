@@ -140,7 +140,7 @@ export function replacement(rows,stock,row,item){
     changes.push({position:other.position,index:other.index,from:other.selected,to:picks.get(other),
       lostSaved:matches(other,other.selected)});
   }
-  return {released:row.selected,changes,limited,filled:picks.size};
+  return {released:row.selected,changes,limited,filled:picks.size,picks};
 }
 
 export function distribute(rows,stock){

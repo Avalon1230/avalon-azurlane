@@ -6,6 +6,7 @@ All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates a
 
 Unreleased; Operation TACTICIAN
 
+- Compare estimated salvos and airstrikes against possible Helena Retrofit and Hood skill windows in Fleet Lab for EN 3-4 Normal. Inspect changes after a gear swap.
 - Reassign scarce gear across fleets to preserve saved choices and fill gaps. Check a swap to see released equipment, displaced picks and the revised slot count. Changes to planning inputs clear the results.
 - Preview surface gear across fleets with shared quantities, saved-pick conflict explanations, swaps and reference gun estimates.
 

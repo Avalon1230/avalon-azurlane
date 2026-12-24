@@ -1181,3 +1181,22 @@
 #gear-results .swap-impact{white-space:pre-line;color:var(--gold)}
 #gear-results small{display:block;margin-top:6px}
 #gear-results button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+
+/* TACTICIAN reference timeline */
+.clock-panel{margin:14px 0;line-height:1.5;min-width:0;white-space:normal;color:var(--text);overflow-wrap:anywhere}
+.clock-controls,.clock-pair{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+.clock-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.clock-controls input,.clock-controls select{box-sizing:border-box;display:block;width:100%;max-width:100%;margin:5px 0;padding:9px;background:var(--bg);color:var(--text);border:1px solid var(--stroke);border-radius:6px}
+.clock-chart{background:var(--bg);border:1px solid var(--stroke);padding:12px;border-radius:9px;font-size:13px;min-width:0}
+.clock-chart small{display:block;color:#b1c9da}
+.clock-label,.clock-axis{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:12px}
+.clock-axis{color:var(--aqua);font-variant-numeric:tabular-nums;font-size:11px}
+.clock-track{position:relative;height:17px;background:repeating-linear-gradient(90deg,#395263 0 1px,transparent 1px 25%),var(--surface2);margin:6px 0}
+.clock-track i,.clock-track b{position:absolute;inset-block:0}
+.clock-scan{background:#158187}
+.clock-buff{background:#8663be}
+.clock-off{background:#050b14}
+.clock-track b{width:2px;background:white}
+.clock-track b.clock-hit{background:var(--gold);width:5px}
+.clock-hit:after{content:"";position:absolute;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);left:-1px;top:5px}
+.clock-change{color:var(--gold);font-weight:650}

@@ -1,3 +1,4 @@
+import {referenceView,formationView} from './combat-timing-view.js';
 import {gearPanel,planGear,gearResults,swapReport} from './tactician.js';
 import {FORGE_GEAR} from './forge-data.js';
 import {renderForgeDossier,renderGearLabPicker,renderGearLevel,renderRecipeResult} from './forge-view.js';
@@ -522,7 +523,7 @@ function renderFleet() {
     ${issues.map(row=>`<p>${E(FLEET_BLUEPRINTS[row.fleet].name)} · ${E(row.slot)} · ${E(row.label)} · ${E(row.id)}</p>`).join('')}
   </div>` : ''}
   <div class="mode-description"><span class="mode-icon">${mode.icon}</span><div><strong>${E(mode.name)}</strong><p>${E(mode.summary)}</p></div></div>
-  <details class="method-disclosure"><summary>View scenario criteria</summary>${contextPanel()}</details>${renderSuggestedFleet({mode,ships:SHIPS,workspace:plan,options:state.suggestOptions,preview:state.suggestPreview,confirmed:state.suggestConfirmed?confirmedRoster(SHIPS,plan,accountSnapshot(),accountShipId):null,sourceStatus:state.sync.status})}${gearPanel()}<div class="fleet-grid">${mode.fleetTypes.map(id => fleetCard(id, plan, issues)).join('')}</div>
+  <details class="method-disclosure"><summary>View scenario criteria</summary>${contextPanel()}</details>${renderSuggestedFleet({mode,ships:SHIPS,workspace:plan,options:state.suggestOptions,preview:state.suggestPreview,confirmed:state.suggestConfirmed?confirmedRoster(SHIPS,plan,accountSnapshot(),accountShipId):null,sourceStatus:state.sync.status})}${gearPanel(mode.id==='campaign'?state.suggestOptions.scenario:null)}<div class="fleet-grid">${mode.fleetTypes.map(id => fleetCard(id, plan, issues)).join('')}</div>
   ${state.picker ? renderPicker() : ''}`;
 }
 function fleetCard(id, plan, issues) {
@@ -710,11 +711,21 @@ function invalidateGear(message){
   const output=document.getElementById('gear-results');
   if(output)output.textContent=message;
 }
+function timingInputs(){
+  if(!document.getElementById('clock-panel'))return null;
+  return {scenario:state.suggestOptions.scenario,from:$('#clock-from').valueAsNumber,
+    duration:$('#clock-end').valueAsNumber,reload:$('#clock-rld').valueAsNumber,sg:$('#clock-sg').value==='yes'};
+}
+document.addEventListener('input',event=>{
+  if(!event.target.closest('#clock-panel'))return;
+  invalidateGear('Timing changed. Run the plan again.');
+  $('#clock-example').innerHTML=referenceView(timingInputs());
+});
 function gearStamp(){
   return JSON.stringify([readPlanStorage(),localStorage.getItem(suggestStorageKey),
     localStorage.getItem(loadoutStorageKey),localStorage.getItem(ACCOUNT_KEY),
     currentPlan(),state.suggestOptions,state.suggestConfirmed,state.suggestPreview?.plan,
-    document.getElementById('gear-armor')?.value]);
+    document.getElementById('gear-armor')?.value,timingInputs()]);
 }
 function currentGear(){
   if(!gearView)return false;
@@ -1144,10 +1155,14 @@ function handleAction(target) {
   }
   if(action==='gear-swap'){
     if(!currentGear())return;
-    const message=swapReport(gearView.result,Number(target.dataset.row));
+    let comparison='';
+    const message=swapReport(gearView.result,Number(target.dataset.row),picks=>{
+      comparison=formationView(gearView.timing,gearView.result.models,picks);
+    });
     if(currentGear()){
       document.querySelectorAll('.swap-impact').forEach(el=>el.textContent='');
       target.nextElementSibling.textContent=message;
+      if(comparison)target.nextElementSibling.insertAdjacentHTML('beforeend',comparison);
     }
     return;
   }
@@ -1156,7 +1171,7 @@ function handleAction(target) {
     invalidateGear('');
     const armor=document.getElementById('gear-armor').value;
     const plan=state.suggestPreview?.plan??currentPlan();
-    const options={owned:action==='plan-owned',armor,preview:!!state.suggestPreview};
+    const options={owned:action==='plan-owned',armor,preview:!!state.suggestPreview,timing:timingInputs()};
     let stamp,saved,snapshot;
     try{
       stamp=gearStamp();
@@ -1179,7 +1194,7 @@ function handleAction(target) {
       output.textContent='Resolve formation conflicts before planning gear.';
     }else{
       const result=planGear({plan,identities,saved,snapshot,...options});
-      gearView=Object.freeze({stamp,result});
+      gearView=Object.freeze({stamp,result,timing:options.timing});
       if(currentGear())output.innerHTML=gearResults(result,options);
     }
     output.focus();return;

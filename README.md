@@ -6,7 +6,7 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** The live release is v0.8.21. v0.9.0 TACTICIAN is unreleased. See [Fleet Lab](docs/FLEET_SUGGESTIONS.md) for the gear preview.
+**Release status:** The live release is v0.8.21. v0.9.0 TACTICIAN is unreleased. See [Fleet Lab](docs/FLEET_SUGGESTIONS.md) for the gear preview and [EN 3-4 timing](docs/COMBAT_MECHANICS.md#en-3-4-normal-timing-preview) for the first encounter timeline.
 
 **December 24** · Open Events for Winter Wishes, Yorktown’s diary and the second outfit wave. Check the region before spending. CN’s sale closes December 30, EN and JP on January 6. Maintenance openings remain unconfirmed.
 
