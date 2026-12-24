@@ -39,12 +39,12 @@ A portrait match means the application declares an image. Gallery coverage requi
 - 24 material IDs have an exact selectable pack, and 11 plan or report IDs have a port supply route. The individual random container contents for 16 components are unverified. Eight T2 reports combine into one T3.
 - The Gear Lab confirms craft paths for 31320, 48060, 85840, 85860, 85880, 90640, 90660. 74 of the older gaps still lack either documented route. [FORGE sources and scope](forge.md).
 - 246 identified augments (222 exclusive), plus 5 publisher announcements without verified item IDs.
-- 106 event identities and 321 regional occurrences. Confirmed War Archives: 55 EN, 53 JP, 53 CN. 58 without content, 100 without stages, 93 without artwork, 105 without synopsis. 41 of 235 content entries carry their own thumbnail.
+- 112 event identities and 336 regional occurrences. Confirmed War Archives: 55 EN, 53 JP, 53 CN. 58 without content, 106 without stages, 99 without artwork, 111 without synopsis. 41 of 252 content entries carry their own thumbnail.
 - Virtual Tower source conflict. The archive index names B3/D3 for Pompeo Magno. The EN, JP and CN clients specify SP4. B3/D3 links, rates and exact archive drop nodes remain unverified.
 
 ## CARTOGRAPHER encounter coverage
 
-The preview has 67 Fleet Lab dossiers across Campaign (6), Events and War Archives (52) and Operation Siren (9). 70 ship IDs and 26 design targets match the existing catalogs. 6 of 106 event identities have stage records. [CARTOGRAPHER sources](cartographer.md) · [SOLSTICE chapter coverage](solstice-encounters.md).
+The preview has 67 Fleet Lab dossiers across Campaign (6), Events and War Archives (52) and Operation Siren (9). 70 ship IDs and 26 design targets match the existing catalogs. 6 of 112 event identities have stage records. [CARTOGRAPHER sources](cartographer.md) · [SOLSTICE chapter coverage](solstice-encounters.md).
 
 ## Review queue
 

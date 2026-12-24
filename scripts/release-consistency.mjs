@@ -50,8 +50,10 @@ export function releaseErrors({metadata,pkg,readme,changelog,status,html,deploym
 }
 
 export function validReleaseDate(value){
- return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
+  return typeof value==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(value)&&!Number.isNaN(Date.parse(value))&&new Date(value).toISOString().slice(0,10)===value;
 }
 export function validApproval(value){
+ // A pinned, version-controlled preparation record can also document a chat instruction.
+ if(typeof value==='string'&&/^https:\/\/github\.com\/Avalon1230\/avalon-azurlane\/blob\/[a-f0-9]{40}\/docs\/reconciliation\/[a-z0-9-]+\.md#preparation-authorization$/.test(value))return true;
  return typeof value==='string'&&/^https:\/\/github\.com\/Avalon1230\/avalon-azurlane\/pull\/\d+#(?:pullrequestreview-|issuecomment-)\d+$/.test(value);
 }

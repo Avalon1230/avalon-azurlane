@@ -1,5 +1,27 @@
 # Commander-authorized release sequence
 
+## Choose one release track
+
+| Track | Scope | Required evidence |
+| --- | --- | --- |
+| Rapid content patch | A changed deadline, reward or urgent availability correction | Review the affected regional notice and boundary tests immediately. Use the routine path below. |
+| Weekly synchronization | One batch after the weekly maintenance announcements | Diff all three regions, include confirmed changes and label missing evidence. Use the routine path below. |
+| Major engineering operation | Account persistence, combat mechanics, migration, security or architecture | Keep the separate implementation QA and finalization gates below. Require a feature-specific test plan, rollback plan and release-state QA. |
+
+### Routine path within a five-hour window
+
+1. Reserve the first hour for source changes. Start one branch from main. Check the [EN feed](https://azurlane.yo-star.com/news/), [JP publisher](https://www.azurlane.jp/news/) and official CN announcements linked in the last catalog. Compare notice IDs, edits and service confirmations with the previous ledger. Keep server zones, acquisition, unlock and claim dates separate. Never substitute estimated maintenance completion for observation.
+2. Budget two hours for verified records and focused tests. Run `node scripts/reconcile-catalog.mjs --check-current` for roster changes or reuse a captured feed with `--check-feed FILE`. Update reviewed inputs, run `node scripts/reconcile-catalog.mjs --write` when coverage changes and inspect the diff. Run `node scripts/audit-event-catalog.mjs` and relevant Node tests. Defer missing art, speculative IDs and historical backfill. Escalate engineering changes to the major track.
+3. Use the remaining two hours for release preparation, regression and one PR. Record the Commander’s preparation scope in the PR or commit a dated record under docs/reconciliation with a Preparation authorization heading. Pin that file to its full commit SHA and section. The record documents the instruction and cannot confer merge permission. Set the new package, HTML and development metadata, preserve prior history and run the finalizer below in this pass. The released state describes the candidate on the branch. Production remains on the preceding build until authorized merge and verification.
+4. Run `npm run check`, `npm test`, `npm run check:release`, `npm run test:release-state` and `npm run content:delta -- BASE_SHA`. Attach the delta, source links, unresolved items and fingerprint to the one PR. Let both full Quality jobs finish on its exact head before requesting one consolidated independent QA decision. Reuse unchanged evidence. If time runs short, leave the PR in draft and resume at the failing or pending step.
+5. Require explicit Commander permission for the reviewed SHA. After the authorized merge, verify main CI and Pages. The read-only Verify public release workflow checks a successful github-pages deployment when GitHub emits its status. If absent or delayed, run it manually on main or run `npm run verify:public` from the deployed checkout. Confirm the footer and save behavior. Record the actual merge SHA, run links, observed fingerprint, limitations and acceptance on the same PR. Carry the reference forward in the next release.
+
+### Enhanced engineering checks
+
+For account changes, exercise the eight keys, reload, browser restart and overlapping writes. For migrations, test legacy fixtures, failed writes and recovery. For combat, replay pinned client evidence and comparisons. For security and architecture, document trust boundaries, negative cases and rollback verification. Run the full suite for every track.
+
+## Major engineering sequence
+
 Use this procedure on the existing feature PR after independent implementation QA and Commander AVALON's explicit authorization for release preparation. Read the authorization record for the exact commit and scope before proceeding to merge or deployment.
 
 ## State contract
@@ -21,7 +43,7 @@ AVALON uses three numeric components with an optional fourth revision. Compare c
 ## Before merging the existing PR
 
 1. Complete independent QA. Obtain Commander authorization covering this release, finalization and merge/deployment. Read the actual authorization; do not treat a COMMENT review, a URL, or successful CI as permission. If authorization is in the conversation, preserve it in the normal version-controlled release record and use a PR comment/review link only when posting that record is authorized.
-2. On the existing feature branch, use the real Manila release date and the GitHub review/comment containing Commander approval. The command defaults to a dry run:
+2. On the existing feature branch, use the real Manila release date and the GitHub review/comment containing Commander approval (routine tracks may use the pinned preparation record above). The command defaults to a dry run:
 
    ```sh
    node scripts/finalize-release.mjs --date YYYY-MM-DD --approval APPROVAL_RECORD_URL

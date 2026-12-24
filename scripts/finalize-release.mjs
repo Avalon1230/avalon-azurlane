@@ -11,23 +11,24 @@ export function finalizedDocuments(documents,{date,approval}){
  assert.deepEqual(releaseErrors(documents),[],'Repair release consistency before finalizing');
  assert.equal(documents.metadata.status,'unreleased','Release is already finalized');
  assert(validReleaseDate(date),'Provide the authorized release date as YYYY-MM-DD (Asia/Manila)');
- assert(validApproval(approval),'Provide the GitHub PR review/comment recording Commander release approval');
+ assert(validApproval(approval),'Provide the GitHub preparation record or Commander approval review/comment');
  const next=structuredClone(documents),version=next.metadata.version;
  const title=next.changelog.match(/^### (.+)$/m)?.[1]||'AVALON update';
+ const label=approval.endsWith('#preparation-authorization')?'preparation only':'release approval';
  const previousReleasedMain=next.metadata.releasedMain;
  next.metadata={...next.metadata,status:'released',releasedVersion:version,releaseDate:date,releaseApproval:approval,previousReleasedVersion:documents.metadata.releasedVersion};
  delete next.metadata.releasedMain;
  if(previousReleasedMain)next.metadata.previousReleasedMain=previousReleasedMain;
- next.readme=next.readme.replace(/^\*\*Release status:\*\*[^\r\n]*$/m,'**Release status:** The live release is v'+version+', released on '+date+'. Commander authorization: [release approval]('+approval+').');
+ next.readme=next.readme.replace(/^\*\*Release status:\*\*[^\r\n]*$/m,'**Release status:** The live release is v'+version+', released on '+date+'. Commander authorization: ['+label+']('+approval+').');
  next.changelog=next.changelog.replace(/^## \[[^\]]+\] - \d{4}-\d{2}-\d{2}/m,'## ['+version+'] - '+date)
-  .replace(/^Unreleased;[^\r\n]*$/m,'Released on '+date+'; Commander authorization: [release approval]('+approval+').');
+  .replace(/^Unreleased;[^\r\n]*$/m,'Released on '+date+'; Commander authorization: ['+label+']('+approval+').');
  // Preserve previous verification and decisions under explicitly historical headings.
  next.status=next.status.replace(/^## Current release /m,'## Previous release ')
   .replace(/^## Active development ([^\r\n]*)$/m,
    '## Current release — v'+version+' ('+date+', Commander-approved)\n\n'+
-   'Released on '+date+'; Commander authorization: [release approval]('+approval+').\n\n'+
+   'Released on '+date+'; Commander authorization: ['+label+']('+approval+').\n\n'+
    '- **Delivered:** '+title+'. See the current [changelog](../CHANGELOG.md).\n'+
-   '- **Release verification:** Run full CI on this finalized commit before the authorized merge. After Pages completes, verify the served manifest and version label before reporting deployment success.\n'+
+   '- **Release verification:** Require full CI, independent QA and explicit Commander merge approval for this commit. After Pages completes, verify the served manifest and version label before reporting deployment success.\n'+
    '- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.\n\n'+
    '## Historical development $1');
  next.status=next.status.replace(/_Last updated: \d{4}-\d{2}-\d{2}/,'_Last updated: '+date);

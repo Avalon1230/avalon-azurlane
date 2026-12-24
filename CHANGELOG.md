@@ -2,6 +2,15 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.8.21] - 2026-12-24
+
+Released on 2026-12-24; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/70a29a8d800151a8d7195a491488471965df0822/docs/reconciliation/rapid-current.md#preparation-authorization).
+
+### Operation RAPID CURRENT — December 24 regional notices
+
+- Find the seven Winter Wishes ship choices, Yorktown gift deadlines, regional skin offers and January challenge in Events. Gear Lab announcements are listed separately from card rewards in Winter Wishes.
+- Routine releases now combine content and release QA. See [sources and scope](docs/reconciliation/rapid-current.md).
+
 ## [0.8.20] - 2026-12-19
 
 Released on 2026-12-19; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7854788860).

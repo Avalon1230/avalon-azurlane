@@ -6,7 +6,9 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** The live release is v0.8.20, released on 2026-12-19. Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7854788860).
+**Release status:** The live release is v0.8.21, released on 2026-12-24. Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/70a29a8d800151a8d7195a491488471965df0822/docs/reconciliation/rapid-current.md#preparation-authorization).
+
+**December 24** · Open Events for Winter Wishes, Yorktown’s diary and the second outfit wave. Check the region before spending. CN’s sale closes December 30, EN and JP on January 6. Maintenance openings remain unconfirmed.
 
 **December events** · Choose EN, JP or CN in Events and open **To You, My Hero**. Check the construction window separately from the shop and milestone deadlines. Explore the 15 chapter records across six maps, follow Black Sun Phase II requirements, or open Le Fantasque’s clue hunt for Guardian’s Heart. The six new ships start unrecorded. St. Louis retains her existing identity and you decide whether to record a completed retrofit. [Regional evidence and verification](docs/reconciliation/solstice.md)
 

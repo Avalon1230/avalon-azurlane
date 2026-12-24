@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-17T03:40:34.123Z",
+  "updatedAt": "2026-12-24T05:05:17.403Z",
   "coverage": "partial",
   "sources": {
     "official-en-collab-20261112": {
@@ -1312,6 +1312,33 @@
       "url": "https://www.taptap.cn/moment/882363929190205673",
       "publishedAt": "2026-12-16",
       "checkedAt": "2026-12-16T16:59:00Z",
+      "region": "CN"
+    },
+    "en-update-20261224": {
+      "type": "official",
+      "title": "EN · December 24 maintenance",
+      "shortTitle": "EN notice",
+      "url": "https://azurlane.yo-star.com/news/2026/12/23/maintenance-notice-12-24-12-a-m-utc-7/",
+      "publishedAt": "2026-12-23",
+      "checkedAt": "2026-12-24T05:05:17.403Z",
+      "region": "EN"
+    },
+    "jp-update-20261224": {
+      "type": "official",
+      "title": "JP · December 24 maintenance",
+      "shortTitle": "JP notice",
+      "url": "https://www.azurlane.jp/news/779",
+      "publishedAt": "2026-12-22",
+      "checkedAt": "2026-12-24T05:05:17.403Z",
+      "region": "JP"
+    },
+    "cn-update-20261224": {
+      "type": "official",
+      "title": "CN · December 24 maintenance",
+      "shortTitle": "CN notice",
+      "url": "https://www.taptap.cn/moment/884505792051414236",
+      "publishedAt": "2026-12-22",
+      "checkedAt": "2026-12-24T05:05:17.403Z",
       "region": "CN"
     }
   },
@@ -18801,6 +18828,804 @@
             "en-update-20261216",
             "jp-update-20261216",
             "cn-update-20261216"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "winter-wishes-2026",
+      "title": "Winter Wishes",
+      "category": "mini",
+      "description": "Collect seven wishes for one ship of your choice. These are existing ships, not a new construction pool.",
+      "verifiedAt": "2026-12-24T05:05:17.403Z",
+      "sourceIds": [
+        "en-update-20261224",
+        "jp-update-20261224",
+        "cn-update-20261224"
+      ],
+      "occurrences": [
+        {
+          "id": "winter-wishes-2026-en-campaign-20261224",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "winter-wishes-2026-jp-campaign-20261224",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "jp-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Tokyo",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "jp-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "winter-wishes-2026-cn-campaign-20261224",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "selector",
+          "kind": "reward",
+          "name": "Wish-Fulfilling Card",
+          "description": "Choose Graf Zeppelin, Belfast, South Dakota, Kuybyshev, Regensburg, Albion or Jeanne d’Arc.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "winter-wishes-2026-en-campaign-20261224",
+            "winter-wishes-2026-jp-campaign-20261224",
+            "winter-wishes-2026-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224",
+            "cn-update-20261224"
+          ]
+        },
+        {
+          "id": "cards",
+          "kind": "other",
+          "name": "Daily cards",
+          "description": "Send cards to collect wishes and activate temporary fleet buffs. A new buff of the same type replaces the previous one.",
+          "regions": [
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "winter-wishes-2026-jp-campaign-20261224",
+            "winter-wishes-2026-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "jp-update-20261224",
+            "cn-update-20261224"
+          ]
+        },
+        {
+          "id": "lab",
+          "kind": "other",
+          "name": "Permanent Gear Lab additions · separate from this deadline",
+          "description": "After maintenance the lab adds the Twin 113mm Mark 7 AA gun, Re.2001 OR, carrier-based Re.2001G prototype, SAIMAN 200 and twin 460mm battleship gun. These are development options, not card rewards.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "winter-wishes-2026-en-campaign-20261224",
+            "winter-wishes-2026-jp-campaign-20261224",
+            "winter-wishes-2026-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224",
+            "cn-update-20261224"
+          ]
+        },
+        {
+          "id": "routes",
+          "kind": "other",
+          "name": "Additional development routes",
+          "description": "G.50 Freccia, Re.2001 Ariete, triple 460mm and triple 152mm Mle1930 HE gain lab routes alongside Series 6 research weapons. SAIMAN 200 also enters the Sardegna gear pack.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "winter-wishes-2026-en-campaign-20261224",
+            "winter-wishes-2026-jp-campaign-20261224",
+            "winter-wishes-2026-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224",
+            "cn-update-20261224"
+          ]
+        },
+        {
+          "id": "permanent",
+          "kind": "other",
+          "name": "Permanent skin shop additions",
+          "description": "Shinano, Napoli, Admiral Nakhimov, Halford, Daisen, Bayard, Regensburg and Chikuma have returning outfits without the seasonal deadline.",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "winter-wishes-2026-en-campaign-20261224",
+            "winter-wishes-2026-jp-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "yorktown-diaries-2026",
+      "title": "Private Quarters Diaries · Yorktown",
+      "category": "mini",
+      "description": "Complete the diary for Yorktown’s Butterfly Brooch. The final daily unlock is December 30.",
+      "verifiedAt": "2026-12-24T05:05:17.403Z",
+      "sourceIds": [
+        "en-update-20261224",
+        "jp-update-20261224",
+        "cn-update-20261224"
+      ],
+      "occurrences": [
+        {
+          "id": "yorktown-diaries-2026-en-campaign-20261224",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "yorktown-diaries-2026-jp-campaign-20261224",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "jp-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Tokyo",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "jp-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "yorktown-diaries-2026-cn-campaign-20261224",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "maintenance-close",
+            "zone": "Asia/Shanghai",
+            "date": "2027-01-07",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "daily",
+          "kind": "other",
+          "name": "Daily missions",
+          "description": "One mission opens per day through December 30.",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "yorktown-diaries-2026-en-campaign-20261224",
+            "yorktown-diaries-2026-jp-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224"
+          ]
+        },
+        {
+          "id": "claims",
+          "kind": "other",
+          "name": "Daily claims",
+          "description": "All missions open on day one. Reward claims unlock daily at midnight through December 30.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "yorktown-diaries-2026-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "cn-update-20261224"
+          ]
+        },
+        {
+          "id": "use",
+          "kind": "other",
+          "name": "Use the brooch",
+          "description": "Use the gift before January 21 maintenance.",
+          "regions": [
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "yorktown-diaries-2026-jp-campaign-20261224",
+            "yorktown-diaries-2026-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "jp-update-20261224",
+            "cn-update-20261224"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "melodious-message-2026",
+      "title": "A Melodious Message",
+      "category": "mini",
+      "description": "Collect three qualifying outfits. Check the event list before buying. Eligible pack acquisitions count.",
+      "verifiedAt": "2026-12-24T05:05:17.403Z",
+      "sourceIds": [
+        "en-update-20261224",
+        "jp-update-20261224",
+        "cn-update-20261224"
+      ],
+      "occurrences": [
+        {
+          "id": "melodious-message-2026-en-campaign-20261224",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "melodious-message-2026-jp-campaign-20261224",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "jp-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2027-01-06T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "melodious-message-2026-cn-campaign-20261224",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-30T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "ring",
+          "kind": "reward",
+          "name": "Promise Ring",
+          "description": "Claim one ring for three eligible outfits.",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "melodious-message-2026-en-campaign-20261224",
+            "melodious-message-2026-jp-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224"
+          ]
+        },
+        {
+          "id": "box",
+          "kind": "reward",
+          "name": "永恒礼盒",
+          "description": "Claim one gift box for three eligible outfits.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "melodious-message-2026-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "cn-update-20261224"
+          ]
+        },
+        {
+          "id": "eligibility",
+          "kind": "other",
+          "name": "JP eligibility",
+          "description": "The seven qualifying outfits exclude Yorktown II. Some new iOS purchases may be unavailable pending store review.",
+          "regions": [
+            "JP"
+          ],
+          "occurrenceIds": [
+            "melodious-message-2026-jp-campaign-20261224"
+          ],
+          "sourceIds": [
+            "jp-update-20261224"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "winter-outfits-2026",
+      "title": "Winter Outfit Shop · Second Wave",
+      "category": "mini",
+      "description": "Eight new outfits arrive alongside returning skins. Check the local sales deadline.",
+      "verifiedAt": "2026-12-24T05:05:17.403Z",
+      "sourceIds": [
+        "en-update-20261224",
+        "jp-update-20261224",
+        "cn-update-20261224"
+      ],
+      "occurrences": [
+        {
+          "id": "winter-outfits-2026-en-campaign-20261224",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "winter-outfits-2026-jp-campaign-20261224",
+          "region": "JP",
+          "kind": "campaign",
+          "sourceIds": [
+            "jp-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Tokyo",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "jp-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Tokyo",
+            "value": "2027-01-06T23:59:00+09:00",
+            "sourceIds": [
+              "jp-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "winter-outfits-2026-cn-campaign-20261224",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-30T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "new",
+          "kind": "other",
+          "name": "New outfits",
+          "description": "Alsace, Max Immelmann, Valparaíso, Duncan, Takahashi, Orage, Fargo and Yorktown II.",
+          "regions": [
+            "EN",
+            "JP",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "winter-outfits-2026-en-campaign-20261224",
+            "winter-outfits-2026-jp-campaign-20261224",
+            "winter-outfits-2026-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224",
+            "cn-update-20261224"
+          ]
+        },
+        {
+          "id": "rent",
+          "kind": "other",
+          "name": "Rental vouchers",
+          "description": "Try Alsace, Max Immelmann or Valparaíso with login vouchers.",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "winter-outfits-2026-en-campaign-20261224",
+            "winter-outfits-2026-jp-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224"
+          ]
+        },
+        {
+          "id": "return",
+          "kind": "other",
+          "name": "Returning outfits",
+          "description": "Gouden Leeuw, Mecklenburg, Prinz Eugen, Guichen, Kansas, Otto von Alvensleben, Bismarck Zwei, Vittorio Cuniberti, Dmitri Donskoi and Kuybyshev.",
+          "regions": [
+            "EN",
+            "JP"
+          ],
+          "occurrenceIds": [
+            "winter-outfits-2026-en-campaign-20261224",
+            "winter-outfits-2026-jp-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "jp-update-20261224"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "port-fashion-romance-ii",
+      "title": "Port Fashion Collection · Romance II",
+      "category": "mini",
+      "description": "Two daily unlocks reveal outfit stories.",
+      "verifiedAt": "2026-12-24T05:05:17.403Z",
+      "sourceIds": [
+        "en-update-20261224",
+        "cn-update-20261224"
+      ],
+      "occurrences": [
+        {
+          "id": "port-fashion-romance-ii-en-campaign-20261224",
+          "region": "EN",
+          "kind": "campaign",
+          "sourceIds": [
+            "en-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Etc/GMT+7",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Etc/GMT+7",
+            "value": "2027-01-06T23:59:00-07:00",
+            "sourceIds": [
+              "en-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        },
+        {
+          "id": "port-fashion-romance-ii-cn-campaign-20261224",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261224"
+          ],
+          "start": {
+            "kind": "maintenance",
+            "zone": "Asia/Shanghai",
+            "date": "2026-12-24",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2026-12-30T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "stories",
+          "kind": "other",
+          "name": "Side stories",
+          "description": "Sign in and choose featured outfits to read their stories.",
+          "regions": [
+            "EN",
+            "CN"
+          ],
+          "occurrenceIds": [
+            "port-fashion-romance-ii-en-campaign-20261224",
+            "port-fashion-romance-ii-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "en-update-20261224",
+            "cn-update-20261224"
+          ]
+        },
+        {
+          "id": "cosmetic",
+          "kind": "other",
+          "name": "Random gear skin",
+          "description": "Each check-in also grants a random themed equipment appearance.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "port-fashion-romance-ii-cn-campaign-20261224"
+          ],
+          "sourceIds": [
+            "cn-update-20261224"
+          ]
+        }
+      ],
+      "stages": [],
+      "missing": []
+    },
+    {
+      "id": "capricorn-cn-2027",
+      "title": "Extreme Challenge · Capricorn",
+      "category": "recurring",
+      "description": "January challenge for commanders at level 80 or higher.",
+      "verifiedAt": "2026-12-24T05:05:17.403Z",
+      "sourceIds": [
+        "cn-update-20261224"
+      ],
+      "occurrences": [
+        {
+          "id": "capricorn-cn-2027-cn-campaign-20270101",
+          "region": "CN",
+          "kind": "campaign",
+          "sourceIds": [
+            "cn-update-20261224"
+          ],
+          "start": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2027-01-01T00:00:00+08:00",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "end": {
+            "kind": "exact",
+            "zone": "Asia/Shanghai",
+            "value": "2027-01-31T23:59:00+08:00",
+            "sourceIds": [
+              "cn-update-20261224"
+            ]
+          },
+          "releaseState": "announced",
+          "phases": []
+        }
+      ],
+      "content": [
+        {
+          "id": "frames",
+          "kind": "other",
+          "name": "Three difficulty rewards",
+          "description": "Clear the difficulties in sequence for a challenger portrait frame, Capricorn chat bubble and Capricorn portrait frame. Duplicates convert to coins.",
+          "regions": [
+            "CN"
+          ],
+          "occurrenceIds": [
+            "capricorn-cn-2027-cn-campaign-20270101"
+          ],
+          "sourceIds": [
+            "cn-update-20261224"
           ]
         }
       ],

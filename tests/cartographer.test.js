@@ -156,9 +156,9 @@ test('Visitors Dyed in Red assigns the archive award and design only to D3',()=>
 test('every regional encounter link has a matching catalog run and immutable source',()=>{
   const pins=json('docs/reconciliation/encounter-sources.json');
   assert.deepEqual(validateEventCatalog(catalog),[]);
-  assert.equal(catalog.events.length,106);
-  assert.equal(catalog.events.flatMap(e=>e.occurrences).length,321);
-  assert.equal(Object.keys(catalog.sources).length,138);
+  assert.equal(catalog.events.length,112);
+  assert.equal(catalog.events.flatMap(e=>e.occurrences).length,336);
+  assert.equal(Object.keys(catalog.sources).length,141);
   for(const e of ENCOUNTERS){
     const html=renderEncounter(e.id);
     const revision=e.revision||client[e.region];

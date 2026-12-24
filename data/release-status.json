@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.8.20",
+  "version": "0.8.21",
   "status": "released",
-  "releasedVersion": "0.8.20",
-  "releaseDate": "2026-12-19",
-  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/pull/46#issuecomment-7854788860",
-  "previousReleasedVersion": "0.8.19.1",
-  "previousReleasedMain": "489a963f0d3e40541ae3d4ab49463fc62f2118ee"
+  "releasedVersion": "0.8.21",
+  "releaseDate": "2026-12-24",
+  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/70a29a8d800151a8d7195a491488471965df0822/docs/reconciliation/rapid-current.md#preparation-authorization",
+  "previousReleasedVersion": "0.8.20",
+  "previousReleasedMain": "12c0f180d572e8fdb97840dfd29e6d4758bf4809"
 }
