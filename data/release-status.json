@@ -1,10 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.8.21",
-  "status": "released",
+  "version": "0.9.0",
+  "status": "unreleased",
   "releasedVersion": "0.8.21",
-  "releaseDate": "2026-12-24",
-  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/70a29a8d800151a8d7195a491488471965df0822/docs/reconciliation/rapid-current.md#preparation-authorization",
-  "previousReleasedVersion": "0.8.20",
-  "previousReleasedMain": "12c0f180d572e8fdb97840dfd29e6d4758bf4809"
+  "releasedMain": "fe896a9747e63ecfc4f243e68fd8df3748db3436"
 }

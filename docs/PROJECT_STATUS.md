@@ -2,7 +2,13 @@
 
 _Last updated December 24, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.8.21 (2026-12-24, prepared for consolidated QA)
+## Active development — v0.9.0 (unreleased)
+
+TACTICIAN milestone 1 adds a read-only surface gear preview to Fleet Lab. [Test plan and limits](FLEET_SUGGESTIONS.md#tactician-gear-preview). Keep #39 open. Independent implementation review and separate finalization and release decisions remain pending.
+
+## Current release — v0.8.21 (2026-12-24)
+
+[Production verification on PR #47](https://github.com/Avalon1230/avalon-azurlane/pull/47#issuecomment-8023630336) passed at fe896a9747e63ecfc4f243e68fd8df3748db3436. Both workflows, 104 files, two generated artifacts, 15 regional links and eight synthetic storage keys passed. The following preparation notes are historical.
 
 Released on 2026-12-24; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/70a29a8d800151a8d7195a491488471965df0822/docs/reconciliation/rapid-current.md#preparation-authorization).
 

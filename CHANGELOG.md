@@ -2,6 +2,12 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.9.0] - 2026-12-24
+
+Unreleased; Operation TACTICIAN
+
+- Preview surface gear across fleets with shared quantities, saved-pick conflict explanations, swaps and reference gun estimates.
+
 ## [0.8.21] - 2026-12-24
 
 Released on 2026-12-24; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/70a29a8d800151a8d7195a491488471965df0822/docs/reconciliation/rapid-current.md#preparation-authorization).

@@ -1,0 +1,62 @@
+import assert from 'node:assert/strict';
+import {mkdir} from 'node:fs/promises';
+import {chromium} from 'playwright';
+import {serveTestSite} from './serve-test-site.mjs';
+import {createWorkspace} from '../src/domain.js';
+import {ACCOUNT_KEY} from '../src/account.js';
+
+const {origin,close}=await serveTestSite();
+const browser=await chromium.launch({channel:'chrome'});
+const plan=createWorkspace('opsi');
+plan.fleets['opsi-a']['vanguard-1']='lyc-80110';
+plan.fleets['opsi-b']['vanguard-1']='lyc-90115';
+const account={schemaVersion:1,revision:1,ships:{80110:{copies:[{id:'one'}]},90115:{copies:[{id:'two'}]}},equipment:{91420:{quantity:1}}};
+const loadout='avalon.azurlane.loadouts.v1';
+const seed={
+  [ACCOUNT_KEY]:JSON.stringify(account),
+  [loadout]:JSON.stringify({80110:{opsi:{3:'fer-91420'}},90115:{opsi:{3:'fer-91420'}}}),
+  'avalon.azurlane.plans.v1':JSON.stringify({opsi:plan}),
+  'avalon.azurlane.suggest.v1':'{}','avalon.azurlane.tiers.v1':'{}',
+  'avalon.research.v1':'{}','avalon.chronicle.filters.v1':'{"region":"EN"}','avalon.bridge.sidebar.v1':'expanded'
+};
+await mkdir('.audit/tactician',{recursive:true});
+try{
+  for(const width of [320,390,1280]){
+    const ctx=await browser.newContext({viewport:{width,height:900},reducedMotion:'reduce'});
+    await ctx.route('**/*',route=>route.request().url().startsWith(origin+'/')?route.continue():route.abort());
+    const p=await ctx.newPage(),errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    p.setDefaultTimeout(7000);
+    await p.goto(origin+'/data/release-status.json');
+    await p.evaluate(d=>Object.assign(localStorage,d),seed);
+    await p.goto(origin+'/#/fleet',{waitUntil:'networkidle'});
+    const summary=p.locator('#gear-planner > summary'),results=p.locator('#gear-results');
+    await summary.press('Enter');
+    await p.locator('[data-action="plan-owned"]').press('Enter');
+    assert.match(await results.innerText(),/1\/10 slots filled/);
+    await results.locator('summary').last().press('Enter');
+    assert.match(await results.innerText(),/Saved copy used by OpSi Fleet Alpha/);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await p.locator('#gear-planner').screenshot({path:'.audit/tactician/gear-'+width+'.png'});
+    await p.selectOption('#gear-armor','heavy');
+    assert.match(await results.innerText(),/Run again/);
+    await p.locator('[data-action="plan-free"]').click();
+    assert.match(await results.innerText(),/Theoretical/);
+    await p.reload({waitUntil:'networkidle'});
+    assert.deepEqual(await p.evaluate(()=>({...localStorage})),seed);
+    await summary.press('Enter');
+    await p.locator('[data-action="plan-owned"]').click();
+    const tab=await ctx.newPage();
+    await tab.goto(origin+'/data/release-status.json');
+    await tab.evaluate(k=>localStorage.setItem(k,'{}'),loadout);
+    await results.getByText(/Saved picks changed/).waitFor();
+    await tab.evaluate(k=>localStorage.setItem(k,'invalid'),ACCOUNT_KEY);
+    await p.waitForFunction(()=>!document.querySelector('#gear-planner').open);
+    await summary.press('Enter');
+    await p.locator('[data-action="plan-owned"]').click();
+    assert.match(await results.innerText(),/Account unavailable/);
+    assert.deepEqual(errors,[]);
+    await ctx.close();
+    console.log('PASS TACTICIAN',width);
+  }
+}finally{await browser.close();await close();}

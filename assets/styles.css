@@ -1165,3 +1165,16 @@
 .forge-material-sources{margin:.6rem 0}.forge-material-sources dt{font-weight:650;margin-top:.55rem}.forge-material-sources dd{margin:.12rem 0 .45rem;line-height:1.45}
 .plan-issues,.fleet-slot.reserved span{overflow-wrap:anywhere;color:#f5c4a1}
 .fleet-slot.filled.reserved{background:#2c2224;border-color:#bc8468}
+
+/* Fleet Lab gear preview */
+#gear-planner[open]{padding:14px;background:var(--surface);border:1px solid var(--stroke);border-radius:10px;line-height:1.55;overflow-wrap:anywhere}
+#gear-planner summary{white-space:normal;max-width:100%;cursor:pointer}
+#gear-planner a{color:var(--blue);text-decoration:underline}
+#gear-planner label{display:block}
+#gear-planner select,#gear-planner button{padding:9px;margin:5px 0;border:1px solid #365771;border-radius:6px;background:var(--surface2);color:var(--text)}
+#gear-results details{border-top:1px solid var(--stroke);padding:12px 0}
+#gear-results summary{color:var(--aqua);font-weight:650}
+#gear-results ol{padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+#gear-results li{padding:12px;border-radius:7px;background:var(--surface2)}
+#gear-results strong{display:block}
+#gear-results em{color:var(--gold)}

@@ -1,3 +1,4 @@
+import {gearPanel,planGear,gearResults} from './tactician.js';
 import {FORGE_GEAR} from './forge-data.js';
 import {renderForgeDossier,renderGearLabPicker,renderGearLevel,renderRecipeResult} from './forge-view.js';
 import { researchShip, researchSelection, readResearchState, saveResearchState, missionCountdown, countdownLabel } from './research-ships.js';
@@ -521,7 +522,7 @@ function renderFleet() {
     ${issues.map(row=>`<p>${E(FLEET_BLUEPRINTS[row.fleet].name)} · ${E(row.slot)} · ${E(row.label)} · ${E(row.id)}</p>`).join('')}
   </div>` : ''}
   <div class="mode-description"><span class="mode-icon">${mode.icon}</span><div><strong>${E(mode.name)}</strong><p>${E(mode.summary)}</p></div></div>
-  <details class="method-disclosure"><summary>View scenario criteria</summary>${contextPanel()}</details>${renderSuggestedFleet({mode,ships:SHIPS,workspace:plan,options:state.suggestOptions,preview:state.suggestPreview,confirmed:state.suggestConfirmed?confirmedRoster(SHIPS,plan,accountSnapshot(),accountShipId):null,sourceStatus:state.sync.status})}<div class="fleet-grid">${mode.fleetTypes.map(id => fleetCard(id, plan, issues)).join('')}</div>
+  <details class="method-disclosure"><summary>View scenario criteria</summary>${contextPanel()}</details>${renderSuggestedFleet({mode,ships:SHIPS,workspace:plan,options:state.suggestOptions,preview:state.suggestPreview,confirmed:state.suggestConfirmed?confirmedRoster(SHIPS,plan,accountSnapshot(),accountShipId):null,sourceStatus:state.sync.status})}${gearPanel()}<div class="fleet-grid">${mode.fleetTypes.map(id => fleetCard(id, plan, issues)).join('')}</div>
   ${state.picker ? renderPicker() : ''}`;
 }
 function fleetCard(id, plan, issues) {
@@ -1116,6 +1117,25 @@ function handleAction(target) {
     if (!window.confirm(`Clear all ${selectedMode().name} assignments? This only affects this browser.`)) return;
     return savePlan(()=>createWorkspace(state.modeId),'Plan cleared.');
   }
+  if(action==='plan-owned'||action==='plan-free'){
+    const output=document.getElementById('gear-results');
+    const armor=document.getElementById('gear-armor').value;
+    const plan=state.suggestPreview?.plan??currentPlan();
+    const options={owned:action==='plan-owned',armor,preview:!!state.suggestPreview};
+    let saved;
+    try{
+      if(state.plans.warning||readPlanStorage()!==state.plans.raw)throw Error();
+      saved=JSON.parse(localStorage.getItem(loadoutStorageKey)??'{}');
+      if(!saved||typeof saved!=='object'||Array.isArray(saved))throw Error();
+    }catch{
+      output.textContent='Check saved plans and loadouts, then reload before planning gear.';
+      output.focus();return;
+    }
+    output.innerHTML=assignmentIssues(plan).some(x=>x.conflict)
+      ?'Resolve formation conflicts before planning gear.'
+      :gearResults(planGear({plan,identities,saved,snapshot:accountSnapshot(),...options}),options);
+    output.focus();return;
+  }
   if (action === 'export-plan') {
     const content = JSON.stringify({ app:'avalon-azurlane',format:1,mode:state.modeId,exportedAt:new Date().toISOString(),plan:currentPlan() },null,2);
     const blob = new Blob([content],{type:'application/json'});
@@ -1182,6 +1202,7 @@ document.addEventListener('change', event => {
       document.getElementById('forge-level-readout').innerHTML=renderGearLevel(item,Number(event.target.value));
       return;
     }
+  if(event.target.id==='gear-armor'){document.getElementById('gear-results').textContent='Run again for this armor.';return;}
   const eventField=event.target.dataset.eventFilter;
   if(eventField&&state.page==='events'){
     if(eventField==='occurrence'){eventState.occurrenceId=event.target.value;refreshEventView();}
@@ -1433,6 +1454,10 @@ async function syncData() {
   }
 }
 window.addEventListener('storage',event=>{
+  if(event.key===loadoutStorageKey&&state.page==='fleet'){
+    const output=document.getElementById('gear-results');
+    if(output)output.textContent='Saved picks changed. Run the plan again.';
+  }
   if(event.key!==ACCOUNT_KEY&&event.key!==null)return;
   registration.selected.clear();
   invalidateAccountPreview();
