@@ -1,5 +1,7 @@
 import {referenceView,formationView} from './combat-timing-view.js';
-import {gearPanel,planGear,gearResults,swapReport} from './tactician.js';
+import {gearPanel,planGear,gearResults,swapReport,planSummary} from './tactician.js';
+import {assessPlan} from './tactician-advice.js';
+import {gameShipSlots} from './game-slot-manifest.js';
 import {FORGE_GEAR} from './forge-data.js';
 import {renderForgeDossier,renderGearLabPicker,renderGearLevel,renderRecipeResult} from './forge-view.js';
 import { researchShip, researchSelection, readResearchState, saveResearchState, missionCountdown, countdownLabel } from './research-ships.js';
@@ -512,7 +514,7 @@ function renderFleet() {
   const blocked = issues.some(row=>row.blocksSuggestions);
   const identityConflict = issues.some(row=>row.identityConflict);
   const checking = state.sync.status==='loading';
-  return `${sectionHeading('Fleet Lab', 'TACTICAL PLANNING', 'Build fleets manually or preview formations. Full ship-and-equipment synergy is still WIP.',true)}
+  return `${sectionHeading('Fleet Lab', 'TACTICAL PLANNING', 'Build or suggest a formation, then check shared gear, defensive coverage and firing windows in TACTICIAN.',true)}
   <div class="fleet-toolbar">${modeSelect()}<div class="fleet-controls"><span class="assignment-count">${countAssigned(plan)} / ${countSlots(plan)} assigned</span><button type="button" class="outline-btn compact" data-action="export-plan">Export JSON ↓</button><button type="button" class="ghost-btn danger" data-action="reset-plan">Clear plan</button></div></div>
   ${state.plans.warning ? `<div class="source-alert" role="alert">${E(state.plans.warning)}</div>` : ''}
   ${issues.length ? `<div class="source-alert plan-issues" role="status">
@@ -713,13 +715,26 @@ function invalidateGear(message){
 }
 function timingInputs(){
   if(!document.getElementById('clock-panel'))return null;
+  const model=$('#clock-branch').value;
   return {scenario:state.suggestOptions.scenario,from:$('#clock-from').valueAsNumber,
+    queued:model!=='reference',feedback:model==='success',account:$('#clock-account').value==='yes',
     duration:$('#clock-end').valueAsNumber,reload:$('#clock-rld').valueAsNumber,sg:$('#clock-sg').value==='yes'};
 }
 document.addEventListener('input',event=>{
   if(!event.target.closest('#clock-panel'))return;
   invalidateGear('Timing changed. Run the plan again.');
-  $('#clock-example').innerHTML=referenceView(timingInputs());
+  const options=timingInputs(),example=$('#clock-example');
+  example.innerHTML=referenceView(options);
+  const invalid=!example.querySelector('.clock-chart');
+  for(const field of document.querySelectorAll('#clock-panel input')){
+    const range=field.id!=='clock-rld'&&options.from>=options.duration;
+    field.setAttribute('aria-invalid',String(invalid&&(range||!Number.isFinite(field.valueAsNumber)||field.validity.rangeOverflow||field.validity.rangeUnderflow)));
+    field.setAttribute('aria-describedby',invalid?'clock-error':'clock-help');
+  }
+  if(invalid)example.firstElementChild.id='clock-error';
+  $('#clock-status').textContent=invalid?'':event.target.id==='clock-account'?
+    'Run reported gear again to use these settings. The sample uses reference RLD.':
+    example.querySelector('.clock-change')?.textContent||'Sample timing updated.';
 });
 function gearStamp(){
   return JSON.stringify([readPlanStorage(),localStorage.getItem(suggestStorageKey),
@@ -732,6 +747,13 @@ function currentGear(){
   try{if(gearView.stamp===gearStamp())return true;}catch{ /* storage changed or unavailable */ }
   invalidateGear('Inputs changed. Run the plan again.');
   return false;
+}
+function downloadPlan(documentData,name){
+  const blob=new Blob([JSON.stringify(documentData,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),5000);
 }
 window.addEventListener('pageshow',currentGear);
 window.addEventListener('focus',currentGear);
@@ -857,12 +879,14 @@ function handleAction(target) {
     document.querySelector('[data-action="'+action+'"]')?.focus();
     return;
   }
-  if (action === 'suggest-generate') {
+  if (action === 'suggest-generate'||action==='suggest-slots') {
     try {
       const {input,signature}=suggestionInputs();
+      if(action==='suggest-slots')input.excludedIds=input.ships.filter(s=>!gameShipSlots(s.sourceId)).map(s=>s.id);
       let preferenceBytes;
       try{preferenceBytes=localStorage.getItem(suggestStorageKey);}catch{ /* temporary preview */ }
       state.suggestPreview={...suggestFleet(input),baseSignature:signature,preferenceBytes};
+      if(action==='suggest-slots')state.suggestPreview.notes.unshift('New ships require verified slot data. Locked ships stay in place. Open TACTICIAN to allocate gear and check stock.');
       render();
       $('.suggest-result-head')?.focus();
       notify('Suggested formations are ready for review.');
@@ -1153,13 +1177,23 @@ function handleAction(target) {
     if (!window.confirm(`Clear all ${selectedMode().name} assignments? This only affects this browser.`)) return;
     return savePlan(()=>createWorkspace(state.modeId),'Plan cleared.');
   }
+  if(action==='export-gear'||action==='export-swap'){
+    if(!currentGear())return;
+    const swap=action==='export-swap',data=swap?gearView.swap:gearView.report;
+    if(!data)return;
+    downloadPlan(data.document,'avalon-'+data.document.modeId+(swap?'-swap':'-tactician')+'.json');
+    notify('Combined fleet and gear download started.');
+    return;
+  }
   if(action==='gear-swap'){
     if(!currentGear())return;
-    let comparison='';
-    const message=swapReport(gearView.result,Number(target.dataset.row),picks=>{
-      comparison=formationView(gearView.timing,gearView.result.models,picks);
-    });
+    let comparison='',swap;
+    const message=swapReport(gearView.result,Number(target.dataset.row),(picks,limited)=>{
+      swap=assessPlan(gearView.result,{...gearView.options,picks,limited});
+      comparison=formationView(gearView.options.timing,gearView.result.models,picks)+planSummary(swap,true);
+    },target.dataset.choice);
     if(currentGear()){
+      gearView=Object.freeze({...gearView,swap});
       document.querySelectorAll('.swap-impact').forEach(el=>el.textContent='');
       target.nextElementSibling.textContent=message;
       if(comparison)target.nextElementSibling.insertAdjacentHTML('beforeend',comparison);
@@ -1171,7 +1205,10 @@ function handleAction(target) {
     invalidateGear('');
     const armor=document.getElementById('gear-armor').value;
     const plan=state.suggestPreview?.plan??currentPlan();
-    const options={owned:action==='plan-owned',armor,preview:!!state.suggestPreview,timing:timingInputs()};
+    const owned=action==='plan-owned',timing=timingInputs();
+    if(timing&&!owned)timing.account=false;
+    const options={owned,armor,preview:!!state.suggestPreview,timing,plan,modeId:plan.modeId,
+      scenario:document.getElementById('suggest-scenario')?.value};
     let stamp,saved,snapshot;
     try{
       stamp=gearStamp();
@@ -1193,17 +1230,15 @@ function handleAction(target) {
     if(assignmentIssues(plan).some(x=>x.conflict)){
       output.textContent='Resolve formation conflicts before planning gear.';
     }else{
-      const result=planGear({plan,identities,saved,snapshot,...options});
-      gearView=Object.freeze({stamp,result,timing:options.timing});
-      if(currentGear())output.innerHTML=gearResults(result,options);
+      const result=planGear({identities,saved,snapshot,...options});
+      const report=assessPlan(result,options);
+      gearView=Object.freeze({stamp,result,options,report});
+      if(currentGear())output.innerHTML=gearResults(result,{...options,report});
     }
     output.focus();return;
   }
   if (action === 'export-plan') {
-    const content = JSON.stringify({ app:'avalon-azurlane',format:1,mode:state.modeId,exportedAt:new Date().toISOString(),plan:currentPlan() },null,2);
-    const blob = new Blob([content],{type:'application/json'});
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a'); a.href=url;a.download=`avalon-${state.modeId}-fleet.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),5000);
+    downloadPlan({app:'avalon-azurlane',format:1,mode:state.modeId,exportedAt:new Date().toISOString(),plan:currentPlan()},`avalon-${state.modeId}-fleet.json`);
     notify(assignmentIssues(currentPlan()).some(row=>row.identityConflict)
       ? 'Fleet exported with an identity conflict. Saved IDs are unchanged.'
       : 'Fleet plan exported as JSON.');

@@ -69,7 +69,8 @@ export function renderSuggestedFleet({mode,ships,workspace,options={},confirmed=
     <div class="suggest-toolbar"><label class="select-wrap">Scenario <select id="suggest-scenario">${scenarioOptions.map(s=>`<option value="${E(s.id)}" ${current===s.id?'selected':''}>${E(s.label)}</option>`).join('')}</select></label>
     <label class="suggest-owned-toggle"><input id="suggest-owned-only" type="checkbox" ${confirmed?'disabled':options.ownedOnly?'checked':''}> Use only my checked ships</label>
     <label class="suggest-owned-toggle"><input id="suggest-confirmed" type="checkbox" ${confirmed?'checked':''}> Use confirmed ships (this session)</label>
-    <button type="button" class="outline-btn compact" data-action="suggest-generate" ${confirmed?.unavailable?'disabled':''}>Suggest ships</button></div>
+    <button type="button" class="outline-btn compact" data-action="suggest-generate" ${confirmed?.unavailable?'disabled':''}>Suggest ships</button>
+    <button type="button" class="outline-btn compact" data-action="suggest-slots" ${confirmed?.unavailable?'disabled':''}>Suggest ships with verified slots</button></div>
     ${confirmed?confirmedSummary(confirmed,candidates.length):'<div class="suggest-basis">Planning with reference forms. Checkmarks do not record ownership or retrofit completion.</div>'}
     ${renderEncounter(current,mode.id)||encounterHighlights(mode.id)}
     ${confirmed?'':`<div class="suggest-pool-head"><span>${candidates.length} reviewed ships · ${candidates.filter(s=>owned.has(s.id)).length} checked as available${E(availability)}</span><button type="button" class="ghost-btn" data-action="suggest-toggle-pool" aria-expanded="${Boolean(options.poolOpen)}">${options.poolOpen?'Hide':'Show'} ship availability</button></div>`}

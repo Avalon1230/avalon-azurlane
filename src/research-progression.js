@@ -15,12 +15,29 @@ export function researchSkill(id,level=10,data=RESEARCH_PROGRESSION_DATA){
  }).replace(/<[^>]*>/g,'');
  return {id,status:known?'verified-description':'unknown',name:skill.name,description:known?description:'The source does not provide every value for this skill level.',level,type:skill.type};
 }
-/** Completed stages only: zero progress toward the next Dev/Fate stage. */
+const unknown=reason=>({status:'unknown',reason,stats:null,slots:[],skills:[]});
+
+// EN intimacy_template and Ship.getIntimacyLevel. The account records whole
+// displayed affinity points. Oath sets a minimum bonus even at low affinity.
+export function affinityPercent(affinity,oath){
+ if(!Number.isInteger(affinity)||affinity<0||affinity>200||typeof oath!=='boolean')return null;
+ if(oath)return affinity===200?112:109;
+ if(affinity>100)return null;
+ return affinity===100?106:affinity>=81?103:affinity>=61?101:100;
+}
+
+// Keep the existing profile tabs and reference assumptions separate.
 export function researchProgression(id,{dev=30,fate=0,level=120}={},data=RESEARCH_PROGRESSION_DATA){
- const unknown=reason=>({status:'unknown',reason,stats:null,slots:[],skills:[]});
+ if(!Object.values(RESEARCH_LEVELS).includes(level))return unknown('Choose a supported ship level and completed Dev/Fate stage.');
+ return researchForm(id,{dev,fate,level,affinity:100,oath:false},data);
+}
+/** Completed stages only: zero progress toward the next Dev/Fate stage. */
+export function researchForm(id,{dev,fate,level,affinity,oath}={},data=RESEARCH_PROGRESSION_DATA){
+ const bonus=affinityPercent(affinity,oath);
+ if(!bonus)return unknown('Check affinity and oath status.');
  const r=data?.records?.[String(id)];
  if(!r||r.id!==String(id))return unknown('Verified progression data is unavailable for this ship.');
- if(!Number.isInteger(dev)||dev<0||dev>30||!Number.isInteger(fate)||fate<0||fate>5||!Object.values(RESEARCH_LEVELS).includes(level))return unknown('Choose a supported ship level and completed Dev/Fate stage.');
+ if(!Number.isInteger(dev)||dev<0||dev>30||!Number.isInteger(fate)||fate<0||fate>5||!Number.isInteger(level)||level<1||level>125)return unknown('Choose a supported ship level and completed Dev/Fate stage.');
  if(!Array.isArray(r.development)||r.development.length!==30||!Array.isArray(r.fate)||![0,5].includes(r.fate.length)||!numbers(r.attrExp,5)||r.attrExp.some(n=>n===0)||!Array.isArray(r.forms)||r.forms.length!==4)return unknown('The progression source record is incomplete.');
  if((fate>0&&dev!==30)||fate>r.fate.length)return unknown('This Fate stage is unavailable at the selected development level.');
  const stages=[...r.development.slice(0,dev),...r.fate.slice(0,fate)];
@@ -63,7 +80,7 @@ export function researchProgression(id,{dev=30,fate=0,level=120}={},data=RESEARC
   // Ship.getShipProperties floors combined blueprint additions before affinity.
   // Integer-scaled arithmetic avoids a floating-point floor at e.g. 107.9999999.
   const scaled=base.attrs[i]*1000+(level-1)*base.attrs_growth[i]+Math.max(0,level-100)*base.attrs_growth_extra[i]+Math.floor(additions[i])*1000;
-  const value=i===9?scaled/1000:Math.floor(scaled*([6,10].includes(i)?100:106)/100000);
+  const value=i===9?scaled/1000:Math.floor(scaled*([6,10].includes(i)?100:bonus)/100000);
   if(!finite(value)||value>Number.MAX_SAFE_INTEGER)return unknown('Progression statistics exceed the supported numerical range.');
   stats[attributes[i]]=value;
  }
@@ -77,5 +94,5 @@ export function researchProgression(id,{dev=30,fate=0,level=120}={},data=RESEARC
  let skillIds=[...template.buff_list];
  for(const [from,to] of replacements){if(!skillIds.includes(from)||skillIds.includes(to))return unknown('A Fate skill replacement conflicts with the selected ship form.');skillIds=skillIds.map(id=>id===from?to:id);}
  delete stats.armor; // The client attribute is not the ship's armor classification.
- return {status:'calculated',id:String(id),dev,fate,level,affinity:100,minimumLevel,formId,stats,slots,skills:skillIds.map(id=>researchSkill(id,Math.min(10,data.skills?.[id]?.maxLevel??10),data)),sourceCommit:data.commit,sourceChecked:data.checked};
+ return {status:'calculated',id:String(id),dev,fate,level,affinity,minimumLevel,formId,stats,slots,skills:skillIds.map(id=>researchSkill(id,Math.min(10,data.skills?.[id]?.maxLevel??10),data)),sourceCommit:data.commit,sourceChecked:data.checked};
 }

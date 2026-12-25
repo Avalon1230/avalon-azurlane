@@ -2,6 +2,7 @@ import {COMBAT_DATA} from './combat-data.js';
 import {resolveCombatItem,COMBAT_PRESET} from './combat-evaluate.js';
 import {weaponCycle,gunAbsoluteCooldown,airstrikeCycle,attackTimeline} from './combat-mechanics.js';
 import {skillCondition} from './combat-skills.js';
+import {queuedTimeline,attachHood} from './combat-reload.js';
 import {FORGE_GEAR} from './forge-data.js';
 import {gameShipSlots} from './game-slot-manifest.js';
 import {encounter} from './encounters.js';
@@ -41,19 +42,21 @@ export function activationProfile(group,gear,reload,data=COMBAT_DATA){
   }
   const skill=skillCondition(group,items.map(x=>x.type));
   if(skill.status!=='source-conditioned')return unknown('Unsupported skill condition.');
-  const base={status:'estimate',group,name:names[group],gear:items.map(x=>x.name).join(' / ')};
+  const base={status:'estimate',group,name:names[group],gear:items.map(x=>x.name).join(' / '),reload};
   if(air){
     if(skill.skillId!==14380||![0,1].includes(skill.preload))return unknown('Unverified airstrike branch.');
     const wing=items.map((item,i)=>({item,mounts:ship.slots[i].maxMounts}));
     const cycle=airstrikeCycle(wing,{level:COMBAT_PRESET.level,reload,loadingMultiplier:skill.loadingMultiplier});
     if(cycle.status!=='calculated')return unknown('Incomplete wing reload.');
-    return {...base,cycle:cycle.value,first:skill.preload?0:cycle.value,preload:skill.preload};
+    const raw=wing.reduce((n,x)=>n+x.mounts*reloadAtTen[x.item.id],0)/
+      wing.reduce((n,x)=>n+x.mounts,0)*2.2*skill.loadingMultiplier;
+    return {...base,raw,cycle:cycle.value,first:skill.preload?0:cycle.value,preload:skill.preload};
   }
   const cooldown=gunAbsoluteCooldown(items[0],ship.slots[0].capacity);
   const cycle=weaponCycle(items[0],{level:COMBAT_PRESET.level,reload,absoluteCooldown:cooldown.value});
   if(cycle.status!=='calculated')return unknown('Unknown first load or cooldown.');
   // Initial overheat uses the reload itself. Recovery applies after firing.
-  return {...base,cycle:cycle.value,first:cycle.reload,preload:0};
+  return {...base,raw:reloadAtTen[items[0].id],cycle:cycle.value,first:cycle.reload,preload:0};
 }
 
 export function scanWindows(duration,from,sg){
@@ -76,7 +79,7 @@ export function hoodWindows(launches,duration){
     if(!valid(t,0,duration)||t<=last)return null;
     last=t;
     if(t<next||t>=duration)continue;
-    windows.push({id:'hood-'+t,start:t,end:Math.min(t+skill.buff.duration,duration)});
+    attachHood(windows,t,duration);
     next=t+12; // Illustrative branch where every eligible roll succeeds.
   }
   return windows;
@@ -92,8 +95,11 @@ export function schedule(profile,duration,from,windows){
     .map(e=>({at:e.launch,inside:e.windowIds.length>0}));
 }
 
-export function timingRun({scenario,duration,from,reload,sg,radar,ships,personal=false}={}){
+export function timingRun({scenario,duration,from,reload,sg,radar,ships,personal=false,
+  account=false,feedback=false,queued=feedback}={}){
   if(personal!==false)return unknown('Personal progression and Dev/Fate timing are unsupported.');
+  if(![account,queued,feedback].every(x=>typeof x==='boolean')||(feedback&&!queued))
+    return unknown('Unsupported timing assumptions.');
   if(!timingStage(scenario))return unknown('Timing is available for EN 3-4 Normal only.');
   const windows=scanWindows(duration,from,sg);
   if(!windows||!valid(reload,1,500)||typeof radar!=='boolean'||!Array.isArray(ships))
@@ -107,11 +113,16 @@ export function timingRun({scenario,duration,from,reload,sg,radar,ships,personal
     if(entry.dev!=null||entry.fate!=null||entry.augmented||entry.retrofit){
       skipped.push('Personal Dev/Fate, retrofit or augment timing unsupported.');continue;
     }
-    const profile=activationProfile(group,gear,reload);
+    if(account&&!valid(entry.timingReload,1,500)){
+      skipped.push((names[group]??'Ship '+group)+' · No verified account reload. Check progression below.');
+      continue;
+    }
+    const profile=activationProfile(group,gear,account?entry.timingReload:reload);
     if(profile.status!=='estimate'){
       skipped.push((names[group]??'Ship '+group)+' · '+profile.reason);
       continue;
     }
+    if(queued){lanes.push(profile);continue;}
     const events=schedule(profile,duration,from,scans);
     if(!events)return unknown('Invalid schedule.');
     if(group==='20403'){
@@ -122,7 +133,18 @@ export function timingRun({scenario,duration,from,reload,sg,radar,ships,personal
     }
     lanes.push({...profile,events,aligned:events.filter(e=>e.inside).length});
   }
-  return {status:'estimate',duration,from,radar,scans,buffs,lanes,skipped,sg,reload};
+  const result={status:'estimate',duration,from,radar,scans,buffs,lanes,skipped,sg,reload,account,queued,feedback};
+  if(queued){
+    const timeline=queuedTimeline(lanes,duration,feedback);
+    if(!timeline)return unknown('Unsupported queue or skill evidence.');
+    result.buffs=timeline.buffs;
+    result.lanes=timeline.lanes.map(lane=>{
+      const events=lane.events.filter(e=>e.at>=from).map(e=>({...e,
+        inside:scans.some(w=>w.start<=e.at&&e.at<w.end)}));
+      return {...lane,first:lane.events[0]?.ready??lane.ready,events,aligned:events.filter(e=>e.inside).length};
+    });
+  }
+  return result;
 }
 
 export function referenceShips(fast=false){
@@ -137,8 +159,9 @@ export function referenceShips(fast=false){
 // required for SG, never inferred from an untracked item or a different fleet.
 export function formationRun(options,models,picks){
   const fleet=models.filter(m=>m.slots[0]?.fleet==='boss');
-  const radar=fleet.some(m=>m.sourceId==='10205');
+  const radar=fleet.some(m=>m.sourceId==='10205'&&(!options.account||m.progression?.radar===true));
   const ships=fleet.filter(m=>m.sourceId!=='10205').map(m=>({group:m.sourceId,
+    timingReload:m.progression?.timingReload,
     gear:m.slots.slice(0,m.sourceId==='60701'?3:1).map(s=>picks?picks.get(s):s.selected)}));
   return timingRun({...options,ships,radar});
 }

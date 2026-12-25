@@ -97,6 +97,44 @@ try{
     await ctx.close();
     console.log('PASS TACTICIAN',width);
   }
+  // Fresh synthetic storage for a complete four-fleet reference plan.
+  {
+    const ctx=await browser.newContext({viewport:{width:1280,height:920},reducedMotion:'reduce'});
+    const {TACTICIAN_GEAR}=await import('../src/tactician-gear-data.js');
+    const equipment=Object.fromEntries(Object.entries(TACTICIAN_GEAR).map(([id,item])=>[id,{
+      name:item.name,type:item.type,equip_limit:item.limit,ship_type_forbidden:item.forbidden,rarity:3,stats:{}
+    }]));
+    const ships=Array.from({length:105},(_,i)=>({id:String(10000+i),name:'Fixture '+i,hullType:'Destroyer',rarity:'Rare'}));
+    await ctx.route('**/*',route=>{
+      const url=route.request().url();
+      if(url.startsWith(origin+'/'))return route.continue();
+      const data=url.endsWith('/equipment.json')?equipment:url.endsWith('/ship-list.json')?ships:url.endsWith('/version.json')?{generatedAt:'fixture'}:null;
+      return data?route.fulfill({contentType:'application/json',body:JSON.stringify(data)}):route.abort();
+    });
+    const p=await ctx.newPage(),errors=[];
+    p.on('pageerror',e=>errors.push(e.message));
+    await p.goto(origin+'/#/fleet',{waitUntil:'networkidle'});
+    const before=await p.evaluate(()=>({...localStorage}));
+    await p.getByRole('button',{name:'Suggest ships with verified slots'}).press('Enter');
+    await p.locator('.suggest-result-head').waitFor();
+    await p.locator('#gear-planner > summary').press('Enter');
+    await p.getByRole('button',{name:'Try theoretical gear'}).press('Enter');
+    assert.match(await p.locator('#gear-results').innerText(),/120\/120 slots filled/);
+    const pending=p.waitForEvent('download');
+    await p.getByRole('button',{name:/Export fleet and gear/}).press('Enter');
+    const file=await pending;
+    const {readFile}=await import('node:fs/promises');
+    const doc=JSON.parse(await readFile(await file.path(),'utf8'));
+    await file.delete();
+    assert.equal(doc.preview,true);
+    assert.equal(doc.fleets.length,4);
+    assert.equal(new Set(doc.fleets.flatMap(f=>f.ships.map(s=>s.group))).size,24);
+    assert.equal(doc.unfilledSlots,0);
+    assert.deepEqual(await p.evaluate(()=>({...localStorage})),before);
+    assert.deepEqual(errors,[]);
+    await ctx.close();
+    console.log('PASS four-fleet verified slots, 120 assignments and local export');
+  }
   const dir=await mkdtemp(join(tmpdir(),'tactician-restart-'));
   try{
     for(const restart of [false,true]){

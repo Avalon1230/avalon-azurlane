@@ -12,6 +12,36 @@ const conflict=(a,x,b,y)=>a.group===b.group&&(
 export const MAX_SCANS=4000000;
 const MAX_TREES=64;
 
+// A limit shared by several auxiliary variants still supplies at most one
+// slot per eligible ship. Ignore cross-kind contention for an upper bound.
+// This avoids exponential branching when one missing copy is provably
+// impossible to replace with a second variant from the same limit group.
+function fillCeiling(rows,options,stock){
+  const pools=new Map();
+  for(const [i,row] of rows.entries()){
+    if(!pools.has(row.kind))pools.set(row.kind,{slots:0,limits:new Map()});
+    const pool=pools.get(row.kind);
+    pool.slots++;
+    for(const item of options[i]){
+      const id=item.equipLimit?'limit:'+item.equipLimit:'item:'+item.sourceId;
+      if(!pool.limits.has(id))pool.limits.set(id,{ids:new Set(),ships:new Set(),copies:0});
+      const entry=pool.limits.get(id);
+      if(item.equipLimit)entry.ships.add(row.group);
+      if(!entry.ids.has(item.sourceId)){
+        entry.ids.add(item.sourceId);
+        entry.copies+=Math.min(rows.length,quantity(stock,item));
+      }
+    }
+  }
+  let total=0;
+  for(const {slots,limits} of pools.values()){
+    let available=0;
+    for(const {copies,ships} of limits.values())available+=Math.min(copies,ships.size||slots);
+    total+=Math.min(slots,available);
+  }
+  return total;
+}
+
 // One extra saved pick outweighs every fill and tie cost combined. One
 // extra fill outweighs all reassignments. Only accept complete augmentations.
 export function allocate(input,stock,{force,scans=MAX_SCANS}={}){
@@ -55,6 +85,8 @@ export function allocate(input,stock,{force,scans=MAX_SCANS}={}){
     }
   }
   remember(seed);
+  if(!force&&rows.every(r=>(!r.saved||matches(r,best.get(r)))&&(!r.selected||r.selected===best.get(r)))&&
+    (best.size===n||best.size===fillCeiling(rows,options,stock)))return {picks:best,limited:false};
   function search(blocked){
     if(limited)return;
     if(++trees>MAX_TREES){limited=true;return;}

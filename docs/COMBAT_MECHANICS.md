@@ -1,20 +1,30 @@
 ## EN 3-4 Normal timing preview
 
-TACTICIAN milestone 3 is an unreleased, read-only fixture. In Fleet Lab choose EN 3-4 Normal, expand the gear planner and open Combat timeline. With the default 180s horizon, 100 RLD, +10 equipment and no SG Radar, Hood’s Mk 6 model has seven launches, five during possible scans. The Twin 381mm model has nine launches, four during possible scans. It misses the opportunities starting at 20s and 40s. Those are launch counts, with no conclusion about impacts or damage. Change target start, stop time, reload or SG assumption to test the difference. The example is independent of inventory.
+In Fleet Lab choose EN 3-4 Normal, expand TACTICIAN and open Combat timeline. The sample uses a hypothetical target present from 0s, 180s dungeon clock, 100 RLD, +10 gear, level 10 skills and no SG Radar. Expedition 304000 also lists 120s. Neither value establishes boss arrival or the duration of the boss fight.
 
-The gear buttons also evaluate the selected Boss Fleet or current suggestion. Only supported slots contribute. Each swap uses the exact replacement allocation, including gear changes on other ships. A reference assumption never assigns or saves gear. Changes invalidate current results. No account progress is applied.
+| Sample model | Hood Mk 6 activations / in scans | Hood Twin 381mm activations / in scans | Aquila with Mk 6 Hood, activations / in scans |
+| --- | --- | --- | --- |
+| Reference cycles (milestone 3) | 7 / 5 | 9 / 4 | 9 / 6 |
+| Queued, all eligible Hood rolls miss | 7 / 5 | 10 / 5 | 9 / 6 |
+| Queued, all eligible Hood rolls succeed | 7 / 4 | 10 / 3 | 9 / 8 |
+
+Compare the two queued rows to isolate feedback. The reference row retains the older estimated recovery convention and illustrates possible buffs without feeding them back. The extra activation of the faster gun in the queued miss case comes from the changed recovery convention alone. No row predicts damage or represents an observed battle.
+
+The [execution record](reconciliation/tactician-reload.md) explains how each transition uses the original cooldown start, when an active timer changes, when a ready weapon waits, how the preload works and where the extraction is ambiguous. The model assumes the nominal category cooldown is a hard minimum. The client may refresh it differently near an expiry. Windows include the start and exclude the end. Pre-target activations still affect later readiness. Same-ID reapplication refreshes one duration. Other stacking, mixed random outcomes, jamming, animation, manual holds, deaths, projectile travel, mitigation and actual survival are outside coverage.
+
+The gear buttons evaluate the selected Boss Fleet or current suggestion. A swap uses the complete recalculated allocation. Choose **Account RLD** with reported gear for [supported single-copy progression](reconciliation/tactician-progression.md). The independent sample and theoretical plan always use reference RLD. Unresolved personal timing is excluded. See [conditional healing, barriers and the exported trace](reconciliation/tactician-plan.md).
 
 ### Audited inputs
 
-The [source ledger](reconciliation/timing-sources.json) pins 26 EN files to [FORGE revision 73f1cd5](https://github.com/AzurLaneTools/AzurLaneLuaScripts/tree/73f1cd5d60587359bf64c53460d425dce960c874/EN). Run node scripts/verify-timing-source.mjs to hash and inspect them without executing Lua. TIMING_SOURCE_DIR can point to cached basenames. The existing combat audit independently replays retained equipment, skills, mount data and formula files.
+The [source ledger](reconciliation/timing-sources.json) expands the original 26 EN files to 75 across the FORGE and SOLSTICE revisions. Run `node scripts/verify-timing-source.mjs` to hash and inspect them without executing Lua. The existing combat audit independently replays retained equipment, skills, mount data and formula files.
 
 - CARTOGRAPHER chapter 304 links expedition 304000 (level 33) to dungeon 305400. The stage timeCount is 180. Expedition time_limit is 120, a separate field whose meaning is not used to end the timeline. Wave 104 depends on prior waves. Enemy 305400 inherits Hiryuu’s armor_type 2 from 90242. The target start is hypothetical. A start of zero counts the full battle against a continuously available target. It does not establish boss spawn time.
 - Helena Retrofit 102284, transformation 3311, Radar Scan Plus 13400. Without SG the 13401 timer attempts every 20s. With SG, 13405 applies 13406, whose removal at 16s triggers 13407 and starts the repeating timer. The level 10 rolls use 6000/10000 and apply 13403 through skill 13401. Incoming damage increases by 40% for 10s on success for enemies then on screen. The chart assumes the selected SG branch and shows all possible windows. No SG item or personal skill level is inferred.
-- Base Hood 204034, Royal Navy’s Glory 10290. A charge-weapon firing event after the initial 12s cooldown has a 70% roll. A success restarts the cooldown. Skill 10291 applies 10292 to the main fleet for eight seconds at +40% RLD. The chart shows the all-eligible-rolls-succeed branch without applying reload feedback. Other stochastic branches remain unknown.
+- Base Hood 204034, Royal Navy’s Glory 10290. A charge-weapon firing event after the initial 12s cooldown has a 70% roll. A success restarts the cooldown. Skill 10291 applies 10292 to the main fleet for eight seconds at +40% of base RLD.
 - Hood and base Nelson 205034 use ordinary slot-one guns 14340, 24340 or 91000. Initial overheat and zero preload imply a first reload before readiness. Later cycles add the existing volley delay and estimated absolute cooldown. One marker is one activation, independent of the number of mounts.
 - Base Aquila 607014 uses a complete compatible wing from 17340, 27140, 19140 and 28140. Skill 14380 checks slot two at battle start. A dive bomber triggers 14382 and 14383, one immediate ready strike and a 10% reduction in loading requirement. A fighter gets neither adjustment. The existing weighted airstrikeCycle supplies subsequent cycles.
 
-### Interpretation and validation
+### Milestone 3 reference model and historical validation
 
 The scheduler uses the existing reloadSeconds, weaponCycle, airstrikeCycle and attackTimeline primitives. Launches and active windows include their start and exclude their end. Mid-window arrivals do not receive a previous scan. Pre-target salvos can affect Hood’s cooldown. Processing uses unrounded seconds. The user RLD range 1–500 is an input guard. Reference launch on readiness assumes no animation lock, aiming delay, resource hold or unavailable target. Travel, impact, skill feedback, personal Dev/Fate, survivability, stacked effects and actual battle outcomes remain unknown. The gear planner’s separate 60s component comparison retains its own assumptions.
 

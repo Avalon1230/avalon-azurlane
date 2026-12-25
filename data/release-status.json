@@ -1,7 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.9.0",
-  "status": "unreleased",
-  "releasedVersion": "0.8.21",
-  "releasedMain": "fe896a9747e63ecfc4f243e68fd8df3748db3436"
+  "status": "released",
+  "releasedVersion": "0.9.0",
+  "releaseDate": "2026-12-25",
+  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/3341768558c54042db823729480e65838d474871/docs/reconciliation/tactician.md#preparation-authorization",
+  "previousReleasedVersion": "0.8.21",
+  "previousReleasedMain": "fe896a9747e63ecfc4f243e68fd8df3748db3436"
 }

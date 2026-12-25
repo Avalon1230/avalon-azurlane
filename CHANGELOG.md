@@ -2,9 +2,15 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
-## [0.9.0] - 2026-12-24
+## [0.9.0] - 2026-12-25
 
-Unreleased; Operation TACTICIAN
+Released on 2026-12-25; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/3341768558c54042db823729480e65838d474871/docs/reconciliation/tactician.md#preparation-authorization).
+
+### Operation TACTICIAN — Fleet Lab
+
+- Compare shared cooldowns, airstrike readiness and temporary reload changes when Hood’s eligible rolls succeed or miss. Inspect the effect on the rest of the main fleet.
+- Check reported levels, limit breaks, affinity, research development and Fate where supported. Review conditional healing, barriers, armor modifiers and encounter-specific gaps before a sortie.
+- Suggest ships with verified equipment slots. Export surface formations and gear together, including a recalculated swap, source versions, shortages and supported timing inputs.
 
 - Compare estimated salvos and airstrikes against possible Helena Retrofit and Hood skill windows in Fleet Lab for EN 3-4 Normal. Inspect changes after a gear swap.
 - Reassign scarce gear across fleets to preserve saved choices and fill gaps. Check a swap to see released equipment, displaced picks and the revised slot count. Changes to planning inputs clear the results.

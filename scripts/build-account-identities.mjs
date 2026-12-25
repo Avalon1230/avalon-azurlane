@@ -1,5 +1,5 @@
-// Only emit reviewed numeric identities, retrofit eligibility and a level ceiling.
-// No remote labels, artwork, equipment statistics or player data are bundled.
+// Emit reviewed numeric identities, retrofit eligibility and a level ceiling.
+// TACTICIAN separately projects eligibility rules from the same pinned client.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
 import {readFile,writeFile} from 'node:fs/promises';
@@ -7,6 +7,7 @@ import {join} from 'node:path';
 import {SHIPS,EQUIPMENT} from '../src/catalog.js';
 import {normalizeShips,normalizeEquipment,mergeShipCatalog,mergeEquipmentCatalog} from '../src/remote.js';
 import {luaTable} from './lua-data.mjs';
+import {buildTacticianGear} from './tactician-gear.mjs';
 
 const {files}=JSON.parse(await readFile('docs/reconciliation/sources.json'));
 const {client:{en}}=JSON.parse(await readFile('docs/reconciliation/muster-review.json'));
@@ -70,3 +71,4 @@ const path='src/account-identities.js';
 if(process.argv.includes('--check'))assert.equal(await readFile(path,'utf8'),out);
 else await writeFile(path,out);
 console.log('PASS account bindings',digest,groups.length,'ship groups,',items.length,'equipment IDs,',retrofits.length,'retrofit groups, level ceiling',cap);
+await buildTacticianGear({statistics,template,model,equipment,revision:solstice.pins.EN.current,check:process.argv.includes('--check')});

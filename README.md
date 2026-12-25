@@ -6,9 +6,11 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** The live release is v0.8.21. v0.9.0 TACTICIAN is unreleased. See [Fleet Lab](docs/FLEET_SUGGESTIONS.md) for the gear preview and [EN 3-4 timing](docs/COMBAT_MECHANICS.md#en-3-4-normal-timing-preview) for the first encounter timeline.
+**Release status:** Once this candidate is approved and published, the live release is v0.9.0, released on 2026-12-25. The [Commander’s directive](https://github.com/Avalon1230/avalon-azurlane/blob/3341768558c54042db823729480e65838d474871/docs/reconciliation/tactician.md#preparation-authorization) covers preparation only. [PR #48](https://github.com/Avalon1230/avalon-azurlane/pull/48) tracks publication status.
 
-**December 24** · Open Events for Winter Wishes, Yorktown’s diary and the second outfit wave. Check the region before spending. CN’s sale closes December 30, EN and JP on January 6. Maintenance openings remain unconfirmed.
+**Fleet Lab** · Use **Suggest ships with verified slots** or build your formation manually. Expand **TACTICIAN** to compare reported stock with theoretical gear. Review each swap before downloading the combined surface plan. For **EN 3-4 Normal**, change the firing model to compare successful and missed Hood rolls, including their effect on other ships. [Method and limits](docs/COMBAT_MECHANICS.md#en-3-4-normal-timing-preview)
+
+**December 25** · Open Events for Winter Wishes, Yorktown’s diary and the second outfit wave. CN’s sale closes December 30, EN and JP on January 6. CN confirmed service resumed. Exact reopening times remain unverified. Check [JP iOS guidance and regional follow-up](docs/reconciliation/tactician-content.md).
 
 **December events** · Choose EN, JP or CN in Events and open **To You, My Hero**. Check the construction window separately from the shop and milestone deadlines. Explore the 15 chapter records across six maps, follow Black Sun Phase II requirements, or open Le Fantasque’s clue hunt for Guardian’s Heart. The six new ships start unrecorded. St. Louis retains her existing identity and you decide whether to record a completed retrofit. [Regional evidence and verification](docs/reconciliation/solstice.md)
 
@@ -16,7 +18,7 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **Equipment** records totals by variant, including equipped copies. **Backup & Restore** downloads an unencrypted JSON file and previews missing records from a backup. Local conflicts, duplicate copy identities and unresolved entries are skipped. Keep the original file. Clearing site data removes your records. Fleet plans, loadouts and preferences are outside the account backup.
 
-Personal levels are self-reported integers from 1 to 125. AVALON checks only the overall ceiling. It does not validate a ship’s current form, limit breaks or awakening.
+Personal levels are self-reported integers from 1 to 125. Account storage checks the overall ceiling. TACTICIAN separately checks supported forms, levels, affinity and progression before using reported stats. A partial or ambiguous record can leave timing unavailable.
 
 In **Fleet Lab**, switch to confirmed ships for this session to restrict new suggestions. Reviewed retrofit roles require a reported completed retrofit. Your original candidate checkmarks and locked assignments stay separate. Gear totals include equipped copies and never limit loadout choices.
 
