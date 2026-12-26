@@ -2,13 +2,13 @@
 
 _Last updated December 26, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.10.0 (2026-12-26, finalized for review)
+## Active development — v0.11.0 (unreleased)
 
-Released on 2026-12-26; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/1d023e36cb8e8c47b63e2d3962a2cbc3c712e664/docs/reconciliation/companion.md#preparation-authorization).
+[ASCENSION scope, sources, tests and repository review](reconciliation/ascension.md). Separate authorization is required before publication.
 
-- **Delivered:** Collection planning. See the current [changelog](../CHANGELOG.md).
-- **Release verification:** Require full CI, independent QA and explicit Commander merge approval for this commit. After Pages completes, verify the served manifest and version label before reporting deployment success.
-- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+## Current release — v0.10.0
+
+Released on 2026-12-26; [production acceptance on PR #49](https://github.com/Avalon1230/avalon-azurlane/pull/49#issuecomment-8095947392). Main 8103e8cf35effa068787e48055e7b2f56b44b717 matched 115 files and both generated artifacts. Live Chrome confirmed the footer and synthetic loadout persistence.
 
 ## Historical development — v0.10.0 (unreleased)
 

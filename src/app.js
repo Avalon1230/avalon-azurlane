@@ -1,3 +1,5 @@
+import {renderDepot,updateDepot} from './depot.js';
+import {plans,progression,editPlan,metaResults,academyResults} from './progression.js';
 import {wikiTopics} from './wiki-topics.js';
 import {referenceView,formationView} from './combat-timing-view.js';
 import {gearPanel,planGear,gearResults,swapReport,planSummary} from './tactician.js';
@@ -117,6 +119,7 @@ for(const item of AUGMENT_CATALOG)if(item.source==='forge-client')AUGMENT_BY_ID.
 const pages = [
   { id: 'overview', label: 'The Bridge', icon: '⌂' },
   { id: 'account', label: 'Account Intelligence', icon: '◎' },
+  { id: 'progression', label: 'Progression', icon: '↗' },
   { id: 'modes', label: 'Game Modes', icon: '◈' },
   { id: 'events', label: 'Events', icon: '◇' },
   { id: 'ships', label: 'Ship Index', icon: '♙' },
@@ -318,7 +321,7 @@ function nav() {
   if(navElement.dataset.page===state.page)return;
   navElement.dataset.page=state.page;
   navElement.innerHTML = pages.map(p => `<button type="button" class="nav-item ${p.id === state.page ? 'active' : ''}" data-action="navigate" data-page="${p.id}" title="${E(p.label)}" aria-label="${E(p.label)}${p.wip?' · WIP':''}" ${p.id === state.page ? 'aria-current="page"' : ''}><span class="nav-icon" aria-hidden="true">${p.icon}</span><span class="nav-name">${p.label}</span>${p.wip?'<small class="nav-wip-label">WIP</small>':''}</button>`).join('');
-  const topic = {events:'Events',ships:'List_of_Ships',equipment:'Equipment',augments:'Augmentation',fleet:'Combat',modes:'Combat'}[state.page] || 'Azur_Lane_Wiki';
+  const topic = {progression:'Research',events:'Events',ships:'List_of_Ships',equipment:'Equipment',augments:'Augmentation',fleet:'Combat',modes:'Combat'}[state.page] || 'Azur_Lane_Wiki';
   const guide = $('#wiki-guide');
   guide.href = 'https://azurlane.koumakan.jp/wiki/' + topic;
   guide.title = 'Open the Azur Lane Wiki · ' + topic.replaceAll('_',' ');
@@ -403,6 +406,7 @@ let forgeTarget='', forgeOpen=false;
 function renderEquipment() {
   return `${sectionHeading('Equipment', 'EQUIPMENT INDEX', 'Browse equipment, trace crafting recipes and inspect enhancement levels.')}${warning()}
   ${renderGearLabPicker(forgeTarget,forgeOpen,accountSnapshot())}
+  ${renderDepot()}
   ${inventoryFilter(state.inventoryFilter,accountSnapshot().error)}
   ${renderCatalogIndex({kind:'equipment',...inventoryCatalog('equipment',EQUIPMENT,renderEquipmentRosterTile),query:state.query,nation:state.gearNation,hull:state.gearHull,category:state.category,equipmentLimit:state.gearVisibleCount,rarity:state.gearRarity,sort:state.gearSort,descending:state.gearDescending,broadType:state.gearBroadType,equipmentGroup:state.gearGroup,equipmentAdvancedOpen:state.gearAdvancedOpen,sourceStatus:state.sync.status})}`;
 }
@@ -763,7 +767,7 @@ function render() {
   if(state.page!=='ships'||state.detail?.kind!=='ship')researchOpen=false;
   nav();
   document.body.classList.toggle('ship-art-viewing', state.artViewerOpen && state.page==='ships' && state.detail?.kind==='ship');
-  const views = { account:()=>renderAccount(accountSnapshot(),identities,registration), overview:()=>renderBridge(eventState,researchSaved), modes:renderModes, events:()=>eventState.eventId?renderEventDetail(eventState):renderEvents(eventState), ships:renderShips, equipment:renderEquipment, augments:renderAugments, fleet:renderFleet, sources:renderSources, updates:renderUpdates,
+  const views = { progression:()=>progression(accountSnapshot()), account:()=>renderAccount(accountSnapshot(),identities,registration), overview:()=>renderBridge(eventState,researchSaved), modes:renderModes, events:()=>eventState.eventId?renderEventDetail(eventState):renderEvents(eventState), ships:renderShips, equipment:renderEquipment, augments:renderAugments, fleet:renderFleet, sources:renderSources, updates:renderUpdates,
     tiers: () => renderTierView({ boardId: state.tierBoard, boards: state.tierBoards, ships: SHIPS, equipment: EQUIPMENT, query: state.tierQuery, filter: state.tierFilter, sourceStatus: state.sync.status,
       inventory: state.tierInventory, identities, snapshot: accountSnapshot() }) };
   if (state.page === 'ships' && state.detail?.kind === 'ship') {
@@ -1147,6 +1151,13 @@ function handleAction(target) {
     if(state.profileGearId){state.profileGearId=null;render();return;}
     state.detail=null;if(/^#\/(augments|equipment)\//.test(location.hash))history.replaceState(null,'','#/'+state.page);return render();
   }
+  if(action==='open-technology'){
+    go('account');
+    const report=$('.tech-report');
+    if(report)report.open=true;
+    (report?.querySelector('summary')||$('#app-content')).focus();
+    return;
+  }
   if (action === 'navigate'){go(page);$('#app-content').focus({preventScroll:true});return;}
   if (action === 'open-mode') { selectTheater(mode); return go('fleet'); }
   if (action === 'add-ship') {
@@ -1410,6 +1421,7 @@ document.addEventListener('change', event => {
 document.addEventListener('input', event => {
   if(event.target.dataset.eventFilter==='query'&&state.page==='events'){updateEventFilters({query:event.target.value});return;}
   const id = event.target.id;
+  if(id==='depot-choice'||id==='depot-held'||id==='depot-copies'){updateDepot(event.target.closest('#depot'),id);return;}
   if (id==='loadout-choice-search' && state.profileLoadoutPicker!==null) {
     const value=event.target.value,pos=event.target.selectionStart;
     const scroll=event.target.closest('.detail-scroll')?.scrollTop||0;
@@ -1627,4 +1639,17 @@ void checkDeployment({htmlVersion:document.querySelector('meta[name="avalon-vers
  const notice=document.createElement('aside');notice.className='deployment-notice';notice.setAttribute('role','status');
  notice.innerHTML='<span>A newer or different build is available. Reload to refresh this page; your saved fleets and loadouts stay in this browser.</span><button type="button" class="outline-btn compact" data-action="reload-build">Reload page</button>';
  document.querySelector('.topbar')?.after(notice);
+});
+
+document.addEventListener('input',event=>{
+  const control=event.target;
+  const key=control.dataset?.progress;
+  if(state.page!=='progression'||!key)return;
+  editPlan(key,control.value);
+  if(['tab','ship','copy'].includes(key)){
+    render();
+    document.querySelector('[data-progress="'+key+'"]')?.focus({preventScroll:true});
+  }else{
+    $('#project-results').innerHTML=plans.tab==='academy'?academyResults(plans):metaResults(plans,accountSnapshot());
+  }
 });

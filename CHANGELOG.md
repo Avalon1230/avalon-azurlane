@@ -2,6 +2,17 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.11.0] - 2026-12-26
+
+Unreleased; in preparation.
+
+### Operation ASCENSION — Progression and equipment
+
+- Filter Research Academy projects by time, cost and blueprint. Plan META upgrades using your recorded copy or a manual starting point.
+- See Fleet Technology contributions, faction thresholds and training priorities in Account Intelligence.
+- Check all five verified equipment positions across 907 ship identities. Calculate Depot costs and inspect newly sourced acquisition routes.
+- Compare stage names and boss levels for 50 permanent EN archives. Use the local reader to browse packaged data offline.
+
 ## [0.10.0] - 2026-12-26
 
 Released on 2026-12-26; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/1d023e36cb8e8c47b63e2d3962a2cbc3c712e664/docs/reconciliation/companion.md#preparation-authorization).

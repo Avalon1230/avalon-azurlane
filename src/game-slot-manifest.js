@@ -1,3 +1,4 @@
+import {ASCENSION_SLOTS} from './ascension-slots.js';
 import {FORGE_SHIPS} from './forge-data.js';
 import {liveShip} from './live-content.js';
 /**
@@ -880,9 +881,13 @@ export function gameShipSlots(sourceId){
    slots:reviewed.slots.map(slot=>({...slot,types:slot.types.slice(),parallel:null,capacity:null,source:'EN client · maximum limit break'}))};
  const current=liveShip(id)?.slots;
  if(current)return {...current,slots:current.slots.map(slot=>({...slot,types:slot.types.slice()}))};
- if(!/^\d{4,8}$/.test(id)||!Object.hasOwn(GAME_SLOTS,id))return null;
- const [shipId,hullId,rows]=GAME_SLOTS[id];
- return {sourceId:id,shipId,hullId,slots:rows.map(([types,efficiency,mounts,parallel,capacity])=>({
+ const supplement=Object.hasOwn(ASCENSION_SLOTS,id);
+ if(!/^\d{4,8}$/.test(id)||(!supplement&&!Object.hasOwn(GAME_SLOTS,id)))return null;
+ const [shipId,hullId,rows]=supplement?ASCENSION_SLOTS[id]:GAME_SLOTS[id];
+ const source=shipId>=20043&&shipId<=20047?'EN client · Dev 30':'EN client · maximum limit break';
+ return {sourceId:id,shipId,hullId,...(supplement?{verifiedClientSlots:true}:{}),
+ slots:rows.map(([types,efficiency,mounts,parallel=null,capacity=null])=>({
+   ...(supplement?{source}:{}),
    types:types.slice(),maxEfficiency:efficiency===null?null:efficiency/10000,
    maxMounts:mounts,parallel,capacity
  }))};

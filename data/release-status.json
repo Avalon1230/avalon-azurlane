@@ -1,10 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.10.0",
-  "status": "released",
+  "version": "0.11.0",
+  "status": "unreleased",
   "releasedVersion": "0.10.0",
-  "releaseDate": "2026-12-26",
-  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/1d023e36cb8e8c47b63e2d3962a2cbc3c712e664/docs/reconciliation/companion.md#preparation-authorization",
-  "previousReleasedVersion": "0.9.0",
-  "previousReleasedMain": "247aa3e66485aeccecdcf4f826586e20f8cba5c3"
+  "releasedMain": "8103e8cf35effa068787e48055e7b2f56b44b717"
 }
