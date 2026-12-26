@@ -28,3 +28,7 @@ The [EN index](https://azurlane.yo-star.com/news/) and [JP feed](https://www.azu
 ## Verification
 
 Node 24 with node --run in place of unavailable npm. Local check, unit suite, release-state rehearsal, viewport and FORGE browser suites, event audit, pinned ship validation and both reconciliation checks. Chrome fixtures with external feeds blocked exercised Fleet Lab at 320 and 1280, Tier Boards at 375 and 1440, gear at 390 and 1440. These checks do not certify remote images. The PR records the candidate SHA and hosted Node 22 results. Independent review and explicit authorization remain required.
+
+## Preparation authorization
+
+On 2026-12-26 (Manila), following [independent implementation QA](https://github.com/Avalon1230/avalon-azurlane/pull/49#pullrequestreview-6514963921) of e0933038118eddf9e01a8e68e5b653d4aa89c4dd, the Commander directed Codex to finalize v0.10.0 on PR #49 and verify the exact final commit. This covers release preparation only. Publication remains with the independent reviewer following separate Commander authorization. No merge or deployment was authorized.
