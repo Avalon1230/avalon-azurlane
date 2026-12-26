@@ -33,3 +33,34 @@ export function changelogToHtml(markdown) {
   closeRelease();
   return blocks.join('');
 }
+
+// Keep the public summaries independent of repository administration and network access.
+export const highlights = [
+  ['0.10.0', 'Plan with your collection', [
+    ['equipment', 'Start a Gear Lab route with equipment you’ve recorded.'],
+    ['augments', 'Search by ship name or narrow exclusive modules to ships in My Dock.'],
+    ['fleet', 'Browse all compatible ships for a slot or show only ships in My Dock.'],
+    ['tiers', 'Find reviewed choices in your collection and open their details.']
+  ]],
+  ['0.9.0', 'Compare a sortie', [
+    ['fleet', 'Check gear demand against your stock. On EN 3-4 Normal, compare firing times when Hood’s skill activates or misses.']
+  ]],
+  ['0.8.21', 'Winter events', [
+    ['events', 'Choose your server to check Winter Wishes, Yorktown’s diary and outfit sale deadlines.']
+  ]],
+  ['0.8.19', 'Keep a local collection', [
+    ['account', 'Record duplicate ships and equipment totals, then download a backup for safekeeping.']
+  ]]
+];
+
+export function playerUpdates(build, pages, escape) {
+  const labels = new Map(pages.map(page => [page.id, page.label]));
+  return '<div class="changelog-content">' + highlights.map(([version, title, entries]) => {
+    const preview = version === build.version && build.status === 'unreleased';
+    return '<section class="release-card"><h2>' + escape(title) + ' · v' + escape(version) +
+      (preview ? ' · Preview' : '') + '</h2>' + entries.map(([page, text]) =>
+        '<div class="update-entry"><button type="button" class="outline-btn compact" data-action="navigate" data-page="' +
+        escape(page) + '">' + escape(labels.get(page)) + '</button><p>' + escape(text) + '</p></div>'
+      ).join('') + '</section>';
+  }).join('') + '</div>';
+}

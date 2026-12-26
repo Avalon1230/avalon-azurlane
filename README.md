@@ -6,7 +6,7 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** Once this candidate is approved and published, the live release is v0.9.0, released on 2026-12-25. The [Commander’s directive](https://github.com/Avalon1230/avalon-azurlane/blob/3341768558c54042db823729480e65838d474871/docs/reconciliation/tactician.md#preparation-authorization) covers preparation only. [PR #48](https://github.com/Avalon1230/avalon-azurlane/pull/48) tracks publication status.
+**Release status:** Upon publication of this build, the live release is v0.10.0, released on 2026-12-26. Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/1d023e36cb8e8c47b63e2d3962a2cbc3c712e664/docs/reconciliation/companion.md#preparation-authorization).
 
 **Fleet Lab** · Use **Suggest ships with verified slots** or build your formation manually. Expand **TACTICIAN** to compare reported stock with theoretical gear. Review each swap before downloading the combined surface plan. For **EN 3-4 Normal**, change the firing model to compare successful and missed Hood rolls, including their effect on other ships. [Method and limits](docs/COMBAT_MECHANICS.md#en-3-4-normal-timing-preview)
 

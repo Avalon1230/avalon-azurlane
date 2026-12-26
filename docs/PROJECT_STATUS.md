@@ -1,14 +1,22 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 25, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 26, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.9.0 (2026-12-25, candidate prepared for independent QA)
+## Current release — v0.10.0 (2026-12-26, finalized for review)
 
-Released on 2026-12-25; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/3341768558c54042db823729480e65838d474871/docs/reconciliation/tactician.md#preparation-authorization).
+Released on 2026-12-26; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/1d023e36cb8e8c47b63e2d3962a2cbc3c712e664/docs/reconciliation/companion.md#preparation-authorization).
 
-- **Delivered:** Operation TACTICIAN — Fleet Lab. See the current [changelog](../CHANGELOG.md).
+- **Delivered:** Collection planning. See the current [changelog](../CHANGELOG.md).
 - **Release verification:** Require full CI, independent QA and explicit Commander merge approval for this commit. After Pages completes, verify the served manifest and version label before reporting deployment success.
 - **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+## Historical development — v0.10.0 (unreleased)
+
+Collection planning candidate for independent review. [Coverage, sources and validation](reconciliation/companion.md). Merge and publication require separate authorization.
+
+## Previous release — v0.9.0
+
+Released on 2026-12-25; [PR #48](https://github.com/Avalon1230/avalon-azurlane/pull/48) landed as 247aa3e66485aeccecdcf4f826586e20f8cba5c3. On December 26, Chrome displayed v0.9.0 and verify:public matched both generated artifacts and 113 files.
 
 ## Historical development — v0.9.0 (unreleased)
 
