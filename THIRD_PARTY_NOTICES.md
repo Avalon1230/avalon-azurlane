@@ -1,5 +1,7 @@
 # Combat mechanics data attribution
 
+TACTICIAN uses selected EN client facts from [AzurLaneTools/AzurLaneLuaScripts](https://github.com/AzurLaneTools/AzurLaneLuaScripts), including equipment names and restrictions at `410061ec19cede65943ee5dc46422de6521c8830`, timing at `73f1cd5d60587359bf64c53460d425dce960c874` and progression at `9157783ef9c9ddb502f1defe398be84377f2d641`. See the [timing ledger](docs/reconciliation/timing-sources.json), [equipment record](docs/reconciliation/tactician-plan.md) and [progression record](docs/reconciliation/tactician-progression.md). No client scripts are distributed with the app.
+
 The extracted records in data/combat-source.json and generated src/combat-data.js derive from Lars (MrLar) K.'s AzurLaneData, preserved at Linuxxy0/AzurLaneData-2026-5-2-16-08-11, commit 3deb898433a03ed3d7d7ff877f0d1a9b505dfd44.
 
 Azur Lane and its game assets remain the property of Manjuu, Xiamen Yongshi and Yostar Inc. The dataset license does not grant ownership of game art or publisher endorsement. No new artwork is copied by this release.

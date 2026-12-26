@@ -263,7 +263,7 @@ export function suggestFleet({modeId,scenario='',ships,workspace,ownedOnly=false
   const dossier=encounter(scenario,modeId);
   const role=dossier?.role??scenario;
   if(dossier)notes.push(dossier.label+' · Check the dossier before sortie. Ship roles alone cannot verify entry requirements or battle results.');
-  if(modeId==='campaign'&&role==='ch15')notes.push('Chapter 15-3/15-4 needs explicit AA, air-control and mob ASW checks; this builder cannot verify AA or ASW gear yet.');
+  if(modeId==='campaign'&&role==='ch15')notes.push('Chapter 15-3/15-4 needs explicit AA, air-control and mob ASW checks. Review gear coverage in TACTICIAN.');
   if(modeId==='campaign'&&role==='ch16')notes.push('Chapter 16 mechanics and opening submarine phase require encounter-specific validation; this formation is a role suggestion only.');
   if(modeId==='opsi')notes.push('Four surface fleets are matched jointly without duplicate ships; Siren modifiers, adaptation, and anti-heal mechanics are not simulated.');
   if(!['campaign','opsi'].includes(modeId))notes.push('We haven’t modeled this mode’s enemies and skills yet. Treat these lineups as starting points, not guaranteed clears.');

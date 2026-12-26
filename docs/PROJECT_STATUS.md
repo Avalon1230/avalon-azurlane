@@ -1,8 +1,34 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 24, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 25, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.8.21 (2026-12-24, prepared for consolidated QA)
+## Current release — v0.9.0 (2026-12-25, candidate prepared for independent QA)
+
+Released on 2026-12-25; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/3341768558c54042db823729480e65838d474871/docs/reconciliation/tactician.md#preparation-authorization).
+
+- **Delivered:** Operation TACTICIAN — Fleet Lab. See the current [changelog](../CHANGELOG.md).
+- **Release verification:** Require full CI, independent QA and explicit Commander merge approval for this commit. After Pages completes, verify the served manifest and version label before reporting deployment success.
+- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+## Historical development — v0.9.0 (unreleased)
+
+The [preparation directive](reconciliation/tactician.md#preparation-authorization) covers the full v0.9.0 candidate on [PR #48](https://github.com/Avalon1230/avalon-azurlane/pull/48). It supersedes the earlier split between implementation and release-state review for this operation. [Independent milestone 3 QA](https://github.com/Avalon1230/avalon-azurlane/pull/48#pullrequestreview-6498435138) accepted 464a214095195c0630e70c081237a1e2fcc1b3af. The new work requires consolidated independent QA. Check the PR for the final SHA, both Quality jobs and screenshots. Keep [#39](https://github.com/Avalon1230/avalon-azurlane/issues/39) open. Commander approval for merge and deployment remains separate.
+
+- [Timing](COMBAT_MECHANICS.md#en-3-4-normal-timing-preview) retains the comparison and adds two queued branches. The source audit expands from 26 to 75 files. It checks active load changes, eligibility, recovery, preload, cooldowns, same-ID refresh and defensive conditions. Actual battle timing, damage and survival remain unknown.
+- [Progression](reconciliation/tactician-progression.md) accounts for the reported form, affinity and level for four standard groups and completed Dev/Fate stages for 47 research ships. No new storage writes. Personal timing covers only verified main-fleet forms and requires an explicit selection.
+- [Planning and export](reconciliation/tactician-plan.md) expands from 331 to 712 equipment rules, checks 176 projectile profiles, reviews defense and adds local JSON for both the initial allocation and a recalculated swap. All 67 named encounters have bounded planning advice. EN 3-4 Normal remains the only timed encounter.
+- [Regional intake](reconciliation/tactician-content.md) confirms CN reopening without an exact completion time. The JP iOS warning remains relevant. No revised deadline surfaced. The catalog and all regional runs remain unchanged.
+- [Validation and rollback](reconciliation/tactician.md#validation-and-rollback) cover the checked release state and all eight existing storage contracts. Production stays at v0.8.21 until an authorized merge and successful Pages verification.
+
+### Earlier implementation checkpoints
+
+Milestone 3 continues from [independent milestone 2 QA](https://github.com/Avalon1230/avalon-azurlane/pull/48#pullrequestreview-6493029953) at 70f1bb64083e507232970cacabe621e3d404dd57. The [EN 3-4 Normal timeline](COMBAT_MECHANICS.md#en-3-4-normal-timing-preview) compares the Boss Fleet and one recalculated swap, with a separate interactive example. Coverage expands from zero encounter timelines to one, seven reviewed equipment IDs and three skill chains across four reference ships. [26 pinned source hashes](reconciliation/timing-sources.json) supplement the existing combat and FORGE audits. No changes to the eight storage contracts. Check PR #48 for the current SHA, both CI jobs and browser artifacts.
+
+[PR #48](https://github.com/Avalon1230/avalon-azurlane/pull/48) continues from the [independent milestone 1 review](https://github.com/Avalon1230/avalon-azurlane/pull/48#pullrequestreview-6492455441) at 1f7a0b3b6b6d739bdde14bd29fce5002b33f8ef5. Milestone 2 adds bounded allocation, one-swap impact checks and freshness guards across all four OpSi surface fleets. No storage changes. The four-slot regression improves from three fills to four. The 120-slot synthetic case and 300 small exhaustive comparisons cover the solver. [Method, test plan and rollback](FLEET_SUGGESTIONS.md#tactician-gear-preview). Check the PR for exact-head CI and screenshots.
+
+## Previous release — v0.8.21 (2026-12-24)
+
+[Production verification on PR #47](https://github.com/Avalon1230/avalon-azurlane/pull/47#issuecomment-8023630336) passed at fe896a9747e63ecfc4f243e68fd8df3748db3436. Both workflows, 104 files, two generated artifacts, 15 regional links and eight synthetic storage keys passed. The following preparation notes are historical.
 
 Released on 2026-12-24; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/70a29a8d800151a8d7195a491488471965df0822/docs/reconciliation/rapid-current.md#preparation-authorization).
 

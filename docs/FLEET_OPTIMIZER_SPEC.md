@@ -1,6 +1,6 @@
 # AVALON — Automatic Fleet & Equipment Optimizer
 
-**Status: Design specification (not implemented)**  
+**Status** · Design specification with a bounded v0.9.0 implementation
 **Drafted:** 2026-11-10 · **Scope:** entire Azur Lane (not only Chapters 15/16)
 
 ## Purpose
@@ -115,3 +115,5 @@ First prove the pipeline on diverse, **representative** situations—not make th
 **Definition of done:** Given a declared encounter and roster, AVALON must output a feasible, fully equipped, explainable fleet that respects inventory/skill conditions, cites its mechanics, identifies weak points, proposes alternatives, and distinguishes verified results from hypotheses. For OpSi, do this across all four surface fleets without duplication.
 
 **Current implementation status (v0.8.8):** Fleet Lab retains the initial qualitative, deterministic **global role-matching fleet suggester**, with four OpSi fleets jointly considered for unique ship assignments, curated candidate roles, and manual-preview/apply. v0.8.7 also introduced limited source-backed gun and aircraft timing comparisons; v0.8.8 added research-ship Dev/Fate statistics. These are foundations, **not** a validated encounter simulator, research-aware combat solver, complete gear optimizer, or fleet synergy engine. The full design remains future implementation work; see [Fleet Lab usage](FLEET_SUGGESTIONS.md), [combat calculation boundaries](COMBAT_MECHANICS.md) and [research stats](RESEARCH_STATISTICS.md).
+
+**v0.9.0 TACTICIAN** — [Fleet Lab](FLEET_SUGGESTIONS.md#tactician-gear-preview) supports a shared inventory, surface-formation and gear export, conditional defense and encounter checks. [EN 3-4 Normal](COMBAT_MECHANICS.md#en-3-4-normal-timing-preview) supports conditional queued activations and account RLD. [Progression](reconciliation/tactician-progression.md) covers four standard groups and all 47 research ships within the documented limits. The longer-term design above still requires calibrated battles, additional encounters, support and submarine assignment, and broader skill and damage coverage.

@@ -1165,3 +1165,63 @@
 .forge-material-sources{margin:.6rem 0}.forge-material-sources dt{font-weight:650;margin-top:.55rem}.forge-material-sources dd{margin:.12rem 0 .45rem;line-height:1.45}
 .plan-issues,.fleet-slot.reserved span{overflow-wrap:anywhere;color:#f5c4a1}
 .fleet-slot.filled.reserved{background:#2c2224;border-color:#bc8468}
+
+/* Fleet Lab gear preview */
+#gear-planner[open]{padding:14px;background:var(--surface);border:1px solid var(--stroke);border-radius:10px;line-height:1.55;overflow-wrap:anywhere}
+#gear-planner summary{white-space:normal;max-width:100%;cursor:pointer}
+#gear-planner a{color:var(--blue);text-decoration:underline}
+#gear-planner label{display:block}
+#gear-planner select,#gear-planner button{padding:9px;margin:5px 0;border:1px solid #365771;border-radius:6px;background:var(--surface2);color:var(--text)}
+#gear-results details{border-top:1px solid var(--stroke);padding:12px 0}
+#gear-results summary{color:var(--aqua);font-weight:650}
+#gear-results ol{padding:0;list-style:none;display:grid;gap:8px;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr))}
+#gear-results li{padding:12px;border-radius:7px;background:var(--surface2)}
+#gear-results strong{display:block}
+#gear-results em{color:var(--gold)}
+#gear-results .swap-impact{white-space:pre-line;color:var(--gold)}
+#gear-results small{display:block;margin-top:6px}
+#gear-results button{white-space:normal;overflow-wrap:anywhere;max-width:100%}
+
+/* TACTICIAN reference timeline */
+.clock-panel{margin:14px 0;line-height:1.5;min-width:0;white-space:normal;color:var(--text);overflow-wrap:anywhere}
+.clock-controls,.clock-pair{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,175px),1fr))}
+.clock-pair{grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr))}
+.clock-controls input,.clock-controls select{box-sizing:border-box;display:block;width:100%;max-width:100%;margin:5px 0;padding:9px;background:var(--bg);color:var(--text);border:1px solid var(--stroke);border-radius:6px}
+.clock-chart{background:var(--bg);border:1px solid var(--stroke);padding:12px;border-radius:9px;font-size:13px;min-width:0}
+.clock-chart small{display:block;color:#b1c9da}
+.clock-label,.clock-axis{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;margin-top:12px}
+.clock-axis{color:var(--aqua);font-variant-numeric:tabular-nums;font-size:11px}
+.clock-track{position:relative;height:17px;background:repeating-linear-gradient(90deg,#395263 0 1px,transparent 1px 25%),var(--surface2);margin:6px 0}
+.clock-track i,.clock-track b{position:absolute;inset-block:0}
+.clock-scan{background:#158187}
+.clock-buff{background:#8663be}
+.clock-off{background:#050b14}
+.clock-track b{width:2px;background:white}
+.clock-track b.clock-hit{background:var(--gold);width:5px}
+.clock-hit:after{content:"";position:absolute;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);left:-1px;top:5px}
+.clock-change{color:var(--gold);font-weight:650}
+#gear-planner[open]{font-size:.875rem;color:#c0d5e3}
+#gear-planner summary{padding-block:8px;color:var(--aqua);font-weight:650}
+#gear-planner :focus-visible{outline:3px solid var(--aqua);outline-offset:3px}
+#gear-planner :is(input,button,select){min-width:0;min-height:44px;max-width:100%;border-color:#6589a5}
+#gear-planner :is(button,select):hover{background:#1c3f58}
+#gear-planner [aria-invalid=true]{border-color:var(--danger)}
+#clock-error{color:var(--danger)}
+#clock-status{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+.clock-total{margin-top:8px;color:var(--gold);font-weight:650}
+.clock-chart small,#gear-results small{font-size:.8rem}
+.clock-axis{font-size:.75rem}
+.clock-controls{align-items:end;grid-template-columns:repeat(auto-fit,minmax(min(100%,216px),1fr))}
+.clock-controls label{min-width:0}
+.clock-chart details{border-top:1px solid var(--stroke);margin-top:12px}
+.clock-track .clock-hit:after{border:1px solid #182634}
+.clock-track b{max-width:100%;transform:translateX(-50%)}
+#gear-results li:has(.swap-impact:not(:empty)){grid-column:1/-1;border:1px solid #8e774c}
+.gear-coverage{border:1px solid #30516c;background:#0a1522;border-radius:8px;margin:16px 0;padding:14px;color:#c0d5e3;white-space:normal}
+.gear-coverage h4{margin:0;color:var(--aqua);font-size:1rem}
+.gear-coverage p{margin:8px 0}
+#gear-results .gear-coverage ul{padding-left:1.25em}
+#gear-results .gear-coverage li{background:none;padding:2px 0}
+#gear-results .gear-coverage button{background:#153850;font-weight:650;margin-top:14px}
+.gear-progress{border-left:3px solid var(--blue);padding-left:12px}
+@media(prefers-reduced-motion:reduce){html:has(#gear-planner){scroll-behavior:auto}}
