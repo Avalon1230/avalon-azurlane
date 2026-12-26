@@ -4,7 +4,7 @@ All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates a
 
 ## [0.11.0] - 2026-12-26
 
-Unreleased; in preparation.
+Released on 2026-12-26; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/0689180207e4b2132805f10a07bf979a44e9888f/docs/reconciliation/ascension.md#preparation-authorization).
 
 ### Operation ASCENSION — Progression and equipment
 

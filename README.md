@@ -6,7 +6,7 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** The live release is v0.10.0. v0.11.0 is unreleased.
+**Release status:** Upon publication of this build, the live release is v0.11.0, released on 2026-12-26. Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/0689180207e4b2132805f10a07bf979a44e9888f/docs/reconciliation/ascension.md#preparation-authorization).
 
 **ASCENSION** · Open Progression for Research Academy and META Lab. In Account Intelligence, expand Fleet Technology for recorded contributions. Choose an EN permanent occurrence in Events to view its stage list. [Evidence and coverage](docs/reconciliation/ascension.md)
 

@@ -1,7 +1,10 @@
 {
   "schemaVersion": 1,
   "version": "0.11.0",
-  "status": "unreleased",
-  "releasedVersion": "0.10.0",
-  "releasedMain": "8103e8cf35effa068787e48055e7b2f56b44b717"
+  "status": "released",
+  "releasedVersion": "0.11.0",
+  "releaseDate": "2026-12-26",
+  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/0689180207e4b2132805f10a07bf979a44e9888f/docs/reconciliation/ascension.md#preparation-authorization",
+  "previousReleasedVersion": "0.10.0",
+  "previousReleasedMain": "8103e8cf35effa068787e48055e7b2f56b44b717"
 }
