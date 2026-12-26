@@ -83,7 +83,7 @@ export const AVALON_ASSESSMENTS = Object.freeze([
     'This is a conditional research-guide assessment, not a measured universal best-in-slot. Target armor, reload timing and the battleship’s skills may favor another gun.', ['research','officialPR8'],['Champagne gun'],{sourceId:'44320'}),
   pick('ta152-boss','equipment','Carrier-Based Ta 152 C-1/R14','meta','Medium/heavy boss dive bomber','S','moderate',
     'Research Focus describes this PR9 dive bomber as a leading option against medium and heavy boss armor.',
-    'Use-case specificity matters: do not extrapolate to light armor or fleet air interception.', ['research'],['Tenrai']),
+    'Use-case specificity matters: do not extrapolate to light armor or fleet air interception.', ['research'],['Tenrai'],{sourceId:'49080'}),
   pick('tenrai-boss','equipment','Prototype Tenrai','meta','Heavy boss dive bomber / campaign flexibility','A','moderate',
     'Research guidance retains Tenrai as a strong PR4 gear option for campaign and heavy bosses.',
     'Newer Ta 152 may be preferable for medium/heavy single-target bossing.', ['research'],['Carrier-Based Ta 152 C-1/R14'],{sourceId:'39340',sourceName:'Prototype Tenrai'}),

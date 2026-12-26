@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "0.10.0",
   "status": "unreleased",
-  "fingerprint": "ab4ca304e8d8c613cbb87e24a7ee82f0d62a28eb4aceb1940050c45f13b324f7",
+  "fingerprint": "d7e66cca48cbed25f31de3b80aa097f205f1132fc992fc24b5287c4a9ac6a6a2",
   "files": {
     "CHANGELOG.md": "b796829a72d4d1ca2dfe7e28ff8a6169624df6417c19dbdd173ddc14db188e76",
     "assets/account.css": "9b3e82b63f7c555059a22cabe5d85525e8a5f706e06ef012953b6c607d777248",
@@ -34,7 +34,7 @@
     "src/artwork-catalog.js": "220705fea78ac50c51941391bbedcf3fb6b9813c8aed9aedb35f093141c8f384",
     "src/artwork-merge.js": "41ea0c26bdc485d87f58d7d8ee2058f3ae3f0ac2e320dc966ec6390a721d3b7e",
     "src/assessment-view.js": "04ea42b029866cb3dad40c915a12eb12d39ebdb4834538abd3129c6dc2fb86d9",
-    "src/assessments.js": "5d54c421b3f7e6a3c1f0fa0ac3ce25ae553e4841c8901a12f5de4c25f0d318df",
+    "src/assessments.js": "026bbfbbf1ebf0414c7d75b8cc1b7a47b329f03db83bc3e99c6552678f3bac8e",
     "src/augment-assets.js": "604951ea5d11c0dc8992d3e5497a3ed3c08f33387a0b192ac0afe3b08066652f",
     "src/augment-index.js": "db91a6fef866cf24e6395721b3ff32ca609eb622887d0c39d2a1ef3620273fef",
     "src/augment-manifest.js": "c9763fe43800901dd78deb134564025bc682d59f67584d1ab2df1c7d1c4724e4",

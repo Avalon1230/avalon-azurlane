@@ -7,7 +7,7 @@ Branch codex/completion builds on released main 247aa3e66485aeccecdcf4f826586e20
 - Record Laffey in My Dock. Open Augments, filter to Dock exclusives, search Laffey and follow the owner link. The 215 older exclusive entries now resolve through unique collection numbers in the slot manifest. No fuzzy matching or new item IDs. The [inventory](REPORT.md) still distinguishes 246 identified modules from five announcements.
 - Record equipment 28040 and open Gear Lab target 4260. The remaining two steps cost 4,500 coins per craft. From 4240 the last step costs 4,000. Quantities include equipped copies. The planner consumes nothing and makes no promise that materials are available.
 - Check a Fleet Lab main slot, load the next 100 ships by keyboard and filter to owned or unused ships. Highest recorded level is descriptive. A formation still references a group, never an individual copy.
-- Compare a filtered ship or equipment shortlist with personal favorites. The existing 15 ship and eight gear assessments retain their original grades. Unrecorded inventory is not proof of absence.
+- Compare a filtered ship or equipment shortlist with personal favorites. The existing 15 ship and eight gear assessments retain their original grades. Unrecorded inventory is not proof of absence. The previously withheld Carrier-Based Ta 152 C-1/R14 now matches variant 49080 by exact title in both the hashed equipment.json and the EN client rules at 410061ec19cede65943ee5dc46422de6521c8830 (src/tactician-gear-data.js).
 - Updates opens tools directly. The full release history stays in CHANGELOG.md. Keep the latest public summary in src/changelog.js aligned with the build. Test both preview and finalized states using the isolated release rehearsal.
 
 ## Evidence and limits

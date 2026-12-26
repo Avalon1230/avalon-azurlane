@@ -1,3 +1,4 @@
+import {TACTICIAN_GEAR} from '../src/tactician-gear-data.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -116,11 +117,15 @@ test('combat equipment assessment artwork requires pinned ID and exact expected 
   assert.equal(matchAssessmentCatalogItem(la9,[row]),row);
   assert.equal(matchAssessmentCatalogItem(la9,[{...row,name:'Unrelated image title'}]),null);
   assert.equal(matchAssessmentCatalogItem(la9,[{...row,sourceId:'85620'}]),null);
-  const unpinned=AVALON_ASSESSMENTS.find(x=>x.key==='ta152-boss');
-  assert.equal(unpinned.sourceId,undefined);
-  assert.equal(matchAssessmentCatalogItem(unpinned,[{...row,name:unpinned.name}]),null);
-  const board=renderAssessmentBoard({boardId:'equipment',equipment:[{...row,name:unpinned.name}]});
-  assert.match(board,/Exact source ID not verified/);
+  const ta=AVALON_ASSESSMENTS.find(x=>x.key==='ta152-boss');
+  assert.equal(ta.sourceId,'49080');
+  assert.equal(TACTICIAN_GEAR[ta.sourceId].name,ta.name);
+  const bomber={...row,id:'fer-49080',name:ta.name,sourceId:'49080'};
+  assert.equal(matchAssessmentCatalogItem(ta,[bomber]),bomber);
+  assert.equal(matchAssessmentCatalogItem(ta,[{...row,name:ta.name}]),null);
+  assert.equal(matchAssessmentCatalogItem({...ta,sourceId:undefined},[bomber]),null);
+  const board=renderAssessmentBoard({boardId:'equipment',equipment:[bomber]});
+  assert.match(board,/49080 · verified ID and source title/);
 });
 test('new navigation, drawer handling, and search promise are wired in source',()=>{
   const app=readFileSync(new URL('../src/app.js',import.meta.url),'utf8');
