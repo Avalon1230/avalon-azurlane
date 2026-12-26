@@ -4,7 +4,7 @@ All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates a
 
 ## [0.10.0] - 2026-12-26
 
-Unreleased; awaiting independent review and Commander authorization.
+Released on 2026-12-26; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/1d023e36cb8e8c47b63e2d3962a2cbc3c712e664/docs/reconciliation/companion.md#preparation-authorization).
 
 ### Collection planning
 
