@@ -2,6 +2,16 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.10.0] - 2026-12-26
+
+Unreleased; awaiting independent review and Commander authorization.
+
+### Collection planning
+
+- Find exclusive augments by ship and trace Gear Lab routes from recorded equipment.
+- Filter Fleet Lab choices and Tier Boards by My Dock. Browse beyond the first 100 compatible ships.
+- Open tools from concise Updates and find official regional notices in Sources.
+
 ## [0.9.0] - 2026-12-25
 
 Released on 2026-12-25; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/3341768558c54042db823729480e65838d474871/docs/reconciliation/tactician.md#preparation-authorization).

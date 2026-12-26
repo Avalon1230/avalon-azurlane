@@ -8,7 +8,7 @@ const statLabel=Object.freeze({
   hp:'HP',fp:'Firepower',trp:'Torpedo',avi:'Aviation',aa:'Anti-Air',
   rld:'Reload',eva:'Evasion',hit:'Accuracy',asw:'Anti-Submarine',spd:'Speed',luck:'Luck'
 });
-export function renderAugmentDetails(augment){
+export function renderAugmentDetails(augment,ships){
   if(augment?.source==='forge-client')return renderForgeAugment(augment);
   if(augment?.source==='avalon-verified')return renderCurrentAugment(augment);
   if(augment?.kind!=='augment'||!['source-augment','official-announcement'].includes(augment?.source))return '';
@@ -21,9 +21,11 @@ export function renderAugmentDetails(augment){
     E(item.max)+(Number(item.random)?' · random bonus up to '+E(item.random):'')+
     '</strong></div>').join('')||'';
   const scope=announced?'The publisher announced this module for <a class="text-link" href="#/ships/'+E(notice.shipGroupId)+'">'+E(notice.shipName)+'</a>.'
-    :augment.matchLevel==='ship-specific'
-      ?'Exclusive to this ship, matched by its exact collection ID.'
-      :'A general augment allowed for this ship’s class in the source data.';
+    :augment.limitGroup>0
+      ?augment.shipGroupId
+        ?'Exclusive to <a class="text-link" href="#/ships/'+E(augment.shipGroupId)+'">'+E(ships?.get(augment.shipGroupId)?.name||'ship '+augment.shipGroupId)+'</a>.'
+        :'Ship-exclusive · collection '+E(augment.limitGroup)+'. Ship identity awaiting verification.'
+      :'General augment. Check the ship’s Loadout Planner for class eligibility.';
   return '<div class="picker-backdrop detail-backdrop" data-action="loadout-augment-close">'+
     '<aside class="picker-panel detail-panel" role="dialog" aria-modal="true" aria-label="Inspect augment '+E(augment.name)+'">'+
     '<div class="picker-head"><div><span class="eyebrow">SOURCED AUGMENT</span><h2>'+

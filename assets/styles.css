@@ -965,20 +965,21 @@
 .augment-intro{border:1px solid #355a72;border-radius:11px;padding:17px 20px;background:#102b41;color:#e9f8ff;margin-bottom:16px}
 .augment-intro strong{font-size:16px}
 .augment-intro p{font-size:12px;color:#b5cfde;line-height:1.6;margin:7px 0 0}
-.augment-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,220px) minmax(130px,160px) auto;align-items:end;gap:12px;margin:12px 0 16px;min-width:0}
+.augment-toolbar{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,205px) minmax(180px,220px) minmax(130px,160px) auto;align-items:end;gap:12px;margin:12px 0 16px;min-width:0}
 .augment-toolbar .search-wrap{width:100%;min-width:0;max-width:100%;margin:0}
 .augment-toolbar .augment-filter{display:flex;flex-direction:column;align-items:stretch;gap:7px;min-width:0;white-space:normal}
 .augment-toolbar .augment-filter>span{color:#9abbd1;font-size:11px;font-weight:750;letter-spacing:.04em}
 .augment-toolbar .augment-filter>select{width:100%;min-width:0;max-width:100%;height:46px;padding:0 30px 0 11px;border:1px solid #38576b;border-radius:8px;background:#11283b;color:#e1f1fb;overflow:hidden;text-overflow:ellipsis}
 .augment-toolbar>[data-action="augment-clear-filters"]{height:46px;min-width:70px;padding:0 12px;white-space:nowrap}
-@media(max-width:1020px){
-  .augment-toolbar{grid-template-columns:repeat(2,minmax(0,1fr)) auto}
+@media(max-width:1180px){
+  .augment-toolbar{grid-template-columns:repeat(3,minmax(0,1fr)) auto}
   .augment-toolbar>.search-wrap{grid-column:1/-1}
 }
-@media(max-width:560px){
+@media(max-width:740px){
   .augment-toolbar{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
   .augment-toolbar>.search-wrap{grid-column:1/-1}
-  .augment-toolbar>[data-action="augment-clear-filters"]{grid-column:1/-1;justify-self:end;min-width:95px;height:38px}
+  .augment-toolbar>.search-wrap+.augment-filter{grid-column:1/-1}
+  .augment-toolbar>[data-action="augment-clear-filters"]{grid-column:1/-1;min-width:80px;height:42px}
   .augment-toolbar .augment-filter>select{height:42px}
 }
 .augment-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,167px),1fr));gap:12px;align-items:stretch}
@@ -1225,3 +1226,20 @@
 #gear-results .gear-coverage button{background:#153850;font-weight:650;margin-top:14px}
 .gear-progress{border-left:3px solid var(--blue);padding-left:12px}
 @media(prefers-reduced-motion:reduce){html:has(#gear-planner){scroll-behavior:auto}}
+
+/* Fleet Lab · manual ship selection */
+.fleet-picker-tools{display:flex;align-items:center;flex-wrap:wrap;gap:4px 12px;font-size:12px;color:#bed9e5}
+.fleet-picker-tools label{display:flex;align-items:center;min-height:32px;gap:4px;cursor:pointer}
+.fleet-picker-tools input{accent-color:#67c6e1}
+.fleet-picker-tools [role=status]{margin-left:auto}
+.picker-panel[aria-label="Choose ship"]{height:100dvh;overflow:auto;gap:12px}
+.picker-panel[aria-label="Choose ship"] .picker-list{min-height:110px}
+.picker-list .picker-option{flex:none}
+.picker-list .picker-name{min-width:0;overflow-wrap:anywhere}
+.picker-list .picker-name small,.fleet-slot.filled:not(.reserved) span:last-child{color:#b6cfdf;font-size:11px}
+
+.update-entry{display:grid;grid-template-columns:10rem 1fr;align-items:center;gap:1rem;padding:.6rem 0}
+.update-entry p{margin:0}
+.update-entry button{min-height:44px}
+@media(max-width:620px){.update-entry{grid-template-columns:1fr;gap:.35rem;justify-items:start}}
+.picker-panel[aria-label="Choose ship"]>.search-wrap{flex:0 0 44px;min-width:0}

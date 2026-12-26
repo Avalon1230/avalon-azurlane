@@ -1,6 +1,15 @@
 import {FORGE_AUGMENTS} from './forge-data.js';
 import {forgeAugment} from './forge-augments.js';
 import {liveAugment,liveAugments} from './live-content.js';
+import {SHIP_GROUPS} from './account-identities.js';
+import {gameShipSlots} from './game-slot-manifest.js';
+
+// Never use a collection number as a profile URL or inventory key.
+const groupByCollection=new Map();
+for(const group of SHIP_GROUPS){
+  const collection=gameShipSlots(group)?.shipId;
+  if(collection>0)groupByCollection.set(collection,groupByCollection.has(collection)?null:String(group));
+}
 /**
  * Dated source-verified game augment metadata, extracted from
  * Linuxxy0/AzurLaneData data/augments.json (2026-05-02).
@@ -310,6 +319,7 @@ export function augmentRecord(sourceId){
   const [name,type,group,rarity,obtainable,craftable,serverEN,stats]=AUGMENTS[id];
   return {
     id:'aug-'+id,sourceId:id,kind:'augment',source:'source-augment',
+    shipGroupId:group>0?groupByCollection.get(group)??null:null,
     name,typeCode:type,limitGroup:group,rarityCode:rarity,
     rarity:({3:'Rare',4:'Elite',5:'Super Rare'})[rarity]||'Unverified',
     obtainable:!!obtainable,craftable:!!craftable,serverEN:!!serverEN,

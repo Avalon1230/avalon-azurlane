@@ -60,3 +60,17 @@ test('original releases and post-release fixes retain their provenance in consol
   for(const term of ['### Added','Augment artwork and filter hotfix','pull/21','pull/22'])
     assert.ok(release85.includes(term),'missing v0.8.5 section history: '+term);
 });
+
+import { highlights, playerUpdates } from '../src/changelog.js';
+test('public updates match the build, expose valid destinations and omit release administration',()=>{
+  const build = JSON.parse(readFileSync(new URL('../data/release-status.json', import.meta.url)));
+  assert.equal(highlights[0][0], build.version);
+  const app = readFileSync(new URL('../src/app.js', import.meta.url),'utf8');
+  const pages = [...app.matchAll(/\{ id: '([^']+)', label: '([^']+)', icon:/g)].map(([,id,label])=>({id,label}));
+  for(const status of ['unreleased','released']){
+    const html = playerUpdates({...build,status},pages,String);
+    assert.equal(html.includes('Preview'),status==='unreleased');
+    assert.doesNotMatch(html,/undefined|Commander|PR #|authorization|GitHub|[a-f0-9]{40}/i);
+    assert.match(html,/data-page="fleet"/);
+  }
+});

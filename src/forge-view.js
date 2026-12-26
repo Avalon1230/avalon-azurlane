@@ -42,7 +42,29 @@ export function renderMaterialSources(ids){
     '<p class="equipment-acquisition-provenance">'+[clientLink,link('https://azurlane.koumakan.jp/w/index.php?oldid=309099','Operation Siren port supplies'),
       ...(hasComponents?[link('https://azurlane.koumakan.jp/w/index.php?oldid=309002','Fierce Assault rewards')]:[])].join(' · ')+'</p></details>';
 }
-export function renderRecipe(id){
+// A recipe can start at any intermediate item. Shared upstream branches may
+// yield identical suffixes, so show each distinct remaining route only once.
+export function ownedRoutes(id,snapshot){
+  if(snapshot?.error||!snapshot?.data?.equipment)return [];
+  const routes=new Map();
+  for(const path of craftingPaths(id)){
+    path.forEach(({from},index)=>{
+      const quantity=snapshot.data.equipment[from]?.quantity;
+      if(!Number.isSafeInteger(quantity)||quantity<1)return;
+      const steps=path.slice(index);
+      routes.set(JSON.stringify(steps),{steps,quantity});
+    });
+  }
+  return [...routes.values()].sort((a,b)=>a.steps.length-b.steps.length);
+}
+function inventoryRoutes(id,snapshot){
+  const routes=ownedRoutes(id,snapshot);
+  if(!routes.length)return '';
+  return '<h4>Start with your gear</h4><p>Recorded totals include equipped copies. Check availability and materials before crafting.</p>'+
+    routes.map(({steps,quantity})=>'<article class="forge-route"><strong>'+gearLink(steps[0].from)+' · '+fmt(quantity)+' recorded</strong>'+
+      pathDetails(steps)+'</article>').join('')+'<h4>All recipes</h4>';
+}
+export function renderRecipe(id,snapshot){
   if(!Object.hasOwn(FORGE_GEAR,id))return '';
   const next=[...new Set(recipesFrom(id).map(step=>step.to))];
   const steps=recipesTo(id);
@@ -52,21 +74,21 @@ export function renderRecipe(id){
       costList(last.coins,Object.fromEntries(last.materials))+paths.map(path=>pathDetails([...path,last])).join('')+'</article>';
   }).join('');
   const materialIds=[...new Set(craftingPaths(id).flat(1).flatMap(step=>step.materials.map(([key])=>key)))];
-  return '<section class="forge-panel" aria-label="Gear Lab recipe"><h3>Gear Lab</h3>'+
+  return '<section class="forge-panel" aria-label="Gear Lab recipe"><h3>Gear Lab</h3>'+inventoryRoutes(id,snapshot)+
     (routes||'<p>This item starts a Gear Lab branch. See its acquisition records for other sources.</p>')+
     renderMaterialSources(materialIds)+
     (next.length?'<p><strong>Builds into</strong> '+next.map(gearLink).join(' · ')+'</p>':'')+
     '<p class="equipment-acquisition-provenance">'+clientLink+'</p></section>';
 }
 const targets=[...recipeTargets].sort((a,b)=>gearName(a).localeCompare(gearName(b))||a-b);
-export function renderRecipeResult(id){
-  return Object.hasOwn(FORGE_GEAR,id)?gearLink(id)+renderRecipe(id):'';
+export function renderRecipeResult(id,snapshot){
+  return Object.hasOwn(FORGE_GEAR,id)?gearLink(id)+renderRecipe(id,snapshot):'';
 }
-export function renderGearLabPicker(selected='',open=false){
+export function renderGearLabPicker(selected='',open=false,snapshot){
   return '<details class="forge-directory" id="forge-directory"'+(open?' open':'')+'><summary>Gear Lab recipes</summary>'+
     '<div class="forge-directory-body"><label for="forge-target">Equipment to craft</label><select id="forge-target">'+
     '<option value="">Choose equipment</option>'+targets.map(id=>'<option value="'+id+'"'+(String(id)===String(selected)?' selected':'')+'>'+
-    esc(gearName(id))+' · '+id+'</option>').join('')+'</select><div id="forge-recipe-result">'+renderRecipeResult(selected)+'</div></div></details>';
+    esc(gearName(id))+' · '+id+(ownedRoutes(id,snapshot).length?' · Base owned':'')+'</option>').join('')+'</select><div id="forge-recipe-result">'+renderRecipeResult(selected,snapshot)+'</div></div></details>';
 }
 export function renderGearLevel(item,level){
   const data=COMBAT_DATA.equipment[item.sourceId], w=data?.weapon;
@@ -91,7 +113,7 @@ const hullCodes=new Map(Object.values(EQUIPMENT_TYPE_HULL_SLOTS).flat().map(([id
 hullCodes.set(20,'DDG (vanguard)');
 hullCodes.set(21,'DDG (main fleet)');
 const classList=ids=>ids.map(n=>hullCodes.get(n)||'Hull '+n).join(', ')||'None listed';
-export function renderForgeDossier(item){
+export function renderForgeDossier(item,snapshot){
   if(!['fernando','forge-client','avalon-verified'].includes(item?.source) || !/^\d+$/.test(String(item.sourceId)))return '';
   const id=item.sourceId, gear=FORGE_GEAR[id], data=COMBAT_DATA.equipment[id], w=data?.weapon;
   const profile=FORGE_WEAPONS[id];
@@ -110,7 +132,7 @@ export function renderForgeDossier(item){
   const currentSource=item.source==='avalon-verified'?link(item.sourceUrl,'EN client enhancement data'):
     item.enhancementRows?.length?link('https://github.com/Fernando2603/AzurLane/blob/main/equipment.json','Equipment enhancement feed'):'';
   const source=[currentSource,profile?clientLink:data?link('https://github.com/'+COMBAT_DATA.source.repository+'/tree/'+COMBAT_DATA.source.commit,'May 2 firing data'):''].filter(Boolean).join(' · ');
-  return renderRecipe(id)+(gear?'<section class="forge-panel"><h3>Equipment restrictions</h3><dl class="forge-stats">'+
+  return renderRecipe(id,snapshot)+(gear?'<section class="forge-panel"><h3>Equipment restrictions</h3><dl class="forge-stats">'+
     field('Typical classes by equipment type',hulls.join(', ')||'Check ship slots')+field('Forbidden hulls',classList(gear.forbidden))+
     (gear.mainMount?field('Main mount display classes',classList(gear.mainMount))+field('Secondary mount display classes',classList(gear.secondaryMount)):'')+
     field('Shared equipment limit',gear.limit?'One item from group '+gear.limit+' per ship':'None listed')+

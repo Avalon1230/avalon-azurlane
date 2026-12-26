@@ -36,6 +36,24 @@ async function footer(origin,expected,{previewBuild}={}){
  assert.equal(text.includes('Preview'),expected==='unreleased');
  assert(text.startsWith('v'+before.metadata.version));
  if(expected==='released')assert.equal(text,'v'+before.metadata.version);
+ if(!previewBuild){
+  const width=expected==='released'?1440:375;
+  await page.setViewportSize({width,height:850});
+  await page.goto(origin+'/#/updates');
+  await page.locator('.update-entry').first().waitFor();
+  const notes=await page.locator('.changelog-content').innerText();
+  assert.equal(notes.includes('Preview'),expected==='unreleased');
+  assert.doesNotMatch(notes,/Commander|authorization|PR #|[a-f0-9]{40}/i);
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+  await mkdir(resolve(root,'.audit/release-state'),{recursive:true});
+  await page.screenshot({path:resolve(root,'.audit/release-state/updates-'+width+'.png')});
+  await page.locator('.update-entry [data-page="fleet"]').first().press('Enter');
+  await page.locator('.fleet-card').first().waitFor();
+  assert.match(await page.locator('#wiki-guide').getAttribute('href'),/wiki\/Combat$/);
+  await page.goto(origin+'/#/sources');
+  await page.locator('a[href$="/wiki/Gear_Lab"]').first().waitFor();
+  assert(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+ }
  assert.equal(await page.evaluate(()=>localStorage.getItem('avalon.azurlane.loadouts.v1')),saved);
  assert.deepEqual(errors,[]);report.checks.push({state:expected,label:text,savedLoadouts:'unchanged'});await page.close();
 }
