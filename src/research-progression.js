@@ -89,7 +89,13 @@ export function researchForm(id,{dev,fate,level,affinity,oath}={},data=RESEARCH_
   const types=template['equip_'+(i+1)];if(!Array.isArray(types)||!types.length||!types.every(n=>Number.isInteger(n)&&n>0))return unknown('Equipment compatibility for this form is unknown.');
   const efficiency=base.equipment_proficiency[i]+efficiencyAdds[i];
   if(!finite(efficiency))return unknown('Equipment efficiency is invalid.');
-  slots.push({index:i,types,efficiency,mounts:(mounts||base.base_list)[i],preloads:(preloads||base.preload_count)[i],parallel:base.parallel_max[i]});
+  // Duncan and Valparaíso gain main-gun mounts at their first and
+  // third breakouts. The raw base_list/effect_base counters alone omit
+  // salvos. The ASCENSION verifier checks each form against breakout_view.
+  const reviewedMain=i===0 && (r.id==='29906'||r.id==='129901');
+  const mountCount=reviewedMain?[1,2,2,3][formId%10-1]:(mounts||base.base_list)[i];
+  if(!Number.isInteger(mountCount))return unknown('Weapon mount count unavailable.');
+  slots.push({index:i,types,efficiency,mounts:mountCount,preloads:(preloads||base.preload_count)[i],parallel:base.parallel_max[i]});
  }
  let skillIds=[...template.buff_list];
  for(const [from,to] of replacements){if(!skillIds.includes(from)||skillIds.includes(to))return unknown('A Fate skill replacement conflicts with the selected ship form.');skillIds=skillIds.map(id=>id===from?to:id);}

@@ -1243,3 +1243,16 @@
 .update-entry button{min-height:44px}
 @media(max-width:620px){.update-entry{grid-template-columns:1fr;gap:.35rem;justify-items:start}}
 .picker-panel[aria-label="Choose ship"]>.search-wrap{flex:0 0 44px;min-width:0}
+
+.progression{max-width:1100px;line-height:1.55;color:#c5dae9;overflow-wrap:anywhere}
+.progression h2,.progression h3{color:#f0f8ff;margin:1rem 0 .4rem}
+.progression p{font-size:14px;margin:.6rem 0}
+.plan-fields,.project-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,205px),1fr));gap:12px;align-items:end;margin:16px 0}
+.plan-fields label{min-width:0;font-size:13px;font-weight:650}
+.plan-fields :is(input,select){display:block;width:100%;min-height:46px;border:1px solid #527894;background:#10283b;color:#effaff;border-radius:8px;padding:8px;margin-top:5px;font-size:16px}
+.plan-fields button{min-height:46px}
+.plan-fields input::placeholder{color:#a7bdcc}
+.project-list{align-items:stretch;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.project-list article,#project-results[aria-live]{background:#102638;border:1px solid #335974;border-radius:10px;padding:15px;margin-bottom:10px}
+.project-list h3{font-size:16px;margin:0}
+.project-list strong,.progression small{color:#86d7fa}

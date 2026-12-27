@@ -1,0 +1,206 @@
+{
+  "revision": "410061ec19cede65943ee5dc46422de6521c8830",
+  "hashes": {
+    "sharecfg/ship_data_group.lua": "1277f98def87293deabbd4bc1e36f5553f8a7d1086090657c26b304610a90a12",
+    "sharecfgdata/ship_data_statistics.lua": "fa80418210edc2f3db5cc6ac1db9d89aa13a0158587dd4c117f3c5f3aa0ccc45",
+    "sharecfgdata/ship_data_template.lua": "82908e2e823f98e9da4202a4724d6ba41bcddc7110c3b28a7f0985a30e732213",
+    "sharecfgdata/ship_data_breakout.lua": "65fdac62a737f6f348b950d7885055122cb9525d122495244eea8c03eef14696"
+  },
+  "wiki": {
+    "10236": {
+      "title": "Vicksburg",
+      "revision": 304073,
+      "timestamp": "2026-08-16T21:58:41Z"
+    },
+    "10720": {
+      "title": "Bennington",
+      "revision": 304074,
+      "timestamp": "2026-08-16T21:58:44Z"
+    },
+    "20115": {
+      "title": "Griffin",
+      "revision": 303280,
+      "timestamp": "2026-07-25T02:47:29Z"
+    },
+    "20119": {
+      "title": "Hostile",
+      "revision": 304431,
+      "timestamp": "2026-09-08T11:54:24Z"
+    },
+    "20140": {
+      "title": "Hasty",
+      "revision": 306177,
+      "timestamp": "2026-09-11T09:26:02Z"
+    },
+    "20237": {
+      "title": "Superb",
+      "revision": 304070,
+      "timestamp": "2026-08-16T21:50:18Z"
+    },
+    "20238": {
+      "title": "Tiger",
+      "revision": 306482,
+      "timestamp": "2026-09-22T22:08:36Z"
+    },
+    "20314": {
+      "title": "Surrey",
+      "revision": 303278,
+      "timestamp": "2026-07-25T02:42:52Z"
+    },
+    "29906": {
+      "title": "Duncan",
+      "revision": 302285,
+      "timestamp": "2026-07-09T16:34:11Z"
+    },
+    "30119": {
+      "title": "Amatsukaze",
+      "revision": 304219,
+      "timestamp": "2026-08-28T10:04:28Z"
+    },
+    "30321": {
+      "title": "Unzen-chan",
+      "revision": 301357,
+      "timestamp": "2026-06-06T22:27:35Z"
+    },
+    "30409": {
+      "title": "Azuchi",
+      "revision": 306481,
+      "timestamp": "2026-09-22T22:05:23Z"
+    },
+    "31703": {
+      "title": "I-14",
+      "revision": 306178,
+      "timestamp": "2026-09-11T09:26:12Z"
+    },
+    "39908": {
+      "title": "Takahashi",
+      "revision": 304287,
+      "timestamp": "2026-09-01T21:25:12Z"
+    },
+    "40114": {
+      "title": "Z14",
+      "revision": 298853,
+      "timestamp": "2026-05-26T17:11:38Z"
+    },
+    "40115": {
+      "title": "Z15",
+      "revision": 298696,
+      "timestamp": "2026-05-23T10:20:41Z"
+    },
+    "40317": {
+      "title": "Prinz Moritz",
+      "revision": 304336,
+      "timestamp": "2026-09-04T11:23:28Z"
+    },
+    "40507": {
+      "title": "Götz von Berlichingen",
+      "revision": 303086,
+      "timestamp": "2026-07-23T06:43:49Z"
+    },
+    "40815": {
+      "title": "U-2501",
+      "revision": 298972,
+      "timestamp": "2026-05-28T20:04:05Z"
+    },
+    "49911": {
+      "title": "Max Immelmann",
+      "revision": 302846,
+      "timestamp": "2026-07-11T00:44:38Z"
+    },
+    "80106": {
+      "title": "L'Intrépide",
+      "revision": 302145,
+      "timestamp": "2026-06-26T07:27:17Z"
+    },
+    "80602": {
+      "title": "Arromanches",
+      "revision": 307632,
+      "timestamp": "2026-11-07T23:58:46Z"
+    },
+    "81801": {
+      "title": "Cherbourg",
+      "revision": 302146,
+      "timestamp": "2026-06-26T07:30:10Z"
+    },
+    "89905": {
+      "title": "Orage",
+      "revision": 303558,
+      "timestamp": "2026-08-04T16:23:12Z"
+    },
+    "129901": {
+      "title": "Valparaíso",
+      "revision": 304126,
+      "timestamp": "2026-08-23T12:32:28Z"
+    },
+    "960017": {
+      "title": "Merkuriy",
+      "revision": 307430,
+      "timestamp": "2026-10-29T11:42:21Z"
+    },
+    "960018": {
+      "title": "Járnbarðinn",
+      "revision": 307327,
+      "timestamp": "2026-10-24T00:37:38Z"
+    },
+    "960019": {
+      "title": "Selimiye",
+      "revision": 307326,
+      "timestamp": "2026-10-24T00:11:14Z"
+    },
+    "960020": {
+      "title": "Ormrinn Langi",
+      "revision": 307328,
+      "timestamp": "2026-10-24T00:40:34Z"
+    },
+    "960021": {
+      "title": "Riyala Bey",
+      "revision": 307301,
+      "timestamp": "2026-10-23T17:53:36Z"
+    },
+    "970112": {
+      "title": "Bristol META",
+      "revision": 306627,
+      "timestamp": "2026-09-29T12:41:05Z"
+    },
+    "970113": {
+      "title": "Soobrazitelny META",
+      "revision": 306608,
+      "timestamp": "2026-09-27T12:35:05Z"
+    },
+    "970212": {
+      "title": "Königsberg META",
+      "revision": 304077,
+      "timestamp": "2026-08-16T22:01:05Z"
+    },
+    "970213": {
+      "title": "Nürnberg META",
+      "revision": 304071,
+      "timestamp": "2026-08-16T21:53:28Z"
+    },
+    "970605": {
+      "title": "Elbe META",
+      "revision": 298852,
+      "timestamp": "2026-05-26T17:10:01Z"
+    },
+    "970709": {
+      "title": "Victorious META",
+      "revision": 306180,
+      "timestamp": "2026-09-11T09:28:37Z"
+    },
+    "970710": {
+      "title": "Saratoga META",
+      "revision": 306502,
+      "timestamp": "2026-09-24T18:43:14Z"
+    },
+    "1170001": {
+      "title": "A2",
+      "revision": 303031,
+      "timestamp": "2026-07-17T14:00:21Z"
+    },
+    "1170002": {
+      "title": "2B",
+      "revision": 303088,
+      "timestamp": "2026-07-23T07:46:14Z"
+    }
+  }
+}

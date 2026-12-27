@@ -146,14 +146,13 @@ function choosePrimary(index,base,wiki,game,hullId){
 
 /**
  * Return verified first-three primary types plus any exact-ID sourced extra
- * equipment positions. A 2026-05 source contains five full slots for 852
- * currently indexed ships; for newer ships, keep the Lycoris source types.
+ * equipment positions. Unmatched records retain the Lycoris source types.
  */
 export function verifiedShipSlots(data,wikiFacts=null,gameFacts=null) {
   const wiki=sameShip(wikiFacts,data)&&Array.isArray(wikiFacts.slots)&&wikiFacts.slots.length===3?wikiFacts:null;
   const base=Array.isArray(data?.slots)?data.slots:[];
   const game=sourcedGame(data,gameFacts);
-  const hullId=wikiHull(wikiFacts,data)??game?.hullId??null;
+  const hullId=game?.hullId??wikiHull(wikiFacts,data)??null;
   const slots=Array.from({length:3},(_,index)=>choosePrimary(index,base,wiki,game,hullId));
   if(game?.slots?.length>3){
     for(let index=3;index<Math.min(8,game.slots.length);index++)
@@ -193,11 +192,11 @@ export function loadoutDisplaySlots(data,wikiFacts=null,gameFacts=undefined,ship
   const auxCount=extra.filter(slot=>slot.kind==='auxiliary').length;
   for(let i=auxCount;i<2;i++)slots.push({
     index:slots.length,kind:'auxiliary',type:'Auxiliary',categories:['Auxiliary'],typeCodes:[10],
-    hullId:wikiHull(wikiFacts,data)??game?.hullId??HULL_ID[ship?.hull]??null,
+    hullId:game?.hullId??wikiHull(wikiFacts,data)??HULL_ID[ship?.hull]??null,
     source:'Standard equipment layout · ship-specific slot unverified',
     verified:false,provisional:true,minEfficiency:null,maxEfficiency:null,maxMounts:null
   });
-  const hullId=wikiHull(wikiFacts,data)??game?.hullId??HULL_ID[ship?.hull]??null;
+  const hullId=game?.hullId??wikiHull(wikiFacts,data)??HULL_ID[ship?.hull]??null;
   const augmentCandidates=candidateAugmentsForShip({shipId:game?.shipId??null,hullId});
   // Keep the original per-ship saved ID when an announcement gains client evidence.
   const announcement=announcedAugmentForShip(data?.id);

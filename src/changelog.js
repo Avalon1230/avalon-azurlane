@@ -36,6 +36,13 @@ export function changelogToHtml(markdown) {
 
 // Keep the public summaries independent of repository administration and network access.
 export const highlights = [
+  ['0.11.0','Plan your next upgrade',[
+    ['progression','Find research projects by time and cost, or check the next META crystal and fortification requirements.'],
+    ['account','See Fleet Technology milestones supported by your records and identify training targets.'],
+    ['equipment','Calculate the designs and coins needed to build equipment in the Depot.'],
+    ['events','Choose an EN War Archives occurrence to compare stage and boss levels.'],
+    ['ships','Check verified equipment slots for all 907 ships in the reviewed roster.']
+  ]],
   ['0.10.0', 'Plan with your collection', [
     ['equipment', 'Start a Gear Lab route with equipment you’ve recorded.'],
     ['augments', 'Search by ship name or narrow exclusive modules to ships in My Dock.'],

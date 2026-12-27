@@ -32,7 +32,7 @@ test('verified game manifest uses exact source GroupIDs and five regular equipme
   assert.equal(Object.keys(artwork.ships).length,900);
   assert.equal(VERIFIED_SLOT_RECORDS,860);
   const overlap=Object.keys(artwork.ships).filter(id=>!!gameShipSlots(id));
-  assert.equal(overlap.length,861);
+  assert.equal(overlap.length,900);
   for(const id of ['10156','10157','10158'])assert(overlap.includes(id));
   const knownTypes=new Set(Object.keys(EQUIPMENT_TYPE_HULL_SLOTS).map(Number));
   for(const id of overlap){
@@ -154,7 +154,7 @@ test('newer Sailing Frigate loadouts are marked provisional where hull subclass 
   const newer={id:'960017',slots:[
     {type:'Artillery (Destroyer)'},{type:'Artillery (Destroyer)'},{type:'Auxiliary'}
   ]};
-  const model=buildShipLoadout({ship:{hull:'IX',sourceId:'960017'},data:newer,equipment:sampleGear});
+  const model=buildShipLoadout({ship:{hull:'IX',sourceId:'960017'},data:newer,equipment:sampleGear,gameFacts:null});
   assert.equal(model.slots.length,6);
   assert.ok(model.slots.slice(0,5).every(x=>!x.selected&&x.candidates.length===0));
   assert.match(model.slots[0].explanation,/missing this ship’s exact hull subclass/);

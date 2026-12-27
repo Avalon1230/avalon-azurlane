@@ -1,3 +1,4 @@
+import {fleetTechnology,techProfile} from './fleet-tech.js';
 import {escapeHtml as E} from './domain.js';
 import {ownership,resolvedId,supportsRetrofit,supportsBreaks,awakeningCaps} from './account.js';
 import {researchShip} from './research-ships.js';
@@ -33,7 +34,7 @@ export function accountPanel(kind,item,identities,snapshot){
     (ship&&entry?.copies.length?'<ul>'+entry.copies.map((c,i)=>'<li>'+copyText(c,i,supportsRetrofit(id))+'</li>').join('')+'</ul>':'')+
     '<p>'+(ship?'Profile forms, stats and R&amp;D selections are references. Record your own levels'+
       (supportsRetrofit(id)?' and retrofit completion':'')+' here.':
-      'Reported total includes equipped copies. Availability and enhancement are unknown.')+'</p></div>'+editButton(kind,id,item)+'</section>';
+      'Reported total includes equipped copies. Availability and enhancement are unknown.')+'</p>'+(ship?techProfile(id,snapshot.data):'')+'</div>'+editButton(kind,id,item)+'</section>';
 }
 export function gearReport(item,identities,snapshot){
   const id=resolvedId(identities.equipment,item);
@@ -107,7 +108,7 @@ export function renderAccount(snapshot,identities,state=workspace()){
     '<section class="account-list"><h2>Collection progress</h2><p>'+history.filter(Boolean).length+' acquired · '+history.filter(x=>!x).length+' unacquired · '+
     countText([...identities.ships.keys()].filter(id=>acquisition[id]===undefined).length,'available group')+' without history</p><p>'+
     copies.filter(c=>c.oath).length+' oathed · '+copies.filter(c=>c.oath===undefined).length+' oath unknown · '+
-    countText(copies.filter(c=>c.retrofit).length,'completed retrofit')+' · '+countText(copies.filter(c=>c.dev!==undefined).length,'development level')+' recorded</p></section>'+backup+
+    countText(copies.filter(c=>c.retrofit).length,'completed retrofit')+' · '+countText(copies.filter(c=>c.dev!==undefined).length,'development level')+' recorded</p></section>'+fleetTechnology(snapshot.data,identities.ships)+backup+
     (missing.length?'<section class="account-list account-unresolved"><h2>Unresolved records</h2><p>These IDs are missing or ambiguous in the current catalogs. Data is preserved. Retry the catalog to resolve them.</p>'+
       '<button type="button" class="outline-btn compact" data-action="sync-data">Retry catalogs</button><ul>'+missing.join('')+'</ul></section>':'')+
     lists+'<p>Levels and retrofit status are personal reports. Research planning, enhancement details, gear reservations and Fleet Tech contributions are separate and excluded from the totals.</p></div>';

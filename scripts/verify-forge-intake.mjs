@@ -103,7 +103,7 @@ export async function verifyMountEligibility(record,gear){
     }
   }
   const affected=Object.keys(outsideDisplayByShip).length;
-  assert.deepEqual([manifests,combinations,outsideDisplay,affected],[862,40432,1545,53]);
+  assert.deepEqual([manifests,combinations,outsideDisplay,affected],[901,41818,1644,56]);
   const report=JSON.parse(await readFile(new URL('../docs/reconciliation/report.json',import.meta.url)));
   assert.deepEqual(report.equipment.gearLab.pinnedRosterGunChoices,{eligible:combinations,outsideDisplay,outsideDisplayByShip});
   console.log('PASS',manifests,'EN slot manifests and',combinations,'pinned-roster gun choices including',outsideDisplay,'display exceptions on',affected,'ships');

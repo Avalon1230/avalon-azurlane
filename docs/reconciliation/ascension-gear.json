@@ -1,0 +1,38 @@
+{
+  "stats": [
+    "sharecfgdata/equip_data_statistics.lua",
+    "cfb449fcbdd7303fa8610e8d7777f147cd32401b3bd08ba09a28f1565eb381f9"
+  ],
+  "ships": [
+    "sharecfgdata/ship_data_template.lua",
+    "82908e2e823f98e9da4202a4724d6ba41bcddc7110c3b28a7f0985a30e732213"
+  ],
+  "ship": [
+    "sharecfgdata/ship_data_statistics.lua",
+    "fa80418210edc2f3db5cc6ac1db9d89aa13a0158587dd4c117f3c5f3aa0ccc45"
+  ],
+  "task_data_template": [
+    "sharecfgdata/task_data_template.lua",
+    "ee130f7025141263e95d7e55a650aab4ef40d03a9d2d0e71f791d69bd62eb95f"
+  ],
+  "virtual": [
+    "sharecfgdata/item_virtual_data_statistics.lua",
+    "a398befd3e4054daf8ee0050b40da226f13a341699e21b7cf40cbadf4a26d981"
+  ],
+  "player_resource": [
+    "sharecfg/player_resource.lua",
+    "285c35a589d9caa471d68caac50f209564c236df883dbf13b1695544cc25e6f1"
+  ],
+  "activity_shop_template": [
+    "sharecfg/activity_shop_template.lua",
+    "4f78732f9679a64e3ceff8886198cee0d070fd4ad1aac440b04e264540656873"
+  ],
+  "activity_event_pt": [
+    "sharecfg/activity_event_pt.lua",
+    "7b9f415c20b2dd1131857bc685834f08b32422d27de07142847ba3095c5aa71e"
+  ],
+  "compose_data_template": [
+    "sharecfg/compose_data_template.lua",
+    "cadafc983d3b7a09bf43c686cd5bd177bebdb61ff155220e770caa64e470d664"
+  ]
+}

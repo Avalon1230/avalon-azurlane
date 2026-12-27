@@ -27,3 +27,7 @@
 .forge-stats dt { font-size: .8rem; color: var(--muted, #bdcbd2); }
 .forge-stats dd { margin: .15rem 0; font-weight: 600; }
 .forge-directory :focus-visible, .forge-panel :focus-visible { outline: 2px solid var(--accent, #eac58a); outline-offset: 2px; }
+.depot-fields{display:flex;gap:.75rem;flex-wrap:wrap;margin:1rem 0}
+.depot-fields label{flex:1 1 10rem;min-width:0}
+.depot-fields input{display:block;width:100%;box-sizing:border-box;min-height:44px;color:inherit;background:#102538;border:1px solid #627483;border-radius:6px;padding:.5rem;margin-top:.35rem}
+#depot output{display:block;line-height:1.6;overflow-wrap:anywhere}

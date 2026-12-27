@@ -1,0 +1,12 @@
+{
+  "sharecfg/technology_data_template.lua": "b3bdfef8b2d403763e8b95bb8a95750a9857f71b4e5e9e0b863cc17475d87a7e",
+  "sharecfg/ship_meta_repair.lua": "eb49f9e4a0541eb657f9dc274b04eabe95b1f1931dcf3607a6252ae0cddb2187",
+  "sharecfg/ship_meta_breakout.lua": "ed0c3b10d2d406aeb0dd2e8535d6f3b3eb1adfea87aa68f952253f6f6e68caeb",
+  "sharecfg/ship_strengthen_meta.lua": "229956cd1c16024447b0f473f39e0869cce240a0b39b28d47a90226b20933cdf",
+  "sharecfgdata/item_data_statistics.lua": "c62101ee7cd3b840c0b15d9aa2b81d09202611939de98b6e0e8ef038af39a291",
+  "sharecfgdata/task_data_template.lua": "ee130f7025141263e95d7e55a650aab4ef40d03a9d2d0e71f791d69bd62eb95f",
+  "sharecfgdata/ship_data_statistics.lua": "fa80418210edc2f3db5cc6ac1db9d89aa13a0158587dd4c117f3c5f3aa0ccc45",
+  "sharecfg/re_map_template.lua": "c879c6070acf4c8988ff777f5de084d28fab3c34d85ab3fae4ce5b1e22fc5ba2",
+  "sharecfgdata/chapter_template.lua": "9a0139ea2ca20d8d7f2ee1e4eb576c3406ca5daf64146755e0b30b55277ab6c2",
+  "sharecfgdata/expedition_data_template.lua": "06436f112933002fad06dd6baa7883fc86b2a22f983e52c88c282f7ce647b5b2"
+}

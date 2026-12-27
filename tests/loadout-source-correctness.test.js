@@ -61,7 +61,7 @@ test('real wiki Tempesta subclasses resolve restrictions without a union of inco
       assert.equal(slot.hullId,wiki.hullId);
       for(const item of slot.candidates)assert.ok(!item.forbiddenHullIds.includes(wiki.hullId));
     }
-    const unknown=buildShipLoadout({ship,data,equipment});
+    const unknown=buildShipLoadout({ship,data,equipment,gameFacts:null});
     assert.ok(unknown.slots.slice(0,5).every(s=>s.candidates.length===0));
   }
 });
