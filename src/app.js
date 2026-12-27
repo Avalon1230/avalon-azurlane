@@ -835,7 +835,6 @@ function handleAction(target) {
     const resolve=()=>identities[kind]?.get(id);
     if(base.error||!resolve()){render();notify(base.error||'Catalog entry unavailable.');return;}
     editAccount({trigger:target,kind,id,base,storage:accountStorage,resolve,changed:message=>{
-      registration.selected.clear();
       invalidateAccountPreview();
       const scroll=document.querySelector('.detail-scroll')?.scrollTop;
       render();

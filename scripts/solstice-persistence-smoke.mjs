@@ -92,7 +92,7 @@ try{
     for(const group of [...groups,'10213']){
       await go('ships/'+group);
       await page.locator('#edit-ships-'+group).waitFor();
-      assert.equal(await page.locator('.inventory-panel strong').innerText(),'Unrecorded');
+      assert.equal(await page.locator('.inventory-panel strong').innerText(),'Not acquired');
       assert.equal(await page.locator('[data-loadout-slot]').count(),6);
       await fit();
     }

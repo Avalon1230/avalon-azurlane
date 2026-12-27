@@ -57,7 +57,7 @@ export function techProfile(id,data){
   return '<details class="tech-profile"><summary>Fleet Technology · '+TECH_NATIONS[row.nation]+' · '+row.points+' pts recorded</summary><ul>'+
     step('Collect',row.get,row.first,row.acquired)+step(row.research?'Dev 30':'Max limit break',row.limit,null,row.maxBreak)+
     step('Lv. 120',row.level,row.last,row.trained)+'</ul><p>Once per ship group. Direct stats apply to the listed hulls at max limit break. Retired copies may have earned more.</p>'+
-    (row.conflict?'<p>My Dock shows ownership but Archives says unacquired. Review both records.</p>':'')+
+    (row.conflict?'<p>Collection shows ownership but Archives says unacquired. Review both records.</p>':'')+
     '<a class="text-link" href="#/account">Compare Fleet Technology →</a></details>';
 }
 
@@ -81,11 +81,11 @@ export function fleetTechnology(data,ships){
   const list=items=>items.length?'<ul>'+items.map(r=>'<li>'+shipLink(r)+' · '+(r.highest?'Lv. '+r.highest:'Level unknown')+
     ' · '+formatBonus(r.last)+' · +'+r.level+' '+TECH_NATIONS[r.nation]+' pts</li>').join('')+'</ul>':'';
   return '<details class="account-list tech-report"><summary>Fleet Technology · '+rows.length+' contributing group'+(rows.length===1?'':'s')+'</summary>'+
-    '<p>EN estimate from Archives and My Dock. Each collection, max limit break (Dev 30 for research ships) and Lv. 120 milestone counts once per group. Retired ships keep their bonuses in game, so your recorded totals may be lower.</p>'+
+    '<p>EN estimate from your Collection. Each collection, max limit break (Dev 30 for research ships) and Lv. 120 milestone counts once per group. Retired ships keep their bonuses in game, so your recorded totals may be lower.</p>'+
     (unresolved?'<p role="status">'+unresolved+' excluded pending catalog identity checks.</p>':'')+
-    (conflicts.length?'<p>My Dock counts as collected. Check conflicting Archives records for '+conflicts.map(shipLink).join(', ')+'.</p>':'')+
+    (conflicts.length?'<p>Collection counts as collected. Check conflicting Archives records for '+conflicts.map(shipLink).join(', ')+'.</p>':'')+
     '<h3>Plan your next Lv. 120</h3><p>Highest recorded level first. Each target shows the bonus at Lv. 120. Check in game before training another copy.</p>'+
-    (near.length?list(near.slice(0,5)):'<p>No eligible ships with a known level below 120. Enter levels in My Dock to compare training goals.</p>')+
+    (near.length?list(near.slice(0,5)):'<p>No eligible ships with a known level below 120. Enter levels in Collection to compare training goals.</p>')+
     (near.length>5?'<details><summary>More training goals ('+(near.length-5)+')</summary>'+list(near.slice(5))+'</details>':'')+
     (unknown.length?'<details><summary>Missing levels ('+unknown.length+')</summary>'+list(unknown)+'</details>':'')+
     '<h3>Faction thresholds</h3><p>Open a rank for its upgrade cost, time and total bonuses at that rank. Points alone do not activate upgrades. Check your current rank in game.</p>'+

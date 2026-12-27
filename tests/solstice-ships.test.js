@@ -41,7 +41,7 @@ test('SOLSTICE profiles retain the exact event ships offline and when a later fe
     assert.deepEqual([ship.id,ship.hull,data.names.en,liveShip(id).collectionId],['lyc-'+id,hull,name,collection]);
     assert.equal(merged.filter(s=>s.sourceId===id).length,1);
     assert.equal(identities.ships.get(id).name,name);
-    assert.match(accountPanel('ships',ship,identities,{data:{ships:{}}}),/Unrecorded/);
+    assert.match(accountPanel('ships',ship,identities,{data:{ships:{}}}),/Not acquired/);
     assert.deepEqual(['Base','100','120','125'].map(n=>data.stats['level'+n].health),hp);
     assert.deepEqual(data.skills.map(s=>s.id),skills);
     assert.match(html,/#\/events\/to-you-my-hero/);

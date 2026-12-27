@@ -48,7 +48,7 @@ async function exercise(width){
     page.setDefaultTimeout(15000);
     page.on('pageerror',e=>{errors.push(e.message);console.error(e.message);});
     await page.goto(origin+'/#/account');
-    await page.locator('#account-archives').waitFor();
+    await page.locator('#account-dock').waitFor();
   }
   const raw=()=>page.evaluate(k=>localStorage.getItem(k),ACCOUNT_KEY);
   const data=async()=>JSON.parse(await raw());
@@ -71,7 +71,7 @@ async function exercise(width){
     await page.evaluate(([k,d])=>localStorage.setItem(k,JSON.stringify(d)),[ACCOUNT_KEY,initial]);
     await page.reload();
     await page.locator('#edit-ships-40303').waitFor();
-    await page.locator('#account-archives').press('Enter');
+    await page.locator('#account-dock').press('Enter');
     assert.equal(await page.locator('[data-pick]').count(),907);
     if(width===1280){
       const lines=await page.locator('.reg-table th').first().evaluate(el=>{
@@ -83,9 +83,9 @@ async function exercise(width){
     }
     await click('reg-all');
     await page.locator('#reg-category').selectOption('META');
-    assert.equal(await page.locator('[data-pick]:checked').count(),0);
+    assert.equal(await page.locator('[data-pick]:checked').count(),69);
     assert.equal(await page.locator('[data-pick]').count(),69);
-    await mode('missing');
+    await click('reg-clear');
     await click('reg-all');
     assert.equal(await page.locator('[data-pick]:checked').count(),69);
     await click('reg-invert');
@@ -93,7 +93,9 @@ async function exercise(width){
     await query('9701');
     const ids=await page.locator('[data-pick]').evaluateAll(nodes=>nodes.map(n=>n.dataset.pick));
     assert(ids.length>1&&ids.includes('970101'));
-    await pick('970101');
+    await click('reg-all');
+    await page.locator('[data-pick="970101"]').uncheck();
+    await page.locator('#reg-level').fill('105');
     await click('reg-view');
     await page.locator('.reg-grid .portrait-meta').first().waitFor();
     await page.evaluate(()=>window.scrollTo(0,0));
@@ -109,21 +111,11 @@ async function exercise(width){
     assert.equal(await page.evaluate(()=>document.activeElement.id),'reg-preview');
     await click('reg-preview');
     await confirm();
-    const history=(await data()).acquisition;
-    assert.deepEqual(history,Object.fromEntries(ids.map(id=>[id,id!=='970101'])));
-    assert.deepEqual((await data()).ships,initial.ships);
-    await click('account-dock');
-    await mode('unowned');
-    await query('9701');
-    await page.locator('#reg-category').selectOption('META');
-    await pick('970101');
-    await page.locator('#reg-level').fill('105');
-    await click('reg-preview');
-    await confirm();
-    assert.deepEqual((await data()).ships['970101'],{copies:[]});
+    assert.equal((await data()).ships['970101'],undefined);
     assert.equal((await data()).ships[ids.find(id=>id!=='970101')].copies[0].level,105);
     await click('reg-reset');
-    await mode('owned');
+    await click('reg-view');
+    await mode('collect');
     await query('80110');
     await click('reg-all');
     await click('reg-preview');
@@ -139,7 +131,8 @@ async function exercise(width){
     await click('edit-ships-40303');
     assert(!/private-copy/.test(await page.locator('#inventory-dialog').innerText()));
     await page.keyboard.press('Escape');
-    await click('account-research');
+    await click('reg-reset');
+    await page.locator('#reg-category').selectOption('Priority / Decisive Research');
     await page.locator('[data-pick="29901"]').waitFor();
     assert.equal(await page.locator('[data-pick]').count(),47);
     await query('29901');
@@ -236,9 +229,8 @@ async function exercise(width){
     await page.goto(origin+'/#/account');
     await page.reload();
     await page.locator('.account-unresolved').waitFor();
-    await click('account-archives');
-    await mode('missing');
-    assert(await page.locator('#reg-preview').isDisabled());
+    await click('account-dock');
+    assert(await page.locator('.registration .inventory-error').first().isVisible());
     assert.equal(await raw(),saved);
     assert.deepEqual(errors,[]);
     assert.deepEqual(leaks,[]);

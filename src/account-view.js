@@ -31,7 +31,7 @@ export function accountPanel(kind,item,identities,snapshot){
   if(snapshot.error)return '<p role="alert" class="inventory-error">'+E(snapshot.error)+'</p>';
   const entry=snapshot.data[kind][id], ship=kind==='ships';
   return '<section class="inventory-panel" aria-label="Personal inventory"><div><span class="eyebrow">MY INVENTORY · '+label(kind,id)+
-    '</span><strong>'+summary(kind,entry)+'</strong>'+(ship?' · Archives · '+acquisitionLabel(snapshot.data.acquisition?.[id]):'')+
+    '</span><strong>'+(ship?(entry?.copies.length?'Acquired':'Not acquired'):summary(kind,entry))+'</strong>'+
     (ship&&entry?.copies.length?'<ul>'+entry.copies.map((c,i)=>'<li>'+copyText(c,i,supportsRetrofit(id))+'</li>').join('')+'</ul>':'')+
     '<p>'+(ship?'Profile forms, stats and R&amp;D selections are references. Record your own levels'+
       (supportsRetrofit(id)?' and retrofit completion':'')+' here.':
@@ -63,7 +63,7 @@ export function inventoryBadge(kind,item,identities,snapshot){
 }
 export function renderAccount(snapshot,identities,state=workspace()){
   const heading='<header class="page-heading"><div class="eyebrow">LOCAL RECORDS</div><h1>Account Intelligence</h1>'+
-    '<p>Records stay in this browser. Archives track acquisition history. My Dock tracks the copies you own now.</p></header>';
+    '<p>Records stay in this browser. Select ships in Collection to update several at once. Acquired ships are available for fleet planning.</p></header>';
   if(snapshot.error)return heading+'<p role="alert" class="inventory-error">'+E(snapshot.error)+'</p>';
   const top=heading+'<nav class="account-nav" aria-label="Account sections">'+Object.entries(sections).map(([key,name])=>
     '<button id="account-'+key+'" data-action="register-section" data-section="'+key+'" '+(state.section===key?'aria-current="page"':'')+'>'+E(name)+'</button>').join('')+'</nav>';
@@ -99,15 +99,14 @@ export function renderAccount(snapshot,identities,state=workspace()){
   for(const [id,value] of Object.entries(acquisition)){
     if(!identities.ships.has(id))missing.push('<li class="account-record">Archive · GroupID '+id+' · '+acquisitionLabel(value)+'</li>');
   }
-  const history=Object.values(acquisition);
+
   const countText=(n,noun)=>number(n)+' '+noun+(n===1?'':'s');
   return top+'<div class="account-page"><dl class="account-metrics">'+
-    metric(copies.length,'Ship copies',owned(Object.values(ships).map(x=>x.copies.length),'group'))+
+    metric(Object.values(ships).filter(x=>x.copies.length).length,'Acquired','Ships available for planning')+
     metric(copies.filter(c=>c.level).length,'Levels entered',copies.filter(c=>!c.level).length+' unknown')+
     metric(quantities.reduce((sum,q)=>sum+BigInt(q),0n),'Equipment copies',owned(quantities,'variant'))+
     metric(missing.length,'Unresolved','Included in totals')+'</dl>'+
-    '<section class="account-list"><h2>Collection progress</h2><p>'+history.filter(Boolean).length+' acquired · '+history.filter(x=>!x).length+' unacquired · '+
-    countText([...identities.ships.keys()].filter(id=>acquisition[id]===undefined).length,'available group')+' without history</p><p>'+
+    '<section class="account-list"><h2>Collection progress</h2><p>'+[...identities.ships.keys()].filter(id=>!ships[id]?.copies.length).length+' not acquired</p><p>'+
     copies.filter(c=>c.oath).length+' oathed · '+copies.filter(c=>c.oath===undefined).length+' oath unknown · '+
     countText(copies.filter(c=>c.retrofit).length,'completed retrofit')+' · '+countText(copies.filter(c=>c.dev!==undefined).length,'development level')+' recorded</p></section>'+
     collectionPlan(snapshot.data,identities.ships,completeRoster(identities.ships))+fleetTechnology(snapshot.data,identities.ships)+backup+
@@ -137,10 +136,10 @@ export function accountEditor(kind,id,row,entry){
     '<p>Saved here · '+summary(kind,entry)+'</p>'+
     (ship?'<p>Leave unknown levels blank. We check the overall range of 1–'+ACCOUNT_LEVEL_CAP+' only. Form limits are unverified. Reference forms and R&amp;D plans do not change your record.</p>'+
       '<div id="account-copies">'+(entry?.copies||[]).map((copy,i)=>copyFields(copy,i,id)).join('')+'</div>'+
-      '<button type="button" class="outline-btn compact" data-edit="add">+ Add copy</button>':
+      '<button type="button" class="outline-btn compact" data-edit="add">'+(entry?.copies.length?'+ Add another copy':'+ Acquire')+'</button>':
       '<label>Reported quantity<input autofocus name="quantity" inputmode="numeric" autocomplete="off" placeholder="Whole number" value="'+(entry?.quantity??'')+'"></label>'+
       '<p>Count this exact variant, including equipped copies. Enhancement levels are unrecorded.</p>')+
-    '<div class="editor-actions"><button type="button" class="ghost-btn" data-edit="none">Set to none</button>'+
+    '<div class="editor-actions"><button type="button" class="ghost-btn" data-edit="none">'+(ship?'Not acquired':'Set to none')+'</button>'+
     (entry?'<button type="button" class="ghost-btn danger" data-edit="forget">Forget record</button>':'')+'</div>'+
     '<p id="inventory-error" class="inventory-error" role="alert" tabindex="-1"></p>'+
     '<div class="editor-actions"><button type="button" class="outline-btn compact" data-edit="cancel">Cancel</button>'+

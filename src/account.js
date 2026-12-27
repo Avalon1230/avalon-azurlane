@@ -59,8 +59,9 @@ export function validAccount(data){
   if('acquisition' in data&&(!dictionary(data.acquisition)||Object.values(data.acquisition).some(v=>typeof v!=='boolean')))return false;
   const seen=new Set();
   for(const [group,entry] of Object.entries(data.ships)){
-    if(!fields(entry,['copies'])||!Array.isArray(entry.copies))return false;
-    for(const copy of entry.copies){
+    if(!fields(entry,['copies','parked'])||!Array.isArray(entry.copies))return false;
+    if('parked' in entry&&(!Array.isArray(entry.parked)||entry.copies.length||!entry.parked.length))return false;
+    for(const copy of entry.parked??entry.copies){
       if(!fields(copy,['id','level','retrofit','oath','affinity','breaks','awakening','dev','fate'])||
         typeof copy.id!=='string'||!/^[\w-]{1,96}$/.test(copy.id)||seen.has(copy.id))return false;
       if('level' in copy&&(!whole(copy.level)||!copy.level||copy.level>ACCOUNT_LEVEL_CAP))return false;
@@ -132,9 +133,23 @@ export function parseBackup(raw){
     const file=strictJSON(raw);
     if(fields(file,['app','kind','format','exportedAt','account'])&&file.app==='avalon-azurlane'&&
       file.kind==='account'&&file.format===1&&typeof file.exportedAt==='string'&&
-      new Date(file.exportedAt).toISOString()===file.exportedAt&&validAccount(file.account))return file;
+      new Date(file.exportedAt).toISOString()===file.exportedAt&&validAccount(file.account))return {...file,account:reconcile(file.account)};
   }catch{ /* Never partially import a malformed file. */ }
   throw Error('Invalid or unsupported AVALON account backup. Nothing saved.');
+}
+// Project legacy history into the fleet's existing ship index without writing on read.
+function reconcile(data){
+  const used=new Set(Object.values(data.ships).flatMap(e=>(e.parked??e.copies).map(c=>c.id)));
+  for(const [id,acquired] of Object.entries(data.acquisition??{})){
+    if(!verified.ships.has(id)||!acquired||data.ships[id]?.copies.length||data.ships[id]?.parked)continue;
+    let key='archive-'+id;
+    for(let n=1;used.has(key);n++)key='archive-'+id+'-'+n;
+    data.ships[id]={copies:[{id:key}]};
+  }
+  for(const [id,entry] of Object.entries(data.ships)){
+    if(verified.ships.has(id)&&Object.hasOwn(data.acquisition??{},id))data.acquisition[id]=!!entry.copies.length;
+  }
+  return data;
 }
 export function readAccount(storage){
   let raw;
@@ -143,7 +158,7 @@ export function readAccount(storage){
   if(raw===null)return {data:empty(),raw,error:''};
   try {
     const data=strictJSON(raw);
-    if(validAccount(data))return {data,raw,error:''};
+    if(validAccount(data))return {data:reconcile(data),raw,error:''};
   } catch { /* Keep the original string untouched. */ }
   return {error:protectedData,data:empty(),raw};
 }
@@ -152,6 +167,10 @@ export function readAccount(storage){
 export function saveAccount({kind,id,entry,...options}){
   return transact(options,next=>{
     if(!Object.hasOwn(verified,kind)||!verified[kind].has(id))throw Error('Unverified identity. Nothing saved.');
+    if(kind==='ships'){
+      if(entry===null)delete next.acquisition?.[id];
+      else (next.acquisition??={})[id]=!!entry.copies.length;
+    }
     if(entry===null)delete next[kind][id];
     else next[kind][id]=entry;
   });
@@ -159,7 +178,7 @@ export function saveAccount({kind,id,entry,...options}){
 export function saveBatch({changes,...options}){
   return transact(options,next=>{
     if(!changes.length)throw Error('No changes to save.');
-    for(const {kind,id,entry} of changes){
+    for(const {kind,id,entry,collection} of changes){
       const index=kind==='acquisition'?'ships':kind;
       if(!Object.hasOwn(verified,index)||!verified[index].has(id))throw Error('Unverified identity. Nothing saved.');
       if(kind==='acquisition'){
@@ -168,6 +187,13 @@ export function saveBatch({changes,...options}){
         continue;
       }
       const previous=next[kind][id];
+      if(collection&&kind==='ships')(next.acquisition??={})[id]=!!entry.copies.length;
+      if(kind==='ships'&&previous?.copies?.length&&!entry.copies.length&&
+        JSON.stringify(entry.parked)===JSON.stringify(previous.copies)){
+        next.ships[id]=entry;
+        (next.acquisition??={})[id]=false;
+        continue;
+      }
       if(previous?.copies?.length){
         const [copy]=previous.copies;
         if(previous.copies.length!==1||copy.level!==undefined||entry.copies.length!==1||
@@ -187,6 +213,7 @@ async function transact({storage,locks,base,isCurrent},apply){
     if(current.raw!==base.raw||current.data.revision!==base.data.revision||!isCurrent())throw Error(conflict);
     const next=current.data;
     apply(next);
+    reconcile(next);
     next.revision++;
     if(!validAccount(next))throw Error('Invalid account change. Nothing saved.');
     const raw=JSON.stringify(next);

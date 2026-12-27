@@ -14,12 +14,14 @@ function select(key,label,items,value,attr=''){
 }
 function batchFields(state){
   if(state.mode==='quantity')return '<label>Exact quantity per variant<input id="reg-quantity" inputmode="numeric" value="'+E(state.quantity)+'" placeholder="Including equipped"></label>';
-  if(!['owned','unowned','level'].includes(state.mode))return '';
-  return '<label>'+(state.mode==='level'?'Missing level':'New copy level (optional)')+
+  if(!['collect','owned','unowned','level'].includes(state.mode))return '';
+  return '<label>'+(state.mode==='level'?'Missing level':'Starting level (optional)')+
     '<input list="level-presets" id="reg-level" inputmode="numeric" value="'+E(state.level)+'" placeholder="1–125"></label>'+
     '<datalist id="level-presets">'+[1,70,100,105,110,115,120,125].map(n=>'<option value="'+n+'"></option>').join('')+'</datalist>';
 }
 const hints={
+  collect:'Selected ships become available in Fleet Lab. Saved progress takes priority over the starting level.',
+  remove:'Remove selected ships from fleet availability. Acquiring them again restores their progress.',
   acquired:'Record selected ships as acquired. This leaves My Dock unchanged.',
   unacquired:'Record selected ships as unacquired. This leaves My Dock unchanged.',
   missing:'Check missing ships. Every other visible ship will be marked acquired.',
@@ -33,33 +35,35 @@ const hints={
 export function registrationView(snapshot,identities,state){
   const {section,mode,filters,selected,view}=state;
   const data=snapshot.data,gear=section==='equipment',grid=!gear&&view==='grid';
-  const privateView=Boolean(filters.ownership||filters.history||filters.goal);
+  const privateView=Boolean(filters.status||filters.ownership||filters.history||filters.goal);
   const rows=roster(identities,section),visible=filteredRows(rows,filters,data);
   const full=gear?identities.equipment.size===EQUIPMENT_IDS.length:completeRoster(identities.ships);
   const filter=(key,label,values=[...new Set(rows.map(row=>row[key]).filter(Boolean))].sort())=>
     select(key,label,[['','All'],...values.map(v=>[v,v])],filters[key],'data-roster-filter="'+key+'"');
   const controls='<div class="reg-filters"><label>Search<input type="search" id="reg-query" placeholder="Name or ID" value="'+E(filters.query||'')+'"></label>'+
     (section==='research'?'':filter('category','Category'))+filter('faction','Faction')+(gear?'':filter('hull','Hull'))+filter('rarity','Rarity')+
-    (gear?'':filter('history','Archives',['Acquired','Unacquired','Unrecorded'])+filter('ownership','My Dock',['Owned','Not owned','Unrecorded']))+
-    (gear?'':select('goal','Collection task',[['','All'],...Object.entries(collectionGoals).map(([k,v])=>[k,v.label])],filters.goal,'data-roster-filter="goal"'))+
+    (gear?'':filter('status','Collection',['Acquired','Not acquired']))+
+    (gear?'':select('goal','Collection task',[['','All'],...Object.entries(collectionGoals).filter(([key])=>['missing','levels'].includes(key)).map(([k,v])=>[k,v.label])],filters.goal,'data-roster-filter="goal"'))+
     button('reset','Reset filters')+'</div>';
-  const count='<b id="reg-count" role="status">'+selected.size+' selected · '+visible.length+' visible</b>';
+  const visibleIds=new Set(visible.map(row=>row.id));
+  const hidden=[...selected].filter(id=>!visibleIds.has(id)).length;
+  const count='<b id="reg-count" role="status">'+selected.size+' selected'+(hidden?' ('+hidden+' hidden)':'')+' · '+visible.length+' visible</b>';
   const tools='<div class="reg-tools">'+count+button('all','Select all visible')+button('invert','Invert visible')+button('clear','Clear selection')+
     (gear?'':button('view',grid?'Compact table':'Portrait grid'))+'</div>';
   const renderRow=({id,name,item,hull,rarity,faction})=>{
     const entry=data.ships[id],copies=entry?.copies||[],owned=copies.length>0;
     const checked=selected.has(id)?'checked':'';
-    const quick=!gear&&!owned;
-    const edit='<button class="reg-edit" id="edit-'+(gear?'equipment':'ships')+'-'+id+'" data-kind="'+(gear?'equipment':'ships')+
-      '" data-action="account-edit" data-id="'+id+'" data-quick="'+quick+'" aria-label="'+(quick?'Add to My Dock':'Edit')+' · '+E(name)+'">'+
-      (quick?'+ Own':gear?'Edit total':'Edit copies')+'</button>';
+    const quick=!gear&&!owned&&!entry?.parked;
+    const edit=entry?.parked&&!gear?'<small>Select to restore progress</small>':'<button class="reg-edit" id="edit-'+(gear?'equipment':'ships')+'-'+id+'" data-kind="'+(gear?'equipment':'ships')+
+      '" data-action="account-edit" data-id="'+id+'" data-quick="'+quick+'" aria-label="'+(quick?'Acquire':'Edit')+' · '+E(name)+'">'+
+      (quick?'+ Acquire':gear?'Edit total':'Progress')+'</button>';
     const pick='<input type="checkbox" data-pick="'+id+'" '+checked+' aria-label="Select '+E(name)+' · '+id+'">';
     const facts='<small>'+E([faction,hull,rarity,id].filter(Boolean).join(' · '))+'</small>';
-    const research=section==='research'&&researchShip(id);
+    const research=!gear&&researchShip(id);
     const copySummary=c=>(c.level?'Lv. '+c.level:'Level unknown')+(research?' · Dev '+(c.dev??'unknown'):'')+
       (research?.fateIds?.length===5?' · Fate '+(c.fate??'unknown'):'');
     const info=gear?'<span>Quantity · '+(data.equipment[id]?.quantity??'Unrecorded')+'</span>':
-      '<span><small>Archives</small>'+acquisitionLabel(data.acquisition?.[id])+'</span><span><small>My Dock</small>'+ownershipLabel(entry)+(owned?' × '+copies.length:'')+
+      '<span>'+(owned?'Acquired':'Not acquired')+
       (owned?'<small>'+copies.map(copySummary).join(' / ')+'</small>':'')+'</span>';
     if(grid)return '<li>'+renderShipRosterTile(item,{local:privateView})+
       '<label>'+pick+' Select</label>'+facts+info+edit+'</li>';
@@ -70,13 +74,13 @@ export function registrationView(snapshot,identities,state){
   return '<div class="account-page registration">'+(section==='research'?'<p>Personal PR and DR progress belongs to each copy. Use the ship profile for reference stats, mission timers and plans.</p>':'')+
     (!full?'<p class="inventory-error">Partial catalog · only resolved records are shown. '+(gear?'':'Inverse mode is unavailable. ')+
       '<button class="inline-action" data-action="sync-data">Retry catalogs</button></p>':'')+
-    controls+'<div class="reg-batch"><div class="reg-fields">'+select('mode','Register',sectionModes[section].map(k=>[k,modes[k]]),mode)+batchFields(state)+
+    controls+'<div class="reg-batch"><div class="reg-fields">'+select('mode','Register',(gear?sectionModes.equipment:['collect','remove','level']).map(k=>[k,modes[k]]),mode)+batchFields(state)+
     '<button id="reg-preview" class="primary-btn compact" data-register="preview" '+(inverse(mode)&&!full?'disabled':'')+'>Review changes</button></div>'+
     '<p>'+hints[mode]+'</p>'+tools+'<p class="inventory-error" id="reg-error" tabindex="-1" role="alert"></p></div>'+
     (visible.length>12?'<button class="reg-return" data-register="return" '+(selected.size?'':'hidden')+'>'+selected.size+' selected · Review ↑</button>':'')+
     (!results?'<p>No matching records. Check filters or retry the catalog.</p>':grid?
       (privateView?'<p>Personal filters use local hull labels to keep your selection private.</p>':'')+'<ul class="reg-grid">'+results+'</ul>':
-      '<table class="reg-table"><thead><tr><th>Pick</th><th>'+(gear?'Variant':'Ship')+'</th><th>'+(gear?'Reported total':'Archives / My Dock')+'</th><th>Inventory</th></tr></thead><tbody>'+results+'</tbody></table>')+'</div>';
+      '<table class="reg-table"><thead><tr><th>Pick</th><th>'+(gear?'Variant':'Ship')+'</th><th>'+(gear?'Reported total':'Collection')+'</th><th>Inventory</th></tr></thead><tbody>'+results+'</tbody></table>')+'</div>';
 }
 
 function review(plan,trigger,options){
@@ -158,7 +162,8 @@ export function registrationController({catalog,snapshot,storage,render,changed}
   function updateSelection(){
     const controls=document.querySelectorAll('[data-pick]');
     for(const input of controls)input.checked=state.selected.has(input.dataset.pick);
-    document.getElementById('reg-count').textContent=state.selected.size+' selected · '+controls.length+' visible';
+    const hidden=state.selected.size-[...controls].filter(input=>input.checked).length;
+    document.getElementById('reg-count').textContent=state.selected.size+' selected'+(hidden?' ('+hidden+' hidden)':'')+' · '+controls.length+' visible';
     const back=document.querySelector('.reg-return');
     if(back){
       back.hidden=!state.selected.size;
@@ -177,7 +182,7 @@ export function registrationController({catalog,snapshot,storage,render,changed}
     }
     const action=target.dataset.register;
     if(target.dataset.action==='register-section'){
-      Object.assign(state,workspace(target.dataset.section));
+      if(state.section!==target.dataset.section)Object.assign(state,workspace(target.dataset.section));
       refresh(target);
     }
     if(!action)return;
@@ -189,7 +194,7 @@ export function registrationController({catalog,snapshot,storage,render,changed}
     }
     if(action==='preview')return void preview(target);
     if(action==='view')state.view=state.view==='grid'?'table':'grid';
-    else if(action==='reset'){state.filters={};state.selected.clear();}
+    else if(action==='reset'){state.filters={};}
     else{
       const ids=[...document.querySelectorAll('[data-pick]')].map(input=>input.dataset.pick);
       state.selected=selectVisible(state.selected,ids,action);
@@ -211,13 +216,11 @@ export function registrationController({catalog,snapshot,storage,render,changed}
     if(rosterFilter)state.filters[rosterFilter]=target.value;
     else if(target.id==='reg-mode')state.mode=target.value;
     else return;
-    state.selected.clear();
     refresh(target);
   });
   document.addEventListener('input',({target})=>{
     if(target.id==='reg-query'){
       state.filters.query=target.value;
-      state.selected.clear();
       refresh(target);
     }
     if(target.id==='reg-level')state.level=target.value;

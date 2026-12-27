@@ -130,8 +130,16 @@
     ]
   },
   "gallery": {
-    "sourceSkinIds": 2515,
+    "sourceSkinIds": 2522,
     "verifiedImageHashes": {
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/1ba7b3f5978db9627e1fdedb169e4277d48a671b/images/skin/102332/painting.png": "6e68e3ae2ead1926a15db37fdacbad04385b4f446df5e0529796eed59fa1ea29",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/1ba7b3f5978db9627e1fdedb169e4277d48a671b/images/skin/299061/painting.png": "b67a301998c7dd49727c03ee2441b7b7dd41e4bd483e35b19d0882195f11cb7a",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/1ba7b3f5978db9627e1fdedb169e4277d48a671b/images/skin/299061/painting_n.png": "c7af3e0e48cc420053b27daf9e2399f6ca8ba3e527e0dab495a8d3dabfe7eedf",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/1ba7b3f5978db9627e1fdedb169e4277d48a671b/images/skin/399081/painting.png": "146e82c3327b4e954b1ff08963b7186cb59fbfa58b792d65c933e24f880b31ba",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/1ba7b3f5978db9627e1fdedb169e4277d48a671b/images/skin/499111/painting.png": "deb9491fb78f122ad5cb33c4c234b8e6b9c29047e04b6b2dc9b6f11e29d00361",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/1ba7b3f5978db9627e1fdedb169e4277d48a671b/images/skin/805034/painting.png": "8b6001c79708320b4deadb2eb78f2d27b481eb6f1eb3542ed2a8dcccbce76517",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/1ba7b3f5978db9627e1fdedb169e4277d48a671b/images/skin/899051/painting.png": "17e7e77f498c87319d3b01ed82ecec62a7a308ec5d372dd81bac11d6663f7228",
+      "https://raw.githubusercontent.com/Fernando2603/AzurLane/1ba7b3f5978db9627e1fdedb169e4277d48a671b/images/skin/1299011/painting.png": "6a3dcfba84e61eed53bfc5a803d5d422ad27deb1099931abe6e6e1784ed61689",
       "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/102139/painting.png": "217655970821a2ecc74bfe9c4119364b435c2c41cd70c159600a51f79e6d9b18",
       "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/102139/painting_n.png": "0353ce310fc0a77279c3fa076a18252043bac0f90ec0d0ab3c372b430563c0b2",
       "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/107104/painting.png": "e6646603d0d53c5837a4f386a538a2ee7413411b704ad7b6fe2f10b456658603",
@@ -162,9 +170,9 @@
       "https://azurlane.netojuu.com/images/8/83/Le_Terrible_METAShipyardIcon.png": "7148eccaa24e1fc2a12cb660e9670f0580da0f55ba450805751727723b1dda98",
       "https://azurlane.netojuu.com/images/2/2e/Le_Terrible_META.png": "0aa63f557be983dc33ef9b5a533b158d961d29ec48ea7d8a81e66e81e4af7c6d"
     },
-    "missingSkinIds": [],
+    "missingSkinIds": ["10233/102332", "29906/299061", "39908/399081", "49911/499111", "80503/805034", "89905/899051", "129901/1299011"],
     "ownership": {
-      "distinctSkinIds": 2515,
+      "distinctSkinIds": 2522,
       "multipleGallerySkinIds": ["101172", "101173", "101174", "101175", "101176", "101177", "101178", "101251", "101252", "101253", "101254", "101255", "101501", "101502", "101511", "101512", "102091", "102092", "102093", "102094", "102095", "102096", "102097", "102098", "102291", "102292", "102293", "102294", "102311", "103161", "103162", "103163", "103164", "103165", "103168", "103261", "103262", "107021", "107051", "107052", "107058", "107071", "107072", "107073", "107101", "107102", "107103", "107121", "107161", "107271", "108021", "108022", "131170", "131171", "131172", "202041", "202081", "202082", "202083", "202084", "202085", "207031", "207032", "207033", "207035", "207036", "207037", "207038", "207051", "207052", "207053", "207054", "207055", "237030", "237031", "302211", "302212", "302213", "302214", "302215", "302216", "302217", "302218", "304011", "304012", "304013", "304014", "307011", "307012", "307013", "307014", "307015", "307018", "307071", "307072", "307073", "307074", "307075", "307076", "307078", "332210", "403012", "403031", "403032", "403033", "403034", "403035", "403036", "403037", "403038", "405011", "405012", "405013", "405018", "405051", "405052", "499011", "499012", "499013", "499018", "701041", "701042", "701043", "801031", "801032", "801033", "901111", "901112", "901113", "999011", "999012"],
       "nonOwnerLinks": 131,
       "permittedSharing": [

@@ -71,9 +71,9 @@ export function metaResults(p,snapshot){
 function metaLab(p,snapshot){
   const m=meta[p.ship],dock=copies(snapshot,p.ship);
   const list=Object.entries(meta).sort((a,b)=>a[1].name.localeCompare(b[1].name)).map(([id,row])=>[id,row.name+(copies(snapshot,id).length?' · Owned':'')]);
-  return '<h2>META Lab</h2><p>Plan one ship at a time. Changes here never edit My Dock. '+wiki('META_Lab','Upgrade rules')+'</p>'+
+  return '<h2>META Lab</h2><p>Plan one ship at a time. Changes here never edit Collection. '+wiki('META_Lab','Upgrade rules')+'</p>'+
     '<div class="plan-fields">'+select('ship','META ship',list,p.ship)+
-    (dock.length?select('copy','My Dock copy',dock.map((c,i)=>[i,'Copy '+(i+1)+' · Lv. '+(c.level??'?')+' · LB '+(c.breaks??'?')]),p.copy):'<p>'+(snapshot?.error?'Dock unavailable':'No recorded copy')+'</p>')+
+    (dock.length?select('copy','Collection copy',dock.map((c,i)=>[i,'Copy '+(i+1)+' · Lv. '+(c.level??'?')+' · LB '+(c.breaks??'?')]),p.copy):'<p>'+(snapshot?.error?'Dock unavailable':'No recorded copy')+'</p>')+
     select('breaks','Completed limit breaks',[['','Use Dock if recorded'],[0,'0'],[1,'1'],[2,'2'],[3,'3']],p.breaks)+
     (m.milestones.length?input('points','Sync points',p.points,'inputmode="numeric" placeholder="Optional"'):'')+
     '</div><h3>Completed fortification nodes</h3><p>Blank tracks start at zero. Enter the number of completed nodes in each track.</p><div class="plan-fields">'+
