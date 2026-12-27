@@ -36,6 +36,12 @@ export function changelogToHtml(markdown) {
 
 // Keep the public summaries independent of repository administration and network access.
 export const highlights = [
+  ['0.12.0','Plan materials and collection goals',[
+    ['island','Choose a product and enter stock to see which ingredients to gather and how many batches to make.'],
+    ['progression','Build an Academy queue and check how much time and material each project needs.'],
+    ['account','Review collection gaps and find maps that cover several missing ships.'],
+    ['equipment','Compare acquisition notes for individual variants, including historical offers and unavailable gear.']
+  ]],
   ['0.11.0','Plan your next upgrade',[
     ['progression','Find research projects by time and cost, or check the next META crystal and fortification requirements.'],
     ['account','See Fleet Technology milestones supported by your records and identify training targets.'],

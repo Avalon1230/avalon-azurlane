@@ -1,4 +1,5 @@
 import {SHIP_GROUPS} from './account-identities.js';
+import {matchesGoal} from './collection-plan.js';
 import {parseQuantity,personalCopy,newCopyId,parseBackup,ownership} from './account.js';
 import {nationForShip,nationForEquipment} from './catalog-filters.js';
 import {shipCollabSeries} from './ship-factions.js';
@@ -38,6 +39,7 @@ export function roster(identities,section){
 export function filteredRows(rows,filters,data){
   return rows.filter(row=>Object.entries(filters).every(([key,value])=>{
     if(!value)return true;
+    if(key==='goal')return matchesGoal(value,row.id,data);
     if(key==='query')return (row.name+' '+row.id).toLowerCase().includes(value.trim().toLowerCase());
     if(key==='ownership')return ownershipLabel(data.ships[row.id])===value;
     if(key==='history')return acquisitionLabel(data.acquisition?.[row.id])===value;

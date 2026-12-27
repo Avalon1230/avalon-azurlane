@@ -1,5 +1,7 @@
 import {conditions,labels,projects,meta} from './progression-data.js';
 import {escapeHtml as E} from './domain.js';
+import {queueView,queueButton} from './academy-queue.js';
+export {handleAcademyClick,editAcademyBudget} from './academy-queue.js';
 
 const fmt=n=>n.toLocaleString('en-US');
 const cost=items=>items.map(([id,n])=>fmt(n)+' × '+E(labels[id])).join(' · ');
@@ -13,14 +15,14 @@ const fold=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLowerCase();
 export const plans={tab:'academy',series:'9',query:'',budget:'any',minutes:'',level:'',ship:'970701',copy:'0',points:'',breaks:'',tracks:{}};
 export function academyRows(p){
   const result=new Map();
-  for(const [,series,code,minutes,level,task,items,prints] of projects){
+  for(const [id,series,code,minutes,level,task,items,prints] of projects){
     if(p.series!=='all'&&series!==Number(p.series))continue;
     if(p.minutes&&minutes>Number(p.minutes)||p.level&&level>Number(p.level))continue;
     if(p.budget==='free'&&items.length||p.budget==='cubes'&&items.some(([id])=>id===20001))continue;
     const target=prints.map(id=>labels[id]).join(', ');
     if(!fold([code,target,...items.map(([id])=>labels[id]),conditions[task]].join(' ')).includes(fold(p.query.trim())))continue;
     const row={series,code,minutes,level,task,items,target};
-    result.set(JSON.stringify(row),row);
+    result.set(JSON.stringify(row),{...row,id});
   }
   return [...result.values()].sort((a,b)=>a.minutes-b.minutes||b.series-a.series||a.code.localeCompare(b.code));
 }
@@ -30,11 +32,11 @@ export function academyResults(p){
   return '<p role="status">'+rows.length+' matching listings · shortest first</p><div class="project-list">'+rows.map(r=>
     '<article><h3>'+E(r.code)+' · '+r.minutes+' min</h3><small>Series '+r.series+' · Commander Lv. '+r.level+'</small>'+
     (r.target?'<p><strong>'+E(r.target)+'</strong></p>':'')+'<p>'+(cost(r.items)||'No upfront cost')+'</p>'+
-    (r.task?'<p>'+E(conditions[r.task])+'</p>':'')+'</article>').join('')+'</div>';
+    (r.task?'<p>'+E(conditions[r.task])+'</p>':'')+queueButton(r.id,r.code)+'</article>').join('')+'</div>';
 }
 function academy(p){
   return '<h2>Research Academy</h2><p>Compare EN projects with your time and materials. Identical displayed requirements are grouped. Blueprint previews do not guarantee rewards or current offers. '+wiki('Research_Academy','Project rules')+'</p>'+
-    '<div class="plan-fields">'+select('series','Series',[['all','All series'],...Array.from({length:9},(_,i)=>[9-i,'Series '+(9-i)])],p.series)+
+    queueView()+'<div class="plan-fields">'+select('series','Series',[['all','All series'],...Array.from({length:9},(_,i)=>[9-i,'Series '+(9-i)])],p.series)+
     input('query','Project, blueprint or cost',p.query,'type="search" placeholder="Code or ship name"')+
     select('budget','Materials',[['any','Any cost'],['free','No upfront cost'],['cubes','Avoid Wisdom Cubes']],p.budget)+
     input('minutes','Max minutes',p.minutes,'inputmode="numeric" placeholder="Any duration"')+
