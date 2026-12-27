@@ -1,3 +1,4 @@
+import {clientResponse} from './client-response.mjs';
 // Validate the reviewed extract against immutable EN client tables without executing Lua.
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
@@ -17,7 +18,7 @@ for(const source of batch.clientSources){
     bytes=await readFile(join(sourceDir,file));
   }else{
     const url='https://raw.githubusercontent.com/'+source.repository+'/'+source.commit+'/'+source.path;
-    const response=await fetch(url,{signal:AbortSignal.timeout(60000)});
+    const response=await clientResponse(url);
     assert(response.ok,'EN client source unavailable: '+response.status+' '+url);
     bytes=Buffer.from(await response.arrayBuffer());
   }

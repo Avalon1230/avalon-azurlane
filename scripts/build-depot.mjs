@@ -1,3 +1,4 @@
+import {clientResponse} from './client-response.mjs';
 // Run from repository root. Optional local cache named by keys in ascension-gear.json.
 import {readFileSync,writeFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -11,7 +12,7 @@ const data={};
 for(const [key,[file,hash]] of Object.entries({...json('ascension-gear'),'equipment.json':json('sources').files['equipment.json']})){
   const url=key==='equipment.json'?file:'https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/'+revision+'/EN/'+file;
   const bytes=process.env.ROUTE_DIR?readFileSync(join(process.env.ROUTE_DIR,key)):
-    Buffer.from(await (await fetch(url,{signal:AbortSignal.timeout(60000)})).arrayBuffer());
+    Buffer.from(await (await clientResponse(url)).arrayBuffer());
   assert.equal(createHash('sha256').update(bytes).digest('hex'),hash,file);
   data[key]=bytes.toString();
 }

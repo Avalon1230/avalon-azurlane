@@ -1,3 +1,4 @@
+import {clientResponse} from './client-response.mjs';
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
@@ -5,7 +6,7 @@ import {luaTable} from './lua-data.mjs';
 
 const root='https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/410061ec19cede65943ee5dc46422de6521c8830/EN/sharecfg/';
 async function load(file,digest){
-  const response=await fetch(root+file+'.lua',{signal:AbortSignal.timeout(30000)});
+  const response=await clientResponse(root+file+'.lua',{timeout:30000});
   assert(response.ok,file);
   const bytes=Buffer.from(await response.arrayBuffer());
   assert.equal(createHash('sha256').update(bytes).digest('hex'),digest);
