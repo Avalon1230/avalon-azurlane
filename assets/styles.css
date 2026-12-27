@@ -1256,3 +1256,16 @@
 .project-list article,#project-results[aria-live]{background:#102638;border:1px solid #335974;border-radius:10px;padding:15px;margin-bottom:10px}
 .project-list h3{font-size:16px;margin:0}
 .project-list strong,.progression small{color:#86d7fa}
+
+.academy-queue{background:#102638;border:1px solid #335974;border-radius:10px;padding:16px;margin:16px 0}
+.academy-queue h3:first-child{margin-top:0;color:#8ae0fb}
+.academy-queue ol{padding-left:24px}
+.academy-queue li{padding:10px 0;border-top:1px solid #335974}
+.academy-queue li::marker{font-weight:700;color:#8ae0fb}
+.academy-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.academy-queue .plan-fields{align-items:start}
+.academy-queue span[role=status]{display:block;margin-top:4px;color:#f8d48d}
+.academy-queue button,.project-list button{min-height:44px}
+.project-list article{display:flex;flex-direction:column}
+.project-list button{margin-top:auto}
+.project-list button:disabled{opacity:.6;cursor:not-allowed}

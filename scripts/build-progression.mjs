@@ -1,3 +1,4 @@
+import {clientResponse} from './client-response.mjs';
 // Project only IDs, labels, costs and thresholds from pinned EN literals.
 import {readFile,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -8,7 +9,7 @@ const hashes=JSON.parse(await readFile('docs/reconciliation/ascension-inputs.jso
 const tables={};
 for(const [file,hash] of Object.entries(hashes)){
   const bytes=process.env.ASCENSION_DIR?await readFile(process.env.ASCENSION_DIR+'/'+file.replace('/','-')):
-    Buffer.from(await (await fetch('https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/'+revision+'/EN/'+file,{signal:AbortSignal.timeout(60000)})).arrayBuffer());
+    Buffer.from(await (await clientResponse('https://raw.githubusercontent.com/AzurLaneTools/AzurLaneLuaScripts/'+revision+'/EN/'+file)).arrayBuffer());
   assert.equal(createHash('sha256').update(bytes).digest('hex'),hash,file);
   const table=tables[file.split('/')[1].split('.')[0]]=new Map();
   const src=bytes.toString();

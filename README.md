@@ -6,7 +6,9 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** Upon publication of this build, the live release is v0.11.0, released on 2026-12-26. Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/0689180207e4b2132805f10a07bf979a44e9888f/docs/reconciliation/ascension.md#preparation-authorization).
+**Release status:** Upon publication of this build, the live release is v0.12.0, released on 2026-12-27. Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization).
+
+**HORIZON** · Open Island Planner to turn a target into whole batches and a gathering list. In Progression, queue up to five Research Academy projects and compare costs with your stock. In Account Intelligence, open Collection planner for missing ships and reviewed EN routes. Check equipment by variant for packs and availability warnings. [Offline setup](START-HERE.md) · [Coverage and sources](docs/reconciliation/horizon.md)
 
 **ASCENSION** · Open Progression for Research Academy and META Lab. In Account Intelligence, expand Fleet Technology for recorded contributions. Choose an EN permanent occurrence in Events to view its stage list. [Evidence and coverage](docs/reconciliation/ascension.md)
 

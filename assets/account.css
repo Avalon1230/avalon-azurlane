@@ -147,13 +147,20 @@
   .inventory-filter {gap:8px}
 }
 
-.tech-report summary,.tech-profile summary{cursor:pointer;color:var(--aqua);padding:10px 0;font-weight:650;line-height:1.5}
-.tech-report>summary{font-size:18px}
-.tech-report summary:focus-visible,.tech-profile summary:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
-.tech-report h3{margin:18px 0 4px;font-size:16px}
-.tech-report li,.tech-profile li{padding:5px 0;color:#c8d9e7;font-size:14px}
+:is(.tech-report,.collection-plan) summary,.tech-profile summary{cursor:pointer;color:var(--aqua);padding:10px 0;font-weight:650;line-height:1.5}
+:is(.tech-report,.collection-plan)>summary{font-size:18px}
+:is(.tech-report,.collection-plan) summary:focus-visible,.tech-profile summary:focus-visible{outline:2px solid var(--aqua);outline-offset:3px}
+:is(.tech-report,.collection-plan) h3{margin:18px 0 4px;font-size:16px}
+:is(.tech-report,.collection-plan) li,.tech-profile li{padding:5px 0;color:#c8d9e7;font-size:14px}
 .tech-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));align-items:start;margin:14px 0}
 .tech-faction{padding:4px 12px;background:#0a1c2d;border:1px solid #335671;border-radius:10px;min-width:0}
 .tech-faction summary{font-size:14px}
 .tech-faction small{display:block;font-size:13px;color:#c8d9e7;margin-top:4px;font-weight:400}
 .tech-faction details{border-top:1px solid #335671}
+.collection-tasks button {display:grid;grid-template-columns:auto 1fr;gap:3px 12px;align-items:center;text-align:left;padding:12px;background:#102c41;border:1px solid #42677e;border-radius:9px;font-size:14px;line-height:1.4}
+.collection-tasks button:enabled:hover {background:#15425a;border-color:var(--aqua)}
+.collection-tasks button:disabled {background:#101e2d;color:#a9c4d6;cursor:default;opacity:1;border-color:#294960}
+.collection-tasks button:disabled strong {color:inherit}
+.collection-tasks strong {grid-row:span 2;color:var(--aqua);font-size:20px;font-variant-numeric:tabular-nums}
+.collection-tasks small {color:#b9cddd}
+.collection-routes {display:grid;gap:8px}

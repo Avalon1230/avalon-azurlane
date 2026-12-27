@@ -1,4 +1,5 @@
 import {depot,revision} from './depot-data.js';
+import {FORGE_GEAR} from './forge-data.js';
 const E=v=>String(v).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const number=n=>n.toLocaleString('en-US');
 const link=(url,title)=>'<a class="text-link" target="_blank" rel="noopener noreferrer" href="'+url+'">'+title+' ↗</a>';
@@ -6,11 +7,31 @@ const source=file=>link('https://github.com/AzurLaneTools/AzurLaneLuaScripts/blo
 const research=[5680,11280,24420,35280,49080,91400];
 const designs=Object.entries(depot).filter(([,row])=>row.design).sort(([,a],[,b])=>a.name.localeCompare(b.name)||a.tier-b.tier);
 
+export function pinnedEquipment(id){
+  const sourceId=String(id);
+  if(!/^\d+$/.test(sourceId))return null;
+  const row=FORGE_GEAR[sourceId]||depot[sourceId];
+  return row?{source:'forge-client',sourceId,name:row.name}:null;
+}
+
 export function depotEvidence(item){
   const row=Object.hasOwn(depot,item.sourceId)&&depot[item.sourceId];
   if(!row||!['fernando','forge-client'].includes(item.source)||item.name!==row.name||item.ambiguous)return '';
-  const {design,ships,shop,points,mission}=row;
+  const {design,ships,shop,points,mission,box,phaseReward,unavailable,related,wiki}=row;
   let html='';
+  const reference=wiki&&link('https://azurlane.koumakan.jp/w/index.php?oldid='+wiki,'Azur Lane Wiki');
+  if(box)html+='<p><strong>Possible box reward · T'+row.tier+'</strong> — '+E(box)+'. Contents vary. Check the box preview on your server. '+reference+'</p>';
+  if(phaseReward){
+    const notice=link('https://azurlane.yo-star.com/news/2026/08/26/maintenance-notice-8-27-12-a-m-utc-7-2/','EN notice');
+    html+='<p><strong>Historical EN event</strong> — <a class="text-link" href="#/events/joint-operation-big-shots-proclamation">The Big Shot’s Proclamation</a> · Phase reward at 0% gauge remaining. No current availability confirmed. '+notice+' · '+reference+'</p>';
+  }
+  if(unavailable)html+='<p><strong>Check before farming</strong> — The '+reference+' lists T'+row.tier+' as unobtainable. '+
+    (design?'The EN client includes a design, but access to its blueprints is unverified.':'Confirm on your server before spending resources.')+'</p>';
+  if(related){
+    const links=related.map(([id,tier])=>'<a class="text-link" href="#/equipment/'+id+'">T'+tier+' · '+id+'</a>');
+    html+='<p>'+(unavailable?'':'No verified route for T'+row.tier+'. ')+
+      'Compare other variants with separate sources · '+links.join(' or ')+'</p>';
+  }
   if(design){
     html+='<p><strong>EN Depot · Design</strong> — '+design.count+' matching blueprints and '+number(design.coins)+' coins per copy. '+source('sharecfg/compose_data_template')+'</p>';
     if(research.includes(Number(item.sourceId)))html+='<p>Look for designs in '+link('https://azurlane.koumakan.jp/w/index.php?oldid=306417','Research Academy · Series 9')+'. Individual drops vary.</p>';

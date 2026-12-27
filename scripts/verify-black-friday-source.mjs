@@ -1,9 +1,10 @@
+import {clientResponse} from './client-response.mjs';
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {luaRecord} from './lua-data.mjs';
 const evidence=JSON.parse(await readFile(new URL('../data/events/black-friday-evidence.json',import.meta.url)));
-const response=await fetch(evidence.client.url,{signal:AbortSignal.timeout(60000)});
+const response=await clientResponse(evidence.client.url);
 assert(response.ok,'Pinned EN client HTTP '+response.status);
 const bytes=Buffer.from(await response.arrayBuffer());
 assert.equal(createHash('sha256').update(bytes).digest('hex'),evidence.client.sha256);
@@ -20,7 +21,7 @@ console.log('PASS Black Friday: verified three EN ship/skin pairs and names agai
 const catalog=JSON.parse(await readFile(new URL('../data/events/catalog.json',import.meta.url)));
 const archive=catalog.events.find(event=>event.id==='effulgence-before-eclipse');
 async function pinnedText(source){
-  const response=await fetch(source.url,{signal:AbortSignal.timeout(60000)});
+  const response=await clientResponse(source.url);
   assert(response.ok,'Pinned client HTTP '+response.status+' '+source.url);
   const body=Buffer.from(await response.arrayBuffer());
   assert.equal(createHash('sha256').update(body).digest('hex'),source.sha256,source.url);

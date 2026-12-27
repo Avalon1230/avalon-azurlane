@@ -2,7 +2,8 @@ import {fleetTechnology,techProfile} from './fleet-tech.js';
 import {escapeHtml as E} from './domain.js';
 import {ownership,resolvedId,supportsRetrofit,supportsBreaks,awakeningCaps} from './account.js';
 import {researchShip} from './research-ships.js';
-import {acquisitionLabel,sections,workspace} from './account-batch.js';
+import {acquisitionLabel,sections,workspace,completeRoster} from './account-batch.js';
+import {collectionPlan} from './collection-plan.js';
 import {registrationView} from './account-registration.js';
 import {ACCOUNT_LEVEL_CAP} from './account-identities.js';
 
@@ -108,7 +109,8 @@ export function renderAccount(snapshot,identities,state=workspace()){
     '<section class="account-list"><h2>Collection progress</h2><p>'+history.filter(Boolean).length+' acquired · '+history.filter(x=>!x).length+' unacquired · '+
     countText([...identities.ships.keys()].filter(id=>acquisition[id]===undefined).length,'available group')+' without history</p><p>'+
     copies.filter(c=>c.oath).length+' oathed · '+copies.filter(c=>c.oath===undefined).length+' oath unknown · '+
-    countText(copies.filter(c=>c.retrofit).length,'completed retrofit')+' · '+countText(copies.filter(c=>c.dev!==undefined).length,'development level')+' recorded</p></section>'+fleetTechnology(snapshot.data,identities.ships)+backup+
+    countText(copies.filter(c=>c.retrofit).length,'completed retrofit')+' · '+countText(copies.filter(c=>c.dev!==undefined).length,'development level')+' recorded</p></section>'+
+    collectionPlan(snapshot.data,identities.ships,completeRoster(identities.ships))+fleetTechnology(snapshot.data,identities.ships)+backup+
     (missing.length?'<section class="account-list account-unresolved"><h2>Unresolved records</h2><p>These IDs are missing or ambiguous in the current catalogs. Data is preserved. Retry the catalog to resolve them.</p>'+
       '<button type="button" class="outline-btn compact" data-action="sync-data">Retry catalogs</button><ul>'+missing.join('')+'</ul></section>':'')+
     lists+'<p>Levels and retrofit status are personal reports. Research planning, enhancement details, gear reservations and Fleet Tech contributions are separate and excluded from the totals.</p></div>';

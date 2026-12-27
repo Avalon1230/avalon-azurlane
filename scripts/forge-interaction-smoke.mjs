@@ -66,7 +66,20 @@ try{
     },{key,saved});
     await page.goto(origin+'/#/equipment',{waitUntil:'domcontentloaded'});
     const summary=page.locator('#forge-directory > summary');
-    await summary.focus();await page.keyboard.press('Enter');
+    // Simulate a cross-tab update before the queued toggle event can fire.
+    await summary.waitFor();
+    const refreshed=await page.evaluate(()=>{
+      const el=document.querySelector('#forge-directory > summary');
+      el.focus();
+      el.parentElement.open=true;
+      window.dispatchEvent(new StorageEvent('storage',{key:'avalon.azurlane.account.v1'}));
+      const next=document.querySelector('#forge-directory > summary');
+      return {rendered:el!==next,open:next.parentElement.open,focused:document.activeElement===next};
+    });
+    assert.deepEqual(refreshed,{rendered:true,open:true,focused:true});
+    await summary.press('Enter');
+    assert(await summary.evaluate(el=>!el.parentElement.open));
+    await summary.press('Enter');
     const picker=page.locator('#forge-target'),result=page.locator('#forge-recipe-result');
     await picker.selectOption('11240');
     assert.match(await result.innerText(),/1,500 coins/);

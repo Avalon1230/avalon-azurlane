@@ -1,8 +1,14 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 26, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 27, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.11.0 (2026-12-26, finalized for review)
+## Current release — v0.12.0 (2026-12-27, finalized for review)
+
+Released on 2026-12-27; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization).
+
+[HORIZON scope, limits, sources and maintenance](reconciliation/horizon.md). Based on verified production c360a37cc347fb1f1d5b768cfa87832de335c778. The PR records the final head and CI evidence. Independent QA and Commander approval precede publication. Verify the public fingerprint and browser after Pages completes.
+
+## Previous release — v0.11.0
 
 Released on 2026-12-26; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/0689180207e4b2132805f10a07bf979a44e9888f/docs/reconciliation/ascension.md#preparation-authorization).
 

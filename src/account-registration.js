@@ -1,4 +1,5 @@
 import {escapeHtml as E} from './domain.js';
+import {collectionGoals} from './collection-plan.js';
 import {renderShipRosterTile} from './ship-roster.js';
 import {researchShip} from './research-ships.js';
 import {SHIP_GROUPS,EQUIPMENT_IDS} from './account-identities.js';
@@ -32,6 +33,7 @@ const hints={
 export function registrationView(snapshot,identities,state){
   const {section,mode,filters,selected,view}=state;
   const data=snapshot.data,gear=section==='equipment',grid=!gear&&view==='grid';
+  const privateView=Boolean(filters.ownership||filters.history||filters.goal);
   const rows=roster(identities,section),visible=filteredRows(rows,filters,data);
   const full=gear?identities.equipment.size===EQUIPMENT_IDS.length:completeRoster(identities.ships);
   const filter=(key,label,values=[...new Set(rows.map(row=>row[key]).filter(Boolean))].sort())=>
@@ -39,6 +41,7 @@ export function registrationView(snapshot,identities,state){
   const controls='<div class="reg-filters"><label>Search<input type="search" id="reg-query" placeholder="Name or ID" value="'+E(filters.query||'')+'"></label>'+
     (section==='research'?'':filter('category','Category'))+filter('faction','Faction')+(gear?'':filter('hull','Hull'))+filter('rarity','Rarity')+
     (gear?'':filter('history','Archives',['Acquired','Unacquired','Unrecorded'])+filter('ownership','My Dock',['Owned','Not owned','Unrecorded']))+
+    (gear?'':select('goal','Collection task',[['','All'],...Object.entries(collectionGoals).map(([k,v])=>[k,v.label])],filters.goal,'data-roster-filter="goal"'))+
     button('reset','Reset filters')+'</div>';
   const count='<b id="reg-count" role="status">'+selected.size+' selected · '+visible.length+' visible</b>';
   const tools='<div class="reg-tools">'+count+button('all','Select all visible')+button('invert','Invert visible')+button('clear','Clear selection')+
@@ -58,7 +61,7 @@ export function registrationView(snapshot,identities,state){
     const info=gear?'<span>Quantity · '+(data.equipment[id]?.quantity??'Unrecorded')+'</span>':
       '<span><small>Archives</small>'+acquisitionLabel(data.acquisition?.[id])+'</span><span><small>My Dock</small>'+ownershipLabel(entry)+(owned?' × '+copies.length:'')+
       (owned?'<small>'+copies.map(copySummary).join(' / ')+'</small>':'')+'</span>';
-    if(grid)return '<li>'+renderShipRosterTile(item,{local:Boolean(filters.ownership||filters.history)})+
+    if(grid)return '<li>'+renderShipRosterTile(item,{local:privateView})+
       '<label>'+pick+' Select</label>'+facts+info+edit+'</li>';
     return '<tr><td>'+pick+'</td><td><a class="text-link" href="#/'+(gear?'equipment':'ships')+'/'+id+'">'+E(name)+'</a>'+facts+'</td>'+
       '<td><div class="reg-status">'+info+'</div></td><td>'+edit+'</td></tr>';
@@ -72,7 +75,7 @@ export function registrationView(snapshot,identities,state){
     '<p>'+hints[mode]+'</p>'+tools+'<p class="inventory-error" id="reg-error" tabindex="-1" role="alert"></p></div>'+
     (visible.length>12?'<button class="reg-return" data-register="return" '+(selected.size?'':'hidden')+'>'+selected.size+' selected · Review ↑</button>':'')+
     (!results?'<p>No matching records. Check filters or retry the catalog.</p>':grid?
-      (filters.ownership||filters.history?'<p>Personal filters use local hull labels to keep your selection private.</p>':'')+'<ul class="reg-grid">'+results+'</ul>':
+      (privateView?'<p>Personal filters use local hull labels to keep your selection private.</p>':'')+'<ul class="reg-grid">'+results+'</ul>':
       '<table class="reg-table"><thead><tr><th>Pick</th><th>'+(gear?'Variant':'Ship')+'</th><th>'+(gear?'Reported total':'Archives / My Dock')+'</th><th>Inventory</th></tr></thead><tbody>'+results+'</tbody></table>')+'</div>';
 }
 
@@ -164,6 +167,14 @@ export function registrationController({catalog,snapshot,storage,render,changed}
     document.getElementById('reg-error').textContent='';
   }
   document.addEventListener('click',({target})=>{
+    const goal=target.closest('[data-collection-goal]')?.dataset.collectionGoal;
+    if(goal&&Object.hasOwn(collectionGoals,goal)){
+      Object.assign(state,workspace(collectionGoals[goal].section));
+      state.filters.goal=goal;
+      render();
+      document.getElementById('reg-goal')?.focus();
+      return;
+    }
     const action=target.dataset.register;
     if(target.dataset.action==='register-section'){
       Object.assign(state,workspace(target.dataset.section));

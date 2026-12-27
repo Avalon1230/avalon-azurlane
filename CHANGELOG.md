@@ -2,6 +2,18 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.12.0] - 2026-12-27
+
+Released on 2026-12-27; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization).
+
+### Operation HORIZON
+
+- Plan Island production across 154 EN formulas. Enter stock to see gathering needs, intermediate batches and surplus.
+- Queue up to five Academy projects, check missions and compare combined costs with available materials. Island and Academy entries reset on reload.
+- Find missing ships across nine reviewed EN routes and check conflicting records without editing the collection.
+- Check five more equipment variants against boxes or packs, one historical event reward and nine more availability warnings. Open local Depot references without a remote catalog.
+- Run the checksummed reader package offline with Node.js 22 or newer.
+
 ## [0.11.0] - 2026-12-26
 
 Released on 2026-12-26; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/0689180207e4b2132805f10a07bf979a44e9888f/docs/reconciliation/ascension.md#preparation-authorization).

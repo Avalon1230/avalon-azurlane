@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.11.0",
+  "version": "0.12.0",
   "status": "released",
-  "releasedVersion": "0.11.0",
-  "releaseDate": "2026-12-26",
-  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/0689180207e4b2132805f10a07bf979a44e9888f/docs/reconciliation/ascension.md#preparation-authorization",
-  "previousReleasedVersion": "0.10.0",
-  "previousReleasedMain": "8103e8cf35effa068787e48055e7b2f56b44b717"
+  "releasedVersion": "0.12.0",
+  "releaseDate": "2026-12-27",
+  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization",
+  "previousReleasedVersion": "0.11.0",
+  "previousReleasedMain": "c360a37cc347fb1f1d5b768cfa87832de335c778"
 }

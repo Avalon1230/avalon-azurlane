@@ -46,6 +46,13 @@ jobs:
           name: release-state-rehearsal
           path: .audit/release-state
           include-hidden-files: true
+      - run: node scripts/ascension-smoke.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: horizon-planners
+          path: .audit/ascension
+          include-hidden-files: true
       - run: node scripts/viewport-smoke.mjs
       - run: node scripts/codex-interaction-smoke.mjs
       - uses: actions/upload-artifact@v4
