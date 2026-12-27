@@ -42,9 +42,11 @@ export function gearReport(item,identities,snapshot){
   if(!id||snapshot.error)return 'Inventory unavailable';
   return 'Reported total · '+summary('equipment',snapshot.data.equipment[id]);
 }
-export function inventoryFilter(value,error){
+export function inventoryFilter(value,error,ship=false){
+  const options=ship?[['all','All ships'],['owned','Acquired'],['missing','Not acquired']]:
+    [['all','All records'],['owned','Owned'],['none','Confirmed none'],['unknown','Unrecorded']];
   return '<div class="inventory-filter"><label>Inventory <select id="inventory-filter" '+(error?'disabled':'')+'>'+
-    [['all','All records'],['owned','Owned'],['none','Confirmed none'],['unknown','Unrecorded']].map(([key,name])=>
+    options.map(([key,name])=>
       '<option value="'+key+'" '+(key===value?'selected':'')+'>'+name+'</option>').join('')+
     '</select></label><a class="text-link" href="#/account">Account Intelligence →</a>'+
     (error?'<span role="alert" class="inventory-error">'+E(error)+'</span>':'')+'</div>';
@@ -53,12 +55,14 @@ export function inventoryRows(kind,rows,value,identities,snapshot){
   if(value==='all'||snapshot.error)return rows;
   return rows.filter(item=>{
     const id=resolvedId(identities[kind],item);
+    if(kind==='ships'&&value==='missing')return id&&!snapshot.data.ships[id]?.copies.length;
     return id&&ownership(kind,snapshot.data[kind][id])===value;
   });
 }
 export function inventoryBadge(kind,item,identities,snapshot){
   const id=resolvedId(identities[kind],item),entry=id&&snapshot.data[kind][id];
   if(!entry)return '';
+  if(kind==='ships')return entry.copies.length?'Acquired':'Not acquired';
   return total(kind,entry)?'Owned · '+number(total(kind,entry)):'None · 0';
 }
 export function renderAccount(snapshot,identities,state=workspace()){

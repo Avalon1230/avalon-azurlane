@@ -2,6 +2,12 @@
 
 _Last updated December 27, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
+## Current release — v0.12.0 (2026-12-27, finalized for review)
+
+Released on 2026-12-27; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization).
+
+[HORIZON scope, limits, sources and maintenance](reconciliation/horizon.md). Based on verified production c360a37cc347fb1f1d5b768cfa87832de335c778. The PR records the final head and CI evidence. Independent QA and Commander approval precede publication. Verify the public fingerprint and browser after Pages completes.
+
 ## ODYSSEY review branch
 
 Based on 778eafb (HORIZON). Publication, merge and deployment await Commander authorization. The build fingerprint follows the branch. The version still identifies the upstream release.
@@ -11,12 +17,6 @@ Based on 778eafb (HORIZON). Publication, merge and deployment await Commander au
 - Test with node --test and the quartermaster browser smoke. Verify correction and restoration of multi-copy ships, filtered selections, research levels and backup conflicts. Preserve the original history backup when testing a rollback.
 - December 16 SOLSTICE evidence was rerun for EN, JP and CN. For the [December 24 shop](https://azurlane.yo-star.com/news/), seven additional profiles including all five Series 9 groups use [pinned artwork metadata](https://github.com/Fernando2603/AzurLane/blob/1ba7b3f5978db9627e1fdedb169e4277d48a671b/ship_skin.json) and [client skin IDs](https://github.com/AzurLaneTools/AzurLaneLuaScripts/blob/f4d8771567f5a6903bf0eaee446d86b4e25488bc/EN/sharecfg/ship_skin_template.lua). Eight PNG hashes are in reconciliation/odyssey-images.json. Yorktown II retains its existing painting. Keep CN and EN sale deadlines distinct.
 - Continue [issue 39](https://github.com/Avalon1230/avalon-azurlane/issues/39) and [evidence gaps](reconciliation/REPORT.md). Recheck the live Wiki when accessible. No new combat values were inferred.
-
-## Current release — v0.12.0 (2026-12-27, finalized for review)
-
-Released on 2026-12-27; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization).
-
-[HORIZON scope, limits, sources and maintenance](reconciliation/horizon.md). Based on verified production c360a37cc347fb1f1d5b768cfa87832de335c778. The PR records the final head and CI evidence. Independent QA and Commander approval precede publication. Verify the public fingerprint and browser after Pages completes.
 
 ## Previous release — v0.11.0
 

@@ -25,6 +25,25 @@ export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
   dialog.innerHTML=accountEditor(kind,id,row,previous);
   if(saved?.parked)dialog.querySelector('p').textContent='Not acquired. Save to restore this ship and its progress.';
   const form=dialog.querySelector('form'), copies=form.querySelector('#account-copies');
+  function updateProgressControls(){
+    if(!ship)return;
+    const add=form.querySelector('[data-edit=add]');
+    const advanced=form.querySelector('.additional-progress');
+    const count=copies.children.length;
+    if(count&&!advanced){
+      const details=document.createElement('details');
+      details.className='additional-progress';
+      details.innerHTML='<summary>Additional copies</summary>';
+      add.replaceWith(details);
+      details.append(add);
+    }else if(!count&&advanced)advanced.replaceWith(add);
+    add.textContent=count?'+ Add another copy':'+ Acquire';
+    for(const [index,group] of Array.from(copies.children).entries()){
+      group.querySelector('legend').textContent=count===1?'Progress':'Copy '+(index+1);
+      group.querySelector('[data-edit=remove]').hidden=count===1;
+    }
+  }
+  updateProgressControls();
   let stale=false,saving=false,serial=previous?.copies?.length??0;
   const error=message=>{
     const el=form.querySelector('#inventory-error');
@@ -87,12 +106,13 @@ export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
     if(action==='cancel')return finish();
     if(action==='add'){
       copies.insertAdjacentHTML('beforeend',copyFields({id:newCopyId()},serial++,id));
-      form.querySelector('[data-edit=add]').textContent='+ Add another copy';
+      updateProgressControls();
       copies.lastElementChild.querySelector('input').focus();
     }else if(action==='remove'){
       const group=event.target.closest('fieldset');
       if(!confirm('Remove '+group.querySelector('legend').textContent+' of '+row.name+' when you save?'))return;
       group.remove();
+      updateProgressControls();
       form.querySelector('[data-edit="add"]').focus();
     }else if(action==='none'||action==='forget')void save(action);
   });

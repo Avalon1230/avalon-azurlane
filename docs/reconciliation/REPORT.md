@@ -31,7 +31,7 @@ A portrait match means the application declares an image. Gallery coverage requi
 ## Open evidence
 
 - 0 duplicate roster IDs, 2 faction disagreements and 0 list/detail hull or rarity disagreements. See the JSON for the source-specific stats, skills, limit break, retrofit, efficiency and acquisition field gaps.
-- 7 of 2522 source-listed skin IDs on this roster lack a linked painting. 0 declared image links are absent from a complete pinned tree. 31 links require separate host evidence. File listings do not establish live HTTP availability.
+- 0 of 2522 source-listed skin IDs on this roster lack a linked painting. 0 declared image links are absent from a complete pinned tree. 31 links require separate host evidence. File listings do not establish live HTTP availability.
 - The [SOLSTICE audit](solstice.md) verifies six shipyard portraits, 16 paintings, five background-free variants and the new equipment icon by SHA-256. The earlier [FORGE audit](forge.md) covers Le Terrible META.
 - 131 distinct skin IDs appear in multiple application galleries. 131 gallery links reference a different catalog owner. These counts overlap. 131 links match the pinned EN client sharing groups and skin classes (118 common, 11 oath, 2 ownership-gated, 0 time-limited). 0 ownership mappings remain unresolved. 0 repeated GroupID/skin rows occur within individual input collections. Shared listing eligibility does not establish an individual player’s ability to equip a skin. [Ownership evidence and method](README.md#skin-ownership-and-sharing).
 - 938 equipment IDs, 1 without a local icon mapping, 81 without a usable route in the May 2 snapshot. The pinned EN client provides 289 recipes for 278 targets across 330 equipment IDs and 27 materials. 176 gun and torpedo profiles have verified firing data.
@@ -51,7 +51,6 @@ The roster has 67 Fleet Lab dossiers across Campaign (6), Events and War Archive
 | Proposed batch | Stable IDs | Evidence needed |
 | --- | --- | --- |
 | Loadout slots | All matched | [ASCENSION slot audit](ascension-slots.md). Recheck incoming ships. |
-| Missing paintings | 10233/102332, 29906/299061, 39908/399081, 49911/499111, 80503/805034 | Verify the source skin and its painting variants. |
 | Conditional shared outfits | 10151/101175, 10151/101177 | Check per-player ownership or display conditions before describing equip access. |
 | External image checks | 10312/103122/wiki, 10312/103122/wikiNoBackground, 69902/699022/wiki, 69902/699022/wikiNoBackground, 70213/702130/wiki | Review the actual host response or an independent file record. |
 | Event stages | divergent-chessboard, the-fools-scales, bayard-blueprint-completion | Verify maps for one region and run before recording drops. |

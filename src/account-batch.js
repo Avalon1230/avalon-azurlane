@@ -117,7 +117,7 @@ export function planBatch(base,identities,state){
 function describe(kind,entry){
   if(kind==='acquisition')return acquisitionLabel(entry);
   if(kind==='equipment')return 'Quantity '+entry.quantity;
-  if(!entry.copies.length)return 'Not owned';
+  if(!entry.copies.length)return entry.parked?'Not acquired · saved progress retained':'Not acquired';
   return entry.copies.map((copy,index)=>{
     const fields=['Copy '+(index+1),copy.level?'Lv. '+copy.level:'Level unknown'];
     if('oath' in copy)fields.push(copy.oath?'Oathed':'No oath');
@@ -135,7 +135,7 @@ export function planRestore(base,identities,raw){
   for(const kind of ['ships','equipment','acquisition']){
     for(const [id,entry] of Object.entries(account[kind]||{})){
       const item=identities[kind==='equipment'?'equipment':'ships'].get(id);
-      const record={kind,id,name:({ships:'My Dock',acquisition:'Archives',equipment:'Equipment'})[kind]+' · '+(item?.name||'Unresolved')};
+      const record={kind,id,name:({ships:'Collection',acquisition:'Legacy acquisition',equipment:'Equipment'})[kind]+' · '+(item?.name||'Unresolved')};
       const local=base.data[kind]?.[id];
       if(kind==='acquisition'&&account.ships[id]){
         // The ship already carries this status. A skipped ship must never be

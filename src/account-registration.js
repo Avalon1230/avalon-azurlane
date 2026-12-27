@@ -22,14 +22,7 @@ function batchFields(state){
 const hints={
   collect:'Selected ships become available in Fleet Lab. Saved progress takes priority over the starting level.',
   remove:'Remove selected ships from fleet availability. Acquiring them again restores their progress.',
-  acquired:'Record selected ships as acquired. This leaves My Dock unchanged.',
-  unacquired:'Record selected ships as unacquired. This leaves My Dock unchanged.',
-  missing:'Check missing ships. Every other visible ship will be marked acquired.',
-  forget:'Return selected histories to Unrecorded. Copies and levels stay intact.',
-  owned:'Add one copy for each selected group without an owned copy. Existing copies stay intact.',
-  none:'Mark selected groups as not owned. Groups with saved copies are protected.',
-  unowned:'Check unowned ships. All other visible groups without copies will receive one copy each. Existing copies stay intact.',
-  level:'Only a single owned copy with no level can be updated. Edit duplicates individually.',
+  level:'Fill blank levels only. Ships with multiple saved records are skipped.',
   quantity:'Replace the reported total for each selected variant, including equipped items. Review reductions before saving.'
 };
 export function registrationView(snapshot,identities,state){
@@ -72,9 +65,9 @@ export function registrationView(snapshot,identities,state){
   };
   const results=visible.map(renderRow).join('');
   return '<div class="account-page registration">'+(section==='research'?'<p>Personal PR and DR progress belongs to each copy. Use the ship profile for reference stats, mission timers and plans.</p>':'')+
-    (!full?'<p class="inventory-error">Partial catalog · only resolved records are shown. '+(gear?'':'Inverse mode is unavailable. ')+
+    (!full?'<p class="inventory-error">Partial catalog · only resolved records are shown. '+
       '<button class="inline-action" data-action="sync-data">Retry catalogs</button></p>':'')+
-    controls+'<div class="reg-batch"><div class="reg-fields">'+select('mode','Register',(gear?sectionModes.equipment:['collect','remove','level']).map(k=>[k,modes[k]]),mode)+batchFields(state)+
+    controls+'<div class="reg-batch"><div class="reg-fields">'+select('mode','Update',(gear?sectionModes.equipment:['collect','remove','level']).map(k=>[k,modes[k]]),mode)+batchFields(state)+
     '<button id="reg-preview" class="primary-btn compact" data-register="preview" '+(inverse(mode)&&!full?'disabled':'')+'>Review changes</button></div>'+
     '<p>'+hints[mode]+'</p>'+tools+'<p class="inventory-error" id="reg-error" tabindex="-1" role="alert"></p></div>'+
     (visible.length>12?'<button class="reg-return" data-register="return" '+(selected.size?'':'hidden')+'>'+selected.size+' selected · Review ↑</button>':'')+
@@ -136,6 +129,12 @@ function review(plan,trigger,options){
 
 export function registrationController({catalog,snapshot,storage,render,changed}){
   const state=workspace();
+  const selections=new Map();
+  function switchSection(section){
+    selections.set(state.section,state.selected);
+    Object.assign(state,workspace(section));
+    state.selected=selections.get(section)??new Set();
+  }
   const refresh=target=>{
     const caret=target.selectionStart;
     render();
@@ -174,7 +173,7 @@ export function registrationController({catalog,snapshot,storage,render,changed}
   document.addEventListener('click',({target})=>{
     const goal=target.closest('[data-collection-goal]')?.dataset.collectionGoal;
     if(goal&&Object.hasOwn(collectionGoals,goal)){
-      Object.assign(state,workspace(collectionGoals[goal].section));
+      switchSection(collectionGoals[goal].section);
       state.filters.goal=goal;
       render();
       document.getElementById('reg-goal')?.focus();
@@ -182,7 +181,7 @@ export function registrationController({catalog,snapshot,storage,render,changed}
     }
     const action=target.dataset.register;
     if(target.dataset.action==='register-section'){
-      if(state.section!==target.dataset.section)Object.assign(state,workspace(target.dataset.section));
+      if(state.section!==target.dataset.section)switchSection(target.dataset.section);
       refresh(target);
     }
     if(!action)return;

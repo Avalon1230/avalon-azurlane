@@ -58,7 +58,7 @@ function profilePanel(title, body, id = '') {
  */
 export function trustedReconstructedPainting(url) {
   return typeof url==='string' &&
-    /^https:\/\/raw\.githubusercontent\.com\/Fernando2603\/AzurLane\/(?:main|a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e)\/images\/skin\/\d{5,10}\/painting(?:_n)?\.png$/.test(url) ? url : null;
+    /^https:\/\/raw\.githubusercontent\.com\/Fernando2603\/AzurLane\/(?:main|1ba7b3f5978db9627e1fdedb169e4277d48a671b|a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e)\/images\/skin\/\d{5,10}\/painting(?:_n)?\.png$/.test(url) ? url : null;
 }
 export function resolveSkinArtwork(skin,variant='default') {
   const wiki=trustedWikiImage(skin?.images?.wiki);
