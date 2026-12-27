@@ -397,11 +397,11 @@ function inventoryCatalog(kind,records,renderCard){
 }
 function renderShips() {
   return `${sectionHeading('Ship Index', 'SHIP REGISTRY', 'Browse ships by faction, or search the entire roster.')}${warning()}
-  ${inventoryFilter(state.inventoryFilter,accountSnapshot().error)}
+  ${inventoryFilter(state.inventoryFilter,accountSnapshot().error,true)}
   ${renderCatalogIndex({kind:'ships',...inventoryCatalog('ships',SHIPS,renderShipRosterTile),query:state.query,nation:state.shipNation,collabSeries:state.shipCollabSeries,hull:state.hull,shipLimit:state.shipVisibleCount,sourceStatus:state.sync.status,sort:state.shipSort,descending:state.shipDescending,rarity:state.shipRarity,shipAdvancedOpen:state.shipAdvancedOpen,research:state.shipResearch,researchSeries:state.shipResearchSeries})}`;
 }
 function renderAugments() {
-  return sectionHeading('Augment Modules','SPECIAL EQUIPMENT','Search by ship or module. Choose My Dock exclusives to see matches for your ships.')+
+  return sectionHeading('Augment Modules','SPECIAL EQUIPMENT','Search by ship or module. Choose Collection exclusives to see matches for your ships.')+
     renderAugmentIndex({records:AUGMENT_CATALOG,scope:state.augmentScope,snapshot:accountSnapshot(),ships:identities.ships,query:state.augmentQuery,type:state.augmentType,rarity:state.augmentRarity,limit:state.augmentVisibleCount});
 }
 let forgeTarget='', forgeOpen=false;
@@ -568,13 +568,13 @@ function renderPicker(snapshot) {
   ${issue?`<div class="plan-issues" role="status">${E(issue.label)} · ${E(issue.id)}. Select a replacement or remove the assignment.</div>`:''}
   <label class="search-wrap"><span>⌕</span><input id="picker-search" type="search" placeholder="Find a compatible ship" value="${E(state.pickerQuery)}" aria-label="Search compatible ships" /></label>
   <div class="fleet-picker-tools">
-    <label><input id="picker-owned" type="checkbox" ${ownedOnly?'checked':''} ${snapshot.error&&!ownedOnly?'disabled':''}> My Dock only</label>
+    <label><input id="picker-owned" type="checkbox" ${ownedOnly?'checked':''} ${snapshot.error&&!ownedOnly?'disabled':''}> Acquired only</label>
     <label><input id="picker-free" type="checkbox" ${availableOnly?'checked':''}> Hide in use</label>
     <span role="status">${snapshot.error?'Dock unavailable · ':''}${rows.length} of ${total}</span>
   </div>
   <div class="picker-list">${rows.map(({ship,taken,dock}) => {
     return `<button type="button" class="picker-option" data-action="place-ship" data-ship="${ship.id}" ${taken?'disabled title="Already assigned"':''}>${imageMarkup(ship,'ship','asset-picker')}<span class="ship-badge small">${E(ship.hull)}</span><span class="picker-name">${E(ship.name)}<small>${E([dock.label,...ship.tags].join(' · '))}</small></span><span>${taken?'In use':ship.id === assigned?'Selected':'+'}</span></button>`;
-  }).join('') || '<div class="empty">'+(ownedOnly?'No recorded copies match. Check My Dock or clear the filter.':'No compatible ships match. Try another search or filter.')+'</div>'}
+  }).join('') || '<div class="empty">'+(ownedOnly?'No acquired ships match. Check Collection or clear the filter.':'No compatible ships match. Try another search or filter.')+'</div>'}
   ${rows.length<total?'<button type="button" class="outline-btn" data-action="picker-more">Show more ships</button>':''}</div>
   <div class="picker-footer"><button type="button" class="outline-btn compact" data-action="clear-slot" ${assigned?'':'disabled'}>Remove assignment</button><button type="button" class="ghost-btn" data-action="close-picker">Close</button></div></aside></div>`;
 }
@@ -835,7 +835,6 @@ function handleAction(target) {
     const resolve=()=>identities[kind]?.get(id);
     if(base.error||!resolve()){render();notify(base.error||'Catalog entry unavailable.');return;}
     editAccount({trigger:target,kind,id,base,storage:accountStorage,resolve,changed:message=>{
-      registration.selected.clear();
       invalidateAccountPreview();
       const scroll=document.querySelector('.detail-scroll')?.scrollTop;
       render();
@@ -1580,7 +1579,6 @@ async function syncData() {
       EQUIPMENT.splice(0,EQUIPMENT.length,...mergeEquipmentCatalog(builtins.equipment,result.equipment));
     }
     identities=catalogIdentities(SHIPS,EQUIPMENT);
-    registration.selected.clear();
     state.sync={status:result.ships&&result.equipment?'ready':result.ships||result.equipment?'partial':'failed',
       ships:result.ships?.length||0,equipment:result.equipment?.length||0,
       shipVersion:result.shipVersion,checkedAt:result.checkedAt,errors:result.errors};

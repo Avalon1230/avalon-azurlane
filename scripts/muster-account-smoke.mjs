@@ -99,6 +99,7 @@ try{
       assert.equal((await account(page)).revision,1);
     }
     await levels.fill('114');
+    await page.locator('.additional-progress summary').click();
     await add.click();
     await levels.last().fill('70');
     await fit(page);

@@ -125,6 +125,17 @@ export async function reconcile(input,runtime=root){
   const ids=unique([...feedIds,...clientAdditions]),idSet=new Set(ids),factions=flattenGroups(input.details.faction);
   const skinGroups={...input.skinGroups};
   const verifiedImages=new Map();
+  const winter=Object.values(api.reviewedEventArtwork??{}).flat().filter(s=>s.eventId==='winter-outfits-2026');
+  if(winter.length){
+    const hashes=await readJson(resolve(runtime,'docs/reconciliation/odyssey-images.json'));
+    for(const skin of winter){
+      skinGroups[skin.shipId]=unique([...(skinGroups[skin.shipId]??[]),skin.id]);
+      for(const url of Object.values(skin.images).filter(Boolean)){
+        assert.match(hashes[url],/^[a-f0-9]{64}$/);
+        verifiedImages.set(url,hashes[url]);
+      }
+    }
+  }
   const supplement=art.supplement?await readJson(resolve(runtime,'docs/reconciliation/solstice-sources.json')):null;
   if(supplement){
     assert.equal(art.supplement.commit,supplement.artworkCommit);

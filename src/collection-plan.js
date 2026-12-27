@@ -3,17 +3,17 @@ import {ENCOUNTERS,encounterRoute} from './encounters.js';
 
 // The same predicates drive counts, registration filters and batch review.
 export const collectionGoals={
-  missing:{label:'Unacquired, no owned copy recorded',section:'archives',
+  missing:{label:'Marked not acquired',section:'dock',
     matches:(history,copies)=>history===false&&!copies?.length},
-  conflict:{label:'Owned but marked unacquired',section:'archives',
+  conflict:{label:'Owned but marked unacquired',section:'dock',
     matches:(history,copies)=>history===false&&copies?.length>0},
-  unlogged:{label:'Owned without history',section:'archives',
+  unlogged:{label:'Owned without history',section:'dock',
     matches:(history,copies)=>history===undefined&&copies?.length>0},
   reacquire:{label:'Acquired, no copies left',section:'dock',
     matches:(history,copies)=>history===true&&copies?.length===0},
   duplicate:{label:'Multiple copies',section:'dock',
     matches:(_,copies)=>copies?.length>1},
-  levels:{label:'Missing copy levels',section:'dock',
+  levels:{label:'Missing levels',section:'dock',
     matches:(_,copies)=>copies?.some(copy=>copy.level===undefined)}
 };
 export function matchesGoal(goal,id,data){
@@ -46,9 +46,9 @@ export function collectionPlan(data,ships,full){
   const ids=[...ships.keys()];
   const groups=Object.fromEntries(Object.keys(collectionGoals).map(goal=>
     [goal,ids.filter(id=>matchesGoal(goal,id,data))]));
-  const tasks=Object.entries(collectionGoals).map(([goal,{label,section}])=>
+  const tasks=Object.entries(collectionGoals).filter(([key])=>['missing','levels'].includes(key)).map(([goal,{label,section}])=>
     '<button type="button" data-collection-goal="'+goal+'" '+(groups[goal].length?'':'disabled')+'>'+
-    '<strong>'+groups[goal].length+'</strong> '+label+'<small>'+(section==='archives'?'Archives':'My Dock')+' →</small></button>').join('');
+    '<strong>'+groups[goal].length+'</strong> '+label+'<small>'+'Collection'+' →</small></button>').join('');
   const {routes,covered}=collectionRoutes(new Set(groups.missing));
   const plans=routes.map(({entry,items})=>
     '<details class="tech-faction"><summary>'+E(entry.label)+' · '+items.length+' target'+(items.length===1?'':'s')+'</summary>'+
@@ -61,5 +61,5 @@ export function collectionPlan(data,ships,full){
     '<div class="tech-grid collection-tasks">'+tasks+'</div><h3>EN campaign and War Archives</h3>'+
     (groups.missing.length?'<p>Targets with reviewed routes · '+covered.size+' of '+groups.missing.length+'. Maps with more matches appear first. A ship may appear on several maps. Drop rates are unknown.</p>'+
       '<div class="collection-routes">'+plans+'</div><p>Only selected maps are covered. Check individual profiles for other sources.</p>':
-      '<p>Mark ships as unacquired in Archives to find matching maps. Owned ships are excluded even if their history disagrees.</p>')+'</details>';
+      '<p>Mark ships as not acquired in Collection to find matching maps.</p>')+'</details>';
 }

@@ -64,7 +64,7 @@ export function renderAugmentIndex({records=[],query='',type='all',rarity='all',
     '<div class="augment-toolbar"><label class="search-wrap"><span aria-hidden="true">⌕</span>'+
     '<input id="augment-search" type="search" value="'+E(query)+'" aria-label="Search augments" placeholder="Ship, augment, ID or class…" autocomplete="off"></label>'+
     '<label class="augment-filter"><span>Eligibility</span><select id="augment-scope-filter">'+
-    option('all','All modules',scope)+option('dock','My Dock exclusives',scope)+option('exclusive','Ship-exclusive',scope)+option('general','General',scope)+'</select></label>'+
+    option('all','All modules',scope)+option('dock','Collection exclusives',scope)+option('exclusive','Ship-exclusive',scope)+option('general','General',scope)+'</select></label>'+
     '<label class="augment-filter"><span>Hull class</span><select id="augment-type-filter" aria-label="Augment compatible class">'+
     option('all','All classes',type)+types.map(t=>option(t,AUGMENT_TYPE_NAMES[t],type)).join('')+
     '</select></label>'+
@@ -74,7 +74,7 @@ export function renderAugmentIndex({records=[],query='',type='all',rarity='all',
     '<button type="button" class="outline-btn compact" data-action="augment-clear-filters">Clear</button></div>'+
     '<p class="catalog-result-bar" role="status">Showing '+visible.length+' of '+filtered.length+
     ' matching augments · '+records.length+' records total.</p>'+
-    (scope==='dock'?(snapshot?.error?'<p role="alert">'+E(snapshot.error)+'</p>':'<p>Exclusives for ships with a recorded copy in <a class="text-link" href="#/account">My Dock</a>. Includes announcements. This does not check module ownership.</p>'):'')+
+    (scope==='dock'?(snapshot?.error?'<p role="alert">'+E(snapshot.error)+'</p>':'<p>Exclusives for ships acquired in <a class="text-link" href="#/account">Collection</a>. Includes announcements. This does not check module ownership.</p>'):'')+
     '<div class="augment-gallery">'+(cards||(scope==='dock'&&snapshot?.error?'':'<p class="empty">No augments match these filters.</p>'))+'</div>'+
     (visible.length<filtered.length?'<button type="button" class="outline-btn augment-load-more" data-action="augment-load-more">Show more ('+
       (filtered.length-visible.length)+' remaining)</button>':'')+

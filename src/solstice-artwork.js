@@ -26,7 +26,7 @@ export const solsticeArtwork = {
         "painting": "https://raw.githubusercontent.com/Fernando2603/AzurLane/a8183a4aaeb8c4f0dc86b689dc31b3b0caf1b17e/images/skin/107104/painting.png"
       },
       "eventId": "yorktown-ii-gift-box",
-      "acquisition": "CN gift-box code. A CN shop listing was announced for after December 24 maintenance. EN and JP availability unconfirmed."
+      "acquisition": "CN gift-box code. Also in the December 24 Winter Outfit Shop (EN, JP and CN). Check Events for regional deadlines."
     }
   ],
   "20607": [

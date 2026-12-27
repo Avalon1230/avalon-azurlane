@@ -21,7 +21,7 @@ function fixture(data=legacy){
 }
 const batch=(base,section,mode,selection,options={})=>planBatch(base,full,{...workspace(section),mode,selected:new Set(selection),...options});
 
-test('QUARTERMASTER · v1 reads preserve exact MUSTER and SOLSTICE records, acquisition never supplies copies',async()=>{
+test('QUARTERMASTER · v1 reads preserve exact MUSTER and SOLSTICE records, acquisition supplies fleet availability',async()=>{
   const {base,storage,commit}=fixture();
   assert.deepEqual(base.data,legacy);
   assert.equal(storage.writes,0);
@@ -29,23 +29,23 @@ test('QUARTERMASTER · v1 reads preserve exact MUSTER and SOLSTICE records, acqu
   assert.equal(storage.writes,0);
   const {data}=await commit(plan);
   assert.deepEqual(data.acquisition,{'40303':true,'80110':true,'970511':true});
-  assert.deepEqual(data.ships,legacy.ships);
-  assert.equal(ownership('ships',data.ships['970511']),'unknown');
-  assert.equal(ownership('ships',data.ships['80110']),'none');
+  assert.deepEqual(data.ships['40303'],legacy.ships['40303']);
+  assert.equal(ownership('ships',data.ships['970511']),'owned');
+  assert.equal(ownership('ships',data.ships['80110']),'owned');
   assert.equal(storage.writes,1);
   const second=fixture(data);
   const next=await second.commit(batch(second.base,'archives','forget',['40303']));
   assert.equal(next.data.acquisition['40303'],undefined);
-  assert.deepEqual(next.data.ships,legacy.ships);
+  assert.deepEqual(next.data.ships,data.ships);
 });
-test('QUARTERMASTER · select, invert and clear never retain hidden IDs',()=>{
+test('QUARTERMASTER · select and invert retain hidden IDs until clear',()=>{
   const rows=roster(full,'archives');
   const visible=filteredRows(rows,{category:'META',hull:'DD',faction:'META',rarity:'Rare',query:'9701'},legacy);
   assert(visible.length>1&&visible.length<rows.length);
   const ids=visible.map(r=>r.id);
   const all=selectVisible(new Set(['40303']),ids,'all');
-  assert.deepEqual([...all],ids);
-  assert.deepEqual([...selectVisible(new Set([ids[0],'40303']),ids,'invert')],ids.slice(1));
+  assert.deepEqual([...all],['40303',...ids]);
+  assert.deepEqual([...selectVisible(new Set([ids[0],'40303']),ids,'invert')],['40303',...ids.slice(1)]);
   assert.equal(selectVisible(all,ids,'clear').size,0);
   assert.throws(()=>batch(fixture().base,'archives','acquired',['40303'],{filters:{category:'META'}}),/roster/);
 });
@@ -59,7 +59,7 @@ test('QUARTERMASTER · inverse applies only to the frozen filtered roster and ha
   assert.equal(data.acquisition['40303'],undefined);
   assert.equal(data.acquisition['9999999'],undefined);
   assert.equal(Object.keys(data.acquisition).length,roster(full,'archives').filter(r=>r.category==='META').length);
-  assert.deepEqual(data.ships,legacy.ships);
+  assert.deepEqual(data.ships['40303'],legacy.ships['40303']);
   const roundTrip=parseBackup(accountBackup({data})).account;
   assert.equal(roundTrip.acquisition['123456789'],undefined);
 });
@@ -121,7 +121,7 @@ test('QUARTERMASTER · equipment totals are reviewed per numeric variant, never 
   const plan=batch(base,'equipment','quantity',['91420','33120'],{quantity:'8'});
   const {data}=await commit(plan);
   assert.deepEqual(data.equipment,{'33120':{quantity:8},'91420':{quantity:8}});
-  assert.deepEqual(data.ships,legacy.ships);
+  assert.deepEqual(data.ships['40303'],legacy.ships['40303']);
   assert.throws(()=>batch(base,'equipment','quantity',['33120'],{quantity:'2.5'}));
 });
 test('QUARTERMASTER · JSON envelope rejects duplicates, rounding, invalid dates, collisions and unknown schemas',()=>{
@@ -139,18 +139,18 @@ test('QUARTERMASTER · additive restore protects local conflicts, global copy ID
     '970101':{copies:[{id:'stable'}]},'29901':{copies:[{id:'new',dev:30,fate:1}]}},acquisition:{'80110':false}};
   const plan=planRestore(base,full,accountBackup({data}));
   assert.equal(storage.writes,0);
-  assert.equal(plan.changes.length,2);
+  assert.equal(plan.changes.length,1);
   for(const text of ['Unavailable','Conflict','identity in use'])assert(plan.skipped.some(r=>r.reason.includes(text)));
   const next=await commit(plan);
   assert.equal(next.data.revision,8);
   assert.deepEqual(next.data.ships,{...legacy.ships,'29901':data.ships['29901']});
-  assert.deepEqual(next.data.acquisition,{'80110':false});
+  assert.equal(next.data.acquisition,undefined);
   assert.equal(storage.writes,1);
   assert.deepEqual(parseBackup(accountBackup(next)).account,next.data);
 });
 test('QUARTERMASTER · batch and restore race on the same lock, reject reset, same-revision swap and quota failure',async()=>{
   const {base,commit,storage}=fixture();
-  const restore=planRestore(base,full,accountBackup({data:{...legacy,acquisition:{'80110':false}}}));
+  const restore=planRestore(base,full,accountBackup({data:{...legacy,acquisition:{'970101':false}}}));
   const batchPlan=batch(base,'dock','owned',['80110']);
   const locks=accountLocks();
   const results=await Promise.allSettled([commit(batchPlan,{locks}),commit(restore,{locks})]);
@@ -165,4 +165,33 @@ test('QUARTERMASTER · batch and restore race on the same lock, reject reset, sa
   storage.setItem=()=>{throw Error('quota');};
   await assert.rejects(commit(restore),/space/);
   assert.equal(storage.raw,base.raw);
+});
+
+test('ODYSSEY · filtered corrections retain all progress across backup and re-acquisition',async()=>{
+  const {base,commit}=fixture();
+  const ids=['40303','20603'];
+  const plan=batch(base,'dock','remove',ids,{filters:{query:'no results'}});
+  assert.match(plan.scope,/2 outside filters/);
+  assert.equal(plan.changes.length,2);
+  const saved=await commit(plan);
+  const restored=fixture(parseBackup(accountBackup(saved)).account);
+  for(const id of ids){
+    assert.equal(ownership('ships',restored.base.data.ships[id]),'none');
+    assert.deepEqual(restored.base.data.ships[id].parked,legacy.ships[id].copies);
+  }
+  const active=await restored.commit(batch(restored.base,'dock','collect',ids,{level:'120'}));
+  assert.deepEqual(active.data.ships,legacy.ships);
+  assert.equal(active.data.acquisition['40303'],true);
+  assert.throws(()=>batch(active,'dock','remove',['999999']),/roster/);
+});
+
+test('ODYSSEY · positive legacy evidence wins without writing or inventing levels',()=>{
+  const {storage,base}=fixture({...legacy,acquisition:{40303:false,80110:true,970101:true}});
+  assert.equal(storage.writes,0);
+  assert.equal(base.data.acquisition['40303'],true);
+  for(const id of ['80110','970101']){
+    assert.equal(ownership('ships',base.data.ships[id]),'owned');
+    assert.equal(base.data.ships[id].copies[0].level,undefined);
+  }
+  assert.deepEqual(readAccount(storage),base);
 });

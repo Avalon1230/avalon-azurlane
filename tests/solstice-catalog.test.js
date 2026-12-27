@@ -87,3 +87,26 @@ test('the clue reward keeps its own acquisition and precise enhancement values w
     assert(!validateManualChoice(model,0,heart.id));
   }
 });
+test('ODYSSEY · eight winter shop skins have one gallery entry each, including all Series 9 groups',()=>{
+  const hashes=read('docs/reconciliation/odyssey-images.json');
+  const ids=[299061,399081,499111,899051,1299011,102332,805034,107104];
+  const verified=new Set();
+  for(const id of ids){
+    const group=String(Math.floor(id/10));
+    const gallery=mergeArtworkSkins(group,artworkSkinsForShip(compact,group),liveShip(group)?.artwork,reviewedEventArtwork[group]);
+    const matches=gallery.filter(s=>s.id===String(id));
+    assert.equal(matches.length,1);
+    const [skin]=matches;
+    assert.equal(skin.shipId,group);
+    assert.equal(resolveSkinArtwork(skin).primary,skin.images.painting);
+    if(id===107104){
+      assert.match(skin.acquisition,/Winter Outfit Shop/);
+      continue;
+    }
+    for(const url of Object.values(skin.images).filter(Boolean)){
+      assert.match(hashes[url],/^[a-f0-9]{64}$/);
+      verified.add(url);
+    }
+  }
+  assert.equal(verified.size,8);
+});

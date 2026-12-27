@@ -17,12 +17,33 @@ export function downloadAccount(snapshot){
 export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
   const row=resolve();
   if(!row||base.error)return;
-  const previous=base.data[kind][id], ship=kind==='ships';
+  const saved=base.data[kind][id], ship=kind==='ships';
+  const previous=saved?.parked?{copies:saved.parked}:saved;
   const dialog=document.createElement('dialog');
   dialog.id='inventory-dialog';
   dialog.setAttribute('aria-labelledby','inventory-title');
   dialog.innerHTML=accountEditor(kind,id,row,previous);
+  if(saved?.parked)dialog.querySelector('p').textContent='Not acquired. Save to restore this ship and its progress.';
   const form=dialog.querySelector('form'), copies=form.querySelector('#account-copies');
+  function updateProgressControls(){
+    if(!ship)return;
+    const add=form.querySelector('[data-edit=add]');
+    const advanced=form.querySelector('.additional-progress');
+    const count=copies.children.length;
+    if(count&&!advanced){
+      const details=document.createElement('details');
+      details.className='additional-progress';
+      details.innerHTML='<summary>Additional copies</summary>';
+      add.replaceWith(details);
+      details.append(add);
+    }else if(!count&&advanced)advanced.replaceWith(add);
+    add.textContent=count?'+ Add another copy':'+ Acquire';
+    for(const [index,group] of Array.from(copies.children).entries()){
+      group.querySelector('legend').textContent=count===1?'Progress':'Copy '+(index+1);
+      group.querySelector('[data-edit=remove]').hidden=count===1;
+    }
+  }
+  updateProgressControls();
   let stale=false,saving=false,serial=previous?.copies?.length??0;
   const error=message=>{
     const el=form.querySelector('#inventory-error');
@@ -53,11 +74,11 @@ export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
     if(saving)return;
     try{
       if(stale)throw Error(conflict);
-      const entry=action==='forget'?null:action==='none'?(ship?{copies:[]}:{quantity:0}):draft();
+      const entry=action==='forget'?null:action==='none'?(ship?{copies:[],...(previous?.copies.length?{parked:previous.copies}:{})}:{quantity:0}):draft();
       const lowerQuantity=!ship&&previous&&entry&&entry.quantity<previous.quantity;
-      if(action==='forget'&&!confirm('Forget inventory and personal progress for '+row.name+'? Ownership will be unknown. Acquisition history stays separate.'))return;
+      if(action==='forget'&&!confirm('Forget inventory and personal progress for '+row.name+'? This also clears its collection status.'))return;
       if(action==='none'&&ship&&previous?.copies.length&&
-        !confirm('Remove all '+previous.copies.length+' saved copies of '+row.name+' and their personal progress?'))return;
+        !confirm('Remove all '+previous.copies.length+' saved copies of '+row.name+' from fleet availability? Progress will be retained.'))return;
       if(ship&&action==='edit'&&previous?.copies.some(copy=>{
         const saved=entry.copies.find(c=>c.id===copy.id);
         return saved&&Object.keys(copy).some(key=>saved[key]!==copy[key]);
@@ -85,11 +106,13 @@ export function editAccount({trigger,kind,id,base,storage,resolve,changed}){
     if(action==='cancel')return finish();
     if(action==='add'){
       copies.insertAdjacentHTML('beforeend',copyFields({id:newCopyId()},serial++,id));
+      updateProgressControls();
       copies.lastElementChild.querySelector('input').focus();
     }else if(action==='remove'){
       const group=event.target.closest('fieldset');
       if(!confirm('Remove '+group.querySelector('legend').textContent+' of '+row.name+' when you save?'))return;
       group.remove();
+      updateProgressControls();
       form.querySelector('[data-edit="add"]').focus();
     }else if(action==='none'||action==='forget')void save(action);
   });
