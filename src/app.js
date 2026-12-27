@@ -764,6 +764,11 @@ document.addEventListener('visibilitychange',currentGear);
 function render() {
   gearView=null;
   // Feed refreshes should leave the current disclosure and keyboard position intact.
+  // A refresh can run before the browser dispatches the queued toggle event.
+  const directory=document.getElementById('forge-directory');
+  if(directory)forgeOpen=directory.open;
+  const forgeFocus=state.page==='equipment'&&!state.detail&&directory?.contains(document.activeElement)
+    ? ['#forge-directory > summary','#forge-target'].find(selector=>document.activeElement.matches(selector)):null;
   const dossier=state.page==='fleet'?document.querySelector('[data-encounter]'):null;
   const focused=dossier?.contains(document.activeElement)?document.activeElement:null;
   const control=state.page==='fleet'&&document.activeElement?.matches('#suggest-scenario,#mode-select,#suggest-confirmed,#suggest-owned-only,#retry-fleet-catalog')?document.activeElement.id:null;
@@ -815,6 +820,7 @@ function render() {
     document.querySelector('[data-encounter]')?.replaceWith(dossier);
     focused?.focus({preventScroll:true});
   }
+  if(forgeFocus)document.querySelector(forgeFocus)?.focus({preventScroll:true});
   if(control)(document.getElementById(control)??$('#mode-select'))?.focus({preventScroll:true});
   observeShipRosterScroll();
   observeEquipmentRosterScroll();
@@ -1298,9 +1304,6 @@ document.addEventListener('click', event => {
   if(target.dataset.action==='profile-art-close' && target.classList.contains('ship-art-overlay') && event.target!==target) return;
   handleAction(target);
 });
-document.addEventListener('toggle', event=>{
-  if(event.target.id==='forge-directory'&&event.target.isConnected)forgeOpen=event.target.open;
-},true);
 document.addEventListener('change', event => {
     if(event.target.id==='inventory-filter'){
       state.inventoryFilter=event.target.value;

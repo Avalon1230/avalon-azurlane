@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "0.12.0",
   "status": "released",
-  "fingerprint": "a0855ca5e9aabb60024e284f878eb2aa752971fa799ba677bdb739976b5688fa",
+  "fingerprint": "68b030ab9fd38b74dc0c517dbb8b04c3b27ec178d58f8f7766d3d614d6f71646",
   "files": {
     "CHANGELOG.md": "72b61580b125e330a403f7cd9c2c95d3e008e4e6eff556089c09b5477ae44de3",
     "assets/account.css": "641e84de0c1e951582277855448a96d5eac62b28d572431d35a9a7866b19c85c",
@@ -32,7 +32,7 @@
     "src/account-registration.js": "9e53becbff40b59d7e811d0b454e0da1fa781cdb5a76d2d1623c41eb36f6d230",
     "src/account-view.js": "11dde401fca2a1d3539aa78bb277c8fa3d2019bb38bf425de76ca606e8dc9335",
     "src/account.js": "f537fda0ec66c7427345ece954737e7b78358a71ea6e39969cdb66a938492189",
-    "src/app.js": "3a037ac2efb52abee28d47477e1c002f860623edda6e5ebe3750dda99c07ae93",
+    "src/app.js": "16363e683abc5f413481c802e6fecb271c62965ddac6b9e63a71483bd17284fc",
     "src/artwork-catalog.js": "220705fea78ac50c51941391bbedcf3fb6b9813c8aed9aedb35f093141c8f384",
     "src/artwork-merge.js": "41ea0c26bdc485d87f58d7d8ee2058f3ae3f0ac2e320dc966ec6390a721d3b7e",
     "src/ascension-slots.js": "644d98544fdf361fdb90a23f42cb7d1adfe6206aed609a62a7a48f55ab98f73e",
