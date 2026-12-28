@@ -580,7 +580,7 @@ function renderPicker(snapshot) {
 }
 function renderSources() {
   return `${sectionHeading('Where the advice comes from', 'SOURCES & METHODOLOGY', 'See where our data and advice come from, what we have checked, and what still needs work.')}
-  <section class="method-card"><h2>Explore the Azur Lane Wiki</h2><p>Community guides and tables extend the coverage here. Check your server’s notices for dates and availability.</p><div class="source-disclosure-links">${wikiTopics.map(([topic,,label])=>link("https://azurlane.koumakan.jp/wiki/"+topic,label)).join("")}</div></section>
+  <section class="method-card source-wiki"><h2>Explore the Azur Lane Wiki</h2><p>Community guides and tables extend the coverage here. Check your server’s notices for dates and availability.</p><div class="source-disclosure-links">${wikiTopics.map(([topic,,label])=>link("https://azurlane.koumakan.jp/wiki/"+topic,label)).join("")}</div></section>
   ${sourceDisclosure()}
   <div class="source-grid">${SOURCES.map(source => `<article class="source-card">${eyebrow(source.type)}<h3>${E(source.name)}</h3><p>${E(source.note)}</p>${link(source.url,'Open source')}</article>`).join('')}</div>
   <div class="method-card"><h2>Three different things. Never one misleading tier.</h2><div class="method-grid"><div><span class="method-num">01</span><h3>Game facts</h3><p>Observed or sourced mechanics with version, link, validation status, and licensing notes.</p></div><div><span class="method-num">02</span><h3>Community evidence</h3><p>Tests, guides and discussion with attribution, limitations, and scenario context.</p></div><div><span class="method-num">03</span><h3>AVALON analysis</h3><p>Independent calculations and judgment, labeled as inference with assumptions and uncertainty.</p></div></div><p class="doc-link">${link('https://github.com/Avalon1230/avalon-azurlane/blob/main/docs/SOURCES.md','Read the complete provenance policy')}</p></div>`;
@@ -856,7 +856,12 @@ function handleAction(target) {
   if(action==='events-filters-toggle'){eventState.filtersExpanded=!eventState.filtersExpanded;refreshEventView();return;}
   if(action==='events-view'){updateEventFilters({view:target.dataset.view});return;}
   if(action==='events-clear'){eventState.filters=normalizeEventFilters();updateEventFilters({});return;}
-  if(action==='event-jump'){const section=document.getElementById(target.dataset.section);section?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;}
+  if(action==='events-show-all'){
+    updateEventFilters({query:'',year:'all',category:'all',status:'all'});
+    document.querySelector('[data-action="events-filters-toggle"]')?.focus();
+    return;
+  }
+  if(action==='event-jump'){const section=document.getElementById(target.dataset.section);if(section){section.tabIndex=-1;section.focus({preventScroll:true});}section?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});return;}
   if(action==='event-fleet'){selectTheater('events');go('fleet');return;}
   if(action==='ship-research-toggle'){state.shipResearch=!state.shipResearch;state.shipResearchSeries='all';state.shipVisibleCount=SHIP_ROSTER_BATCH_SIZE;render();return;}
   if(action==='research-open'){if(activeResearch()){researchOpen=true;render();}return;}
@@ -1273,7 +1278,8 @@ function handleAction(target) {
 
 document.addEventListener('error', event => {
   const img=event.target;
-  if(img?.matches?.('img[data-event-art]')){if(img.dataset.fallbackSrc){const next=img.dataset.fallbackSrc;delete img.dataset.fallbackSrc;img.src=next;return;}img.parentElement?.classList.add('event-art-failed');img.remove();return;}
+  if(img?.matches?.('img[data-event-preview]')){img.remove();return;}
+  if(img?.matches?.('img[data-event-art]')){if(img.dataset.fallbackSrc){const next=img.dataset.fallbackSrc;delete img.dataset.fallbackSrc;img.src=next;return;}img.closest('.event-art')?.remove();return;}
   if(img?.matches?.('img.ship-art-preview-image, img.ship-art-viewer-image')) {
     const fallback=img.dataset.fallbackSrc || img.dataset.lastResortSrc;
     if(fallback){

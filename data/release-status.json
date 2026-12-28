@@ -1,10 +1,10 @@
 {
   "schemaVersion": 1,
-  "version": "0.13.0",
+  "version": "0.14.0",
   "status": "released",
-  "releasedVersion": "0.13.0",
+  "releasedVersion": "0.14.0",
   "releaseDate": "2026-12-28",
-  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/b8bdf17c58bd13b7b133f5ef25bfb4e9a00842b7/docs/reconciliation/polaris.md#preparation-authorization",
-  "previousReleasedVersion": "0.12.0",
-  "previousReleasedMain": "94d03b8d7fb42836e1bdcfb6f40d220a7a50f49d"
+  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/082f3e17610cab98f9ddea602ba492bdc7c629de/docs/reconciliation/prism.md#preparation-authorization",
+  "previousReleasedVersion": "0.13.0",
+  "previousReleasedMain": "6ce7245597b2c3b301fc3cfb7f24de12d61a972d"
 }

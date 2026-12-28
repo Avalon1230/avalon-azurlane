@@ -6,7 +6,7 @@ Azur Lane has too many ships, skills and equipment choices for a single tier num
 
 **[Open AVALON](https://avalon1230.github.io/avalon-azurlane/)** · [See what's new](CHANGELOG.md) · [Follow development](docs/PROJECT_STATUS.md)
 
-**Release status:** The live release is v0.13.0, released on 2026-12-28. Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/blob/b8bdf17c58bd13b7b133f5ef25bfb4e9a00842b7/docs/reconciliation/polaris.md#preparation-authorization).
+**Release status:** The live release is v0.14.0, released on 2026-12-28. Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/082f3e17610cab98f9ddea602ba492bdc7c629de/docs/reconciliation/prism.md#preparation-authorization).
 
 **HORIZON** · Open Island Planner to turn a target into whole batches and a gathering list. In Progression, queue up to five Research Academy projects and compare costs with your stock. In Account Intelligence, open Collection planner for missing ships and reviewed EN routes. Check equipment by variant for packs and availability warnings. [Offline setup](START-HERE.md) · [Coverage and sources](docs/reconciliation/horizon.md)
 

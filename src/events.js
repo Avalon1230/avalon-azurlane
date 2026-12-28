@@ -161,8 +161,11 @@ export function eventSection(status){return ['ongoing','maintenance'].includes(s
 export function occurrenceSortTime(o){return o.start?.value?Date.parse(o.start.value):o.start?.date?Date.parse(o.start.date+'T00:00:00Z'):null;}
 // An identity match covers every run. A named reward can be offered on only some runs,
 // even when the event description also mentions that reward.
+function searchText(value){
+  return String(value??'').normalize('NFD').replace(/\p{M}/gu,'').replace(/[’‘ʼ]/g,"'").toLowerCase();
+}
 function matchingRewardRuns(event,region,term){
-  const matches=value=>value?.toLocaleLowerCase().includes(term);
+  const matches=value=>searchText(value).includes(term);
   if(!term||[event.title,event.franchise,...(event.aliases||[])].some(matches))return null;
   const items=(event.content||[]).filter(item=>matches(item.name));
   if(!items.length&&matches(event.description))return null;
@@ -170,7 +173,7 @@ function matchingRewardRuns(event,region,term){
 }
 export function eventRows(catalog,filters={},now=Date.now()){
   const {region='EN',query='',year='all',category='all',status='all',sort='newest',view='cards'}=filters;
-  const term=String(query).trim().toLocaleLowerCase();
+  const term=searchText(query).trim();
   const rows=[];
   for(const event of catalog?.events||[]){
     if(category!=='all'&&event.category!==category)continue;
