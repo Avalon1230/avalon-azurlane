@@ -4,7 +4,7 @@ All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates a
 
 ## [0.13.0] - 2026-12-28
 
-Unreleased; pending Commander authorization.
+Released on 2026-12-28; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/blob/b8bdf17c58bd13b7b133f5ef25bfb4e9a00842b7/docs/reconciliation/polaris.md#preparation-authorization).
 
 ### Operation POLARIS
 

@@ -2,13 +2,21 @@
 
 _Last updated December 28, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Active development — v0.13.0 (unreleased)
+## Current release — v0.13.0 (2026-12-28, Commander-approved)
+
+Released on 2026-12-28; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/blob/b8bdf17c58bd13b7b133f5ef25bfb4e9a00842b7/docs/reconciliation/polaris.md#preparation-authorization).
+
+- **Delivered:** Operation POLARIS. See the current [changelog](../CHANGELOG.md).
+- **Release verification:** Require full CI, independent QA and explicit Commander merge approval for this commit. After Pages completes, verify the served manifest and version label before reporting deployment success.
+- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+## Historical development — v0.13.0 (unreleased)
 
 POLARIS builds on production 94d03b8 (ODYSSEY, PR #52). Public v0.12.0 fingerprint c77ce1c3c4062fed3ed4eaef1740d2aacc5fca8c257f0831eb36b1179df90ca5. Quality and public verification passed on that base.
 
 Run node scripts/deadlines.mjs to review actionable windows by region alongside the source notices. Follow docs/EVENTS.md for edits. Check the January 6 and 13 EN boundaries with node --test tests/deadlines.test.js. Continue issue #39 and the reconciliation report. No account schema changes. Reverting the feature restores the previous Events view.
 
-## Current release — v0.12.0 (2026-12-27, finalized for review)
+## Previous release — v0.12.0 (2026-12-27, finalized for review)
 
 Released on 2026-12-27; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization).
 
