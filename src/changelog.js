@@ -36,6 +36,9 @@ export function changelogToHtml(markdown) {
 
 // Keep the public summaries independent of repository administration and network access.
 export const highlights = [
+  ['0.13.0','Catch rewards before they expire',[
+    ['events','Check the next deadlines on your server. Open a deadline to see the event, including exchanges and claims after stages close.'],
+  ]],
   ['0.12.0','Plan materials and collection goals',[
     ['island','Choose a product and enter stock to see which ingredients to gather and how many batches to make.'],
     ['progression','Build an Academy queue and check how much time and material each project needs.'],

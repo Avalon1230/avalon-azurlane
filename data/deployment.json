@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "version": "0.13.0",
   "status": "unreleased",
-  "fingerprint": "f8a028904488141bcb1a4cb5e9cf2e123ed9b9cd910b9eaad65fece9e78a6128",
+  "fingerprint": "69962a254ec5108b84b352255c3a4ae34ab1c83ad35abe2fb5e1d9e74fee80a8",
   "files": {
     "CHANGELOG.md": "0a09e9b9a40506f63643877bc827c5da0ddf05f2a9a4bf29bd87ff1ebf8de2a7",
     "assets/account.css": "3a753ef063b8a9d6100bb04445ca8ed60033635c49dd00cc1024568461466b57",
@@ -48,7 +48,7 @@
     "src/catalog-filters.js": "771adab08f2d4faa4520b33cfa56d92f5d8ab81a5320dde525b14d9f359fbf8d",
     "src/catalog-index.js": "05d9ca68cb83fcbf8ad347275eea93f68c5fd9deb7e2f16df4005cab0ec3c5d5",
     "src/catalog.js": "1030a1488364810dfc221cdf5b57b741adf9a53ad9c10cfc95d6ce362379d346",
-    "src/changelog.js": "4637154eeddc4fffaa12f1009501dffaf3651d538245346f8eee9948f37ff93e",
+    "src/changelog.js": "dc23aba7bc91ed9ebe20db0f09e6e42ef628eaad68b55d7f8bf3955d862a106f",
     "src/collab-series.js": "34041f7c19adefec2e3b0a2a3651e9240d20bcdfa8e2751b8dd3a2bc6d47b5ba",
     "src/collection-plan.js": "98a4876af45d7182d5be3c15aa476fcaa81b549cfffa792ac2d90fba1ec9c97c",
     "src/combat-data.js": "85833f4d700ca2603d0902f21aa0f25ba8018d39c13afba3638f3d509aa8f7a2",
