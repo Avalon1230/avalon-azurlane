@@ -1279,7 +1279,7 @@ function handleAction(target) {
 document.addEventListener('error', event => {
   const img=event.target;
   if(img?.matches?.('img[data-event-preview]')){img.remove();return;}
-  if(img?.matches?.('img[data-event-art]')){if(img.dataset.fallbackSrc){const next=img.dataset.fallbackSrc;delete img.dataset.fallbackSrc;img.src=next;return;}img.closest('.event-art')?.remove();return;}
+  if(img?.matches?.('img[data-event-art]')){if(img.dataset.fallbackSrc){const next=img.dataset.fallbackSrc;delete img.dataset.fallbackSrc;img.src=next;return;}(img.closest('.event-art')||img).remove();return;}
   if(img?.matches?.('img.ship-art-preview-image, img.ship-art-viewer-image')) {
     const fallback=img.dataset.fallbackSrc || img.dataset.lastResortSrc;
     if(fallback){

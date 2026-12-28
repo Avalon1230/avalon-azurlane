@@ -107,3 +107,6 @@
 .event-shortcuts{display:flex;gap:7px;flex-wrap:wrap;margin-block:12px}
 .event-section-title h2,.event-detail-section{scroll-margin-top:88px}
 .event-empty button{margin:8px}
+
+.event-shortcuts .filter-chip{background:#102a3e;color:#c2dfef;border:1px solid #345874;border-radius:7px;min-height:36px;padding:7px 12px;font-size:13px;font-weight:600}
+.event-shortcuts .filter-chip:is(:hover,:focus-visible){background:#1e445e;border-color:var(--aqua);color:white}

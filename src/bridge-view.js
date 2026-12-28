@@ -32,7 +32,7 @@ export function renderBridge({catalog,filters,status},researchSaved={},now=Date.
   let feature='<div class="bridge-feature-copy"><h2>No confirmed ongoing operation</h2><p>See upcoming operations for the next reviewed schedule.</p></div>';
   if(spotlight){
     const {event,occurrence}=spotlight,art=event.artwork;
-    feature=`${art&&safeEventUrl(art.url)?`<img class="bridge-banner" src="${E(art.url)}" alt="" referrerpolicy="no-referrer" data-event-art>`:''}
+    feature=`${art&&safeEventUrl(art.url)?`<img class="bridge-banner" src="${E(art.url)}"${safeEventUrl(art.fallbackUrl)?` data-fallback-src="${E(art.fallbackUrl)}"`:''} alt="" referrerpolicy="no-referrer" data-event-art>`:''}
       <div class="bridge-feature-copy"><span class="bridge-tag">${E(region)} · Operational focus</span><h2>${linkTo(spotlight,'focus')}</h2><p>${E(event.description)}</p><span class="bridge-feature-end">Closes ${E(formatEventTime(occurrence.end,zone))}</span>${countdown(occurrence.end,now)}</div>`;
   }
   const priority=panel('deadlines','Priority deadlines',deadlines,3,({row,id,label,at})=>
