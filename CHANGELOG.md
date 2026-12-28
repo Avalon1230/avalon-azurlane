@@ -2,6 +2,16 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.14.0] - 2026-12-28
+
+Released on 2026-12-28; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/082f3e17610cab98f9ddea602ba492bdc7c629de/docs/reconciliation/prism.md#preparation-authorization).
+
+### Operation PRISM
+
+- See featured ships, outfits and equipment in Events. Missing banners no longer leave empty panels.
+- Jump to matching sections, search without accents or typographic apostrophes and clear a failed search without switching servers.
+- Browse Wiki topics in a responsive grid with consistent spacing between Sources panels.
+
 ## [0.13.0] - 2026-12-28
 
 Released on 2026-12-28; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/blob/b8bdf17c58bd13b7b133f5ef25bfb4e9a00842b7/docs/reconciliation/polaris.md#preparation-authorization).

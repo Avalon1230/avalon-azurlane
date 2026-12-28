@@ -2,7 +2,19 @@
 
 _Last updated December 28, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.13.0 (2026-12-28, Commander-approved)
+## Current release — v0.14.0 (2026-12-28, finalized for review)
+
+Released on 2026-12-28; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/082f3e17610cab98f9ddea602ba492bdc7c629de/docs/reconciliation/prism.md#preparation-authorization).
+
+- **Delivered:** Operation PRISM. See the current [changelog](../CHANGELOG.md).
+- **Release verification:** Require full CI, independent QA and explicit Commander merge approval for this commit. After Pages completes, verify the served manifest and version label before reporting deployment success.
+- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+## Historical development — v0.14.0 (unreleased)
+
+PRISM follows the verified POLARIS deployment at 6ce7245. [Evidence, verification commands and remaining gaps](reconciliation/prism.md). The release candidate includes 48 linked icons across 18 event identities, compact cards, section navigation and a responsive Sources directory. No saved data migration. Production remains v0.13.0 until authorized publication.
+
+## Previous release — v0.13.0 (2026-12-28, Commander-approved)
 
 Released on 2026-12-28; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/blob/b8bdf17c58bd13b7b133f5ef25bfb4e9a00842b7/docs/reconciliation/polaris.md#preparation-authorization).
 

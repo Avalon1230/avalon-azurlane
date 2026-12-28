@@ -83,6 +83,15 @@ try{
   const {page,errors}=await pageFor(width);
   await page.clock.setSystemTime(new Date('2026-12-28T14:36:00Z'));
   await page.goto(url+'/#/events');
+  await page.locator('#events-ongoing').waitFor();
+  assert.equal(await page.locator('.event-art-unavailable').count(),0);
+  await page.locator('[data-section="events-past"]').click();
+  assert.equal(await page.evaluate(()=>document.activeElement.id),'events-past');
+  await page.goto(url+'/#/sources');
+  const gap=await page.locator('.source-technical').evaluate(node=>node.getBoundingClientRect().top-node.previousElementSibling.getBoundingClientRect().bottom);
+  assert.equal(gap,22);
+  await overflow(page);
+  await page.goto(url+'/#/events');
   const link=page.locator('.event-agenda a').filter({hasText:'Limited construction ends'}).first();
   await link.waitFor();
   await overflow(page);

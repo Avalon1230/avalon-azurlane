@@ -36,6 +36,10 @@ export function changelogToHtml(markdown) {
 
 // Keep the public summaries independent of repository administration and network access.
 export const highlights = [
+  ['0.14.0','Find events and rewards faster',[
+    ['events','See featured ships and gear, jump to past events or War Archives, and search with or without accents.'],
+    ['sources','Explore Wiki topics by subject and check data coverage.'],
+  ]],
   ['0.13.0','Catch rewards before they expire',[
     ['events','Check the next deadlines on your server. Open a deadline to see the event, including exchanges and claims after stages close.'],
   ]],
