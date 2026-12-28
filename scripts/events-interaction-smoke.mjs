@@ -78,6 +78,21 @@ async function capture(page,name,fullPage=false){
  await page.screenshot({path:out+'/'+name+'.png',fullPage});
 }
 try{
+ // The November fixtures predate the winter shop and claim windows.
+ for(const width of [320,390,768,1280]){
+  const {page,errors}=await pageFor(width);
+  await page.clock.setSystemTime(new Date('2026-12-28T14:36:00Z'));
+  await page.goto(url+'/#/events');
+  const link=page.locator('.event-agenda a').filter({hasText:'Limited construction ends'}).first();
+  await link.waitFor();
+  await overflow(page);
+  await link.click();
+  await page.locator('#event-schedule').waitFor();
+  assert.equal(new URL(page.url()).hash,'#/events/to-you-my-hero?occurrence=to-you-my-hero-en-original-20261216');
+  await overflow(page);
+  assert.deepEqual(errors,[]);
+  await page.close();
+ }
  for(const width of [360,390,768,1280]){
   const {page,errors}=await pageFor(width);
   await page.goto(url+'/#/events');await page.locator('[data-event-card="angels-azur-stage"]').waitFor();
