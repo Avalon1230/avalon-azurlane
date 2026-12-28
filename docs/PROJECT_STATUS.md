@@ -1,16 +1,30 @@
 # Project AVALON — Azur Lane Development Status
 
-_Last updated December 27, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
+_Last updated December 28, 2026 (Asia/Manila). This is the permanent cross-conversation development handoff. Verify repository state and CI for later changes._
 
-## Current release — v0.12.0 (2026-12-27, finalized for review)
+## Current release — v0.13.0 (2026-12-28, Commander-approved)
+
+Released on 2026-12-28; Commander authorization: [release approval](https://github.com/Avalon1230/avalon-azurlane/blob/b8bdf17c58bd13b7b133f5ef25bfb4e9a00842b7/docs/reconciliation/polaris.md#preparation-authorization).
+
+- **Delivered:** Operation POLARIS. See the current [changelog](../CHANGELOG.md).
+- **Release verification:** Require full CI, independent QA and explicit Commander merge approval for this commit. After Pages completes, verify the served manifest and version label before reporting deployment success.
+- **History and limitations:** The preceding development record below retains source evidence, verification results and remaining coverage gaps.
+
+## Historical development — v0.13.0 (unreleased)
+
+POLARIS builds on production 94d03b8 (ODYSSEY, PR #52). Public v0.12.0 fingerprint c77ce1c3c4062fed3ed4eaef1740d2aacc5fca8c257f0831eb36b1179df90ca5. Quality and public verification passed on that base.
+
+Run node scripts/deadlines.mjs to review actionable windows by region alongside the source notices. Follow docs/EVENTS.md for edits. Check the January 6 and 13 EN boundaries with node --test tests/deadlines.test.js. Continue issue #39 and the reconciliation report. No account schema changes. Reverting the feature restores the previous Events view.
+
+## Previous release — v0.12.0 (2026-12-27, finalized for review)
 
 Released on 2026-12-27; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization).
 
 [HORIZON scope, limits, sources and maintenance](reconciliation/horizon.md). Based on verified production c360a37cc347fb1f1d5b768cfa87832de335c778. The PR records the final head and CI evidence. Independent QA and Commander approval precede publication. Verify the public fingerprint and browser after Pages completes.
 
-## ODYSSEY review branch
+## ODYSSEY handoff
 
-Based on 778eafb (HORIZON). Publication, merge and deployment await Commander authorization. The build fingerprint follows the branch. The version still identifies the upstream release.
+Merged as #52 and verified on Pages under v0.12.0.
 
 - Open Account Intelligence → Collection. Pick ships across searches and filters, review the count outside the filter, then confirm Acquired or Not acquired. Research progress is on the same rows. Equipment quantities stay separate.
 - Existing positive acquisition or a saved active copy makes a ship available. An empty dock with positive history becomes acquired at unknown level. Reading is side-effect free. The next successful account save persists reconciliation. Unresolved identities remain in backups. Corrections retain original IDs and progression under parked. An older client cannot read records containing parked progress, so export a backup before switching versions.

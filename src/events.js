@@ -200,10 +200,25 @@ export function eventRows(catalog,filters={},now=Date.now()){
     return (sort==='oldest'?1:-1)*(aTime-bTime)||a.event.title.localeCompare(b.event.title);
   });
 }
+const displayFormats=new Map();
+function displayFormat(zone,precision){
+  const key=zone+'|'+precision;
+  if(!displayFormats.has(key)){
+    const options={timeZone:zone,day:'2-digit',month:'short',year:'numeric'};
+    if(precision!=='date')Object.assign(options,{hour:'2-digit',minute:'2-digit',timeZoneName:'short'});
+    if(precision==='second')options.second='2-digit';
+    if(displayFormats.size>=32)displayFormats.clear();
+    displayFormats.set(key,new Intl.DateTimeFormat('en-GB',options));
+  }
+  return displayFormats.get(key);
+}
 export function formatEventTime(t,zone=EVENT_ZONE){
   if(!t||t.kind==='tba')return 'TBA';
-  if(t.kind==='exact')return new Intl.DateTimeFormat('en-GB',{timeZone:zone,day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',...(new Date(t.value).getUTCSeconds()?{second:'2-digit'}:{}),timeZoneName:'short'}).format(new Date(t.value));
-  const date=new Intl.DateTimeFormat('en-GB',{timeZone:'UTC',day:'2-digit',month:'short',year:'numeric'}).format(new Date(t.date+'T12:00:00Z'));
+  if(t.kind==='exact'){
+    const instant=new Date(t.value);
+    return displayFormat(zone,instant.getUTCSeconds()?'second':'minute').format(instant);
+  }
+  const date=displayFormat('UTC','date').format(new Date(t.date+'T12:00:00Z'));
   const regionZone=({'Etc/GMT+7':'EN server (UTC−7)','Asia/Tokyo':'Japan (UTC+9)','Asia/Shanghai':'China (UTC+8)'})[t.zone]||t.zone;
   if(t.kind==='maintenance-close')return date+' · '+regionZone+' · at maintenance';
   return date+' · '+regionZone+(t.kind==='maintenance'?' · after maintenance':' · time TBA');
@@ -232,4 +247,19 @@ export function normalizeEventFilters(raw={}){
     status:Object.hasOwn(EVENT_STATUSES,raw?.status)?raw.status:'all',
     sort:raw?.sort==='oldest'?'oldest':'newest',view:raw?.view==='timeline'?'timeline':'cards',
     zone:[EVENT_ZONE,'UTC','Asia/Tokyo','Asia/Shanghai','Etc/GMT+7'].includes(raw?.zone)?raw.zone:EVENT_ZONE};
+}
+
+/** Exact action windows only. A shop or claim can survive the event itself. */
+export function eventDeadlines(catalog,filters,now=Date.now()){
+  const deadlines=[];
+  for(const {event,occurrence,status} of eventRows(catalog,{...filters,view:'timeline'},now)){
+    if(!['ongoing','maintenance','ended'].includes(status))continue;
+    for(const phase of occurrence.phases||[]){
+      if(!isEventDeadline(phase)||phase.at.kind!=='exact')continue;
+      if(status==='ended'&&!['shop','claim'].includes(phase.kind))continue;
+      const time=Date.parse(phase.at.value);
+      if(time>now)deadlines.push({event,occurrence,phase,time});
+    }
+  }
+  return deadlines.sort((a,b)=>a.time-b.time);
 }
