@@ -1,10 +1,7 @@
 {
   "schemaVersion": 1,
-  "version": "0.12.0",
-  "status": "released",
+  "version": "0.13.0",
+  "status": "unreleased",
   "releasedVersion": "0.12.0",
-  "releaseDate": "2026-12-27",
-  "releaseApproval": "https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization",
-  "previousReleasedVersion": "0.11.0",
-  "previousReleasedMain": "c360a37cc347fb1f1d5b768cfa87832de335c778"
+  "releasedMain": "94d03b8d7fb42836e1bdcfb6f40d220a7a50f49d"
 }

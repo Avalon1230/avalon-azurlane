@@ -2,6 +2,15 @@
 
 All notable AVALON — Azur Lane Intelligence updates are recorded here. Dates are in the Asia/Manila timezone. Version numbers track the fan application's development, not Azur Lane game versions.
 
+## [0.13.0] - 2026-12-28
+
+Unreleased; pending Commander authorization.
+
+### Operation POLARIS
+
+- Events now lists confirmed action deadlines in time order for the selected server and filters. Follow a deadline to its exact run, including claims after maps close.
+- Maintainers can review regional deadlines and source links with node scripts/deadlines.mjs.
+
 ## [0.12.0] - 2026-12-27
 
 Released on 2026-12-27; Commander authorization: [preparation only](https://github.com/Avalon1230/avalon-azurlane/blob/e4e643e8bd00df447a6fffeb30343313a6b1a115/docs/reconciliation/horizon.md#preparation-authorization).
